@@ -1,0 +1,1134 @@
+{
+ "meta": {
+  "key": "103140_0220",
+  "exam": "103年公務人員特種考試外交領事人員及外交行政人員考試、103年公務人員特種考試國際經濟商務人員考試、103年公務人員特種考試民航人員考試、103年公務人員特種考試原住民族考試",
+  "level": "三等考試",
+  "year": "103",
+  "subject": "法學知識與英文(包括中華民國憲法、原住民族行政及法規、英文)",
+  "question_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=103140&c=501&s=0220&q=1",
+  "answer_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=103140&c=501&s=0220&q=1",
+  "question_sha256": "c1985957714b10e2259fb6c22a978bb100343693664c4bc262bd37915f3f1ec4",
+  "answer_sha256": "30967c806efb9656955d0897995c227503514af0627def8e212126871bf2622e",
+  "note": ""
+ },
+ "expected_count": 50,
+ "parser_version": "0.3",
+ "paper_flags": [],
+ "questions": [
+  {
+   "n": 1,
+   "stem": "下列何者是立法院對行政院院長提出不信任案時所須具備之要件或程序？",
+   "options": [
+    "經全體立法委員三分之一以上連署提出不信任投票案",
+    "經諮詢總統後，就不信任案進行投票表決",
+    "不信任案經連署提出後應立即投票表決",
+    "不信任案應以秘密投票方式表決"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "依憲法增修條文規定，行政院認為立法院決議之法律案有窒礙難行，而移請立法院覆議時，如經全體立法委員至少幾分之幾以上決議維持原案，行政院院長應即接受該決議？",
+   "options": [
+    "四分之三",
+    "三分之二",
+    "二分之一",
+    "三分之一"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "下列何者屬於行政院職權範圍內之事項？",
+   "options": [
+    "預算案之提出",
+    "公務人員之保障",
+    "公務員之懲戒",
+    "審計權之行使"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "有關總統、副總統候選人之登記，下列敘述何者錯誤？",
+   "options": [
+    "應分別向中央選舉委員會申請",
+    "得經由政黨推薦",
+    "得經由連署人連署",
+    "如經審定一人資格不符規定，該組候選人應不准予登記"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "有關公職人員罷免之敘述，下列何者正確？",
+   "options": [
+    "立法委員在院內之不當言論得作為罷免之理由",
+    "對於全國不分區立委得罷免之",
+    "同一罷免案得罷免二人以上",
+    "縣（市）長之罷免案由縣（市）議會提出之"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "下列何項基本人權是先於國家而存在，不待憲法明文規定即需保障？",
+   "options": [
+    "集會遊行",
+    "入出國境自由",
+    "生命權",
+    "訴訟權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "下列何者不是選舉權保障之一般原則？",
+   "options": [
+    "普通選舉原則",
+    "平等選舉原則",
+    "秘密投票原則",
+    "公開投票原則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "有關信仰自由之敘述，下列何者正確？",
+   "options": [
+    "寺廟內部之組織結構、是否加入其他宗教性人民團體（教會）成為團體會員，不屬於宗教結社自由之保障範圍",
+    "國家得基於人民之特定信仰為理由予以優待",
+    "兵役法規定，中華民國男子依法皆有服兵役之義務，違反宗教原則",
+    "憲法保障人民有信仰宗教之自由，係為維護人民精神領域之自我發展與自我實踐，及社會多元文化之充實"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "下列有關國家賠償責任之敘述，何者正確？",
+   "options": [
+    "國家對於因輕過失而侵權之公務員無求償權",
+    "此之公務員係指依公務人員任用法任用之人員",
+    "公務員侵權之成立係採無過失責任",
+    "國家賠償責任是因為國家合法的行為所致"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "下列何者因為違反男女平等原則而被司法院解釋為違憲？",
+   "options": [
+    "通姦罪規定",
+    "妻以夫之住所為住所之規定",
+    "中華民國男子依法皆有服兵役之義務",
+    "子女從父姓"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "有關憲法第8條人身自由之敘述，下列何者正確？",
+   "options": [
+    "人民之逮捕拘禁，屬立法機關之權力",
+    "逮捕人民，須依行政命令所定之程序",
+    "人民被逮捕後，有聲請提審之權",
+    "警察逮捕人民後，得留置警局3日以便確認身分"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "下列法律，何者與我國憲法保護勞工之政策，較無直接關聯？",
+   "options": [
+    "勞動基準法",
+    "促進民間參與公共建設法",
+    "勞工安全衛生法",
+    "勞工保險條例"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "依憲法增修條文第9條之規定，下列何者並非現行地方制度中省之組織？",
+   "options": [
+    "省主席",
+    "省政府",
+    "省議會",
+    "省諮議會"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "中華民國為民有民治民享之民主共和國，依據孫中山先生遺教，所謂民治之意義為何？",
+   "options": [
+    "民治就是民族主義",
+    "民治就是民權主義",
+    "民治就是民生主義",
+    "民治就是自治主義"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "下列何者不屬於可以由「民主共和國」直接推導而出之內容？",
+   "options": [
+    "權力分立原則",
+    "法治國家原則",
+    "基本權保障",
+    "民主共和國之元首，為擁有該國之最高權力者"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "部落得以部落會議議決行使之權利，不包括下列何者？",
+   "options": [
+    "同意權",
+    "參與權",
+    "共同管理權",
+    "參政權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "下列有關部落會議組織之說明，何者錯誤？",
+   "options": [
+    "部落會議之召開，設籍於該部落之全體民眾均得出席",
+    "部落會議置主席一人，以原住民為限",
+    "鄉（鎮、市）及區公所應派員列席其轄內之部落會議",
+    "部落會議係為協助原住民族部落建立自主機制"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "下列對於原住民族傳統智慧創作專用權之敘述，何者錯誤？",
+   "options": [
+    "傳統智慧創作專用權之權利主體以部落為限",
+    "傳統智慧創作專用權，指智慧創作財產權及智慧創作人格權",
+    "傳統智慧創作專用權無存續期間之限制",
+    "為報導、評論、教育或研究之必要，得使用已公開發表之傳統智慧創作"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "下列有關原住民保留地的敘述，何者錯誤？",
+   "options": [
+    "非原住民得就私有原住民保留地設定地上權",
+    "私有原住民保留地申辦信託登記，其受託人不必須具原住民身分",
+    "私有原住民保留地所有權的移轉，其移轉的承受人以原住民為限",
+    "原住民取得原住民保留地之耕作權，不得出租予非原住民"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "下列何者非原住民族委員會掌理之事項？",
+   "options": [
+    "部落之核定",
+    "原住民族語言保存與傳承",
+    "原住民族電視台之營運",
+    "原住民族傳統生物多樣性知識之調查"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "依政府採購法得標之廠商，於履約期間進用原住民人數未達規定標準者，其依法應繳納「原住民就業代金」，試問不服之廠商應按何種程序進行救濟？",
+   "options": [
+    "民事程序",
+    "刑事程序",
+    "行政程序",
+    "調解程序"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "為落實保障原住民之辯護依賴權，依刑事訴訟法之規定，下列何種程序，不須強制辯護？",
+   "options": [
+    "被告具原住民身分，經依通常程序審判者",
+    "犯罪嫌疑人具原住民身分者，於司法警察官或司法警察進行詢問時",
+    "被告具原住民身分，經依簡易程序審判者",
+    "被告具原住民身分，經依通常程序起訴者"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "司法院自102年1月1日起，指定9個地方法院設立原住民族專業法庭，有關其審理案件範圍及類型之說明，下列何者錯誤？",
+   "options": [
+    "被告為原住民之刑事案件，所犯最輕本刑為3年以上有期徒刑案件",
+    "兩造當事人為原住民之民事事件",
+    "一造當事人為原住民之「確認耕作權或地上權存在或不存在」之民事事件",
+    "一造當事人為部落之「返還（交還）土地」之民事事件"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "臺灣原住民回復傳統姓名，可採行方式之說明，下列何者錯誤？",
+   "options": [
+    "應使用教育部編訂之國語辭典或辭源、辭海、康熙等通用字典中所列有之文字，登記傳統姓名",
+    "以原住民之傳統姓名與傳統姓名之羅馬拼音並列登記",
+    "以原住民之漢人姓名與傳統姓名之羅馬拼音並列登記",
+    "以原住民傳統姓名之羅馬拼音登記"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "下列何者非屬法定之原住民族？",
+   "options": [
+    "卡那卡那富族",
+    "拍瀑拉族",
+    "撒奇萊雅族",
+    "拉阿魯哇族"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "立法院於103年1月14日三讀通過「地方制度法」，直轄市山地原住民區回復公法人自治，確實保障原住民族參政權，下列何者不在其內？",
+   "options": [
+    "臺南市玉井區",
+    "臺中市和平區",
+    "高雄市那瑪夏區",
+    "新北市烏來區"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 27,
+   "stem": "下列何者非設立財團法人原住民族文化事業基金會之立法目的？",
+   "options": [
+    "經營原住民族文化事業",
+    "原住民族傳統智慧創作保護之規劃、協調及推動",
+    "經營原住民族傳播媒體事業",
+    "傳承原住民族文化教育"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "原住民族委員會依法進用之簡任、薦任、委任各官等人員具原住民身分者，不得低於多少比例？",
+   "options": [
+    "百分之五十",
+    "百分之六十",
+    "百分之七十",
+    "百分之八十"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "原住民族委員會完成組織改造後，下列何者非屬其業務單位？",
+   "options": [
+    "綜合規劃處",
+    "社會福利處",
+    "土地管理處",
+    "經濟及公共建設處"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "按原住民族教育法第15條，由縣（市）主管機關所擇定之學校所設立的民族教育資源中心，下列何者非其任務？",
+   "options": [
+    "民族教育課程與教學之研發及推廣",
+    "民族教育之諮詢及輔導",
+    "民族教育教學事項之協助",
+    "培育部落社區現代化公民"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 31,
+   "stem": "政府採購得標廠商員工逾百者應進用一定比例原住民，其立法目的，下列何者錯誤？",
+   "options": [
+    "為貫徹憲法增修條文第10條第12項之意旨",
+    "為促進原住民就業",
+    "為保障原住民族財產權",
+    "為改善原住民族經濟與社會狀況"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 32,
+   "stem": "政府採購得標廠商員工逾百者應進用一定比例原住民，未進用者令繳代金，其代金之計算，下列何者正確？",
+   "options": [
+    "依差額人數乘以零點五個月基本工資",
+    "依差額人數乘以每月基本工資",
+    "依差額人數乘以一點五個月基本工資",
+    "依差額人數乘以二個月基本工資"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 33,
+   "stem": "下列有關原住民族基本法之立法目的，何者錯誤？",
+   "options": [
+    "發揚中華文化",
+    "保障原住民族基本權利",
+    "促進原住民族生存發展",
+    "建立共存共榮之族群關係"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 34,
+   "stem": "參加原住民族語保母托育獎助計畫之「親屬保母」，須參加多少時數的「族語文化學習課程」？",
+   "options": [
+    "24小時",
+    "36小時",
+    "48小時",
+    "72小時"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 35,
+   "stem": "原住民依法從事自然資源利用之非營利行為，下列何者錯誤？",
+   "options": [
+    "賽德克族原住民在南投縣仁愛鄉行政區域內獵捕野生動物",
+    "排灣族原住民在大武山區域採集野生植物",
+    "布農族原住民基於學術研究需求，採取阿里山的土石",
+    "雅美族原住民為飛魚祭捕獲飛魚"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 36,
+   "stem": "",
+   "options": [
+    "That is why a few pioneering companies are creating places or times for uninterrupted, focused creative thought.",
+    "What we urgently need is a revaluing and cultivating of the art of attention.",
+    "Beeped and pinged, interrupted and inundated, overloaded and hurried—that is how we live today.",
+    "However, in meetings where everyone is checking e-mail, opportunities for collective creative energy and critical thinking are lost."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "We prize knowledge work—work that relies on our intellectual abilities. Yet, we increasingly feel that we have no time to think simply because we are so distracted. And how? 36 It seems that the greatest casualty of our mobile, high-tech age is attention. 37 And, being distracted, we are undermining our capacity to thrive in a complex, ever-shifting world. Let’s take a look at the mounting costs of this wide-spread distraction according to findings of some recent research studies. In general, the average knowledge worker switches tasks every three minutes. 38 The interruptions and the requisite recovery time now consume 28 percent of a worker’s day. Under deadline pressure, workers produce creative work when they are focused, not when they are scattered and interrupted.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 37,
+   "stem": "",
+   "options": [
+    "Such distraction is fragmenting and diffusing our powers of attention.",
+    "The first step is to learn to speak a language of attention.",
+    "Beeped and pinged, interrupted and inundated, overloaded and hurried—that is how we live today.",
+    "That is why a few pioneering companies are creating places or times for uninterrupted, focused creative thought."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "We prize knowledge work—work that relies on our intellectual abilities. Yet, we increasingly feel that we have no time to think simply because we are so distracted. And how? 36 It seems that the greatest casualty of our mobile, high-tech age is attention. 37 And, being distracted, we are undermining our capacity to thrive in a complex, ever-shifting world. Let’s take a look at the mounting costs of this wide-spread distraction according to findings of some recent research studies. In general, the average knowledge worker switches tasks every three minutes. 38 The interruptions and the requisite recovery time now consume 28 percent of a worker’s day. Under deadline pressure, workers produce creative work when they are focused, not when they are scattered and interrupted.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 38,
+   "stem": "",
+   "options": [
+    "Such distraction is fragmenting and diffusing our powers of attention.",
+    "And, once distracted, a worker takes nearly a half-hour to resume the original task.",
+    "That is why a few pioneering companies are creating places or times for uninterrupted, focused creative thought.",
+    "The first step is to learn to speak a language of attention."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "We prize knowledge work—work that relies on our intellectual abilities. Yet, we increasingly feel that we have no time to think simply because we are so distracted. And how? 36 It seems that the greatest casualty of our mobile, high-tech age is attention. 37 And, being distracted, we are undermining our capacity to thrive in a complex, ever-shifting world. Let’s take a look at the mounting costs of this wide-spread distraction according to findings of some recent research studies. In general, the average knowledge worker switches tasks every three minutes. 38 The interruptions and the requisite recovery time now consume 28 percent of a worker’s day. Under deadline pressure, workers produce creative work when they are focused, not when they are scattered and interrupted.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 39,
+   "stem": "",
+   "options": [
+    "According to psychologists and neuroscientists, we cannot divide our attention like that.",
+    "But the researchers say that many of us do not like, or even hate, to do many things in a short period of time at work.",
+    "Virtually all of us spend part or most of our day either rapidly switching from one task to another or juggling two or more things at the same time.",
+    "Although doing many things at the same time can be a way of making tasks more fun and energizing, we have to keep in mind that we sacrifice focus when we do this."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "For many of us, while we are reading something, we may be listening to music or the radio at the same time. For people who work online, they may be used to e-mailing or instant-messaging or checking stocks at the same time. Since the 1990s, we have accepted multitasking without question. 39 While multitasking may seem to be saving time, psychologists and neuroscientists are finding that it can put us under a great deal of stress and actually make us less efficient. Basically, multitasking is shifting focus from one task to another in rapid succession. 40 It gives the illusion that we are simultaneously tasking, but we are really not. In plain language, it is like playing tennis with three balls. Of course, it depends what we are doing. For some people, listening to music while working actually makes them more creative because they are using different cognitive functions. 41 We may all be familiar with the so-called “e-mail voice,” when someone we are talking to on the phone suddenly sounds, well, disengaged. 42 They point out that it is a big illusion that people think they can shift back and forth between tasks.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 40,
+   "stem": "",
+   "options": [
+    "According to psychologists and neuroscientists, we cannot divide our attention like that.",
+    "We may think that it would be nice to focus on just one thing at a time, but the real would does not seem to work that way.",
+    "Virtually all of us spend part or most of our day either rapidly switching from one task to another or juggling two or more things at the same time.",
+    "Although doing many things at the same time can be a way of making tasks more fun and energizing, we have to keep in mind that we sacrifice focus when we do this."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "For many of us, while we are reading something, we may be listening to music or the radio at the same time. For people who work online, they may be used to e-mailing or instant-messaging or checking stocks at the same time. Since the 1990s, we have accepted multitasking without question. 39 While multitasking may seem to be saving time, psychologists and neuroscientists are finding that it can put us under a great deal of stress and actually make us less efficient. Basically, multitasking is shifting focus from one task to another in rapid succession. 40 It gives the illusion that we are simultaneously tasking, but we are really not. In plain language, it is like playing tennis with three balls. Of course, it depends what we are doing. For some people, listening to music while working actually makes them more creative because they are using different cognitive functions. 41 We may all be familiar with the so-called “e-mail voice,” when someone we are talking to on the phone suddenly sounds, well, disengaged. 42 They point out that it is a big illusion that people think they can shift back and forth between tasks.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 41,
+   "stem": "",
+   "options": [
+    "According to psychologists and neuroscientists, we cannot divide our attention like that.",
+    "But despite what many of us think, people cannot simultaneously e-mail and talk on the phone.",
+    "But the researchers say that many of us do not like, or even hate, to do many things in a short period of time at work.",
+    "Although doing many things at the same time can be a way of making tasks more fun and energizing, we have to keep in mind that we sacrifice focus when we do this."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "For many of us, while we are reading something, we may be listening to music or the radio at the same time. For people who work online, they may be used to e-mailing or instant-messaging or checking stocks at the same time. Since the 1990s, we have accepted multitasking without question. 39 While multitasking may seem to be saving time, psychologists and neuroscientists are finding that it can put us under a great deal of stress and actually make us less efficient. Basically, multitasking is shifting focus from one task to another in rapid succession. 40 It gives the illusion that we are simultaneously tasking, but we are really not. In plain language, it is like playing tennis with three balls. Of course, it depends what we are doing. For some people, listening to music while working actually makes them more creative because they are using different cognitive functions. 41 We may all be familiar with the so-called “e-mail voice,” when someone we are talking to on the phone suddenly sounds, well, disengaged. 42 They point out that it is a big illusion that people think they can shift back and forth between tasks.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 42,
+   "stem": "",
+   "options": [
+    "According to psychologists and neuroscientists, we cannot divide our attention like that.",
+    "But despite what many of us think, people cannot simultaneously e-mail and talk on the phone.",
+    "But the researchers say that many of us do not like, or even hate, to do many things in a short period of time at work.",
+    "Virtually all of us spend part or most of our day either rapidly switching from one task to another or juggling two or more things at the same time."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "For many of us, while we are reading something, we may be listening to music or the radio at the same time. For people who work online, they may be used to e-mailing or instant-messaging or checking stocks at the same time. Since the 1990s, we have accepted multitasking without question. 39 While multitasking may seem to be saving time, psychologists and neuroscientists are finding that it can put us under a great deal of stress and actually make us less efficient. Basically, multitasking is shifting focus from one task to another in rapid succession. 40 It gives the illusion that we are simultaneously tasking, but we are really not. In plain language, it is like playing tennis with three balls. Of course, it depends what we are doing. For some people, listening to music while working actually makes them more creative because they are using different cognitive functions. 41 We may all be familiar with the so-called “e-mail voice,” when someone we are talking to on the phone suddenly sounds, well, disengaged. 42 They point out that it is a big illusion that people think they can shift back and forth between tasks.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 43,
+   "stem": "",
+   "options": [
+    "Some scientists believe that accepting “legal limits” of specific metabolites without such rigorous verification goes against the foundational standards of modern science.",
+    "These were just a few in a long line of cases in which competitors had been accused of using performance-enhancing substances.",
+    "Drug testing should not be exempt from the scientific principles and standards that apply to other biomedical sciences.",
+    "In the process, they push the human body to its limits and go beyond what is known about the drugs being taken."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Before the opening ceremony of the 2008 Olympic Games in Beijing took place, several athletes had faced charges of taking substances banned by the International Olympic Committee. 43 Far from quelling such practices, the advent of drug testing in sports in the late 1960s stimulated an arms race between regulators and the cheats. Today, some athletes and their coaches continue to risk their reputation, and sometimes the athletes’ long-term health, for the chance to dope undetected. 44 The latest drugs are designed with testing in mind, so that they either clear from the body quickly or do not produce the tell-tale metabolite spikes in blood and urine samples. As a result, the testing labs must also push to stay one step ahead of the cheats. Donald Berry, a biostatistician, summarizes what he sees as problems with the way doping tests are conducted. 45 The ability of an anti-doping test to detect a banned substance in an athlete is calibrated in part by testing a small number of volunteers taking the substance in question. But Berry says that individual labs need to verify these detection limits in larger groups that include known dopers and non-dopers under blinded conditions that mimic what happens during competition. 46 Only by publishing and opening to broader scientific scrutiny the methods by which testing labs engage in study may the anti-doping authorities avoid a sporting culture of suspicion, secrecy, and fear.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 44,
+   "stem": "",
+   "options": [
+    "He argues that anti-doping authorities have not adequately defined and publicized how they arrived at the criteria used to determine whether or not a test result is positive.",
+    "These were just a few in a long line of cases in which competitors had been accused of using performance-enhancing substances.",
+    "The alternative could see the innocent being punished while the guilty escape on the grounds of reasonable doubt.",
+    "In the process, they push the human body to its limits and go beyond what is known about the drugs being taken."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Before the opening ceremony of the 2008 Olympic Games in Beijing took place, several athletes had faced charges of taking substances banned by the International Olympic Committee. 43 Far from quelling such practices, the advent of drug testing in sports in the late 1960s stimulated an arms race between regulators and the cheats. Today, some athletes and their coaches continue to risk their reputation, and sometimes the athletes’ long-term health, for the chance to dope undetected. 44 The latest drugs are designed with testing in mind, so that they either clear from the body quickly or do not produce the tell-tale metabolite spikes in blood and urine samples. As a result, the testing labs must also push to stay one step ahead of the cheats. Donald Berry, a biostatistician, summarizes what he sees as problems with the way doping tests are conducted. 45 The ability of an anti-doping test to detect a banned substance in an athlete is calibrated in part by testing a small number of volunteers taking the substance in question. But Berry says that individual labs need to verify these detection limits in larger groups that include known dopers and non-dopers under blinded conditions that mimic what happens during competition. 46 Only by publishing and opening to broader scientific scrutiny the methods by which testing labs engage in study may the anti-doping authorities avoid a sporting culture of suspicion, secrecy, and fear.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 45,
+   "stem": "",
+   "options": [
+    "He argues that anti-doping authorities have not adequately defined and publicized how they arrived at the criteria used to determine whether or not a test result is positive.",
+    "Some scientists believe that accepting “legal limits” of specific metabolites without such rigorous verification goes against the foundational standards of modern science.",
+    "These were just a few in a long line of cases in which competitors had been accused of using performance-enhancing substances.",
+    "Drug testing should not be exempt from the scientific principles and standards that apply to other biomedical sciences."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Before the opening ceremony of the 2008 Olympic Games in Beijing took place, several athletes had faced charges of taking substances banned by the International Olympic Committee. 43 Far from quelling such practices, the advent of drug testing in sports in the late 1960s stimulated an arms race between regulators and the cheats. Today, some athletes and their coaches continue to risk their reputation, and sometimes the athletes’ long-term health, for the chance to dope undetected. 44 The latest drugs are designed with testing in mind, so that they either clear from the body quickly or do not produce the tell-tale metabolite spikes in blood and urine samples. As a result, the testing labs must also push to stay one step ahead of the cheats. Donald Berry, a biostatistician, summarizes what he sees as problems with the way doping tests are conducted. 45 The ability of an anti-doping test to detect a banned substance in an athlete is calibrated in part by testing a small number of volunteers taking the substance in question. But Berry says that individual labs need to verify these detection limits in larger groups that include known dopers and non-dopers under blinded conditions that mimic what happens during competition. 46 Only by publishing and opening to broader scientific scrutiny the methods by which testing labs engage in study may the anti-doping authorities avoid a sporting culture of suspicion, secrecy, and fear.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 46,
+   "stem": "",
+   "options": [
+    "Some scientists believe that accepting “legal limits” of specific metabolites without such rigorous verification goes against the foundational standards of modern science.",
+    "These were just a few in a long line of cases in which competitors had been accused of using performance-enhancing substances.",
+    "The alternative could see the innocent being punished while the guilty escape on the grounds of reasonable doubt.",
+    "In the process, they push the human body to its limits and go beyond what is known about the drugs being taken."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Before the opening ceremony of the 2008 Olympic Games in Beijing took place, several athletes had faced charges of taking substances banned by the International Olympic Committee. 43 Far from quelling such practices, the advent of drug testing in sports in the late 1960s stimulated an arms race between regulators and the cheats. Today, some athletes and their coaches continue to risk their reputation, and sometimes the athletes’ long-term health, for the chance to dope undetected. 44 The latest drugs are designed with testing in mind, so that they either clear from the body quickly or do not produce the tell-tale metabolite spikes in blood and urine samples. As a result, the testing labs must also push to stay one step ahead of the cheats. Donald Berry, a biostatistician, summarizes what he sees as problems with the way doping tests are conducted. 45 The ability of an anti-doping test to detect a banned substance in an athlete is calibrated in part by testing a small number of volunteers taking the substance in question. But Berry says that individual labs need to verify these detection limits in larger groups that include known dopers and non-dopers under blinded conditions that mimic what happens during competition. 46 Only by publishing and opening to broader scientific scrutiny the methods by which testing labs engage in study may the anti-doping authorities avoid a sporting culture of suspicion, secrecy, and fear.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 47,
+   "stem": "",
+   "options": [
+    "Now executives say they are harnessing a new Web tool, called “prediction markets.”",
+    "While prediction markets are getting popularized, however, an important issue remains.",
+    "The results are encouraging, and companies are placing bets on the wisdom of their workers.",
+    "They bet on what they think will actually happen, not what they hope will happen or what the boss wants."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Corporations live and die by ideas. Many enterprises have used Web-based technologies, like blogs, wikis, and social networks to gather thoughts as part of the decision-making process. 47 They use these markets to transform the creation and implementation of ideas inside their companies—by tapping the collective insight of the workforce. 48 Seeing the potential of prediction markets, companies like General Electric and Hewlett-Packard are using them to try to improve forecasting, reduce risk, and accelerate innovation. Corporate prediction markets work like this: players—employees and potential outsiders—make their wagers over the Internet using virtual currency, betting anonymously. 49 The payoff for the most accurate players is typically a modest prize, cash, or an iPod. The idea behind predication markets is that the collected knowledge of many people will almost surely be more accurate than that of an individual or a small group or even experts. 50 That is, whether prediction markets are mainly an innovative way to gather information from employees or a source of reliable answers. More testing of the concept is in need to see how it goes.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 48,
+   "stem": "",
+   "options": [
+    "Now executives say they are harnessing a new Web tool, called “prediction markets.”",
+    "The early results are encouraging.",
+    "These markets have often been more accurate than professional pollsters or market researchers.",
+    "They bet on what they think will actually happen, not what they hope will happen or what the boss wants."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Corporations live and die by ideas. Many enterprises have used Web-based technologies, like blogs, wikis, and social networks to gather thoughts as part of the decision-making process. 47 They use these markets to transform the creation and implementation of ideas inside their companies—by tapping the collective insight of the workforce. 48 Seeing the potential of prediction markets, companies like General Electric and Hewlett-Packard are using them to try to improve forecasting, reduce risk, and accelerate innovation. Corporate prediction markets work like this: players—employees and potential outsiders—make their wagers over the Internet using virtual currency, betting anonymously. 49 The payoff for the most accurate players is typically a modest prize, cash, or an iPod. The idea behind predication markets is that the collected knowledge of many people will almost surely be more accurate than that of an individual or a small group or even experts. 50 That is, whether prediction markets are mainly an innovative way to gather information from employees or a source of reliable answers. More testing of the concept is in need to see how it goes.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 49,
+   "stem": "",
+   "options": [
+    "While prediction markets are getting popularized, however, an important issue remains.",
+    "The potential is that prediction markets may be the thing that leads to right corporate decisions.",
+    "These markets have often been more accurate than professional pollsters or market researchers.",
+    "They bet on what they think will actually happen, not what they hope will happen or what the boss wants."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Corporations live and die by ideas. Many enterprises have used Web-based technologies, like blogs, wikis, and social networks to gather thoughts as part of the decision-making process. 47 They use these markets to transform the creation and implementation of ideas inside their companies—by tapping the collective insight of the workforce. 48 Seeing the potential of prediction markets, companies like General Electric and Hewlett-Packard are using them to try to improve forecasting, reduce risk, and accelerate innovation. Corporate prediction markets work like this: players—employees and potential outsiders—make their wagers over the Internet using virtual currency, betting anonymously. 49 The payoff for the most accurate players is typically a modest prize, cash, or an iPod. The idea behind predication markets is that the collected knowledge of many people will almost surely be more accurate than that of an individual or a small group or even experts. 50 That is, whether prediction markets are mainly an innovative way to gather information from employees or a source of reliable answers. More testing of the concept is in need to see how it goes.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 50,
+   "stem": "",
+   "options": [
+    "Now executives say they are harnessing a new Web tool, called “prediction markets.”",
+    "While prediction markets are getting popularized, however, an important issue remains.",
+    "The results are encouraging, and companies are placing bets on the wisdom of their workers.",
+    "These markets have often been more accurate than professional pollsters or market researchers."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Corporations live and die by ideas. Many enterprises have used Web-based technologies, like blogs, wikis, and social networks to gather thoughts as part of the decision-making process. 47 They use these markets to transform the creation and implementation of ideas inside their companies—by tapping the collective insight of the workforce. 48 Seeing the potential of prediction markets, companies like General Electric and Hewlett-Packard are using them to try to improve forecasting, reduce risk, and accelerate innovation. Corporate prediction markets work like this: players—employees and potential outsiders—make their wagers over the Internet using virtual currency, betting anonymously. 49 The payoff for the most accurate players is typically a modest prize, cash, or an iPod. The idea behind predication markets is that the collected knowledge of many people will almost surely be more accurate than that of an individual or a small group or even experts. 50 That is, whether prediction markets are mainly an innovative way to gather information from employees or a source of reliable answers. More testing of the concept is in need to see how it goes.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  }
+ ]
+}

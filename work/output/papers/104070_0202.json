@@ -1,0 +1,1127 @@
+{
+ "meta": {
+  "key": "104070_0202",
+  "exam": "104年公務人員特種考試警察人員考試、104年公務人員特種考試一般警察人員考試、104年特種考試交通事業鐵路人員考試、104年特種考試退除役軍人轉任公務人員考試",
+  "level": "三等考試",
+  "year": "104",
+  "subject": "法學知識與英文（包括中華民國憲法、法學緒論、英文）",
+  "question_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=104070&c=131&s=0202&q=1",
+  "answer_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=104070&c=131&s=0202&q=1",
+  "question_sha256": "92d4926da43563b6c7a6921a4ad2b9d20566dbe3de5d4a4db2349eb468e44a2c",
+  "answer_sha256": "a8b68f66b245a9751bdafdb614eba820de34be2fddb32a2c9d49c775dcfad577",
+  "note": ""
+ },
+ "expected_count": 50,
+ "parser_version": "0.3",
+ "paper_flags": [],
+ "questions": [
+  {
+   "n": 1,
+   "stem": "有關國家對於地方自治監督之敘述，下列何者正確？",
+   "options": [
+    "國家對於地方自治團體辦理自治事項得進行合目的性監督",
+    "國家對於地方自治團體辦理自治事項僅得進行合法性監督",
+    "國家對於地方自治團體辦理自治事項不得進行監督",
+    "國家對於地方自治團體辦理自治事項得進行合法性與合目的性監督"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "下列何者並非地方立法機關之成員？",
+   "options": [
+    "縣議員",
+    "市議員",
+    "省諮議會諮議員",
+    "鎮民代表會代表"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "依憲法增修條文，憲法修正案由下列何者提出？",
+   "options": [
+    "總統",
+    "立法院",
+    "監察院",
+    "司法院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "下列何者不構成對於宗教信仰自由之侵害？",
+   "options": [
+    "禁止公權力機關為特定宗教宣傳",
+    "禁止於捷運站內傳教",
+    "指定浴佛節為國定假日",
+    "舉行戶外宗教慶典需先經許可"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "依司法院大法官解釋，下列何者不構成對於服公職權利之侵害？",
+   "options": [
+    "令法官免兼庭長之人事行政行為",
+    "公務人員之任用，經人事主管機關任用審查，認為不合格",
+    "對於公務人員之減俸處分",
+    "將公務人員考評為丁等之決定"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "依憲法第136條規定，複決權之行使，以下列何者定之？",
+   "options": [
+    "憲法",
+    "法律",
+    "命令",
+    "緊急命令"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "下列何者非憲法規定之選舉原則？",
+   "options": [
+    "平等原則",
+    "直接原則",
+    "記名原則",
+    "普通原則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "下列何種人員不適用罷免之規定？",
+   "options": [
+    "總統",
+    "全國不分區選出之立法委員當選人",
+    "依選舉區選舉之立法委員",
+    "直轄市市長"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "依憲法增修條文第3條之規定，行政院院長如何產生？",
+   "options": [
+    "由立法委員選舉多數黨黨魁擔任行政院院長",
+    "總統提名交付立法院行使同意權",
+    "總統提名交由全民投票公決",
+    "逕由總統任命"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "內政部部長之產生方式為：",
+   "options": [
+    "由總統提名，經立法院同意任命之",
+    "由立法院提名，總統同意任命之",
+    "由總統提名，經監察院同意任命之",
+    "由行政院院長提請總統任命之"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "根據憲法增修條文的規定，下列何者的人事同意權屬於立法院？",
+   "options": [
+    "行政院院長",
+    "行政院各部會首長",
+    "行政院不管部會之政務委員",
+    "考試委員"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "有關立法院之地位，下列敘述何者錯誤？",
+   "options": [
+    "立法院為國家最高立法機關",
+    "國家立法權交由立法院行使",
+    "縣市議會為立法院所屬立法機關",
+    "立法院由立法委員組成"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "公務員懲戒委員會隸屬於：",
+   "options": [
+    "行政院",
+    "考試院",
+    "監察院",
+    "司法院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "大法官審理案件之迴避，準用下列何者之規定？",
+   "options": [
+    "行政訴訟法",
+    "刑事訴訟法",
+    "行政程序法",
+    "民事訴訟法"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "審計長應於行政院提出決算後三個月內，依法完成其審核，並向何者提出審核報告？",
+   "options": [
+    "監察院",
+    "司法院",
+    "行政院",
+    "立法院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "集會遊行法若禁止「主張共產主義或分裂國土」之遊行申請，違反憲法保障何項自由之意旨？",
+   "options": [
+    "居住遷徙自由",
+    "表現自由",
+    "秘密通訊自由",
+    "工作、營業自由"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "依中央法規標準法，法規定有施行期限者，關於該種法規之廢止，下列敘述何者正確？",
+   "options": [
+    "期滿一個月後廢止",
+    "期滿當然廢止",
+    "期滿三日後廢止",
+    "期滿後須經立法院通過以及總統公布，始為廢止"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "依司法院釋字第364號解釋，「接近使用媒體權」係屬於憲法下列何種自由權利？",
+   "options": [
+    "言論自由",
+    "隱私權",
+    "財產權",
+    "人格權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "下列關於不作為犯之敘述，何者錯誤？",
+   "options": [
+    "不純正不作為犯所牴觸者，係禁止規範",
+    "在犯罪成立上，僅不純正不作為犯須檢驗保證人地位",
+    "保證人地位之來源，可就法律之精神而為觀察",
+    "僅純正不作為犯必須檢驗其等價性"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "下列何者屬於公權力行政？",
+   "options": [
+    "臺中市政府購買訓練課程之小額文具",
+    "國有財產局出租國有地",
+    "公立醫療院所對病患之一般醫療行為",
+    "主管機關核准藥物廣告"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "下列何者有消滅時效規定之適用？",
+   "options": [
+    "違章建築之所有物返還請求權",
+    "因夫妻關係而生之同居請求權",
+    "共有物裁判分割請求權",
+    "人格權被侵害時之侵害除去請求權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "繼承人為下列何種行為會喪失繼承權？",
+   "options": [
+    "隱匿遺囑",
+    "隱匿遺產情節重大",
+    "於遺產分割前處分遺產",
+    "於遺產清冊為重大之不實記載"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "甲於下列何種行為，應盡與處理自己事務為同一之注意義務？",
+   "options": [
+    "監護人甲，執行監護職務時",
+    "受有報酬之合夥人甲，執行合夥事務時",
+    "使用借貸之借用人甲，保管借用物時",
+    "未受報酬之受寄人甲，保管寄託物時"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "乙保全公司僱用甲，乙公司要求甲尋找保證人，擔保甲任職期間如有造成公司損害時負賠償責任，甲的好友丙願意擔任甲之保證人，下列敘述何者錯誤？",
+   "options": [
+    "甲與丙之間成立人事保證契約",
+    "如丙僅以口頭答應，則人事保證契約不成立",
+    "人事保證契約如未定期間，則有效期間為3年",
+    "人事保證契約係就將來可能發生之債務，負擔保責任的契約"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "民法有關繼承之規定，下列敘述，何者正確？",
+   "options": [
+    "繼承人於繼承開始後，應於法定期間內開具遺產清冊，始能享受有限責任之利益",
+    "繼承人在繼承開始前2年內，從被繼承人受有遺產之贈與者，該財產視為所得遺產",
+    "僅未成年之繼承人始得主張概括繼承之有限責任",
+    "繼承人對依法申報之債權，其清償順序為：有優先權之債權、遺贈、普通債權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "有關抵押權之實行方法，下列敘述何者錯誤？",
+   "options": [
+    "可聲請法院拍賣",
+    "可訂立契約取得抵押物所有權",
+    "完全禁止流押契約",
+    "抵押權人可用拍賣以外方法，處分抵押物"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 27,
+   "stem": "有關教唆犯之敘述，下列何者錯誤？",
+   "options": [
+    "欠缺使被教唆人完成犯罪之意思，不成立教唆犯",
+    "共同教唆，不適用刑法共同正犯之規定",
+    "教唆犯之教唆犯，仍應適用教唆犯之規定",
+    "教唆犯為共犯，其法律效果較正犯之刑為輕"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "依中央法規標準法之規定，法律之廢止，應經何種程序？",
+   "options": [
+    "行政院通過，總統公布",
+    "司法院通過，總統公布",
+    "考試院通過，總統公布",
+    "立法院通過，總統公布"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "地方稅法通則屬於下列何種法規範？",
+   "options": [
+    "憲法",
+    "法律",
+    "法規命令",
+    "自治條例"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "依我國憲法規定及其精神，下列何者並無法律案之提案權？",
+   "options": [
+    "總統府",
+    "行政院",
+    "司法院",
+    "考試院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 31,
+   "stem": "She loved being out on the mountains. There was something special about stepping out of a tent into the pristine early morning and being _____ by the solitude and beauty around her.",
+   "options": [
+    "undermined",
+    "substituted",
+    "overwhelmed",
+    "detached"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 32,
+   "stem": "Because of the soldier’s open _____ of established rules, the commander decided to confine him to the barrack as punishment.",
+   "options": [
+    "residence",
+    "defiance",
+    "proportion",
+    "infliction"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 33,
+   "stem": "Children with a healthy sense of _____ will have a positive understanding of themselves when they grow up.",
+   "options": [
+    "self-esteem",
+    "isolation",
+    "fatigue",
+    "colony"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 34,
+   "stem": "Much as we care about profit making, our company _____ the principle of making business deals on an honest and mutually beneficial basis.",
+   "options": [
+    "advocates",
+    "decays",
+    "extinguishes",
+    "mobilizes"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 35,
+   "stem": "When the fire started, the security guard acted _____ to first call 119 and then turned on the broadcasting system to get all the residents out of the apartment building quickly.",
+   "options": [
+    "congenially",
+    "prominently",
+    "successively",
+    "vigilantly"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 36,
+   "stem": "Most tourists would not visit Europe in the winter because it is tough to _____ with bad weather conditions there.",
+   "options": [
+    "augment",
+    "contend",
+    "persist",
+    "conceive"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 37,
+   "stem": "According to the news story, the big oil company has spent millions of euros _____ the Parliament to pass the bill.",
+   "options": [
+    "deriding",
+    "laundering",
+    "lobbying",
+    "modifying"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 38,
+   "stem": "",
+   "options": [
+    "decline",
+    "delete",
+    "increase",
+    "ignite"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "If you want to actively keep the marriage happy, how do you do that? Don't fix the bad, but 38 the good. Research indicates that when people 39 their relationship improvement attempts on changing the partner, individuals reported more negative improvement strategies, lower improvement success, and, in turn, more negative relationship evaluations. Results suggest that targeting the partner may do more 40 than good despite that relationship evaluations pivot on whether the partner produces change.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 39,
+   "stem": "",
+   "options": [
+    "focused",
+    "foresaw",
+    "flirted",
+    "filtered"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "If you want to actively keep the marriage happy, how do you do that? Don't fix the bad, but 38 the good. Research indicates that when people 39 their relationship improvement attempts on changing the partner, individuals reported more negative improvement strategies, lower improvement success, and, in turn, more negative relationship evaluations. Results suggest that targeting the partner may do more 40 than good despite that relationship evaluations pivot on whether the partner produces change.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 40,
+   "stem": "",
+   "options": [
+    "essence",
+    "rattle",
+    "components",
+    "harm"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "If you want to actively keep the marriage happy, how do you do that? Don't fix the bad, but 38 the good. Research indicates that when people 39 their relationship improvement attempts on changing the partner, individuals reported more negative improvement strategies, lower improvement success, and, in turn, more negative relationship evaluations. Results suggest that targeting the partner may do more 40 than good despite that relationship evaluations pivot on whether the partner produces change.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 41,
+   "stem": "",
+   "options": [
+    "In contrast",
+    "In other words",
+    "In detail",
+    "In doubt"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Journalists and researchers have been looking for new ways to describe the changes in the lives of the millennial generation. Some say today’s 20-somethings are living an “extended adolescence.” 41, they are still like teenagers. Others say they are having a “delayed adulthood.” The term “boomerang kids” is popular. That means young people leave their parents’ house 42, like a boomerang thrown through the air, later return. Research psychologist Jeffrey Arnett says these terms can suggest that many Americans 43 20-somethings. He says, “There’s a tendency at least in the United States for people to look at this negatively and to deplore it and say what’s wrong with them that they won’t grow up?” He calls the 20s a “special decade of life.” He says Americans should consider the positive aspects. For example, 20-somethings usually have a series of school and work experiences. They may have several serious romantic relationships. Or they might try living in different cities or even different countries. “It’s the freest time of your life. It’s the one time of your life 44 you can get up and go basically anywhere you want and travel and experience new things, do a service project in some remote part of the world, or just experience the freedom of being 45 in your 20s.” He calls this a time of “emerging adulthood.” In other words, 20-somethings are more mature than adolescents but not quite full adults. He says because emerging adults try so many things, they will ultimately make better choices about work, love and home.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 42,
+   "stem": "",
+   "options": [
+    "as to",
+    "or",
+    "but",
+    "so that"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Journalists and researchers have been looking for new ways to describe the changes in the lives of the millennial generation. Some say today’s 20-somethings are living an “extended adolescence.” 41, they are still like teenagers. Others say they are having a “delayed adulthood.” The term “boomerang kids” is popular. That means young people leave their parents’ house 42, like a boomerang thrown through the air, later return. Research psychologist Jeffrey Arnett says these terms can suggest that many Americans 43 20-somethings. He says, “There’s a tendency at least in the United States for people to look at this negatively and to deplore it and say what’s wrong with them that they won’t grow up?” He calls the 20s a “special decade of life.” He says Americans should consider the positive aspects. For example, 20-somethings usually have a series of school and work experiences. They may have several serious romantic relationships. Or they might try living in different cities or even different countries. “It’s the freest time of your life. It’s the one time of your life 44 you can get up and go basically anywhere you want and travel and experience new things, do a service project in some remote part of the world, or just experience the freedom of being 45 in your 20s.” He calls this a time of “emerging adulthood.” In other words, 20-somethings are more mature than adolescents but not quite full adults. He says because emerging adults try so many things, they will ultimately make better choices about work, love and home.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 43,
+   "stem": "",
+   "options": [
+    "are consistent with",
+    "have modified with",
+    "have satisfied with",
+    "are frustrated with"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Journalists and researchers have been looking for new ways to describe the changes in the lives of the millennial generation. Some say today’s 20-somethings are living an “extended adolescence.” 41, they are still like teenagers. Others say they are having a “delayed adulthood.” The term “boomerang kids” is popular. That means young people leave their parents’ house 42, like a boomerang thrown through the air, later return. Research psychologist Jeffrey Arnett says these terms can suggest that many Americans 43 20-somethings. He says, “There’s a tendency at least in the United States for people to look at this negatively and to deplore it and say what’s wrong with them that they won’t grow up?” He calls the 20s a “special decade of life.” He says Americans should consider the positive aspects. For example, 20-somethings usually have a series of school and work experiences. They may have several serious romantic relationships. Or they might try living in different cities or even different countries. “It’s the freest time of your life. It’s the one time of your life 44 you can get up and go basically anywhere you want and travel and experience new things, do a service project in some remote part of the world, or just experience the freedom of being 45 in your 20s.” He calls this a time of “emerging adulthood.” In other words, 20-somethings are more mature than adolescents but not quite full adults. He says because emerging adults try so many things, they will ultimately make better choices about work, love and home.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 44,
+   "stem": "",
+   "options": [
+    "when",
+    "which",
+    "what",
+    "how"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Journalists and researchers have been looking for new ways to describe the changes in the lives of the millennial generation. Some say today’s 20-somethings are living an “extended adolescence.” 41, they are still like teenagers. Others say they are having a “delayed adulthood.” The term “boomerang kids” is popular. That means young people leave their parents’ house 42, like a boomerang thrown through the air, later return. Research psychologist Jeffrey Arnett says these terms can suggest that many Americans 43 20-somethings. He says, “There’s a tendency at least in the United States for people to look at this negatively and to deplore it and say what’s wrong with them that they won’t grow up?” He calls the 20s a “special decade of life.” He says Americans should consider the positive aspects. For example, 20-somethings usually have a series of school and work experiences. They may have several serious romantic relationships. Or they might try living in different cities or even different countries. “It’s the freest time of your life. It’s the one time of your life 44 you can get up and go basically anywhere you want and travel and experience new things, do a service project in some remote part of the world, or just experience the freedom of being 45 in your 20s.” He calls this a time of “emerging adulthood.” In other words, 20-somethings are more mature than adolescents but not quite full adults. He says because emerging adults try so many things, they will ultimately make better choices about work, love and home.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 45,
+   "stem": "",
+   "options": [
+    "up hill",
+    "on your own",
+    "off and on",
+    "one at a time"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Journalists and researchers have been looking for new ways to describe the changes in the lives of the millennial generation. Some say today’s 20-somethings are living an “extended adolescence.” 41, they are still like teenagers. Others say they are having a “delayed adulthood.” The term “boomerang kids” is popular. That means young people leave their parents’ house 42, like a boomerang thrown through the air, later return. Research psychologist Jeffrey Arnett says these terms can suggest that many Americans 43 20-somethings. He says, “There’s a tendency at least in the United States for people to look at this negatively and to deplore it and say what’s wrong with them that they won’t grow up?” He calls the 20s a “special decade of life.” He says Americans should consider the positive aspects. For example, 20-somethings usually have a series of school and work experiences. They may have several serious romantic relationships. Or they might try living in different cities or even different countries. “It’s the freest time of your life. It’s the one time of your life 44 you can get up and go basically anywhere you want and travel and experience new things, do a service project in some remote part of the world, or just experience the freedom of being 45 in your 20s.” He calls this a time of “emerging adulthood.” In other words, 20-somethings are more mature than adolescents but not quite full adults. He says because emerging adults try so many things, they will ultimately make better choices about work, love and home.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 46,
+   "stem": "Which of the following statements best describes the main idea of the passage?",
+   "options": [
+    "Sophomores become disengaged in the second year and may drop out.",
+    "With the help of Career-scape, sophomore slump may be overcome.",
+    "Career-scape takes sophomores to discover their professional interests.",
+    "Sophomores lose their passions as the first-year novelty and excitement disappear."
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 47,
+   "stem": "Which of the following statements best describes the underlined expression “sophomore slump”?",
+   "options": [
+    "It is a sense of confusion after a freshman fails the first year.",
+    "It is a slump a sophomore travels through after an uphill drive.",
+    "It is a sense of inactivity after the freshman year excitement wanes.",
+    "It is a bump a sophomore encounters after mountain climbing."
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 48,
+   "stem": "Which of the following statement is NOT a reason why students struggle to overcome sophomore slump?",
+   "options": [
+    "They miss the discrepancies between their goals and careers.",
+    "They lose their passions and find it difficult to set their goals.",
+    "They lose the feelings of novelty and excitement after the first year.",
+    "They see the discrepancies between their expectations and college realities."
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 49,
+   "stem": "According to the passage, what is C-scape for?",
+   "options": [
+    "It helps sophomores to map the steps to get around the campus.",
+    "It helps sophomores to find their direction and plan their career landscapes.",
+    "It helps sophomores to use a personal compass to find a job in the market.",
+    "It helps sophomores to use a compass to find their direction while traveling."
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 50,
+   "stem": "According to the passage, which of the following is NOT true about C-scape?",
+   "options": [
+    "It aims to help sophomores take responsibilities of their learning processes.",
+    "It aims to help sophomores integrate their personal and professional landscapes to succeed.",
+    "It is a unique program to help students map the campus landscape with a personal compass.",
+    "It is a program built on the framework of integrated design of significant learning experiences."
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  }
+ ]
+}

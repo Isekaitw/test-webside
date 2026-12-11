@@ -1,0 +1,1148 @@
+{
+ "meta": {
+  "key": "103080_0112",
+  "exam": "103年公務人員高等考試三級考試暨普通考試",
+  "level": "普通考試",
+  "year": "103",
+  "subject": "法學知識與英文（包括中華民國憲法、法學緒論、英文）",
+  "question_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=103080&c=401&s=0112&q=1",
+  "answer_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=103080&c=401&s=0112&q=1",
+  "question_sha256": "ab842b4bf5a7f4c24cc13788344b85833eda99edd47979307cb6c35c6df2be2f",
+  "answer_sha256": "e68365961f062c737671e90f24e4c6b4e24dc721cd00351e0cc78ab975f0be85",
+  "note": ""
+ },
+ "expected_count": 50,
+ "parser_version": "0.3",
+ "paper_flags": [],
+ "questions": [
+  {
+   "n": 1,
+   "stem": "下列何國屬於總統制國家？",
+   "options": [
+    "英國",
+    "美國",
+    "日本",
+    "德國"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "憲法增修條文第10條規定，國家應依據何者保障原住民族之地位及政治參與？",
+   "options": [
+    "公民自決",
+    "全民投票",
+    "自治條款",
+    "民族意願"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "憲法基本國策中有關國民經濟、社會安全等規定係主要基於憲法何項原則而定？",
+   "options": [
+    "租稅國原則",
+    "社會福利國",
+    "民主原則",
+    "聯邦國原則"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "依憲法本文之規定，有關人身自由之敘述，下列何者正確？",
+   "options": [
+    "除現行犯外，非經司法或警察機關依法定程序，不得逮捕拘禁人民",
+    "依層級化法律保留之原理，人身自由只能以憲法限制之，不得以法律限制之",
+    "除刑法上之犯罪外，法院一律不得拘束人身自由",
+    "人民遭受任何機關非法逮捕拘禁時，其本人或他人得向監察院聲請追究，監察院不得拒絕"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "行政程序法第6條規定：「行政行為，非有正當理由，不得為差別待遇。」係何種基本權利的表現？",
+   "options": [
+    "生存權",
+    "參政權",
+    "平等權",
+    "訴訟權"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "我國生存權之相關立法的敘述，下列何者錯誤？",
+   "options": [
+    "司法院解釋之態度歷來皆認為死刑違憲",
+    "對於罹患醫學上不治之症之患者，醫師即便得其承諾，亦不得用藥物合法幫助患者自殺",
+    "懷孕婦女經診斷患有礙優生之傳染性疾病者，得自願施行人工流產",
+    "國家為改良農民之生活，增進其生產技能，應制定保護農民之法律，實施保護農民之政策"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "下列何者為憲法上未明文的一般平等要求？",
+   "options": [
+    "不分宗教在法律上一律平等",
+    "不分黨派在法律上一律平等",
+    "不分男女在法律上一律平等",
+    "不分學歷在法律上一律平等"
+   ],
+   "flags": [
+    "SOFT:manual_transcription"
+   ],
+   "method": "manual_image",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "依憲法第131條之規定，各種選舉之候選人，如何競選？",
+   "options": [
+    "公開競選",
+    "不得拜票",
+    "以不實事實攻擊其他候選人",
+    "不得在媒體上發表政見"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "依憲法增修條文第2條之規定，總統、副總統之罷免案，須經全體立法委員至少何比例之提議？",
+   "options": [
+    "二分之一",
+    "三分之一",
+    "四分之一",
+    "五分之一"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "依憲法本文及增修條文之規定，有關總統、副總統之選舉，以下何者正確？",
+   "options": [
+    "中華民國國民，年滿四十歲得被選為總統、副總統",
+    "總統、副總統係分別選舉，分別印製選票",
+    "得票率未過半，應舉行第二輪投票",
+    "任期四年，連選得連任二次"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "立法委員之言論免責權不及於下列何者？",
+   "options": [
+    "立法院院會",
+    "立法院委員會",
+    "立法院院內公聽會",
+    "立法院院內記者會"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "依憲法之規定，各級法院之組織，應以下列那一種方式定之？",
+   "options": [
+    "法規命令",
+    "行政處分",
+    "法律",
+    "行政規則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "下列有關立法院立法委員自第七屆起之敘述，何者錯誤？",
+   "options": [
+    "總額為一百三十一人",
+    "任期四年，連選得連任",
+    "每縣市至少一人",
+    "自由地區平地原住民及山地原住民各三人"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "下列那個機關有審理彈劾總統案之職權？",
+   "options": [
+    "監察院",
+    "考試院",
+    "司法院",
+    "行政院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "依憲法增修條文之規定，監察院為國家最高監察機關，除行使彈劾與審計權外，尚行使下列何種職權？",
+   "options": [
+    "同意權",
+    "質詢權",
+    "銓審權",
+    "糾舉權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "法律和道德，最大的差異點在於何處？",
+   "options": [
+    "可以透過國家強制力加以實現",
+    "具有維持社會秩序的作用",
+    "具有增進社會公益的功能",
+    "是以正義為其存在的基礎"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "有關行政機關適用法律之敘述，下列何者錯誤？",
+   "options": [
+    "依法行政原則",
+    "不受上級機關之指揮監督",
+    "得為合義務性之裁量",
+    "有依法訂定行政命令之權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "所謂完全法條，除了要有構成要件外，還要有下列何者？",
+   "options": [
+    "法律效果",
+    "立法程序",
+    "司法審查",
+    "行政執行"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "關於消費借貸契約之敘述，下列何者正確？",
+   "options": [
+    "為物權契約",
+    "為諾成契約",
+    "為要式契約",
+    "為要物契約"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "民國99年7月30日司法院釋字第680號解釋宣告懲治走私條例第2條第1項之規定違憲，自解釋公布之日起，至遲於屆滿二年時，失其效力。則懲治走私條例第2條第1項之規定，何時失效？",
+   "options": [
+    "由立法院通過，總統公布後，本項規定始廢止失效",
+    "由法務部發布，並公告於新聞紙後，本項規定始廢止失效",
+    "至民國101年7月30日，本項規定如未修正，則自動失效",
+    "自應失效日算至第三日起失效，即於民國101年8月1日失效"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "違法之授益行政處分經撤銷後，行政機關於特定條件下應補償受益人財產上之損失，與下列何種原則有關？",
+   "options": [
+    "法律保留原則",
+    "信賴保護原則",
+    "明確性原則",
+    "不當連結禁止原則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "下列何種財產不為法定財產制剩餘財產分配之標的？",
+   "options": [
+    "繼承所獲得之財產",
+    "婚後工作所得之薪資",
+    "婚前所得贈與財產於婚後所生之孳息",
+    "婚後身體受傷所獲得財產上之損害賠償"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "依司法院大法官解釋，法院於必要時，得裁定令經常逃學或逃家之虞犯少年收容於少年觀護所，係違反下列何種原則？",
+   "options": [
+    "恣意禁止原則",
+    "比例原則",
+    "不當連結禁止原則",
+    "公益原則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "甲對乙有貨款債權五十萬元，甲將對乙之五十萬元債權讓與於丙。關於甲和丙之債權讓與契約之敘述，下列何者正確？",
+   "options": [
+    "因未經乙事前同意，故不生效力",
+    "須經乙事後同意，方生效力",
+    "不論乙是否同意，均為無效",
+    "甲和丙合意時，即生效力，但非通知乙，對乙不生效"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "對於行為後法律有變更的情形，我國刑法第2條第1項採取何種處理原則？",
+   "options": [
+    "從新原則",
+    "從重原則",
+    "從舊從輕原則",
+    "從新從重原則"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "下列關於故意犯罪行為階段與未遂犯之敘述，何者正確？",
+   "options": [
+    "我國刑法不處罰陰謀犯",
+    "形式（附屬）預備犯係非類型化犯罪",
+    "我國刑法以處罰未遂犯為原則，不處罰為例外",
+    "我國刑法對於未遂犯採取必減制"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 27,
+   "stem": "民法第265條規定：「當事人之一方，應向他方先為給付者，如他方之財產，於訂約後顯形減少，有難為對待給付之虞時，如他方未為對待給付或提出擔保前，得拒絕自己之給付。」此種權利稱為：",
+   "options": [
+    "不安抗辯權",
+    "同時履行抗辯權",
+    "過失相抵抗辯權",
+    "先訴抗辯權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "勞工保險條例的被保險人，其父母、配偶死亡時，按其平均月投保薪資，發給幾個月的喪葬津貼？",
+   "options": [
+    "一個月",
+    "兩個月",
+    "三個月",
+    "六個月"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "全民健康保險法規定私立學校教職員及其眷屬之保險費，應由被保險人自付保險費的百分比為何？",
+   "options": [
+    "30%",
+    "40%",
+    "50%",
+    "60%"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "下列關於侵害著作權民事責任之敘述，何者錯誤？",
+   "options": [
+    "著作權人得請求排除侵害",
+    "對於著作財產權之侵害，著作財產權人得請求賠償損害",
+    "被害人得請求由侵害人負擔費用，將判決書內容之一部或全部刊載於新聞紙、雜誌",
+    "對於著作人格權之侵害，著作權人僅得請求精神上之損害賠償"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 31,
+   "stem": "Where Darwin had traced man’s animal ancestry, Freud revealed the animal drives which still _____ his behaviour.",
+   "options": [
+    "classified",
+    "governed",
+    "hijacked",
+    "lamented"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 32,
+   "stem": "Online courses are _____ higher education, creating new opportunities for the best and huge problems for the rest.",
+   "options": [
+    "denouncing",
+    "humiliating",
+    "legitimating",
+    "transforming"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 33,
+   "stem": "Due to global warming and deforestation, many animals and plants are on the brink of _____ .",
+   "options": [
+    "instruction",
+    "distinction",
+    "extinction",
+    "tension"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 34,
+   "stem": "Every employee in the company has the rights to use the _____ inside, including gym and library.",
+   "options": [
+    "faculty",
+    "facilities",
+    "factories",
+    "fraternity"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 35,
+   "stem": "Be careful when moving the _____ porcelain vase, or you may break it.",
+   "options": [
+    "delicate",
+    "sophisticated",
+    "complicated",
+    "definite"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 36,
+   "stem": "",
+   "options": [
+    "similarly",
+    "seemingly",
+    "frequently",
+    "separately"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The speech of every group of people has developed differently. One reason for this is that each group often lived in isolation. Another reason is that each language grew up 36 under different conditions. Gradually, over many centuries, some groups came in contact with other groups. When this happened, their languages grew more and more 37 . In other cases, however, a group would break apart, and new languages would grow from the original one. The new languages, though distinct in many ways, would 38 similarities to one another. There are many different countries in the world today. One might conclude that each country has its own language and that languages are only as numerous as countries. Actually, there are many more languages than there are countries. 39 , in the United States, we have considered English the one language of the people. Yet at one time, on the Great Plains alone, more than 22 native American languages were spoken. In addition, a single language may have two or more dialects, or varieties. 40 is estimated that there are several thousand languages and dialects spoken in the world today.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 37,
+   "stem": "",
+   "options": [
+    "alike",
+    "likable",
+    "likely",
+    "unlike"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The speech of every group of people has developed differently. One reason for this is that each group often lived in isolation. Another reason is that each language grew up 36 under different conditions. Gradually, over many centuries, some groups came in contact with other groups. When this happened, their languages grew more and more 37 . In other cases, however, a group would break apart, and new languages would grow from the original one. The new languages, though distinct in many ways, would 38 similarities to one another. There are many different countries in the world today. One might conclude that each country has its own language and that languages are only as numerous as countries. Actually, there are many more languages than there are countries. 39 , in the United States, we have considered English the one language of the people. Yet at one time, on the Great Plains alone, more than 22 native American languages were spoken. In addition, a single language may have two or more dialects, or varieties. 40 is estimated that there are several thousand languages and dialects spoken in the world today.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 38,
+   "stem": "",
+   "options": [
+    "attain",
+    "obtain",
+    "maintain",
+    "detain"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The speech of every group of people has developed differently. One reason for this is that each group often lived in isolation. Another reason is that each language grew up 36 under different conditions. Gradually, over many centuries, some groups came in contact with other groups. When this happened, their languages grew more and more 37 . In other cases, however, a group would break apart, and new languages would grow from the original one. The new languages, though distinct in many ways, would 38 similarities to one another. There are many different countries in the world today. One might conclude that each country has its own language and that languages are only as numerous as countries. Actually, there are many more languages than there are countries. 39 , in the United States, we have considered English the one language of the people. Yet at one time, on the Great Plains alone, more than 22 native American languages were spoken. In addition, a single language may have two or more dialects, or varieties. 40 is estimated that there are several thousand languages and dialects spoken in the world today.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 39,
+   "stem": "",
+   "options": [
+    "On the contrary",
+    "For example",
+    "By degrees",
+    "On the spot"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The speech of every group of people has developed differently. One reason for this is that each group often lived in isolation. Another reason is that each language grew up 36 under different conditions. Gradually, over many centuries, some groups came in contact with other groups. When this happened, their languages grew more and more 37 . In other cases, however, a group would break apart, and new languages would grow from the original one. The new languages, though distinct in many ways, would 38 similarities to one another. There are many different countries in the world today. One might conclude that each country has its own language and that languages are only as numerous as countries. Actually, there are many more languages than there are countries. 39 , in the United States, we have considered English the one language of the people. Yet at one time, on the Great Plains alone, more than 22 native American languages were spoken. In addition, a single language may have two or more dialects, or varieties. 40 is estimated that there are several thousand languages and dialects spoken in the world today.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 40,
+   "stem": "",
+   "options": [
+    "There",
+    "It",
+    "That",
+    "What"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The speech of every group of people has developed differently. One reason for this is that each group often lived in isolation. Another reason is that each language grew up 36 under different conditions. Gradually, over many centuries, some groups came in contact with other groups. When this happened, their languages grew more and more 37 . In other cases, however, a group would break apart, and new languages would grow from the original one. The new languages, though distinct in many ways, would 38 similarities to one another. There are many different countries in the world today. One might conclude that each country has its own language and that languages are only as numerous as countries. Actually, there are many more languages than there are countries. 39 , in the United States, we have considered English the one language of the people. Yet at one time, on the Great Plains alone, more than 22 native American languages were spoken. In addition, a single language may have two or more dialects, or varieties. 40 is estimated that there are several thousand languages and dialects spoken in the world today.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 41,
+   "stem": "What is this passage mainly about?",
+   "options": [
+    "The history of soccer.",
+    "Ken Aston’s career and contribution.",
+    "How Aston got the idea for the card system.",
+    "The meaning of a red or yellow card in soccer."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Ken Aston is an internationally known soccer referee. He came from England. Aston began playing soccer when he was a young boy. In 1936, when he was 19 years old, he hurt his ankle and stopped playing soccer. He decided to become a referee and qualified as one in the same year. In 1946, he became the first referee to wear the black uniform with white trim that later became the standard for referees. As a soccer referee, Aston made an important contribution to the sport. He invented the card system. In modern soccer competitions, referees give cards to players who break rules. A yellow card is a warning. A red card means that the player is out of the game. According to Aston, the card system prevents language problems. The cards are an international language. Every player understands what the yellow and red cards mean. Aston said he got the idea while stopping at a traffic light. He was driving home from a 1966 World Cup match. In that game, a German-speaking referee didn’t make his disciplinary calls clear. Some of the players could not understand him and had confusion in mind even after the game. So Aston came up with and pushed for the idea of showing a yellow card for an official warning and a red card for an ejection. The card system was introduced at the 1970 World Cup finals and are now used universally. Today all soccer players understand the meaning of the cards.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 42,
+   "stem": "Which of the following statements about Ken Aston is true?",
+   "options": [
+    "He used to be a famous soccer player in England.",
+    "He became a referee when he was about thirty years old.",
+    "He designed the white uniform with black trim for referees.",
+    "He created the card system to avoid language problems in soccer games."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Ken Aston is an internationally known soccer referee. He came from England. Aston began playing soccer when he was a young boy. In 1936, when he was 19 years old, he hurt his ankle and stopped playing soccer. He decided to become a referee and qualified as one in the same year. In 1946, he became the first referee to wear the black uniform with white trim that later became the standard for referees. As a soccer referee, Aston made an important contribution to the sport. He invented the card system. In modern soccer competitions, referees give cards to players who break rules. A yellow card is a warning. A red card means that the player is out of the game. According to Aston, the card system prevents language problems. The cards are an international language. Every player understands what the yellow and red cards mean. Aston said he got the idea while stopping at a traffic light. He was driving home from a 1966 World Cup match. In that game, a German-speaking referee didn’t make his disciplinary calls clear. Some of the players could not understand him and had confusion in mind even after the game. So Aston came up with and pushed for the idea of showing a yellow card for an official warning and a red card for an ejection. The card system was introduced at the 1970 World Cup finals and are now used universally. Today all soccer players understand the meaning of the cards.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 43,
+   "stem": "Which of the following statements about the card system in soccer is true?",
+   "options": [
+    "It was invented at the 1970 World Cup finals.",
+    "It was first used by a German-speaking referee.",
+    "It was created by Aston while he was observing the traffic signal.",
+    "It was used as an international language to replace English."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Ken Aston is an internationally known soccer referee. He came from England. Aston began playing soccer when he was a young boy. In 1936, when he was 19 years old, he hurt his ankle and stopped playing soccer. He decided to become a referee and qualified as one in the same year. In 1946, he became the first referee to wear the black uniform with white trim that later became the standard for referees. As a soccer referee, Aston made an important contribution to the sport. He invented the card system. In modern soccer competitions, referees give cards to players who break rules. A yellow card is a warning. A red card means that the player is out of the game. According to Aston, the card system prevents language problems. The cards are an international language. Every player understands what the yellow and red cards mean. Aston said he got the idea while stopping at a traffic light. He was driving home from a 1966 World Cup match. In that game, a German-speaking referee didn’t make his disciplinary calls clear. Some of the players could not understand him and had confusion in mind even after the game. So Aston came up with and pushed for the idea of showing a yellow card for an official warning and a red card for an ejection. The card system was introduced at the 1970 World Cup finals and are now used universally. Today all soccer players understand the meaning of the cards.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 44,
+   "stem": "Why did Aston push for the card system in soccer games?",
+   "options": [
+    "It could avoid soccer players’ confusion over the calls by referees.",
+    "He could make a lot of money by inventing the system.",
+    "He wanted to become a well-known soccer referee.",
+    "It was one of his dreams as a young boy."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Ken Aston is an internationally known soccer referee. He came from England. Aston began playing soccer when he was a young boy. In 1936, when he was 19 years old, he hurt his ankle and stopped playing soccer. He decided to become a referee and qualified as one in the same year. In 1946, he became the first referee to wear the black uniform with white trim that later became the standard for referees. As a soccer referee, Aston made an important contribution to the sport. He invented the card system. In modern soccer competitions, referees give cards to players who break rules. A yellow card is a warning. A red card means that the player is out of the game. According to Aston, the card system prevents language problems. The cards are an international language. Every player understands what the yellow and red cards mean. Aston said he got the idea while stopping at a traffic light. He was driving home from a 1966 World Cup match. In that game, a German-speaking referee didn’t make his disciplinary calls clear. Some of the players could not understand him and had confusion in mind even after the game. So Aston came up with and pushed for the idea of showing a yellow card for an official warning and a red card for an ejection. The card system was introduced at the 1970 World Cup finals and are now used universally. Today all soccer players understand the meaning of the cards.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 45,
+   "stem": "Which of the following best explains the phrase “disciplinary calls” in this passage?",
+   "options": [
+    "Informative remarks.",
+    "Encouraging phone calls.",
+    "Strange but interesting calls.",
+    "Corrective or punishing rulings."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Ken Aston is an internationally known soccer referee. He came from England. Aston began playing soccer when he was a young boy. In 1936, when he was 19 years old, he hurt his ankle and stopped playing soccer. He decided to become a referee and qualified as one in the same year. In 1946, he became the first referee to wear the black uniform with white trim that later became the standard for referees. As a soccer referee, Aston made an important contribution to the sport. He invented the card system. In modern soccer competitions, referees give cards to players who break rules. A yellow card is a warning. A red card means that the player is out of the game. According to Aston, the card system prevents language problems. The cards are an international language. Every player understands what the yellow and red cards mean. Aston said he got the idea while stopping at a traffic light. He was driving home from a 1966 World Cup match. In that game, a German-speaking referee didn’t make his disciplinary calls clear. Some of the players could not understand him and had confusion in mind even after the game. So Aston came up with and pushed for the idea of showing a yellow card for an official warning and a red card for an ejection. The card system was introduced at the 1970 World Cup finals and are now used universally. Today all soccer players understand the meaning of the cards.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 46,
+   "stem": "What is this passage mainly about?",
+   "options": [
+    "The reasons why women wear high heels.",
+    "Fashions of shoe styles in different countries.",
+    "The history of high heels.",
+    "The defense for men who wear high heels."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Owning closets of shoes may seem superficial, but in reality women are merely paying homage to the bricklayers of modern civilization. The history of shoes dates back to 4000 B.C. when they appeared on the walls of Egyptian temples and tombs. While women today fancy a pair of stylish heels, in 1500, it was men, descendants of European nobility, who began to wear heeled shoes. Since then “well heeled” suggests being wealthy or able to afford costly shoes. In 1533, the wedding of an Italian lady with a French nobleman brought high heels in vogue for women. The bride insisted on having heels made for her wedding, which set the rage for the new shoes in Paris. High heels stayed in style until the late 18th century, as during the French Revolution, it was considered in bad taste to show any sign of wealth. Finally, high heels emerged again in Europe in the late 19th century and continued to spread their enchantment around the world.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 47,
+   "stem": "What did a pair of heeled shoes suggest in the sixteenth-century Europe?",
+   "options": [
+    "High education.",
+    "Respectable ancestry.",
+    "Outstanding taste.",
+    "Great wealth."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Owning closets of shoes may seem superficial, but in reality women are merely paying homage to the bricklayers of modern civilization. The history of shoes dates back to 4000 B.C. when they appeared on the walls of Egyptian temples and tombs. While women today fancy a pair of stylish heels, in 1500, it was men, descendants of European nobility, who began to wear heeled shoes. Since then “well heeled” suggests being wealthy or able to afford costly shoes. In 1533, the wedding of an Italian lady with a French nobleman brought high heels in vogue for women. The bride insisted on having heels made for her wedding, which set the rage for the new shoes in Paris. High heels stayed in style until the late 18th century, as during the French Revolution, it was considered in bad taste to show any sign of wealth. Finally, high heels emerged again in Europe in the late 19th century and continued to spread their enchantment around the world.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 48,
+   "stem": "According to this passage, where can we find the earliest appearance of shoes in human history?",
+   "options": [
+    "Egypt.",
+    "France.",
+    "Italy.",
+    "China."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Owning closets of shoes may seem superficial, but in reality women are merely paying homage to the bricklayers of modern civilization. The history of shoes dates back to 4000 B.C. when they appeared on the walls of Egyptian temples and tombs. While women today fancy a pair of stylish heels, in 1500, it was men, descendants of European nobility, who began to wear heeled shoes. Since then “well heeled” suggests being wealthy or able to afford costly shoes. In 1533, the wedding of an Italian lady with a French nobleman brought high heels in vogue for women. The bride insisted on having heels made for her wedding, which set the rage for the new shoes in Paris. High heels stayed in style until the late 18th century, as during the French Revolution, it was considered in bad taste to show any sign of wealth. Finally, high heels emerged again in Europe in the late 19th century and continued to spread their enchantment around the world.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 49,
+   "stem": "When did women start to wear high heels?",
+   "options": [
+    "As soon as heels were invented.",
+    "After a noble wedding in Paris.",
+    "After the French Revolution.",
+    "After the late nineteenth century."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Owning closets of shoes may seem superficial, but in reality women are merely paying homage to the bricklayers of modern civilization. The history of shoes dates back to 4000 B.C. when they appeared on the walls of Egyptian temples and tombs. While women today fancy a pair of stylish heels, in 1500, it was men, descendants of European nobility, who began to wear heeled shoes. Since then “well heeled” suggests being wealthy or able to afford costly shoes. In 1533, the wedding of an Italian lady with a French nobleman brought high heels in vogue for women. The bride insisted on having heels made for her wedding, which set the rage for the new shoes in Paris. High heels stayed in style until the late 18th century, as during the French Revolution, it was considered in bad taste to show any sign of wealth. Finally, high heels emerged again in Europe in the late 19th century and continued to spread their enchantment around the world.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 50,
+   "stem": "Which of the following statements is true?",
+   "options": [
+    "The author thinks women’s craze for heels is superficial.",
+    "A French nobleman designed a pair of heels for his bride.",
+    "The first pair of heels for women did not gain much attention.",
+    "Heels fell out of favor during the French Revolution."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Owning closets of shoes may seem superficial, but in reality women are merely paying homage to the bricklayers of modern civilization. The history of shoes dates back to 4000 B.C. when they appeared on the walls of Egyptian temples and tombs. While women today fancy a pair of stylish heels, in 1500, it was men, descendants of European nobility, who began to wear heeled shoes. Since then “well heeled” suggests being wealthy or able to afford costly shoes. In 1533, the wedding of an Italian lady with a French nobleman brought high heels in vogue for women. The bride insisted on having heels made for her wedding, which set the rage for the new shoes in Paris. High heels stayed in style until the late 18th century, as during the French Revolution, it was considered in bad taste to show any sign of wealth. Finally, high heels emerged again in Europe in the late 19th century and continued to spread their enchantment around the world.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  }
+ ]
+}

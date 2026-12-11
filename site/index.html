@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國考題庫練習</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1f2328;--mut:#6b7280;--card:#fff;--bd:#e5e7eb;--ac:#2f6f5e;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#16181a;--fg:#e8e8e6;--mut:#9ca3af;--card:#1f2224;--bd:#34383c;--ac:#5fb59d;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:0}
+header b{margin-right:auto}nav button{background:none;border:0;color:var(--mut);padding:6px 10px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff}main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.mut{color:var(--mut);font-size:14px}.pass{white-space:pre-wrap;background:var(--bg);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-size:15px}
+.slot{border:1px dashed var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0;color:var(--mut);font-size:14px}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-left:6px}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.stem{white-space:pre-wrap;font-size:17px}h2{margin:.2em 0}
+</style></head><body>
+<header><b>國考題庫練習</b><nav id="nav"></nav></header>
+<main id="app">載入中…</main>
+<script>
+"use strict";
+// ===== 設定區（之後要開功能、填網址都改這裡）=====
+const CONFIG = {
+  REPORT_URL: "",                       // 錯題回報表單網址；留空則只顯示題號
+  FEATURES: { explanation:false, statutes:false, hotness:false, cloudSync:false, premium:false },
+  SRS_DAYS: [1,3,7,14,21],
+  SESSION_SIZE: 20
+};
+// 之後的功能在這裡註冊：回傳 HTML 字串，key = 試卷代碼#題號
+const PLUGINS = { explanation:null, statutes:null, hotness:null };
+// ===============================================
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DAY = 864e5, L = "ABCDE";
+let INDEX = [], CACHE = {}, STATE = {}, sess = null, view = "home";
+
+function load(){ try{ STATE = JSON.parse(localStorage.getItem("exam_v1")||"{}"); }catch(e){ STATE = {}; } }
+function save(){ try{ localStorage.setItem("exam_v1", JSON.stringify(STATE)); }catch(e){} }
+async function paper(k){
+  if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
+  return CACHE[k];
+}
+async function papers(keys){
+  const out = []; let i = 0;
+  await Promise.all(Array.from({length:6},async()=>{ while(i<keys.length){ const k = keys[i++];
+    try{ (await paper(k)).forEach(q=>out.push({...q,k,id:k+"#"+q.n})); }catch(e){} } }));
+  return out;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const today = () => Math.floor(Date.now()/DAY);
+const due = () => Object.entries(STATE).filter(([,s])=>s.due<=today()).map(([id])=>id);
+
+function nav(){
+  const t = {home:"首頁",wrong:"錯題本",stats:"統計",about:"關於"};
+  $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("");
+}
+function go(v){ view = v; sess = null; render(); }
+
+function render(){
+  nav();
+  ({home:vHome,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz})[view]();
+}
+function vHome(){
+  const years = [...new Set(INDEX.map(p=>p.year))].sort((a,b)=>b-a);
+  const levels = [...new Set(INDEX.map(p=>p.level))].filter(Boolean);
+  const nDue = due().length, total = INDEX.reduce((s,p)=>s+p.n,0);
+  app.innerHTML = `<div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
+    <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div>
+  <div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題</p>
+    <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
+    <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select></div>
+    <p><select id="fp" style="max-width:100%"></select></p>
+    <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
+    <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
+  const fill = () => { const y=$("#fy").value,l=$("#fl").value;
+    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).sort((a,b)=>b.k.localeCompare(a.k))
+      .map(p=>`<option value="${esc(p.k)}">${esc(p.year)}年 ${esc(p.level)}（${p.n} 題）${esc(p.k)}</option>`).join(""); };
+  $("#fy").onchange = $("#fl").onchange = fill; fill();
+}
+function filtered(){ const y=$("#fy").value,l=$("#fl").value; return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).map(p=>p.k); }
+async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), false); }
+async function startRandom(){ app.textContent="載入題目中…"; start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), false); }
+async function startDue(){
+  const ids = due(), ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
+  app.textContent="載入題目中…"; const set = new Set(ids);
+  start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), true);
+}
+function start(qs,rev){
+  if(!qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
+  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0}; view = "quiz"; render();
+}
+function vQuiz(){
+  const q = sess.qs[sess.i], done = sess.picked!==null;
+  const ok = done && q.a.includes(L[sess.picked]);
+  let h = `<div class="mut">第 ${sess.i+1} / ${sess.qs.length} 題 · ${esc(q.id)}${q.c?'<span class="tag">答案請以官方公告為準</span>':""}</div>
+  <div class="bar"><i style="width:${sess.i/sess.qs.length*100}%"></i></div><div class="card">`;
+  if(q.p) h += `<div class="pass">${esc(q.p)}</div>`;
+  if(q.s) h += `<div class="stem">${esc(q.s)}</div>`;
+  if(sess.sure===null){
+    h += `<p class="mut">先選信心程度，再選答案：</p><div class="row"><button class="b" onclick="setSure(true)">確定</button><button class="b" onclick="setSure(false)">用猜的</button></div></div>`;
+    app.innerHTML = h; return;
+  }
+  h += q.o.map((o,i)=>{ let c = "opt"; if(done){ if(q.a.includes(L[i])) c+=" right"; else if(i===sess.picked) c+=" wrong"; }
+    return `<button class="${c}" ${done?"disabled":""} onclick="pick(${i})"><b>${L[i]}.</b> ${esc(o)}</button>`; }).join("");
+  if(done){
+    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方答案：${q.a.join(" 或 ")}${q.a.length>1?'<span class="mut">（選任一個皆給分）</span>':""}</p>`;
+    h += `<div class="slot" ${CONFIG.FEATURES.explanation?"hidden":""}>詳解：準備中</div><div class="slot" ${CONFIG.FEATURES.statutes?"hidden":""}>相關法條：準備中</div><div class="slot" ${CONFIG.FEATURES.hotness?"hidden":""}>考點與命題熱度：準備中</div>`;
+    for(const f of ["explanation","statutes","hotness"]) if(CONFIG.FEATURES[f] && PLUGINS[f]) h += PLUGINS[f](q.id,q);
+    h += `<div class="row"><button class="b p" onclick="next()">${sess.i+1<sess.qs.length?"下一題":"完成"}</button>${report(q)}</div>`;
+  }
+  app.innerHTML = h + "</div>";
+}
+function report(q){ const u = CONFIG.REPORT_URL ? CONFIG.REPORT_URL+(CONFIG.REPORT_URL.includes("?")?"&":"?")+"q="+encodeURIComponent(q.id) : "";
+  return u ? `<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">回報錯誤</a>` : `<span class="mut">回報錯誤請告知題號：${esc(q.id)}</span>`; }
+function setSure(v){ sess.sure = v; render(); }
+function pick(i){
+  const q = sess.qs[sess.i]; sess.picked = i; const ok = q.a.includes(L[i]);
+  const s = STATE[q.id] || {box:0,due:0,w:0,r:0};
+  if(ok){ s.r++; sess.right++;
+    if(sess.sure){ s.box = Math.min(s.box+1, CONFIG.SRS_DAYS.length); s.due = today()+CONFIG.SRS_DAYS[s.box-1]; }
+    else s.due = today()+1;                              // 猜對：隔天再來
+  } else { s.w++; sess.wrong++; s.box = 0; s.due = today(); }
+  s.last = Date.now(); STATE[q.id] = s; save(); render();
+}
+function next(){
+  if(sess.i+1<sess.qs.length){ sess.i++; sess.sure = null; sess.picked = null; render(); return; }
+  const r = sess; sess = null; view = "home"; nav();
+  app.innerHTML = `<div class="card"><h2>完成</h2><p>答對 ${r.right} 題，答錯 ${r.wrong} 題。</p><button class="b p" onclick="go('home')">回首頁</button></div>`;
+}
+async function vWrong(){
+  const ids = Object.entries(STATE).filter(([,s])=>s.w>0).sort((a,b)=>b[1].last-a[1].last).map(([id])=>id);
+  if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
+  app.innerHTML = '<div class="card">載入中…</div>';
+  const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id));
+  window._w = qs;
+  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),true)">重做全部錯題</button></div>` +
+    qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")}</div></div>`).join("");
+}
+function vStats(){
+  const v = Object.values(STATE), r = v.reduce((s,x)=>s+x.r,0), w = v.reduce((s,x)=>s+x.w,0);
+  app.innerHTML = `<div class="card"><h2>統計</h2><p>已練習題目：${v.length} 題<br>累計答對：${r} 次　答錯：${w} 次<br>正確率：${r+w?Math.round(r/(r+w)*100):0}%<br>今日待複習：${due().length} 題</p>
+  <button class="b" onclick="if(confirm('確定清除全部紀錄？')){STATE={};save();render()}">清除紀錄</button></div>`;
+}
+function vAbout(){
+  app.innerHTML = `<div class="card"><h2>關於</h2><p>題目與答案來源為考選部公開之歷屆試題與答案，本站非官方網站，一切以考選部公告為準。進度只存在你的瀏覽器，不需登入。</p>
+  <p class="mut">即將推出：詳解、相關法條、考點與命題熱度、雲端同步、進階方案。</p></div>`;
+}
+(async()=>{ load(); try{ INDEX = await (await fetch("data/index.json")).json(); }catch(e){ app.textContent = "題庫資料載入失敗，請確認 data 資料夾存在。"; return; } render(); })();
+</script></body></html>

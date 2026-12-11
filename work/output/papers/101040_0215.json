@@ -1,0 +1,1137 @@
+{
+ "meta": {
+  "key": "101040_0215",
+  "exam": "101年公務人員特種考試關務人員考試、101年公務人員特種考試移民行政人員考試、101年國軍上校以上軍官轉任公務人員考試",
+  "level": "三等考試",
+  "year": "101",
+  "subject": "法學知識與英文（包括中華民國憲法、法學緒論、英文）",
+  "question_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=101040&c=501&s=0215&q=1",
+  "answer_url": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=101040&c=501&s=0215&q=1",
+  "question_sha256": "b9fb31840fb165b3c87dc568454c31fa8c82125ce4a7ba29c25ec2c7e6eb995c",
+  "answer_sha256": "f8e9b2f388cf27eb51789787f3da291253cb1b82bbfafdc16362f462ce0e73ac",
+  "note": ""
+ },
+ "expected_count": 50,
+ "parser_version": "0.3",
+ "paper_flags": [],
+ "questions": [
+  {
+   "n": 1,
+   "stem": "審計長應於行政院提出決算後三個月內，依法完成其審核，並向何者提出審核報告？",
+   "options": [
+    "立法院",
+    "總統府",
+    "監察院",
+    "行政院主計總處"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "依憲法增修條文規定，全國不分區及僑居國外國民一共應選出幾席立法委員？",
+   "options": [
+    "32席",
+    "33席",
+    "34席",
+    "35席"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "有關監察院之敘述，下列何者正確？",
+   "options": [
+    "監察院院長由監察委員互相選舉產生",
+    "監察委員之任期為六年",
+    "監察院應依合議制行使職權",
+    "審計長由總統提名，監察院同意後任命之"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "下列何者非中華民國憲法制定之目的？",
+   "options": [
+    "鞏固國權",
+    "保障民權",
+    "維護政府權威",
+    "增進人民福利"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "依憲法本文及增修條文規定，下列何者於任期屆滿後不得連任？",
+   "options": [
+    "司法院大法官",
+    "立法委員",
+    "考試委員",
+    "監察委員"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "下列何者不屬於憲法所定之人民基本義務？",
+   "options": [
+    "依法納稅",
+    "服公職",
+    "依法服兵役",
+    "受國民教育"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "憲法第171條第2項規定，法律與憲法有無牴觸發生疑義時，由司法院解釋之，下列何者係以司法院之名義解釋憲法？",
+   "options": [
+    "最高法院",
+    "最高行政法院",
+    "司法院院長",
+    "大法官"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "下列何者並非憲法第170條所稱之立法院通過，總統公布之法律？",
+   "options": [
+    "交通部組織法",
+    "道路交通案件處理辦法",
+    "交通部民用航空局所屬航空站組織通則",
+    "道路交通管理處罰條例"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "依憲法規定，全國陸海空軍效忠的對象為：",
+   "options": [
+    "領袖",
+    "總統",
+    "國家",
+    "執政黨"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "依憲法第4條規定，中華民國領土範圍為何？",
+   "options": [
+    "依固有之疆域",
+    "依建國時之領土範圍",
+    "依法律規定",
+    "由總統決定之"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "關於司法制度，憲法第107條規定為何？",
+   "options": [
+    "由縣立法並執行之",
+    "由省立法並執行之",
+    "由中央立法並執行之",
+    "中央執行或交由省縣執行"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "行政院不管部會政務委員如何產生？",
+   "options": [
+    "由行政院院長任命之",
+    "由行政院院長提請總統任命之",
+    "由總統提名經立法院同意任命之",
+    "由行政院院長提名經立法院同意任命之"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "依憲法增修條文第9條第1項第1款規定，省政府委員之人數為：",
+   "options": [
+    "7人",
+    "8人",
+    "9人",
+    "10人"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "大眾運輸工具如以國內各不同族群所慣用之語言播音，是為了落實何種基本權利？",
+   "options": [
+    "言論自由",
+    "宗教自由",
+    "集會自由",
+    "平等權"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "憲法增修條文第1條規定，中華民國自由地區選舉人應於領土變更案提出後，至少經公告多久投票複決之？",
+   "options": [
+    "1個月",
+    "3個月",
+    "半年",
+    "1年"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "下列關於「法律」的敘述，何者錯誤？",
+   "options": [
+    "法律是以國家強制力為其實現手段的一種社會生活規範",
+    "憲法中所稱法律，僅限於經立法院通過，總統公布的法律",
+    "法律與憲法牴觸者，無效",
+    "習慣法不具有法律的效力"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "民國100年4月27日總統令制定公布「行政法人法」，其第42條規定：「本法自公布日施行。」此法律自何日起發生效力？",
+   "options": [
+    "民國100年4月27日",
+    "民國100年4月28日",
+    "民國100年4月29日",
+    "民國100年4月30日"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "關於法律不溯及既往原則，下列敘述何者錯誤？",
+   "options": [
+    "是法律適用的原則，不是立法的原則",
+    "就刑法規定而言，僅刑罰規定有此原則的適用，保安處分規定不適用",
+    "亦適用於民法領域",
+    "法官不得將法律適用於該法律尚未生效前的具體案件上"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "甲公務員因有違法的行為而遭「撤職」，此「撤職」屬於下列何種處罰？",
+   "options": [
+    "行政刑罰",
+    "行政秩序罰",
+    "行政懲戒罰",
+    "以上皆非"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "原則上我國各種類訴訟的法院審級制度設計為：",
+   "options": [
+    "民事及刑事訴訟採三級二審制",
+    "刑事及行政訴訟採三級二審制",
+    "民事及行政訴訟採二級二審制",
+    "民事及刑事訴訟採三級三審制"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "下列何者屬於憲法基本國策之規定？",
+   "options": [
+    "人民有依法律服兵役之義務",
+    "人民除現役軍人外，不受軍事審判",
+    "現役軍人不得兼任文官",
+    "總統統率全國陸海空軍"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "下列何者並非我國現行法院？",
+   "options": [
+    "勞工法院",
+    "智慧財產法院",
+    "最高行政法院",
+    "臺灣高等法院"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "司法院釋字第696號解釋認定夫妻合併報繳所得稅規定違反平等原則，請問係針對何類所得作成解釋？",
+   "options": [
+    "薪資所得",
+    "自力耕作、漁、牧、林、礦之所得",
+    "非薪資所得",
+    "競技、競賽及機會中獎之獎金或給與"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "全民健康保險特約醫事服務機構合約（以下簡稱醫事服務機構合約）之法律救濟途徑，下列何者正確？",
+   "options": [
+    "醫事服務機構合約係全民健保各別醫事服務機構之間所締結之契約",
+    "醫事服務機構合約所生履約爭議，經全民健康保險爭議審議委員會審議後，得逕向高等行政法院請求救濟",
+    "醫事服務機構合約之法律性質為私法契約",
+    "醫事服務機構合約所生履約爭議，經全民健康保險爭議審議委員會審議後，得向地方法院請求救濟"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "依公司法規定，公司有下列何種情事時，主管機關得依職權或利害關係人之申請，命令解散之？",
+   "options": [
+    "公司名稱經法院判決確定不得使用，公司於判決確定後六個月內辦妥名稱變更登記者",
+    "公司設立登記後六個月尚未開始營業，但已辦妥延展登記者",
+    "未於申請設立登記時或設立登記後三十日內，檢送經會計師查核簽證之文件者",
+    "開始營業後自行停止營業六個月以上，但已辦妥停業登記者"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "下列何者不是民法規定對自然人的民事制裁方式？",
+   "options": [
+    "損害賠償責任",
+    "人格的剝奪",
+    "權利的剝奪",
+    "法律行為的無效或契約的解除"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 27,
+   "stem": "內政部入出國及移民署實施面談辦法之法律性質為何？",
+   "options": [
+    "法律",
+    "行政規則",
+    "法規命令",
+    "職權命令"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "有關消費者保護法之定義規定，下列何者正確？",
+   "options": [
+    "消費爭議係指金融消費者與金融服務業間因商品或服務所生之民事爭議",
+    "消費者保護團體係指以保護消費者為目的而依法設立登記之法人",
+    "消費者係指接受金融服務業提供金融商品或服務者",
+    "消費者保護法之主管機關為行政院金融監督管理委員會"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "依據司法院解釋，下列何種案件屬於私法爭議，應向民事法院請求救濟？",
+   "options": [
+    "人民依國有林地濫墾地補辦清理作業要點申請訂立租地契約，對林區管理處未為准許之決定表示不服",
+    "學生不服大學對其所為行政處分或其他公權力措施，侵害學生受教育權或其他基本權利者",
+    "受刑人不服行政機關不予假釋之決定者",
+    "公營事業與其所屬人員就契約關係已否消滅雙方有爭執者"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "依中央法規標準法規定，法律定有施行期限者，期滿當然廢止，後續應如何處理？",
+   "options": [
+    "應經立法院通過，總統公布之",
+    "應由主管機關公告之",
+    "應報請立法院備查",
+    "應逐條公布廢止之條文"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 31,
+   "stem": "There are exceptions to this rule, but _____ this is a good rule of thumb to use.",
+   "options": [
+    "by and large",
+    "at large",
+    "by accident",
+    "at length"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 32,
+   "stem": "Woodpeckers are common throughout North America, but in some areas they are in _____ due to habitat loss.",
+   "options": [
+    "shape",
+    "defect",
+    "decline",
+    "sight"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 33,
+   "stem": "The experimental project turned out to be a big disaster _____ underestimation and miscalculation.",
+   "options": [
+    "according to",
+    "following up",
+    "on behalf of",
+    "owing to"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 34,
+   "stem": "John, a mathematical _____ , made his name when he was ten.",
+   "options": [
+    "follower",
+    "heathen",
+    "prodigy",
+    "suspect"
+   ],
+   "flags": [],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 35,
+   "stem": "The policeman manifested his disgust with a frown.",
+   "options": [
+    "The policeman was disgusted by the crowd.",
+    "The policeman made a disgusting hand gesture.",
+    "The policeman disguised his feeling with a frown.",
+    "The policeman displayed a disapproving facial expression."
+   ],
+   "flags": [
+    "SOFT:english_blank_unverified"
+   ],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 36,
+   "stem": "Despite the grim atmosphere in the airline industry, business-and first-class passengers remain a lushly profitable segment.",
+   "options": [
+    "Although the prospect of the airline industry is not rosy, the airline companies can still make profits from business-and first-class passengers.",
+    "The airline industry is attempting to attract more business-and first-class passengers; however, the promotions do not progress as well as expected.",
+    "The grim atmosphere in business-and first-class cabins has great impacts on the airline industry.",
+    "Business-and first-class passengers cannot bring the airline companies enough profits to support the industry."
+   ],
+   "flags": [
+    "SOFT:english_blank_unverified"
+   ],
+   "method": "marker",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 37,
+   "stem": "In an American court of law, who decides whether a defendant is guilty or not?",
+   "options": [
+    "The judge",
+    "The State",
+    "The jury",
+    "The lawyers"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "In both civil and criminal court cases in the United States, a jury is called to give a verdict. The jury is made up of members of the general population—individuals who typically have little or no legal training. Such a jury is valued because it offers a trial by one’s peers. In preparation for hearing a court case, a jury must understand the presumption of innocence and the burden of proof. Before a legal trial, an explanation is read to jurors, as follows: “The defendant enters this courtroom as an innocent person, and you must consider him to be an innocent person until the State convinces you beyond a reasonable doubt that he is guilty of every element of the alleged offense. If, after all the evidence and arguments, you have a reasonable doubt as to the defendant’s having committed any one or more of the elements of the offense, then you must find him not guilty.” In determining whether or not the State has proven the defendant’s guilt beyond a reasonable doubt, jury members should be guided only by a full and fair evaluation of the evidence. Jurors should not be influenced by their own personal bias or sympathy.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 38,
+   "stem": "According to the article, what is the major feature of a jury verdict?",
+   "options": [
+    "Jury members are experts on legal arguments.",
+    "All jury members share the responsibility of the final verdict.",
+    "The final verdict is reached by a majority vote.",
+    "The final verdict is reached by a group of common, ordinary people."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "In both civil and criminal court cases in the United States, a jury is called to give a verdict. The jury is made up of members of the general population—individuals who typically have little or no legal training. Such a jury is valued because it offers a trial by one’s peers. In preparation for hearing a court case, a jury must understand the presumption of innocence and the burden of proof. Before a legal trial, an explanation is read to jurors, as follows: “The defendant enters this courtroom as an innocent person, and you must consider him to be an innocent person until the State convinces you beyond a reasonable doubt that he is guilty of every element of the alleged offense. If, after all the evidence and arguments, you have a reasonable doubt as to the defendant’s having committed any one or more of the elements of the offense, then you must find him not guilty.” In determining whether or not the State has proven the defendant’s guilt beyond a reasonable doubt, jury members should be guided only by a full and fair evaluation of the evidence. Jurors should not be influenced by their own personal bias or sympathy.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 39,
+   "stem": "Which of the following things are the jurors NOT supposed to do?",
+   "options": [
+    "Hearing testimonies from witnesses and police officers.",
+    "Sympathizing with a defendant who looks innocent and honest.",
+    "Evaluating arguments from both sides.",
+    "Examining criminal evidence provided by the State."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "In both civil and criminal court cases in the United States, a jury is called to give a verdict. The jury is made up of members of the general population—individuals who typically have little or no legal training. Such a jury is valued because it offers a trial by one’s peers. In preparation for hearing a court case, a jury must understand the presumption of innocence and the burden of proof. Before a legal trial, an explanation is read to jurors, as follows: “The defendant enters this courtroom as an innocent person, and you must consider him to be an innocent person until the State convinces you beyond a reasonable doubt that he is guilty of every element of the alleged offense. If, after all the evidence and arguments, you have a reasonable doubt as to the defendant’s having committed any one or more of the elements of the offense, then you must find him not guilty.” In determining whether or not the State has proven the defendant’s guilt beyond a reasonable doubt, jury members should be guided only by a full and fair evaluation of the evidence. Jurors should not be influenced by their own personal bias or sympathy.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 40,
+   "stem": "In the “presumption of innocence,” which of the following statements is true?",
+   "options": [
+    "The burden of proof lies with the jury.",
+    "The burden of proof lies with the defendant.",
+    "A defendant must be considered guilty unless proved otherwise.",
+    "A defendant must be considered innocent unless proved otherwise."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "In both civil and criminal court cases in the United States, a jury is called to give a verdict. The jury is made up of members of the general population—individuals who typically have little or no legal training. Such a jury is valued because it offers a trial by one’s peers. In preparation for hearing a court case, a jury must understand the presumption of innocence and the burden of proof. Before a legal trial, an explanation is read to jurors, as follows: “The defendant enters this courtroom as an innocent person, and you must consider him to be an innocent person until the State convinces you beyond a reasonable doubt that he is guilty of every element of the alleged offense. If, after all the evidence and arguments, you have a reasonable doubt as to the defendant’s having committed any one or more of the elements of the offense, then you must find him not guilty.” In determining whether or not the State has proven the defendant’s guilt beyond a reasonable doubt, jury members should be guided only by a full and fair evaluation of the evidence. Jurors should not be influenced by their own personal bias or sympathy.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 41,
+   "stem": "What does it mean when a person is said to have committed an “alleged offense”?",
+   "options": [
+    "The offense is proven beyond any reasonable doubt.",
+    "The offense has been reported or investigated, but it has not yet been proven in court.",
+    "The jury decides to convict the person with enough evidence from various sources.",
+    "The offense is so serious that a sentence of three years or more is likely."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "In both civil and criminal court cases in the United States, a jury is called to give a verdict. The jury is made up of members of the general population—individuals who typically have little or no legal training. Such a jury is valued because it offers a trial by one’s peers. In preparation for hearing a court case, a jury must understand the presumption of innocence and the burden of proof. Before a legal trial, an explanation is read to jurors, as follows: “The defendant enters this courtroom as an innocent person, and you must consider him to be an innocent person until the State convinces you beyond a reasonable doubt that he is guilty of every element of the alleged offense. If, after all the evidence and arguments, you have a reasonable doubt as to the defendant’s having committed any one or more of the elements of the offense, then you must find him not guilty.” In determining whether or not the State has proven the defendant’s guilt beyond a reasonable doubt, jury members should be guided only by a full and fair evaluation of the evidence. Jurors should not be influenced by their own personal bias or sympathy.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 42,
+   "stem": "According to the author, why are writers often considered “unacceptable” by the public?",
+   "options": [
+    "They usually explore the unknown.",
+    "They are usually lonely and wandering.",
+    "They usually write to second the masses’ opinions.",
+    "They usually fail to realize the value of their work."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The writer—like the musician or painter—must be free to explore; otherwise she or he will never discover what is needed to be known. This means, very often, finding oneself considered “unacceptable” by masses of people who think the writer’s obligation is to second the masses’ motions, whatever they are. Yet the gift of a writer’s loneliness is sometimes a radical vision of society or one’s people that has not previously been taken into account. Jean Toomer was, I think, a lonely, wandering man, accustomed to being misunderstood—and yet, Cane is a great reward; though Toomer himself probably never realized it. The same is true of Zora Neale Hurston. It is interesting to contemplate what would have been the result and impact on black women—since 1937—if they had read and taken to heart Hurston’s Their Eyes Were Watching God. Would they still be as dependent on material things—fine cars, furs, big houses, pots and jars of face creams—as they are today? Or would they, learning from the main character of the book that materialism is the dragrope of the soul, have become women immune to the accumulation of things, and aware that love, fulfillment as women, peace of mind, should logically come before, not after, selling one’s soul for a golden stool on which to sit. Sit and be bored.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 43,
+   "stem": "What does “a golden stool” symbolize?",
+   "options": [
+    "A radical vision",
+    "A great art work",
+    "A luxurious object",
+    "An unacceptable writer"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The writer—like the musician or painter—must be free to explore; otherwise she or he will never discover what is needed to be known. This means, very often, finding oneself considered “unacceptable” by masses of people who think the writer’s obligation is to second the masses’ motions, whatever they are. Yet the gift of a writer’s loneliness is sometimes a radical vision of society or one’s people that has not previously been taken into account. Jean Toomer was, I think, a lonely, wandering man, accustomed to being misunderstood—and yet, Cane is a great reward; though Toomer himself probably never realized it. The same is true of Zora Neale Hurston. It is interesting to contemplate what would have been the result and impact on black women—since 1937—if they had read and taken to heart Hurston’s Their Eyes Were Watching God. Would they still be as dependent on material things—fine cars, furs, big houses, pots and jars of face creams—as they are today? Or would they, learning from the main character of the book that materialism is the dragrope of the soul, have become women immune to the accumulation of things, and aware that love, fulfillment as women, peace of mind, should logically come before, not after, selling one’s soul for a golden stool on which to sit. Sit and be bored.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  },
+  {
+   "n": 44,
+   "stem": "According to the passage, which of the following statements is true?",
+   "options": [
+    "Hurston realized that her work was important.",
+    "Toomer did not know that his work was great.",
+    "The author did not agree that Cane was a great work.",
+    "Hurston’s book was considered more important than Toomer’s."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The writer—like the musician or painter—must be free to explore; otherwise she or he will never discover what is needed to be known. This means, very often, finding oneself considered “unacceptable” by masses of people who think the writer’s obligation is to second the masses’ motions, whatever they are. Yet the gift of a writer’s loneliness is sometimes a radical vision of society or one’s people that has not previously been taken into account. Jean Toomer was, I think, a lonely, wandering man, accustomed to being misunderstood—and yet, Cane is a great reward; though Toomer himself probably never realized it. The same is true of Zora Neale Hurston. It is interesting to contemplate what would have been the result and impact on black women—since 1937—if they had read and taken to heart Hurston’s Their Eyes Were Watching God. Would they still be as dependent on material things—fine cars, furs, big houses, pots and jars of face creams—as they are today? Or would they, learning from the main character of the book that materialism is the dragrope of the soul, have become women immune to the accumulation of things, and aware that love, fulfillment as women, peace of mind, should logically come before, not after, selling one’s soul for a golden stool on which to sit. Sit and be bored.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 45,
+   "stem": "According to the passage, what should black women do after reading Their Eyes Were Watching God?",
+   "options": [
+    "Be dependent on material luxuries.",
+    "Choose a golden stool instead of fine cars and furs.",
+    "Sell one’s soul for accumulation of things.",
+    "Choose self-fulfillment instead of a golden stool."
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "The writer—like the musician or painter—must be free to explore; otherwise she or he will never discover what is needed to be known. This means, very often, finding oneself considered “unacceptable” by masses of people who think the writer’s obligation is to second the masses’ motions, whatever they are. Yet the gift of a writer’s loneliness is sometimes a radical vision of society or one’s people that has not previously been taken into account. Jean Toomer was, I think, a lonely, wandering man, accustomed to being misunderstood—and yet, Cane is a great reward; though Toomer himself probably never realized it. The same is true of Zora Neale Hurston. It is interesting to contemplate what would have been the result and impact on black women—since 1937—if they had read and taken to heart Hurston’s Their Eyes Were Watching God. Would they still be as dependent on material things—fine cars, furs, big houses, pots and jars of face creams—as they are today? Or would they, learning from the main character of the book that materialism is the dragrope of the soul, have become women immune to the accumulation of things, and aware that love, fulfillment as women, peace of mind, should logically come before, not after, selling one’s soul for a golden stool on which to sit. Sit and be bored.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 46,
+   "stem": "",
+   "options": [
+    "personalized",
+    "visualized",
+    "maximized",
+    "categorized"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Changes in information technology are both threatening and enhancing the ability of a business to develop long-term relationships with its customers, requiring relationship marketing. The Internet allows a customer to contact a business any time of the day or night from any location to gather information, make purchases, or obtain information on the status of accounts. This information can be 46 to the needs of the individual customer. This has shifted 47 to the customer because the Internet allows buyers to easily find information on competitive products and services. Companies can also more easily find new customers and serve existing customers by using databases to develop personal 48 and then targeting customers with customized information that can meet specific needs. Amazon.com, 49 , personalizes e-mail, customizes web pages, and offers products based on a buyer’s past purchases. Dell develops purchase portals for businesses, allowing for customized purchasing and invoicing. The Internet is 50 a hyper-competitive environment where information technology is used as a vital part of marketing strategy and relationship development.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "A",
+   "accepted_answers": [
+    "A"
+   ]
+  },
+  {
+   "n": 47,
+   "stem": "",
+   "options": [
+    "energy",
+    "power",
+    "key",
+    "strategy"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Changes in information technology are both threatening and enhancing the ability of a business to develop long-term relationships with its customers, requiring relationship marketing. The Internet allows a customer to contact a business any time of the day or night from any location to gather information, make purchases, or obtain information on the status of accounts. This information can be 46 to the needs of the individual customer. This has shifted 47 to the customer because the Internet allows buyers to easily find information on competitive products and services. Companies can also more easily find new customers and serve existing customers by using databases to develop personal 48 and then targeting customers with customized information that can meet specific needs. Amazon.com, 49 , personalizes e-mail, customizes web pages, and offers products based on a buyer’s past purchases. Dell develops purchase portals for businesses, allowing for customized purchasing and invoicing. The Internet is 50 a hyper-competitive environment where information technology is used as a vital part of marketing strategy and relationship development.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "B",
+   "accepted_answers": [
+    "B"
+   ]
+  },
+  {
+   "n": 48,
+   "stem": "",
+   "options": [
+    "accessories",
+    "agendas",
+    "properties",
+    "profiles"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Changes in information technology are both threatening and enhancing the ability of a business to develop long-term relationships with its customers, requiring relationship marketing. The Internet allows a customer to contact a business any time of the day or night from any location to gather information, make purchases, or obtain information on the status of accounts. This information can be 46 to the needs of the individual customer. This has shifted 47 to the customer because the Internet allows buyers to easily find information on competitive products and services. Companies can also more easily find new customers and serve existing customers by using databases to develop personal 48 and then targeting customers with customized information that can meet specific needs. Amazon.com, 49 , personalizes e-mail, customizes web pages, and offers products based on a buyer’s past purchases. Dell develops purchase portals for businesses, allowing for customized purchasing and invoicing. The Internet is 50 a hyper-competitive environment where information technology is used as a vital part of marketing strategy and relationship development.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 49,
+   "stem": "",
+   "options": [
+    "after all",
+    "in addition",
+    "as usual",
+    "for example"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Changes in information technology are both threatening and enhancing the ability of a business to develop long-term relationships with its customers, requiring relationship marketing. The Internet allows a customer to contact a business any time of the day or night from any location to gather information, make purchases, or obtain information on the status of accounts. This information can be 46 to the needs of the individual customer. This has shifted 47 to the customer because the Internet allows buyers to easily find information on competitive products and services. Companies can also more easily find new customers and serve existing customers by using databases to develop personal 48 and then targeting customers with customized information that can meet specific needs. Amazon.com, 49 , personalizes e-mail, customizes web pages, and offers products based on a buyer’s past purchases. Dell develops purchase portals for businesses, allowing for customized purchasing and invoicing. The Internet is 50 a hyper-competitive environment where information technology is used as a vital part of marketing strategy and relationship development.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "D",
+   "accepted_answers": [
+    "D"
+   ]
+  },
+  {
+   "n": 50,
+   "stem": "",
+   "options": [
+    "carrying away",
+    "doing without",
+    "bringing about",
+    "remarking upon"
+   ],
+   "flags": [],
+   "method": "marker",
+   "passage": "Changes in information technology are both threatening and enhancing the ability of a business to develop long-term relationships with its customers, requiring relationship marketing. The Internet allows a customer to contact a business any time of the day or night from any location to gather information, make purchases, or obtain information on the status of accounts. This information can be 46 to the needs of the individual customer. This has shifted 47 to the customer because the Internet allows buyers to easily find information on competitive products and services. Companies can also more easily find new customers and serve existing customers by using databases to develop personal 48 and then targeting customers with customized information that can meet specific needs. Amazon.com, 49 , personalizes e-mail, customizes web pages, and offers products based on a buyer’s past purchases. Dell develops purchase portals for businesses, allowing for customized purchasing and invoicing. The Internet is 50 a hyper-competitive environment where information technology is used as a vital part of marketing strategy and relationship development.",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": "C",
+   "accepted_answers": [
+    "C"
+   ]
+  }
+ ]
+}
