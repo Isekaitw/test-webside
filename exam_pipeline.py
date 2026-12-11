@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.3"
+PARSER_VERSION = "0.2"
 MK = "\ue18c\ue18d\ue18e\ue18f"          # 選項前的隱形標記字元（有些試卷用）
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -98,30 +98,6 @@ def get_file(url, work, manifest, tag):
                      "downloaded_at": datetime.now().isoformat(timespec="seconds")}
     return dest, h
 
-# 有些試卷把「括號數字」放在私用字元區
-PUA_FIX = {0xE129: "㈠", 0xE12A: "㈡", 0xE12B: "㈢"}
-IMG_TEXT = "\ue1fe"                        # 補上的記號：這裡有一段文字是圖片，抽不出來
-
-def image_ink_width(im):
-    """回傳圖片實際有墨水的寬度（點）。只有選項字母的圖約 10 點；超過代表圖裡還有文字。"""
-    try:
-        from pdfminer.pdftypes import resolve1
-        sm = resolve1(im["stream"].attrs.get("SMask"))
-        if sm is None or sm["BitsPerComponent"] != 1:
-            return None
-        w, h, data = sm["Width"], sm["Height"], sm.get_data()
-        row = (w + 7) // 8
-        bits = 0
-        for i in range(h):                    # 把每一列疊在一起，找最右邊有墨水的位置
-            bits |= int.from_bytes(data[i * row:(i + 1) * row], "big")
-        bits >>= row * 8 - w                  # 去掉每列結尾的補位位元（不是圖的內容）
-        if not bits:
-            return 0
-        last = w - (bits & -bits).bit_length() + 1
-        return last / w * (im["x1"] - im["x0"])
-    except Exception:
-        return None
-
 # ---------------------------------------------------------------- 解析：試題
 def cluster_lines(ws, tol=3.0):
     """把同一視覺列的字合成一行（用垂直中心點分群，避免被四捨五入拆開）。"""
@@ -146,17 +122,9 @@ def read_lines(path):
             ws = p.extract_words(x_tolerance=1.5)
             for im in p.images:                              # 選項字母 (A)(B)(C)(D) 有些試卷畫成小圖片
                 iw, ih = im["x1"] - im["x0"], im["bottom"] - im["top"]
-                if not 6 <= ih <= 20:
-                    continue
-                ink = image_ink_width(im)
-                if ink is not None and ink > 16:             # 圖裡有文字：做記號，之後一定要人工處理
-                    ws.append({"text": "\ue1ff" + IMG_TEXT, "x0": im["x0"], "x1": im["x1"],
-                               "top": im["top"], "bottom": im["bottom"]})
-                elif 8 <= iw <= 40:
+                if 8 <= iw <= 40 and 6 <= ih <= 20:
                     ws.append({"text": "\ue1ff", "x0": im["x0"], "x1": im["x1"],
                                "top": im["top"], "bottom": im["bottom"]})
-            for w in ws:
-                w["text"] = w["text"].translate(PUA_FIX)
             for L in cluster_lines(ws):
                 txt = "".join(w["text"] for w in L)
                 if "代號：" in txt or "頁次：" in txt:      # 每頁頁首
@@ -198,17 +166,6 @@ def fill_blank(stem_raw):
         stem_raw = re.sub(r"\s*\x00\s*", " _____ ", stem_raw.strip("\x00"))
     return clean(stem_raw)
 
-def is_blank_in_passage(lines, li, n, x, rest):
-    """篇章結構的短文裡，空格編號可能剛好在行首。若後面更靠左處有「同號且緊接選項」的行，這行就不是題目。"""
-    starts_mark = re.compile("^\x00?[" + MKALL + "]")
-    if starts_mark.match(rest):
-        return False
-    for L, _ in lines[li + 1:]:
-        m = re.match(r"^(\d{1,3})(?!\d)[\x00 ]?(.*)$", join_line(L))
-        if m and int(m.group(1)) == n and L[0]["x0"] < x - 4 and starts_mark.match(m.group(2)):
-            return True
-    return False
-
 def parse_exam(path):
     lines, first_text = read_lines(path)
     m = re.search(r"共\s*(\d+)\s*題", first_text)
@@ -228,8 +185,7 @@ def parse_exam(path):
         t = join_line(L)
         x = L[0]["x0"]
         plain = t.replace("\x00", " ")
-        if re.search(r"(回答\s*第\s*\d+\s*題?\s*(至|～|~|-|到)\s*第?\s*\d+\s*題"
-                     r"|^\s*第\s*\d+\s*題?\s*(至|～|~|-|到)\s*第?\s*\d+\s*題\s*為\s*(題組|篇章結構))", plain) and exp > 1:
+        if re.search(r"回答\s*第\s*\d+\s*題?\s*(至|～|~|-|到)\s*第?\s*\d+\s*題", plain) and exp > 1:
             nums = re.findall(r"\d+", plain)
             grp = (int(nums[0]), int(nums[-1]))
             groups[grp] = []
@@ -237,8 +193,7 @@ def parse_exam(path):
             continue
         mm = re.match(r"^(\d{1,3})(?!\d)[\x00 ]?(.*)$", t)
         if mm and int(mm.group(1)) == exp and exp <= n_total and \
-                ((qx is None and x < 80) or (qx is not None and abs(x - qx) <= 8)) and \
-                not is_blank_in_passage(lines, li, exp, x, mm.group(2)):
+                ((qx is None and x < 80) or (qx is not None and abs(x - qx) <= 8)):
             if qx is None:
                 qx = x                                       # 題號固定的左邊位置
             cur = exp
@@ -250,7 +205,7 @@ def parse_exam(path):
             blocks[cur].append({"t": t, "wrapped": wrapped, "x": x})
         elif grp:
             groups[grp].append(plain)
-    passages = {k: " ".join(v).replace(IMG_TEXT, "[圖片文字]") for k, v in groups.items()}
+    passages = {k: " ".join(v) for k, v in groups.items()}
 
     qs = {}
     pending = None                                           # 沒有「請依下文回答」標題時，接在選項後面的短文
@@ -261,10 +216,6 @@ def parse_exam(path):
         if not b:
             q["flags"].append("HARD:no_block")
             continue
-        has_img = any(IMG_TEXT in l["t"] for l in b)
-        if has_img:
-            q["flags"].append("HARD:image_text")
-            b = [dict(l, t=l["t"].replace(IMG_TEXT, "")) for l in b]
         incoming, new_tail = pending, None                   # incoming = 前面題目留下、尚未用掉的短文
         last_mark = max((i for i, l in enumerate(b) if re.search("[" + MKALL + "]", l["t"])), default=None)
         if last_mark is not None:
@@ -282,10 +233,6 @@ def parse_exam(path):
                 s += "" if re.search(r"[\u4e00-\u9fff，。？：；）]$", s) else " "
             s += ln["t"]
         marks = re.findall("[" + MKALL + "]", s)
-        if has_img:
-            bits = re.split("[" + MKALL + "]", s)
-            q["_stem"] = fill_blank(bits[0].lstrip("\x00"))
-            q["_frags"] = [clean(p) for p in bits[1:]]
         opts = stem = None
         if len(marks) in (4, 5):                             # 依序出現的標記 = A、B、C、D（若有第五個 = E）
             nopt = len(marks)
@@ -380,8 +327,6 @@ def parse_exam(path):
             q["flags"].append("HARD:private_use_chars")
         if "代號" in allt or "頁次" in allt:
             q["flags"].append("HARD:header_leak")
-        if len(stem) > 600:
-            q["flags"].append("SOFT:very_long_stem")          # 可能把短文黏進題幹
         if any(len(o) > 300 for o in opts):
             q["flags"].append("SOFT:very_long_option")
         if FIG_RE.search(allt):
@@ -427,70 +372,10 @@ def parse_answers(path):
         accepted.setdefault(int(m.group(1)), ["ALL"])
     return ans, accepted, conflicts
 
-# ---------------------------------------------------------------- 圖片文字的人工抄錄
-# 這些選項在 PDF 裡是圖片，由 AI 看原卷抄錄。只套用在內容完全相同（雜湊值相符）的試題檔。
-IMAGE_FIXES = {
-    "5d3cbc1f347964902c19469940172d9f790ed3e39f8d4ed677dfca9eee93ba54": {   # 103080_201_0111_Q.pdf
-        25: ["1 年", "2 年", "5 年", "15 年"],
-        29: ["5 萬股", "20 萬股", "25 萬股", "30 萬股"],
-        31: ["adjacent", "rampant", "stormy", "succinct"],
-        32: ["critical", "flexible", "potential", "striking"],
-        33: ["contemplated", "dedicated", "fabricated", "stipulated"],
-        34: ["advocated", "enchanted", "patronized", "retrieved"],
-        35: ["assemblies", "liabilities", "overheads", "premises"],
-        36: ["perceptibility", "reticence", "senility", "unanimity"],
-        37: ["facades", "interiors", "peasants", "securities"],
-        39: ["Being addicted to something makes you weak.", "The power of any addiction excels your will to control it.", "Addiction is something strong, but you can always control it.", "You always know whether you get addicted to something or not."],
-        40: ["The species that respond are not only the most intelligent but also the strongest.", "The species that survive are not the strongest, nor the cleverest, but the most adaptable.", "The strongest are the species that are the most intelligent and most responsive to survival.", "The most intelligent are the species that are the most responsive to strong change and survive."],
-        41: ["The original corn ears were three or four centimeters long.", "We have corn with large ears because of selective breeding.", "Biological advances help produce varieties of corn.", "Corn can hardly adapt itself."],
-        42: ["Farmers have nothing to do with raising our standard of living.", "Thanks to selective breeding, animal breeders raise more fatty chickens.", "Biological advances in food production give us a higher standard of living.", "Sweet corn and popcorn add variety to our lifestyle."],
-        43: ["To raise pigs for a high yield of meat and a high yield of fat.", "To raise pigs for a low yield of meat and a high yield of fat.", "To raise pigs for a high yield of meat and a low yield of fat.", "To raise pigs for producing more piglets."],
-        44: ["The history of horror movies", "The production of a good horror movie", "The experience of watching horror movies", "The distinction between good and bad horror movies"],
-        45: ["The audience will be thrilled all the time.", "The audience will sympathize with the victims.", "The audience will follow the murderer’s point of view.", "The audience will have a prejudice against female victims."],
-        46: ["Men", "Women", "Both men and women", "Monsters and maniacs"],
-        47: ["However, the most productive use of one’s time depends on the skills that others can provide.", "What is even more valuable is the time taken away from managing the company.", "The existence of prices and wages makes it possible to answer these questions.", "The same lesson applies to a country."],
-        48: ["Evidently, she loves to cook.", "However, the most productive use of one’s time depends on the skills that others can provide.", "The same lesson applies to a country.", "But of course, just the opposite is true."],
-        49: ["What is even more valuable is the time taken away from managing the company.", "However, the most productive use of one’s time depends on the skills that others can provide.", "The existence of prices and wages makes it possible to answer these questions.", "But of course, just the opposite is true."],
-        50: ["The same lesson applies to a country.", "But of course, just the opposite is true.", "What is even more valuable is the time taken away from managing the company.", "The existence of prices and wages makes it possible to answer these questions."],
-    },
-    "ab842b4bf5a7f4c24cc13788344b85833eda99edd47979307cb6c35c6df2be2f": {   # 103080_401_0112_Q.pdf
-        1: ["英國", "美國", "日本", "德國"],
-        2: ["公民自決", "全民投票", "自治條款", "民族意願"],
-        3: ["租稅國原則", "社會福利國", "民主原則", "聯邦國原則"],
-        4: ["除現行犯外，非經司法或警察機關依法定程序，不得逮捕拘禁人民", "依層級化法律保留之原理，人身自由只能以憲法限制之，不得以法律限制之", "除刑法上之犯罪外，法院一律不得拘束人身自由", "人民遭受任何機關非法逮捕拘禁時，其本人或他人得向監察院聲請追究，監察院不得拒絕"],
-        5: ["生存權", "參政權", "平等權", "訴訟權"],
-        6: ["司法院解釋之態度歷來皆認為死刑違憲", "對於罹患醫學上不治之症之患者，醫師即便得其承諾，亦不得用藥物合法幫助患者自殺", "懷孕婦女經診斷患有礙優生之傳染性疾病者，得自願施行人工流產", "國家為改良農民之生活，增進其生產技能，應制定保護農民之法律，實施保護農民之政策"],
-        7: ["不分宗教在法律上一律平等", "不分黨派在法律上一律平等", "不分男女在法律上一律平等", "不分學歷在法律上一律平等"],
-    },
-    "e2a8ef1e43fd367aeb0def9a001d4f9ea3afe8895c9b30366f4aabfb0da814b6": {   # 104120_141_0309_Q.pdf
-        2: ["依現行法律規定，經褫奪公權者，喪失行使選舉、罷免、創制、複決之資格", "政黨比例代表席次及政黨門檻規定，因扼殺小黨參政，大法官解釋認為已違反選舉平等原則", "預算、租稅、投資、薪俸及人事事項，得作為公民投票之提案", "公民投票，係屬直接民主，僅能在憲法所決定之間接民主下，補充代議民主的漏洞"],
-        30: ["我國憲法明文規定條約之生效要件", "地方自治法規不得牴觸憲法", "行政規則與法規命令不同", "緊急命令之效力通常等同於法律，甚至得變更或停止法律適用"],
-    },
-}
-
-def apply_fixes(qs, passages, q_path):
-    with open(q_path, "rb") as f:
-        fixes = IMAGE_FIXES.get(sha256(f.read()), {})
-    for n, q in qs.items():
-        stem, frags = q.pop("_stem", None), q.pop("_frags", None)
-        opts = fixes.get(n)
-        if opts is None or frags is None or len(frags) != len(opts):
-            continue
-        if not all(norm(a) in norm(b) for a, b in zip(frags, opts)):   # 抽得到的殘字必須對得上
-            continue
-        q["stem"], q["options"], q["labels"] = stem, list(opts), list("ABCD")
-        q["method"] = "manual_image"
-        q["flags"] = ["SOFT:manual_transcription"]
-        q.pop("raw", None)
-        for g, txt in passages.items():
-            if g[0] <= n <= g[1]:
-                q["passage"] = txt
-
 # ---------------------------------------------------------------- 組合一份試卷
 def build_paper(q_path, a_path, meta):
     qs, expected, passages = parse_exam(q_path)
     ans, accepted, conflicts = parse_answers(a_path)
-    apply_fixes(qs, passages, q_path)
     paper_flags = []
     nfail = sum(1 for q in qs.values() if any(f.startswith("HARD") for f in q["flags"]))
     if qs and nfail / len(qs) > 0.2:
