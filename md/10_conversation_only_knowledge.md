@@ -1,6 +1,6 @@
 # 10 只有對話知道、無法從檔案驗證的資訊
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[11 外部事實](11_external_facts.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[11 外部事實](11_external_facts.md)
 
 > 這份文件記錄「當時對話裡出現、但現存檔案無法驗證」的資訊。引用這裡的數字或結論之前，請盡量重新取得原始資料。
 
