@@ -43,15 +43,16 @@
 欄位：`paper, 類科A, 類科B, 試題檔相同, 答案檔相同`。
 
 ## 3. 網站資料與前端狀態
-### 原型內嵌資料 `DATA`
-`{papers:[{id, label, qs:[{n, s, o[], a[], p?}]}]}`
-- `id`＝試卷鍵；`label` 是**手動指定**的顯示名稱（如「115年 普通考試　法學知識與英文」），不是自動產生。`[程式碼]`
-- `s` 題幹（克漏字題可為空字串，改顯示短文）、`o` 選項、`a` 可接受答案字母陣列（`["ALL"]` 表全對）、`p` 短文。
-- **由 pipeline JSON 轉出的規則（臨時腳本，未存檔）：** 剔除任何帶 HARD 旗標的題；`a`＝`accepted_answers`，若為空則 `[answer]`；`p`＝`passage`。`[僅對話]`
+### 目前網站資料 `site/data/`
+- `index.json`：每份試卷的 `k`（試卷鍵）、`exam`、`level`、`year`、`n`（輸出題數）。
+- `papers/{試卷鍵}.json`：題目欄位 `n)（題號）、`s`（題幹）、`o`（選項）、`a`（可接受答案陣列）、可選 `p`（短文）、可選 `c=1`（SOFT 旗標提醒）。
+- `export_site.py` 是正式匯出程式：先套用 `manual_fixes.json`，再排除含 HARD 旗標或缺少可用答案／選項的題目；CAUTION 題仍輸出並標記。
+- 最新資料：183 份、9,142 題；8 題排除，見 `site/excluded.csv`。
 
 ### 題目 ID 與使用者進度
-- 網站題目 ID＝`{試卷鍵}-{題號}`。使用者進度（localStorage 鍵 `eb:v1`）以此 ID 為索引：`cards[id]={b,d,w,g,t}`（熟練度、到期時間、答錯次數、猜對次數、作答次數）、`log[]={id,p,ok,s,t}`。
-- **一旦上線有人使用，就不能再改試卷鍵或題號規則**，否則進度會對不上。`[程式碼]`
+- 前端題目識別碼使用 `{試卷鍵}#{題號}`。
+- 使用者進度存在 localStorage，鍵名為 `exam_v1`；資料結構以 `site/index.html` 實際程式為準。
+
 
 ## 4. 依賴關係
 ```
@@ -63,7 +64,7 @@ ExamQandA_Csv.csv ──(欄名寫死)──▶ read_csv ─▶ group_rows ─�
                                                  ├▶ build_paper ─▶ cache / papers/*.json / review_list.csv
                        parse_answers ───────────┘
                                                                    ▼
-                                   （缺：匯出腳本）─▶ 網站 DATA ─▶ localStorage 進度（以題目 ID 為鍵）
+                                   export_site.py ─▶ site/data ─▶ site/index.html ─▶ localStorage（exam_v1，以題目 ID 為鍵）
 ```
 **版本耦合：**
 - `PARSER_VERSION` ↔ 快取檔名：改規則不升版＝沿用舊結果（最容易犯的錯）。
