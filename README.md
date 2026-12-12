@@ -2,16 +2,18 @@
 
 本專案將考選部公開的國家考試測驗題與標準答案，整理成可供網站使用的題庫資料。
 
-## 目前專案狀態
+## 目前專案狀態（2026-12-12）
 
-- 解析主程式：`exam_pipeline.py`（目前為 v0.2）
-- 備份程式：`exam_pipeline_v02.py`、`upload/exam_pipeline.py`
-- 目前 GitHub 上的 `work/output/` 與 `site/data/` 仍是先前 v0.3 執行產物；尚待在本機以 v0.2 重新解析及匯出。
-- 目前網站索引檔：183 份試卷、9,142 題；舊解析摘要：183 份、9,150 題。兩者差額 8 題列於 `site/excluded.csv`。
+- 解析主程式：`exam_pipeline.py`，解析版本 **v0.2**；三份程式備份已確認一致。
+- GitHub Actions：手動觸發的 v0.2 解析及網站匯出流程已成功執行。
+- 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
+- 網站資料：183 份、9,142 題；8 題因無可用答案或選項而排除。
+- 長題幹檢查：1 題，見 `site/check_long_stems.csv`。
+- 人工修正檔：`manual_fixes.json`，目前有 36 筆修正對應。
 
 ## 環境需求
 
-- Python 3
+- Python 3.11（GitHub Actions 使用；本機可用相容版本）
 - `pdfplumber`
 
 安裝依賴：
@@ -20,48 +22,37 @@
 python -m pip install pdfplumber
 ```
 
-## 執行方式
-
-請在專案根目錄開啟 PowerShell。
-
-### 1. 小量測試
+## 本機執行
 
 ```powershell
+# 小量測試
 python exam_pipeline.py run --csv ExamQandA_Csv.csv --limit 10 --verify 3
-```
 
-### 2. 全量下載與解析
-
-```powershell
+# 全量下載與解析
 python exam_pipeline.py run --csv ExamQandA_Csv.csv
-```
 
-### 3. 使用已下載 PDF 重新解析
-
-更新解析規則或切換解析版本後，使用：
-
-```powershell
+# 使用已下載 PDF 重新解析
 python exam_pipeline.py parse
-```
 
-### 4. 匯出網站題庫
-
-解析完成後執行：
-
-```powershell
+# 匯出網站題庫
 python export_site.py
 ```
 
-網站檔案位於 `site/`，入口為 `site/index.html`。
+網站入口為 `site/index.html`，題庫資料位於 `site/data/`。
+
+## GitHub Actions
+
+到 GitHub 儲存庫的 **Actions → Rebuild question bank with parser v0.2 → Run workflow**，即可手動執行雲端重解析及匯出。工作流程會確認解析版本為 0.2，完成後將產出提交回 `main`。
 
 ## 重要注意事項
 
-1. **不要只修改 JSON 的 `parser_version` 欄位。** 必須實際執行解析，才會產生該版本的解析結果。
-2. 目前 v0.2、v0.3 快取並存，請保留兩套；程式會依版本與 PDF 雜湊選取快取。
-3. 不要任意刪除 `work/pdf/`、`work/cache/`、`work/manifest.csv` 或 `upload/`，它們是重跑及比對所需資料。
-4. 解析摘要中的 OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。
-5. 解析完成後，應抽查至少 5～10 題，對照官方 PDF 確認題幹、選項及答案。
+1. 不要只修改 JSON 的 `parser_version` 欄位；必須實際執行解析。
+2. `work/cache/` 可能同時保留不同版本快取，請勿任意刪除。
+3. 不要任意刪除 `work/pdf/`、`work/cache/`、`work/manifest.csv` 或 `manual_fixes.json`。
+4. OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。
+5. CAUTION 題會匯出並帶提醒；不符合匯出條件的題目會列於 `site/excluded.csv`。
+6. 35 題 REVIEW、338 題 CAUTION、8 題排除及 1 題長題幹仍需品質檢查。
 
 ## 專案文件
 
-詳細架構、解析流程、資料格式、已知限制與待辦請見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+詳細架構、資料格式、已知限制與待辦請見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
