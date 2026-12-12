@@ -1,6 +1,6 @@
 # 01 專案概述
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[02 架構](02_architecture.md)、[06 決策](06_decisions.md)、[08 進度](08_status_and_todo.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[02 架構](02_architecture.md)、[06 決策](06_decisions.md)、[08 進度](08_status_and_todo.md)
 
 ## 1. 使用者與限制 `[使用者]`
 - 使用者在台灣，使用**繁體中文**，用手機版聊天介面與 AI 溝通，用 Windows PowerShell 執行指令。
@@ -25,7 +25,14 @@
   - 使用者另外表示希望「一上線就有完整題庫」；助理把「完整」定義為**所選範圍內 100% 收錄且準確**，不是所有國考全部。`[使用者]`＋`[建議]`
 - **不在範圍：** 申論題（沒有官方答案可對照）、混合題（如國文含作文）、專技考試、其他科目。CSV 其實包含這些，但腳本預設不處理。`[程式碼]`
 
-## 4. 功能分層
+## 4. 目前 GitHub 狀態（2026-12-12）
+- `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` 目前均為 v0.2，三份內容相同。
+- `work/output/summary.txt` 仍記錄解析版本 v0.3：183 份、9,150 題，OK 8,923、CAUTION 227、REVIEW 0。
+- `site/data/index.json` 有 183 份、9,142 題；比解析輸出少 8 題，`site/excluded.csv` 記錄排除項目。
+- `work/cache/` 同時有 v0.2 與 v0.3 快取各 183 份。舊輸出尚未證明由 v0.2 重新產生。
+- 因此目前網站資料仍沿用 v0.3 輸出；完成 v0.2 重跑及重新匯出前，不應把這份題庫視為 v0.2 的最新產物。
+
+## 5. 功能分層
 | 層 | 內容 | 狀態 |
 |---|---|---|
 | A 題庫 | 題目＋官方答案，100% 收錄（範圍內） | 流程已跑完，未上線 |
