@@ -1,6 +1,6 @@
 # 06 重要決策與原因
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[01 概述](01_overview.md)、[07 已知問題](07_known_issues.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[01 概述](01_overview.md)、[07 已知問題](07_known_issues.md)
 
 「狀態」欄：**使用者決定**＝使用者明確表態；**建議採用**＝助理提出、已在做但使用者未明確以文字確認；**建議未定**＝助理提出，使用者沒回應或尚未採納。
 
