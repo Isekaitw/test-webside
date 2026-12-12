@@ -2,47 +2,57 @@
 
 返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)
 
-> 快照時間：2026-12-12。以下依 GitHub main 分支實際檔案檢查；使用者電腦上的本機檔案可能尚未同步。
+> 快照時間：2026-12-12。依 GitHub `main` 分支已提交內容及 Actions 執行結果整理；使用者本機檔案是否同步未知。
 
 ## 1. 已完成
+
 | 項目 | 結果 | 證據 |
 |---|---|---|
-| 解析程式回復 | `exam_pipeline.py` 已由 v0.2 備份覆蓋；根目錄備份與 upload 備份一致 | GitHub 三檔內容比對 |
-| 原始資料與輸出存在 | 183 份試卷 JSON、9,150 題解析結果 | `work/output/papers/`、`summary.txt` |
-| 網站題庫已生成 | 183 份、9,142 題；8 題列於排除清單 | `site/data/index.json`、`site/excluded.csv` |
-| 文件入口與使用說明 | 本次補上 README、修正知識庫相對連結並更新狀態 | 根目錄、`md/` |
+| 解析程式版本回復 | 三份解析程式均為 v0.2，內容一致 | `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` |
+| v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 35 | `work/output/summary.txt` |
+| 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
+| 長題幹檢查 | 1 題、745 字 | `site/check_long_stems.csv` |
+| 人工修正檔 | 36 筆修正對應 | `manual_fixes.json` |
+| 自動化流程 | GitHub Actions 成功執行並提交產出 | run `48950475971`；commit `fa860c723249070f4a858ae0b640b7d2dd6d5466` |
 
-## 2. 尚未完成（重要）
-1. **尚未用 v0.2 重新解析。** GitHub 上的 `work/output/summary.txt` 與抽查 JSON 仍標示 v0.3。
-2. **尚未重新匯出網站。** 目前 `site/data/` 仍是舊輸出產物。
-3. **尚未執行程式測試。** 目前可檢查程式與資料檔，但 GitHub 連線工具不能在使用者 Windows 環境執行 Python，也沒有已設定的 GitHub Actions 工作流程。
-4. **尚未完成逐題人工抽查。** 需對照官方 PDF 檢查題幹、選項及答案。
+## 2. 目前待辦（依優先順序）
 
-## 3. 使用者電腦上的下一步
-請在專案根目錄的 PowerShell 依序執行：
+### P0 — 題庫品質驗收
 
-```powershell
-python -m pip install pdfplumber
-python exam_pipeline.py parse
-python export_site.py
-```
+1. 分析 35 題 REVIEW 的旗標原因，找出可批次處理的共同問題。
+2. 分類 338 題 CAUTION，區分合理提醒與可能解析錯誤。
+3. 核對 8 題排除紀錄，確認是否真的缺少可用答案或選項；不要為提高收錄數而直接放寬規則。
+4. 核對 36 筆 `manual_fixes.json` 是否都有套用、是否有未匹配鍵及內容錯誤。
+5. 檢查 `101090_0401` 第 42 題 745 字長題幹，確認是否應拆分 passage。
+6. 對不同年度、版面與題型分層抽樣，核對題幹、全部選項、官方答案及更正答案。
 
-完成後，把以下檔案重新推送到 GitHub：
-- `work/output/summary.txt`
-- `work/output/papers/`（183 份 JSON）
-- `work/output/review_list.csv`
-- `site/data/`
-- `site/excluded.csv`
-- `site/check_long_stems.csv`（若重新產生）
+### P1 — 網站功能驗收
 
-## 4. 驗收條件
-- `work/output/summary.txt` 顯示解析程式版本 0.2。
-- 解析試卷數應為 183、題目數應為 9,150；若不同，先不要覆蓋網站資料。
-- 匯出後 `site/data/index.json` 應與實際成功匯出的試卷數、題目數相符。
-- 確認 `site/excluded.csv` 的排除原因合理。
-- 隨機抽查至少 5～10 題，與官方 PDF 核對。
+1. 確認網站能載入 183 份試卷及其 JSON。
+2. 測試選卷、整份作答、隨機抽題、立即批改、多答案題及 CAUTION 提醒。
+3. 測試今日複習、錯題本、統計及 localStorage 重新載入後是否保留。
+4. 測試手機與桌面版面、重新整理及載入失敗提示。
+5. 決定網站部署位置；Actions 成功不代表網站已公開上線。
 
-## 5. 保留原則
-- 不要刪除 `work/pdf/`、`work/cache/`、`upload/` 或舊輸出；它們可用於重跑與版本比對。
-- v0.2 與 v0.3 快取暫時並存，先讓程式依版本自行選取。
-- 不要只手動修改 JSON 的 `parser_version` 欄位；必須實際執行解析。
+### P2 — 產品需求驗證
+
+1. 小規模邀請目標考生試用，記錄卡關點及常用功能。
+2. 定義開始練習率、每週回訪、每次完成題數、錯題複習使用率等指標。
+3. 研究競品與考生需求，再決定差異化功能。
+
+## 3. 暫緩項目
+
+- 不修改 parser、不升 `PARSER_VERSION`，除非品質驗收找到可重現的解析錯誤。
+- 暫緩 AI 詳解、法條配對、考點熱度、帳號同步、訂閱與金流。
+- 暫緩擴充其他科目、申論題或混合題。
+- 不刪除 v0.2／v0.3 快取、PDF、manifest 或人工修正檔。
+
+## 4. 最新執行紀錄
+
+- Workflow：`Rebuild question bank with parser v0.2`
+- Run：[48950475971](https://github.com/Isekaitw/test-webside/actions/runs/48950475971)
+- 產出 commit：[fa860c723249070f4a858ae0b640b7d2dd6d5466](https://github.com/Isekaitw/test-webside/commit/fa860c723249070f4a858ae0b640b7d2dd6d5466)
+
+## 5. 下一個明確工作
+
+**先做題庫品質稽核，不要先改程式。** 優先檢視 `work/output/review_list.csv`，依旗標分類 REVIEW／CAUTION；同步檢查排除清單、長題幹清單與人工修正套用情形。只有找到具體、可重現的錯誤後，才決定是否開發 v0.3。
