@@ -6,10 +6,12 @@
 
 - 解析主程式：`exam_pipeline.py`，解析版本 **v0.2**；三份程式備份已確認一致。
 - GitHub Actions：手動觸發的 v0.2 解析及網站匯出流程已成功執行。
-- 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
+- 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35。
+- REVIEW 清單另有 1 列試卷層級版面警示，因此 `review_list.csv` 共 36 列（35 題 + 1 試卷）。
 - 網站資料：183 份、9,142 題；8 題因無可用答案或選項而排除。
-- 長題幹檢查：1 題，見 `site/check_long_stems.csv`。
-- 人工修正檔：`manual_fixes.json`，目前有 36 筆修正對應。
+- 人工修正檔：`manual_fixes.json` 有 36 筆，已確認全部對應到網站匯出題目。
+- 長題幹檢查：1 題，`101090_0401#42`，745 字，待對照原始 PDF。
+- 品質稽核結果及待辦：見 [md/12_quality_audit.md](md/12_quality_audit.md)。
 
 ## 環境需求
 
@@ -51,7 +53,8 @@ python export_site.py
 3. 不要任意刪除 `work/pdf/`、`work/cache/`、`work/manifest.csv` 或 `manual_fixes.json`。
 4. OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。
 5. CAUTION 題會匯出並帶提醒；不符合匯出條件的題目會列於 `site/excluded.csv`。
-6. 35 題 REVIEW、338 題 CAUTION、8 題排除及 1 題長題幹仍需品質檢查。
+6. 35 題 REVIEW、338 題 CAUTION、8 題排除及 1 題長題幹仍需原始 PDF 抽樣核對。
+7. 本次品質稽核確認人工修正均對應到匯出題目，但尚未逐題與官方 PDF 核對；不要將「已套用」視為「內容已驗證」。
 
 ## 專案文件
 
