@@ -1,6 +1,6 @@
 # PROJECT_INDEX：國考練習站專案知識庫（入口）
 
-> 知識庫建立日期：2026-12-10。依據：完整的專案對話，截止於「全部 183 份試卷解析完成，統計為 OK 8777／CAUTION 338／REVIEW 35」那一刻。
+> 專案文件入口；以下狀態以 GitHub main 分支目前檔案為準。解析程式已恢復為 v0.2，但 `work/output` 與網站資料仍是 v0.3 產物，尚未重新解析與匯出。
 > 新對話的 AI 請**先讀本檔，再依「建議閱讀順序」讀文件**。不要只憑本檔動手。
 
 ## 1. 專案一句話
@@ -22,17 +22,17 @@
 ## 3. 文件地圖
 | 文件 | 內容 | 何時讀 |
 |---|---|---|
-| [docs/01_overview.md](docs/01_overview.md) | 目的、範圍、功能分層、商業模式、被否決的方案 | 一定要讀 |
-| [docs/02_architecture.md](docs/02_architecture.md) | 系統架構、模組關係、已實作 vs 規劃中 | 一定要讀 |
-| [docs/03_code_files.md](docs/03_code_files.md) | 每個檔案與函式的職責 | 改程式前 |
-| [docs/04_workflows.md](docs/04_workflows.md) | 下載、解析、旗標、快取、網站、規劃流程的實際運作 | 改程式／除錯前 |
-| [docs/05_data_and_dependencies.md](docs/05_data_and_dependencies.md) | 資料格式、欄位、ID 規則、模組依賴、版本耦合 | 動到資料格式前 |
-| [docs/06_decisions.md](docs/06_decisions.md) | 技術與產品決策及原因、誰決定的 | 想推翻設計前 |
-| [docs/07_known_issues.md](docs/07_known_issues.md) | 已知問題、限制、容易出錯處、已更正的錯誤資訊 | 一定要讀 |
-| [docs/08_status_and_todo.md](docs/08_status_and_todo.md) | 目前進度、待辦、待使用者決定的事 | 一定要讀 |
-| [docs/09_ai_onboarding.md](docs/09_ai_onboarding.md) | 新對話 AI 必知事項、與使用者合作方式、常見誤解 | 一定要讀 |
-| [docs/10_conversation_only_knowledge.md](docs/10_conversation_only_knowledge.md) | 只有對話知道、無法從檔案驗證的資訊與實測紀錄 | 想引用數字前 |
-| [docs/11_external_facts.md](docs/11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |
+| [01_overview.md](01_overview.md) | 目的、範圍、功能分層、商業模式、被否決的方案 | 一定要讀 |
+| [02_architecture.md](02_architecture.md) | 系統架構、模組關係、已實作 vs 規劃中 | 一定要讀 |
+| [03_code_files.md](03_code_files.md) | 每個檔案與函式的職責 | 改程式前 |
+| [04_workflows.md](04_workflows.md) | 下載、解析、旗標、快取、網站、規劃流程的實際運作 | 改程式／除錯前 |
+| [05_data_and_dependencies.md](05_data_and_dependencies.md) | 資料格式、欄位、ID 規則、模組依賴、版本耦合 | 動到資料格式前 |
+| [06_decisions.md](06_decisions.md) | 技術與產品決策及原因、誰決定的 | 想推翻設計前 |
+| [07_known_issues.md](07_known_issues.md) | 已知問題、限制、容易出錯處、已更正的錯誤資訊 | 一定要讀 |
+| [08_status_and_todo.md](08_status_and_todo.md) | 目前進度、待辦、待使用者決定的事 | 一定要讀 |
+| [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話 AI 必知事項、與使用者合作方式、常見誤解 | 一定要讀 |
+| [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 只有對話知道、無法從檔案驗證的資訊與實測紀錄 | 想引用數字前 |
+| [11_external_facts.md](11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
@@ -52,7 +52,7 @@
 | 本知識庫 | `project_kb/`（本資料夾） | 建議連同上述檔案一起備份 |
 
 ## 6. 開新對話的建議開場（複製使用）
-> 這是一個既有專案。請先閱讀 PROJECT_INDEX.md 與 docs/09_ai_onboarding.md、docs/08_status_and_todo.md、docs/07_known_issues.md，再回答。文件中標示 `[建議]`、`[推測]`、`[僅對話]` 的內容不要當成已確認事實；涉及價格、額度、條款的資訊請重新查證。我不會寫程式，指令請給我可直接貼到 Windows PowerShell 的完整版本。我接下來要做的是：＿＿＿＿。
+> 這是一個既有專案。請先閱讀 PROJECT_INDEX.md 與 09_ai_onboarding.md、08_status_and_todo.md、07_known_issues.md，再回答。文件中標示 `[建議]`、`[推測]`、`[僅對話]` 的內容不要當成已確認事實；涉及價格、額度、條款的資訊請重新查證。我不會寫程式，指令請給我可直接貼到 Windows PowerShell 的完整版本。我接下來要做的是：＿＿＿＿。
 
 ## 7. 維護規則
 - 每次完成重要進展，更新 `08_status_and_todo.md` 與對應文件，並在下方「變更紀錄」加一行。
