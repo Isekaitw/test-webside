@@ -1,6 +1,6 @@
 # 05 資料格式、傳遞與依賴
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[04 流程](04_workflows.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[04 流程](04_workflows.md)
 
 ## 1. 官方 CSV（`ExamQandA_Csv.csv`）
 - 來源：考選部「國家考試試題」開放資料集（data.gov.tw，資料集編號 170565）。`[搜尋]`
