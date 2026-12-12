@@ -26,11 +26,14 @@
 - **不在範圍：** 申論題（沒有官方答案可對照）、混合題（如國文含作文）、專技考試、其他科目。CSV 其實包含這些，但腳本預設不處理。`[程式碼]`
 
 ## 4. 目前 GitHub 狀態（2026-12-12）
-- `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` 目前均為 v0.2，三份內容相同。
-- `work/output/summary.txt` 仍記錄解析版本 v0.3：183 份、9,150 題，OK 8,923、CAUTION 227、REVIEW 0。
-- `site/data/index.json` 有 183 份、9,142 題；比解析輸出少 8 題，`site/excluded.csv` 記錄排除項目。
-- `work/cache/` 同時有 v0.2 與 v0.3 快取各 183 份。舊輸出尚未證明由 v0.2 重新產生。
-- 因此目前網站資料仍沿用 v0.3 輸出；完成 v0.2 重跑及重新匯出前，不應把這份題庫視為 v0.2 的最新產物。
+- 三份解析程式均為 v0.2，且內容一致。
+- GitHub Actions run `48950475971` 已成功執行 v0.2 解析及網站匯出；產出 commit 為 `fa860c723249070f4a858ae0b640b7d2dd6d5466`。
+- `work/output/summary.txt`：183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 35；解析版本 0.2。
+- `site/data/index.json`：183 份、9,142 題；8 題因無可用答案或選項而排除。
+- `site/check_long_stems.csv`：1 題、745 字的長題幹待確認。
+- `manual_fixes.json` 有 36 筆人工修正對應；仍需核對套用情形。
+- `work/cache/` 同時保留 v0.2 與 v0.3 快取，不要手動刪除。
+- **解析及匯出已完成，但逐題正確率與網站實際操作尚未驗收。**
 
 ## 5. 功能分層
 | 層 | 內容 | 狀態 |
