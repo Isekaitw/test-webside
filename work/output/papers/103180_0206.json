@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -882,9 +882,11 @@
     "left",
     "had left"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
+   "passage": "第40題至第43題為題組 Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
    "labels": [
     "A",
     "B",
@@ -905,9 +907,11 @@
     "at least",
     "by no means"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
+   "passage": "第40題至第43題為題組 Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
    "labels": [
     "A",
     "B",
@@ -928,9 +932,11 @@
     "furthermore",
     "moreover"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
+   "passage": "第40題至第43題為題組 Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
    "labels": [
     "A",
     "B",
@@ -951,9 +957,11 @@
     "should",
     "shall"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
+   "passage": "第40題至第43題為題組 Isaac Newton was born on Christmas Day, 1642. His father had passed away a few months earlier. Three years later, his mother remarried and moved to a neighboring village, 40 Isaac in the care of his grandmother at Woolsthorpe, an estate that had been in the family for two hundred years. When Newton was fourteen, his mother, widowed a second time, returned to Woolsthorpe with the three children of her second marriage. Soon afterwards she brought Isaac home from school to learn to manage the estate, which did not appeal to him 41 . He divided his time between reading and ingenious tinkering; he built dolls’ houses for his little sisters, a model windmill, and a water clock that continued to run for years. What he did failed to meet his mother’s expectation; 42 , his mother decided to send him back to school. At eighteen he was admitted to Trinity College at Cambridge University. He had just completed his studies when the plague forced him to go back home. He set off for the peace and quiet of his rural English birthplace, where he 43 spend a year. This period was so rich in discovery that future historians would refer to it as the “miraculous year.”",
    "labels": [
     "A",
     "B",
@@ -976,7 +984,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "If Sir Henry Head had not thought of a possible connection between the nerves on the soles of the feet and the rest of the body back in the 1890s, then the principle of reflexology would never have seen the light of day. Head worked on the idea that every area of the human body is represented on the soles of the feet. He managed to prove that there is a strong connection between these areas and the internal organs. Using a special kind of thumb or finger pressure, the reflexologist slowly massages the surface nerves of the sole, bringing about a reflex response. In this way, the reflexologist can easily detect dysfunctions in the body. Unfortunately, reflexology is often mistakenly associated with foot massage, but it is in fact far more complex. Reflexology not only helps to relieve patients from stress, but it also combats a variety of ailments. Reflexology is earning its place alongside mainstream complementary medicine as more and more people turn to it.",
    "labels": [
     "A",
     "B",
@@ -999,7 +1006,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "If Sir Henry Head had not thought of a possible connection between the nerves on the soles of the feet and the rest of the body back in the 1890s, then the principle of reflexology would never have seen the light of day. Head worked on the idea that every area of the human body is represented on the soles of the feet. He managed to prove that there is a strong connection between these areas and the internal organs. Using a special kind of thumb or finger pressure, the reflexologist slowly massages the surface nerves of the sole, bringing about a reflex response. In this way, the reflexologist can easily detect dysfunctions in the body. Unfortunately, reflexology is often mistakenly associated with foot massage, but it is in fact far more complex. Reflexology not only helps to relieve patients from stress, but it also combats a variety of ailments. Reflexology is earning its place alongside mainstream complementary medicine as more and more people turn to it.",
    "labels": [
     "A",
     "B",
@@ -1022,7 +1028,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "If Sir Henry Head had not thought of a possible connection between the nerves on the soles of the feet and the rest of the body back in the 1890s, then the principle of reflexology would never have seen the light of day. Head worked on the idea that every area of the human body is represented on the soles of the feet. He managed to prove that there is a strong connection between these areas and the internal organs. Using a special kind of thumb or finger pressure, the reflexologist slowly massages the surface nerves of the sole, bringing about a reflex response. In this way, the reflexologist can easily detect dysfunctions in the body. Unfortunately, reflexology is often mistakenly associated with foot massage, but it is in fact far more complex. Reflexology not only helps to relieve patients from stress, but it also combats a variety of ailments. Reflexology is earning its place alongside mainstream complementary medicine as more and more people turn to it.",
    "labels": [
     "A",
     "B",
@@ -1045,7 +1050,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "When we view a scene in which another person exhibits delight, pain, or disgust, the parts of our brain that react when we experience those emotions ourselves are activated. Scientists at the NeuroImaging Center, the Netherlands, wanted to see if that same region that governs those three emotions—the anterior insula—was activated when people read about someone experiencing disgust. To test this, they placed participants in an fMRI scanner, which measures changes in blood flow in the brain, and showed them 3-second movie clips of an actor sipping from a cup and then looking disgusted. “Later on, we asked them to read an article and imagine short emotional scenarios in it,” said study team member Christian Keysers. “For instance, bumping into a drunken man, who then starts to throw up, and realizing that some of his vomit had ended up in your own mouth.” Finally, the researchers had the participants taste an unpleasant drink while in the scanner. “In all three cases, the same location of the anterior insula lit up,” Keysers said. People with damaged anterior insula lose the capacity to feel disgusted. “If you give them sour milk, they would drink it happily and say it tastes like soda,” Keysers said. But for normal people, sipping that sour milk will result in them spitting it right back out with a “blech.” It is an evolutionary advantage to have the same reaction when watching someone else spit out the milk: you won’t try the same milk if you are aware of the other person’s disgust. “What this means is that whether we see a movie or read a story, the same thing happens: we activate our bodily representations of what it feels like to be disgusted,” Keysers said. “And that is why reading a book and viewing a movie can both make us feel as if we literally feel what the protagonist is going through.”",
    "labels": [
     "A",
     "B",
@@ -1068,7 +1072,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "When we view a scene in which another person exhibits delight, pain, or disgust, the parts of our brain that react when we experience those emotions ourselves are activated. Scientists at the NeuroImaging Center, the Netherlands, wanted to see if that same region that governs those three emotions—the anterior insula—was activated when people read about someone experiencing disgust. To test this, they placed participants in an fMRI scanner, which measures changes in blood flow in the brain, and showed them 3-second movie clips of an actor sipping from a cup and then looking disgusted. “Later on, we asked them to read an article and imagine short emotional scenarios in it,” said study team member Christian Keysers. “For instance, bumping into a drunken man, who then starts to throw up, and realizing that some of his vomit had ended up in your own mouth.” Finally, the researchers had the participants taste an unpleasant drink while in the scanner. “In all three cases, the same location of the anterior insula lit up,” Keysers said. People with damaged anterior insula lose the capacity to feel disgusted. “If you give them sour milk, they would drink it happily and say it tastes like soda,” Keysers said. But for normal people, sipping that sour milk will result in them spitting it right back out with a “blech.” It is an evolutionary advantage to have the same reaction when watching someone else spit out the milk: you won’t try the same milk if you are aware of the other person’s disgust. “What this means is that whether we see a movie or read a story, the same thing happens: we activate our bodily representations of what it feels like to be disgusted,” Keysers said. “And that is why reading a book and viewing a movie can both make us feel as if we literally feel what the protagonist is going through.”",
    "labels": [
     "A",
     "B",
@@ -1091,7 +1094,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "When we view a scene in which another person exhibits delight, pain, or disgust, the parts of our brain that react when we experience those emotions ourselves are activated. Scientists at the NeuroImaging Center, the Netherlands, wanted to see if that same region that governs those three emotions—the anterior insula—was activated when people read about someone experiencing disgust. To test this, they placed participants in an fMRI scanner, which measures changes in blood flow in the brain, and showed them 3-second movie clips of an actor sipping from a cup and then looking disgusted. “Later on, we asked them to read an article and imagine short emotional scenarios in it,” said study team member Christian Keysers. “For instance, bumping into a drunken man, who then starts to throw up, and realizing that some of his vomit had ended up in your own mouth.” Finally, the researchers had the participants taste an unpleasant drink while in the scanner. “In all three cases, the same location of the anterior insula lit up,” Keysers said. People with damaged anterior insula lose the capacity to feel disgusted. “If you give them sour milk, they would drink it happily and say it tastes like soda,” Keysers said. But for normal people, sipping that sour milk will result in them spitting it right back out with a “blech.” It is an evolutionary advantage to have the same reaction when watching someone else spit out the milk: you won’t try the same milk if you are aware of the other person’s disgust. “What this means is that whether we see a movie or read a story, the same thing happens: we activate our bodily representations of what it feels like to be disgusted,” Keysers said. “And that is why reading a book and viewing a movie can both make us feel as if we literally feel what the protagonist is going through.”",
    "labels": [
     "A",
     "B",
@@ -1114,7 +1116,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "When we view a scene in which another person exhibits delight, pain, or disgust, the parts of our brain that react when we experience those emotions ourselves are activated. Scientists at the NeuroImaging Center, the Netherlands, wanted to see if that same region that governs those three emotions—the anterior insula—was activated when people read about someone experiencing disgust. To test this, they placed participants in an fMRI scanner, which measures changes in blood flow in the brain, and showed them 3-second movie clips of an actor sipping from a cup and then looking disgusted. “Later on, we asked them to read an article and imagine short emotional scenarios in it,” said study team member Christian Keysers. “For instance, bumping into a drunken man, who then starts to throw up, and realizing that some of his vomit had ended up in your own mouth.” Finally, the researchers had the participants taste an unpleasant drink while in the scanner. “In all three cases, the same location of the anterior insula lit up,” Keysers said. People with damaged anterior insula lose the capacity to feel disgusted. “If you give them sour milk, they would drink it happily and say it tastes like soda,” Keysers said. But for normal people, sipping that sour milk will result in them spitting it right back out with a “blech.” It is an evolutionary advantage to have the same reaction when watching someone else spit out the milk: you won’t try the same milk if you are aware of the other person’s disgust. “What this means is that whether we see a movie or read a story, the same thing happens: we activate our bodily representations of what it feels like to be disgusted,” Keysers said. “And that is why reading a book and viewing a movie can both make us feel as if we literally feel what the protagonist is going through.”",
    "labels": [
     "A",
     "B",

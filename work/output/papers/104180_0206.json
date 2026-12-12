@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -818,9 +818,11 @@
     "accessible",
     "adaptable"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
+   "passage": "第37題至第41題為題組 The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
    "labels": [
     "A",
     "B",
@@ -841,9 +843,11 @@
     "where",
     "why"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
+   "passage": "第37題至第41題為題組 The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
    "labels": [
     "A",
     "B",
@@ -864,9 +868,11 @@
     "escalating",
     "magnifying"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
+   "passage": "第37題至第41題為題組 The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
    "labels": [
     "A",
     "B",
@@ -887,9 +893,11 @@
     "subscribers",
     "cashes"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
+   "passage": "第37題至第41題為題組 The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
    "labels": [
     "A",
     "B",
@@ -910,9 +918,11 @@
     "translations",
     "transformations"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
+   "passage": "第37題至第41題為題組 The digital lifestyle is far from being 37 . Mobile computing, hand-held gadgets and wireless communications all add up to an active on-the-go approach to life, made more fun—and more productive—through technology. A look at the digital lifestyle wouldn’t be complete 38 considering NTT DoCoMo’s latest endeavors. The i-mode service continues to reign 39 as the world’s most popular mobile internet service, providing email and Internet access to more than 46 million 40 . The company is focusing increasingly on transforming the mobile phone into a “lifestyle infrastructure.” Its “Osaifu-Ketai” service, which gives mobile phones wallet-like functions, leverages the convenience of the handset with cashless 41 for everything from riding the train to shopping. A few years ago, you wouldn’t leave home without your plastic credit cards. In today’s digital world, it is our mobile phones and other hand-held gadgets we won’t leave home without.",
    "labels": [
     "A",
     "B",
@@ -935,7 +945,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "In earlier time periods, the absence of dramatic transition to adult life allowed a more intensive interaction among different age groups within the family and the community, thus providing a greater sense of continuity and interdependence among people at various stages of life. But, as greater differentiation in stages of life began to develop, social and economic functions became more closely related to age, and the ages of family members became more streamlined, a greater segregation between age groups emerged. The major changes that have led to the isolation of older people in society today were rooted not so much in changes in family structure or residential arrangements, as has generally been argued, as in the transformation and redefinition of family functions and values. Under the impact of industrialization, the family surrendered many of the functions previously concentrated within the household to other social institutions. The retreat and growing privatism of the modern middle-class family led to the drawing of sharper boundaries between family and community and intensified the segregation of different age groups within the family, leading to the elimination of older people from visible family roles. The transfer of social-welfare functions, one concentrated in the family, to institutions in the larger society further contributed to the segregation of older people. The care of dependent, sick, delinquent, and elderly members of the community, which had been considered part of the family’s obligation in the pre-industrial period, was gradually transferred to specialized institution such as asylums and reformatories. The family ceased to be the only available source of support for its dependent members, and the community ceased to rely on the family as the major agency of welfare and social control.",
    "labels": [
     "A",
     "B",
@@ -958,7 +967,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "In earlier time periods, the absence of dramatic transition to adult life allowed a more intensive interaction among different age groups within the family and the community, thus providing a greater sense of continuity and interdependence among people at various stages of life. But, as greater differentiation in stages of life began to develop, social and economic functions became more closely related to age, and the ages of family members became more streamlined, a greater segregation between age groups emerged. The major changes that have led to the isolation of older people in society today were rooted not so much in changes in family structure or residential arrangements, as has generally been argued, as in the transformation and redefinition of family functions and values. Under the impact of industrialization, the family surrendered many of the functions previously concentrated within the household to other social institutions. The retreat and growing privatism of the modern middle-class family led to the drawing of sharper boundaries between family and community and intensified the segregation of different age groups within the family, leading to the elimination of older people from visible family roles. The transfer of social-welfare functions, one concentrated in the family, to institutions in the larger society further contributed to the segregation of older people. The care of dependent, sick, delinquent, and elderly members of the community, which had been considered part of the family’s obligation in the pre-industrial period, was gradually transferred to specialized institution such as asylums and reformatories. The family ceased to be the only available source of support for its dependent members, and the community ceased to rely on the family as the major agency of welfare and social control.",
    "labels": [
     "A",
     "B",
@@ -981,7 +989,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "In earlier time periods, the absence of dramatic transition to adult life allowed a more intensive interaction among different age groups within the family and the community, thus providing a greater sense of continuity and interdependence among people at various stages of life. But, as greater differentiation in stages of life began to develop, social and economic functions became more closely related to age, and the ages of family members became more streamlined, a greater segregation between age groups emerged. The major changes that have led to the isolation of older people in society today were rooted not so much in changes in family structure or residential arrangements, as has generally been argued, as in the transformation and redefinition of family functions and values. Under the impact of industrialization, the family surrendered many of the functions previously concentrated within the household to other social institutions. The retreat and growing privatism of the modern middle-class family led to the drawing of sharper boundaries between family and community and intensified the segregation of different age groups within the family, leading to the elimination of older people from visible family roles. The transfer of social-welfare functions, one concentrated in the family, to institutions in the larger society further contributed to the segregation of older people. The care of dependent, sick, delinquent, and elderly members of the community, which had been considered part of the family’s obligation in the pre-industrial period, was gradually transferred to specialized institution such as asylums and reformatories. The family ceased to be the only available source of support for its dependent members, and the community ceased to rely on the family as the major agency of welfare and social control.",
    "labels": [
     "A",
     "B",
@@ -1004,7 +1011,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "In earlier time periods, the absence of dramatic transition to adult life allowed a more intensive interaction among different age groups within the family and the community, thus providing a greater sense of continuity and interdependence among people at various stages of life. But, as greater differentiation in stages of life began to develop, social and economic functions became more closely related to age, and the ages of family members became more streamlined, a greater segregation between age groups emerged. The major changes that have led to the isolation of older people in society today were rooted not so much in changes in family structure or residential arrangements, as has generally been argued, as in the transformation and redefinition of family functions and values. Under the impact of industrialization, the family surrendered many of the functions previously concentrated within the household to other social institutions. The retreat and growing privatism of the modern middle-class family led to the drawing of sharper boundaries between family and community and intensified the segregation of different age groups within the family, leading to the elimination of older people from visible family roles. The transfer of social-welfare functions, one concentrated in the family, to institutions in the larger society further contributed to the segregation of older people. The care of dependent, sick, delinquent, and elderly members of the community, which had been considered part of the family’s obligation in the pre-industrial period, was gradually transferred to specialized institution such as asylums and reformatories. The family ceased to be the only available source of support for its dependent members, and the community ceased to rely on the family as the major agency of welfare and social control.",
    "labels": [
     "A",
     "B",
@@ -1027,7 +1033,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "In earlier time periods, the absence of dramatic transition to adult life allowed a more intensive interaction among different age groups within the family and the community, thus providing a greater sense of continuity and interdependence among people at various stages of life. But, as greater differentiation in stages of life began to develop, social and economic functions became more closely related to age, and the ages of family members became more streamlined, a greater segregation between age groups emerged. The major changes that have led to the isolation of older people in society today were rooted not so much in changes in family structure or residential arrangements, as has generally been argued, as in the transformation and redefinition of family functions and values. Under the impact of industrialization, the family surrendered many of the functions previously concentrated within the household to other social institutions. The retreat and growing privatism of the modern middle-class family led to the drawing of sharper boundaries between family and community and intensified the segregation of different age groups within the family, leading to the elimination of older people from visible family roles. The transfer of social-welfare functions, one concentrated in the family, to institutions in the larger society further contributed to the segregation of older people. The care of dependent, sick, delinquent, and elderly members of the community, which had been considered part of the family’s obligation in the pre-industrial period, was gradually transferred to specialized institution such as asylums and reformatories. The family ceased to be the only available source of support for its dependent members, and the community ceased to rely on the family as the major agency of welfare and social control.",
    "labels": [
     "A",
     "B",
@@ -1050,7 +1055,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "We crave chills. It’s why we get a rush when we see Jason take his axe to some unsuspecting teen in “Friday the 13th” or why we can’t seem to look away when Carrie, dripping with pig’s blood, sets her high-school class on fire. The real question is: why do we pay for the pleasure of being scared? On this, there are various schools of thought. Some believe that fans of horror (be it movies or books) don’t actually experience fear, but are excited instead, while others believe that people are willing to endure the terror because they know there is no real threat, that they are essentially safe. Still others feel that moviegoers are willing to be scared in order to feel a sense of relief at the end. Whatever the reason, movie studios like Seven Arts Pictures, a Los Angeles-based indie movie production company, are counting on customers who are willing to pay to be frightened, by releasing a horror movie like “Night of the Demons.” In the movie, three friends attend a party held in a mansion where, years prior, six people disappeared and the owner hung herself. “We think that people have a fascination with the dark side,” said Peter Hoffman, CEO of Seven Arts. “So even though a horror movie might be illogical on an intellectual level, people still like to be uncomfortable on an emotional level. It’s about people facing their fears,” he added. This explanation makes sense and explains why we keep creepy haunted houses busy at Halloween, why we tell ghost stories around the campfire and why we turn out for horror movies like they were giving away free popcorn. It’s because we like it.",
    "labels": [
     "A",
     "B",
@@ -1073,7 +1077,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "We crave chills. It’s why we get a rush when we see Jason take his axe to some unsuspecting teen in “Friday the 13th” or why we can’t seem to look away when Carrie, dripping with pig’s blood, sets her high-school class on fire. The real question is: why do we pay for the pleasure of being scared? On this, there are various schools of thought. Some believe that fans of horror (be it movies or books) don’t actually experience fear, but are excited instead, while others believe that people are willing to endure the terror because they know there is no real threat, that they are essentially safe. Still others feel that moviegoers are willing to be scared in order to feel a sense of relief at the end. Whatever the reason, movie studios like Seven Arts Pictures, a Los Angeles-based indie movie production company, are counting on customers who are willing to pay to be frightened, by releasing a horror movie like “Night of the Demons.” In the movie, three friends attend a party held in a mansion where, years prior, six people disappeared and the owner hung herself. “We think that people have a fascination with the dark side,” said Peter Hoffman, CEO of Seven Arts. “So even though a horror movie might be illogical on an intellectual level, people still like to be uncomfortable on an emotional level. It’s about people facing their fears,” he added. This explanation makes sense and explains why we keep creepy haunted houses busy at Halloween, why we tell ghost stories around the campfire and why we turn out for horror movies like they were giving away free popcorn. It’s because we like it.",
    "labels": [
     "A",
     "B",
@@ -1096,7 +1099,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "We crave chills. It’s why we get a rush when we see Jason take his axe to some unsuspecting teen in “Friday the 13th” or why we can’t seem to look away when Carrie, dripping with pig’s blood, sets her high-school class on fire. The real question is: why do we pay for the pleasure of being scared? On this, there are various schools of thought. Some believe that fans of horror (be it movies or books) don’t actually experience fear, but are excited instead, while others believe that people are willing to endure the terror because they know there is no real threat, that they are essentially safe. Still others feel that moviegoers are willing to be scared in order to feel a sense of relief at the end. Whatever the reason, movie studios like Seven Arts Pictures, a Los Angeles-based indie movie production company, are counting on customers who are willing to pay to be frightened, by releasing a horror movie like “Night of the Demons.” In the movie, three friends attend a party held in a mansion where, years prior, six people disappeared and the owner hung herself. “We think that people have a fascination with the dark side,” said Peter Hoffman, CEO of Seven Arts. “So even though a horror movie might be illogical on an intellectual level, people still like to be uncomfortable on an emotional level. It’s about people facing their fears,” he added. This explanation makes sense and explains why we keep creepy haunted houses busy at Halloween, why we tell ghost stories around the campfire and why we turn out for horror movies like they were giving away free popcorn. It’s because we like it.",
    "labels": [
     "A",
     "B",
@@ -1119,7 +1121,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "We crave chills. It’s why we get a rush when we see Jason take his axe to some unsuspecting teen in “Friday the 13th” or why we can’t seem to look away when Carrie, dripping with pig’s blood, sets her high-school class on fire. The real question is: why do we pay for the pleasure of being scared? On this, there are various schools of thought. Some believe that fans of horror (be it movies or books) don’t actually experience fear, but are excited instead, while others believe that people are willing to endure the terror because they know there is no real threat, that they are essentially safe. Still others feel that moviegoers are willing to be scared in order to feel a sense of relief at the end. Whatever the reason, movie studios like Seven Arts Pictures, a Los Angeles-based indie movie production company, are counting on customers who are willing to pay to be frightened, by releasing a horror movie like “Night of the Demons.” In the movie, three friends attend a party held in a mansion where, years prior, six people disappeared and the owner hung herself. “We think that people have a fascination with the dark side,” said Peter Hoffman, CEO of Seven Arts. “So even though a horror movie might be illogical on an intellectual level, people still like to be uncomfortable on an emotional level. It’s about people facing their fears,” he added. This explanation makes sense and explains why we keep creepy haunted houses busy at Halloween, why we tell ghost stories around the campfire and why we turn out for horror movies like they were giving away free popcorn. It’s because we like it.",
    "labels": [
     "A",
     "B",

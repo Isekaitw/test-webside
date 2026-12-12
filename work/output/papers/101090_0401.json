@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -929,7 +929,7 @@
   },
   {
    "n": 42,
-   "stem": "",
+   "stem": "of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed _____ 43 _____ research with the microscope, discovering among other things that weevils, fleas, and other _____ 44 _____ creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method _____ 45 _____ which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” _____ 46 _____ , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus. 42",
    "options": [
     "observations",
     "descriptions",
@@ -938,7 +938,7 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his 42 of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed 43 research with the microscope, discovering among other things that weevils, fleas, and other 44 creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method 45 which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” 46 , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus.",
+   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his",
    "labels": [
     "A",
     "B",
@@ -961,7 +961,7 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his 42 of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed 43 research with the microscope, discovering among other things that weevils, fleas, and other 44 creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method 45 which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” 46 , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus.",
+   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his",
    "labels": [
     "A",
     "B",
@@ -984,7 +984,7 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his 42 of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed 43 research with the microscope, discovering among other things that weevils, fleas, and other 44 creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method 45 which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” 46 , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus.",
+   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his",
    "labels": [
     "A",
     "B",
@@ -1007,7 +1007,7 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his 42 of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed 43 research with the microscope, discovering among other things that weevils, fleas, and other 44 creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method 45 which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” 46 , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus.",
+   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his",
    "labels": [
     "A",
     "B",
@@ -1030,7 +1030,7 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his 42 of the Milky Way, the moon, and the planet Jupiter. Only a few years later, the Dutch scientist Anton van Leeuwenhoek performed 43 research with the microscope, discovering among other things that weevils, fleas, and other 44 creatures come from eggs rather than being spontaneously generated. Not long after this, William Harvey, an English physician, discovered the method 45 which blood circulates in humans and other animals and in 1628 published his findings in the historic treatise “On the Motion of the Heart and Blood in Animals.” 46 , in the 1660s, Isaac Newton discovered the law of gravitation and the laws governing the physics of light, and he also invented differential calculus.",
+   "passage": "The seventeenth century was a period of great advances in science. For example, early in this century, Galileo perfected the telescope and in 1609 published “The Sidereal Messenger,” in which he reported the results of his",
    "labels": [
     "A",
     "B",

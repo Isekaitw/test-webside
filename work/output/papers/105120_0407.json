@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -886,9 +886,11 @@
     "We can even get the benefits of smiling just by making ourselves smile.",
     "In other words, we smile because something happens that makes us happy."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
+   "passage": "第40題至第43題為篇章結構，各題請依文意從四個選項中選出最合適者，答案選用不能重複 Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
    "labels": [
     "A",
     "B",
@@ -909,9 +911,11 @@
     "We can even get the benefits of smiling just by making ourselves smile.",
     "In other words, we smile because something happens that makes us happy."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
+   "passage": "第40題至第43題為篇章結構，各題請依文意從四個選項中選出最合適者，答案選用不能重複 Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
    "labels": [
     "A",
     "B",
@@ -932,9 +936,11 @@
     "We can even get the benefits of smiling just by making ourselves smile.",
     "In other words, we smile because something happens that makes us happy."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
+   "passage": "第40題至第43題為篇章結構，各題請依文意從四個選項中選出最合適者，答案選用不能重複 Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
    "labels": [
     "A",
     "B",
@@ -955,9 +961,11 @@
     "We can even get the benefits of smiling just by making ourselves smile.",
     "In other words, we smile because something happens that makes us happy."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
+   "passage": "第40題至第43題為篇章結構，各題請依文意從四個選項中選出最合適者，答案選用不能重複 Research shows that smiling has many positive effects on our health. This might explain why the people in the studies with bigger smiles had longer lives. 40 It also lowers blood pressure. Smiling can affect the brain in the same way as exercise. For example, it increases the amount of feel-good hormones such as serotonin and endorphins. 41 Furthermore, recent brain research shows that just the act of smiling can actually make us happier. 42 But then, our smiles send a message back to the brain that makes us feel even happier. Smiling is clearly good for us. 43 It is easy to see that smiling is much more than just an expression of happiness. It’s a powerful tool for maintaining both emotional and physical health.",
    "labels": [
     "A",
     "B",

@@ -12,7 +12,7 @@
   "note": "更正答案"
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -799,9 +799,11 @@
     "granted",
     "proving"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
+   "passage": "第36題至第40題為題組 Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
    "labels": [
     "A",
     "B",
@@ -822,9 +824,11 @@
     "recoup",
     "release"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
+   "passage": "第36題至第40題為題組 Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
    "labels": [
     "A",
     "B",
@@ -845,9 +849,11 @@
     "decent",
     "trivial"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
+   "passage": "第36題至第40題為題組 Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
    "labels": [
     "A",
     "B",
@@ -868,9 +874,11 @@
     "cut-out",
     "cutback"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
+   "passage": "第36題至第40題為題組 Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
    "labels": [
     "A",
     "B",
@@ -891,9 +899,11 @@
     "Incumbents",
     "Departments"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
+   "passage": "第36題至第40題為題組 Drug patents create short-term monopolies. The deal is simple: the drug inventor makes its formula public and in exchange is 36 a competition-free run at the market, lasting up to 20 years. This gives pioneers time to 37 the costs of researching and developing new compounds, vital when creating a new medicine can cost up to$5 billion. The patent guarantees a 38 return, meaning companies have both the means and the incentive to keep innovating. When the patent reaches its expiry date, the comfortable monopoly evaporates, replaced by 39 competition. 40 have three ways of defending themselves. They are marketing, nudging customers towards newer drugs still protected by patent, and paying the competitors not to produce.",
    "labels": [
     "A",
     "B",
@@ -914,9 +924,11 @@
     "comparatively",
     "conveniently"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
+   "passage": "第41題至第45題為題組 Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
    "labels": [
     "A",
     "B",
@@ -937,9 +949,11 @@
     "akin to",
     "according to"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
+   "passage": "第41題至第45題為題組 Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
    "labels": [
     "A",
     "B",
@@ -960,9 +974,11 @@
     "amending",
     "accelerating"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
+   "passage": "第41題至第45題為題組 Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
    "labels": [
     "A",
     "B",
@@ -983,9 +999,11 @@
     "personality",
     "purity"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
+   "passage": "第41題至第45題為題組 Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
    "labels": [
     "A",
     "B",
@@ -1006,9 +1024,11 @@
     "cleaning",
     "stocking"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
+   "passage": "第41題至第45題為題組 Approximately 0.6 percent of Taiwan's total cultivated farmland adopts organic farming. It is 41 low. The figure is alarming if it is contrasted with that of Austria: about 20 percent of all Austrian farmland is 42 organic cultivation. Food safety issues are 43 Taiwan's march toward chemical-free agriculture. Farmers'markets are gaining in 44 . Besides, supermarkets are 45 organic produce. The future seems promising.",
    "labels": [
     "A",
     "B",
@@ -1031,7 +1051,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Prince Charles is often portrayed as bad-tempered and spoiled. There are stories that every day seven eggs are boiled for his breakfast so that he can find one that is cooked just the way he likes it. His toothpaste is squeezed onto his toothbrush for him. And his bath towel is folded over a chair in a particular way when he gets out of his royal bath. Prince Charles is eccentric, and he admits it. He talks to trees and plants. He wants to save wildlife but enjoys hunting, shooting, and fishing. He dresses for dinner, even if he's eating alone. He's a great socializer. Poets, artists, writers, broadcasters, politicians, actors, and singers all eat at his table. Arriving at Highgrove, his family home, on a Saturday afternoon, guests are entertained in the height of luxury. They are then sent on their way before lunch on Sunday, having been shown around his beautifully-kept gardens. The Prince also entertains extravagantly at Sandringham, one of the Queen's homes, at least twice a year. There are picnic lunches on the beach, expeditions to local churches, and lavish dinners with organic food. Conversation is lively, but the heir to the throne has to be careful about what he says, because he knows only too well that anything he says in private may be repeated in public. The future monarch that we don't see is a man of great humor who cares passionately about the state of the British nation and is devoted to his two children, William and Harry. He is madly in love with \"his darling wife,\"which is how he refers to Camilla in public. Together Charles and Camilla perform royal duties, both at home and abroad. He attends over 500 public engagements a year. He visits hospitals, youth groups, performing artists, charities, and business conferences. He hosts receptions to welcome visiting heads of state and VIPs. He travels abroad extensively, as an ambassador to the United Kingdom, representing trade and industry. He works hard to promote greater understanding between different religions. Camilla shares Charles's passion for hunting and also his interest in conservation of towns and countryside. The one thing she leaves to Charles is skiing. She prefers to stay at home when he makes his annual trip to Klosters in Switzerland.",
    "labels": [
     "A",
     "B",
@@ -1054,7 +1073,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Prince Charles is often portrayed as bad-tempered and spoiled. There are stories that every day seven eggs are boiled for his breakfast so that he can find one that is cooked just the way he likes it. His toothpaste is squeezed onto his toothbrush for him. And his bath towel is folded over a chair in a particular way when he gets out of his royal bath. Prince Charles is eccentric, and he admits it. He talks to trees and plants. He wants to save wildlife but enjoys hunting, shooting, and fishing. He dresses for dinner, even if he's eating alone. He's a great socializer. Poets, artists, writers, broadcasters, politicians, actors, and singers all eat at his table. Arriving at Highgrove, his family home, on a Saturday afternoon, guests are entertained in the height of luxury. They are then sent on their way before lunch on Sunday, having been shown around his beautifully-kept gardens. The Prince also entertains extravagantly at Sandringham, one of the Queen's homes, at least twice a year. There are picnic lunches on the beach, expeditions to local churches, and lavish dinners with organic food. Conversation is lively, but the heir to the throne has to be careful about what he says, because he knows only too well that anything he says in private may be repeated in public. The future monarch that we don't see is a man of great humor who cares passionately about the state of the British nation and is devoted to his two children, William and Harry. He is madly in love with \"his darling wife,\"which is how he refers to Camilla in public. Together Charles and Camilla perform royal duties, both at home and abroad. He attends over 500 public engagements a year. He visits hospitals, youth groups, performing artists, charities, and business conferences. He hosts receptions to welcome visiting heads of state and VIPs. He travels abroad extensively, as an ambassador to the United Kingdom, representing trade and industry. He works hard to promote greater understanding between different religions. Camilla shares Charles's passion for hunting and also his interest in conservation of towns and countryside. The one thing she leaves to Charles is skiing. She prefers to stay at home when he makes his annual trip to Klosters in Switzerland.",
    "labels": [
     "A",
     "B",
@@ -1077,7 +1095,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Prince Charles is often portrayed as bad-tempered and spoiled. There are stories that every day seven eggs are boiled for his breakfast so that he can find one that is cooked just the way he likes it. His toothpaste is squeezed onto his toothbrush for him. And his bath towel is folded over a chair in a particular way when he gets out of his royal bath. Prince Charles is eccentric, and he admits it. He talks to trees and plants. He wants to save wildlife but enjoys hunting, shooting, and fishing. He dresses for dinner, even if he's eating alone. He's a great socializer. Poets, artists, writers, broadcasters, politicians, actors, and singers all eat at his table. Arriving at Highgrove, his family home, on a Saturday afternoon, guests are entertained in the height of luxury. They are then sent on their way before lunch on Sunday, having been shown around his beautifully-kept gardens. The Prince also entertains extravagantly at Sandringham, one of the Queen's homes, at least twice a year. There are picnic lunches on the beach, expeditions to local churches, and lavish dinners with organic food. Conversation is lively, but the heir to the throne has to be careful about what he says, because he knows only too well that anything he says in private may be repeated in public. The future monarch that we don't see is a man of great humor who cares passionately about the state of the British nation and is devoted to his two children, William and Harry. He is madly in love with \"his darling wife,\"which is how he refers to Camilla in public. Together Charles and Camilla perform royal duties, both at home and abroad. He attends over 500 public engagements a year. He visits hospitals, youth groups, performing artists, charities, and business conferences. He hosts receptions to welcome visiting heads of state and VIPs. He travels abroad extensively, as an ambassador to the United Kingdom, representing trade and industry. He works hard to promote greater understanding between different religions. Camilla shares Charles's passion for hunting and also his interest in conservation of towns and countryside. The one thing she leaves to Charles is skiing. She prefers to stay at home when he makes his annual trip to Klosters in Switzerland.",
    "labels": [
     "A",
     "B",
@@ -1100,7 +1117,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Prince Charles is often portrayed as bad-tempered and spoiled. There are stories that every day seven eggs are boiled for his breakfast so that he can find one that is cooked just the way he likes it. His toothpaste is squeezed onto his toothbrush for him. And his bath towel is folded over a chair in a particular way when he gets out of his royal bath. Prince Charles is eccentric, and he admits it. He talks to trees and plants. He wants to save wildlife but enjoys hunting, shooting, and fishing. He dresses for dinner, even if he's eating alone. He's a great socializer. Poets, artists, writers, broadcasters, politicians, actors, and singers all eat at his table. Arriving at Highgrove, his family home, on a Saturday afternoon, guests are entertained in the height of luxury. They are then sent on their way before lunch on Sunday, having been shown around his beautifully-kept gardens. The Prince also entertains extravagantly at Sandringham, one of the Queen's homes, at least twice a year. There are picnic lunches on the beach, expeditions to local churches, and lavish dinners with organic food. Conversation is lively, but the heir to the throne has to be careful about what he says, because he knows only too well that anything he says in private may be repeated in public. The future monarch that we don't see is a man of great humor who cares passionately about the state of the British nation and is devoted to his two children, William and Harry. He is madly in love with \"his darling wife,\"which is how he refers to Camilla in public. Together Charles and Camilla perform royal duties, both at home and abroad. He attends over 500 public engagements a year. He visits hospitals, youth groups, performing artists, charities, and business conferences. He hosts receptions to welcome visiting heads of state and VIPs. He travels abroad extensively, as an ambassador to the United Kingdom, representing trade and industry. He works hard to promote greater understanding between different religions. Camilla shares Charles's passion for hunting and also his interest in conservation of towns and countryside. The one thing she leaves to Charles is skiing. She prefers to stay at home when he makes his annual trip to Klosters in Switzerland.",
    "labels": [
     "A",
     "B",
@@ -1123,7 +1139,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Prince Charles is often portrayed as bad-tempered and spoiled. There are stories that every day seven eggs are boiled for his breakfast so that he can find one that is cooked just the way he likes it. His toothpaste is squeezed onto his toothbrush for him. And his bath towel is folded over a chair in a particular way when he gets out of his royal bath. Prince Charles is eccentric, and he admits it. He talks to trees and plants. He wants to save wildlife but enjoys hunting, shooting, and fishing. He dresses for dinner, even if he's eating alone. He's a great socializer. Poets, artists, writers, broadcasters, politicians, actors, and singers all eat at his table. Arriving at Highgrove, his family home, on a Saturday afternoon, guests are entertained in the height of luxury. They are then sent on their way before lunch on Sunday, having been shown around his beautifully-kept gardens. The Prince also entertains extravagantly at Sandringham, one of the Queen's homes, at least twice a year. There are picnic lunches on the beach, expeditions to local churches, and lavish dinners with organic food. Conversation is lively, but the heir to the throne has to be careful about what he says, because he knows only too well that anything he says in private may be repeated in public. The future monarch that we don't see is a man of great humor who cares passionately about the state of the British nation and is devoted to his two children, William and Harry. He is madly in love with \"his darling wife,\"which is how he refers to Camilla in public. Together Charles and Camilla perform royal duties, both at home and abroad. He attends over 500 public engagements a year. He visits hospitals, youth groups, performing artists, charities, and business conferences. He hosts receptions to welcome visiting heads of state and VIPs. He travels abroad extensively, as an ambassador to the United Kingdom, representing trade and industry. He works hard to promote greater understanding between different religions. Camilla shares Charles's passion for hunting and also his interest in conservation of towns and countryside. The one thing she leaves to Charles is skiing. She prefers to stay at home when he makes his annual trip to Klosters in Switzerland.",
    "labels": [
     "A",
     "B",

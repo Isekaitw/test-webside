@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -684,9 +684,11 @@
     "without",
     "within"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
+   "passage": "第31題至第35題為題組： Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
    "labels": [
     "A",
     "B",
@@ -707,9 +709,11 @@
     "are",
     "is"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
+   "passage": "第31題至第35題為題組： Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
    "labels": [
     "A",
     "B",
@@ -730,9 +734,11 @@
     "ailments",
     "alternatives"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
+   "passage": "第31題至第35題為題組： Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
    "labels": [
     "A",
     "B",
@@ -753,9 +759,11 @@
     "In opposition to",
     "In addition to"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
+   "passage": "第31題至第35題為題組： Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
    "labels": [
     "A",
     "B",
@@ -776,9 +784,11 @@
     "aggressive",
     "priceless"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
+   "passage": "第31題至第35題為題組： Life in a big city has some advantages. In a big city, there is every kind of facility for education. Any kind of education, liberal or vocational or technical is 31 the reach of the persons living in big cities. An ordinary man living in a big city can afford for his children that education which a rich man in a village cannot afford easily. Good and well equipped educational institutions are the permanent assets of big cities. A boy or girl living in a big city has a better general knowledge than a village boy or girl has and 32 well-informed about the affairs of the world. Thus a child born and bred in the city is more enlightened than a child born and brought up in rural atmosphere. Life in a big city is free from 33 and diseases because ample medical facilities are available there. Hospitals, well equipped with latest medical instruments, are the source of medical relief to every reason living in a big city. 34 the government hospitals, we find well qualified and highly competent private medical practitioners in big cities. Such facilities are not available in a village. Life in a big city is not dull and drab because there are 35 means of recreation there. The picture halls, theaters, the beautifully illuminated markets, the well-furnished and well-maintained hotels and restaurants, the charming parks and gardens and the good-looking and heart-captivating towns of new styled buildings give immense pleasure to everybody living in a big city.",
    "labels": [
     "A",
     "B",
@@ -799,9 +809,11 @@
     "petition",
     "treaty"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
+   "passage": "第36題至第40題為題組： The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
    "labels": [
     "A",
     "B",
@@ -822,9 +834,11 @@
     "private",
     "public"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
+   "passage": "第36題至第40題為題組： The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
    "labels": [
     "A",
     "B",
@@ -845,9 +859,11 @@
     "to",
     "in"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
+   "passage": "第36題至第40題為題組： The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
    "labels": [
     "A",
     "B",
@@ -868,9 +884,11 @@
     "saying",
     "to say"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
+   "passage": "第36題至第40題為題組： The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
    "labels": [
     "A",
     "B",
@@ -891,9 +909,11 @@
     "individually",
     "respectively"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
+   "passage": "第36題至第40題為題組： The French president, Emmanuel Macron, is facing a people’s revolt against plans to give his wife an official “first lady” role. More than 150,000 people have signed a 36 against the move that would give Brigitte Macron an office, staff and an allowance from the 37 purse. The rebellion comes 38 Macron’s popularity continues to plummet. Polls last month showed he had dropped seven percentage points with only 36%of French people 39 they were happy with their new leader. At the same period in their mandate Macron’s predecessors François Hollande and Nicolas Sarkozy were at 56%at 66% 40 . During his presidential campaign, Macr on promised to “clarify” the role of the French president’s wife by giving them an official status, describing the current situation as a “kind of French hypocrisy”.",
    "labels": [
     "A",
     "B",

@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -794,9 +794,11 @@
     "make up",
     "look into"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
+   "passage": "第36題至第40題為題組： Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
    "labels": [
     "A",
     "B",
@@ -817,9 +819,11 @@
     "much like",
     "contrary to"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
+   "passage": "第36題至第40題為題組： Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
    "labels": [
     "A",
     "B",
@@ -840,9 +844,11 @@
     "pulled up",
     "pulled out"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
+   "passage": "第36題至第40題為題組： Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
    "labels": [
     "A",
     "B",
@@ -863,9 +869,11 @@
     "After",
     "Since"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
+   "passage": "第36題至第40題為題組： Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
    "labels": [
     "A",
     "B",
@@ -886,9 +894,11 @@
     "has gotten stuck",
     "had gotten stuck"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
+   "passage": "第36題至第40題為題組： Fidget spinners are driving many adults crazy, but one Texas woman is warning about her daughter’s dangerous experience. The mother is sharing her experience in hopes it will 36 a warning to other parents about the choking hazards of the latest toy craze. A fidget spinner has a stable middle and a disc with two or three paddles that can be spun, 37 a ceiling fan, to relax the user. Kelly Rose Joniec of Houston wrote in a Facebook post that she was on her way home Saturday afternoon when she heard Britton, her 10-year-old daughter, choking in the back seat. She 38 and discovered that her daughter had swallowed one of the bearings from her fidget spinner. 39 trying to dislodge the small piece of metal with the Heimlich maneuver, Joniec took Britton to the nearest urgent care center. Doctors were unable to tell where the object 40 . It wasn’t until after an ambulance ride to Texas Children’s Hospital that an X-ray revealed the round metal bearing in the girl’s esophagus.",
    "labels": [
     "A",
     "B",
@@ -909,9 +919,11 @@
     "places",
     "offers"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
+   "passage": "第41題至第45題為題組： There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
    "labels": [
     "A",
     "B",
@@ -932,9 +944,11 @@
     "lend",
     "borrow"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
+   "passage": "第41題至第45題為題組： There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
    "labels": [
     "A",
     "B",
@@ -955,9 +969,11 @@
     "who",
     "which"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
+   "passage": "第41題至第45題為題組： There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
    "labels": [
     "A",
     "B",
@@ -978,9 +994,11 @@
     "Therefore",
     "Otherwise"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
+   "passage": "第41題至第45題為題組： There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
    "labels": [
     "A",
     "B",
@@ -1001,9 +1019,11 @@
     "everything",
     "nothing"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
+   "passage": "第41題至第45題為題組： There are books, e-books, and then there are audio books. Have you ever heard of books you can interact with? Or a Human Library? Human Library is a library of people. The concept is similar to that of a traditional library, but it 41 paper books with human beings. In this library, you can 42 humans as a living book, listen to their stories, and interact with them. One can borrow each book for 30 minutes and have a one-on-one conversation and learn about their experiences. Human Library is a platform that gives people, 43 are human books, an opportunity to talk about the issues they represent with the readers. 44 , it also gives the reader an opportunity to be more accepting and understanding. Both the books and the readers have 45 new to learn from the experience. While the human books find it as a way to express themselves, the readers get to look at society from a broader perspective.",
    "labels": [
     "A",
     "B",
@@ -1024,9 +1044,11 @@
     "Typically",
     "Accidentally"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
+   "passage": "第46題至第50題為題組： Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
    "labels": [
     "A",
     "B",
@@ -1047,9 +1069,11 @@
     "fantastic",
     "distractive"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
+   "passage": "第46題至第50題為題組： Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
    "labels": [
     "A",
     "B",
@@ -1070,9 +1094,11 @@
     "explore",
     "soften"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
+   "passage": "第46題至第50題為題組： Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
    "labels": [
     "A",
     "B",
@@ -1093,9 +1119,11 @@
     "reliable",
     "traceable"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
+   "passage": "第46題至第50題為題組： Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
    "labels": [
     "A",
     "B",
@@ -1116,9 +1144,11 @@
     "versions",
     "missions"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
+   "passage": "第46題至第50題為題組： Urban legends are popular stories alleged to be true an d passed from individual to individual via oral or written (e.g., forwarded email) communication. 46 , said stories concern outlandish, humiliating, humorous, terrifying, or supernatural events--events which, in the telling, always seem to happen to someone other than the teller. In lieu of evidence, the conveyor of an urban legend relies on narrative flourishes and/or reference to supposedly 47 sources (e.g., “I heard this from a friend of a friend,” or “This really happened to my sister’s co-worker’s hairdresser”) to 48 its credibility. Urban legends are a type of folklore--defined as the be liefs, stories and traditions of ordinary people (“the folk”)--so one way of differentiating between urban legends and other kinds of narrative (popular fiction, for example) is by examining where they come from and how they are disseminated. Legends arise spontaneously and are rarely 49 to a single point of origin. Because they end up being repeated by many different pe ople in many different places, the stories tend to change over time. Hence, no two 50 of an urban legend are ever exactly alike; there can be as many variants as there are tellers of the tale.",
    "labels": [
     "A",
     "B",

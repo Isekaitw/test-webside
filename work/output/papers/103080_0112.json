@@ -12,28 +12,19 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
    "n": 1,
-   "stem": "下列何國屬於總統制國家？",
-   "options": [
-    "英國",
-    "美國",
-    "日本",
-    "德國"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "下列何國屬於總統制國家？",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -41,23 +32,14 @@
   },
   {
    "n": 2,
-   "stem": "憲法增修條文第10條規定，國家應依據何者保障原住民族之地位及政治參與？",
-   "options": [
-    "公民自決",
-    "全民投票",
-    "自治條款",
-    "民族意願"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "憲法增修條文第10條規定，國家應依據何者保障原住民族之地位及政治參與？",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -65,23 +47,13 @@
   },
   {
    "n": 3,
-   "stem": "憲法基本國策中有關國民經濟、社會安全等規定係主要基於憲法何項原則而定？",
-   "options": [
-    "租稅國原則",
-    "社會福利國",
-    "民主原則",
-    "聯邦國原則"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=3)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "憲法基本國策中有關國民經濟、社會安全等規定係主要基於憲法何項原則而定？社會福利國 民主原則 聯邦國原則",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -89,23 +61,14 @@
   },
   {
    "n": 4,
-   "stem": "依憲法本文之規定，有關人身自由之敘述，下列何者正確？",
-   "options": [
-    "除現行犯外，非經司法或警察機關依法定程序，不得逮捕拘禁人民",
-    "依層級化法律保留之原理，人身自由只能以憲法限制之，不得以法律限制之",
-    "除刑法上之犯罪外，法院一律不得拘束人身自由",
-    "人民遭受任何機關非法逮捕拘禁時，其本人或他人得向監察院聲請追究，監察院不得拒絕"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "依憲法本文之規定，有關人身自由之敘述，下列何者正確？之，不得以法律限制之院一律不得拘束人身自由",
    "answer": "A",
    "accepted_answers": [
     "A"
@@ -113,23 +76,13 @@
   },
   {
    "n": 5,
-   "stem": "行政程序法第6條規定：「行政行為，非有正當理由，不得為差別待遇。」係何種基本權利的表現？",
-   "options": [
-    "生存權",
-    "參政權",
-    "平等權",
-    "訴訟權"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=3)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "行政程序法第6條規定：「行政行為，非有正當理由，不得為差別待遇。」係何種基本權利的表現？參政權 平等權 訴訟權",
    "answer": "C",
    "accepted_answers": [
     "C"
@@ -137,23 +90,13 @@
   },
   {
    "n": 6,
-   "stem": "我國生存權之相關立法的敘述，下列何者錯誤？",
-   "options": [
-    "司法院解釋之態度歷來皆認為死刑違憲",
-    "對於罹患醫學上不治之症之患者，醫師即便得其承諾，亦不得用藥物合法幫助患者自殺",
-    "懷孕婦女經診斷患有礙優生之傳染性疾病者，得自願施行人工流產",
-    "國家為改良農民之生活，增進其生產技能，應制定保護農民之法律，實施保護農民之政策"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=3)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "我國生存權之相關立法的敘述，下列何者錯誤？對於罹患醫學上不治之症之患者，醫師即便得其承諾，亦不得用藥物合法幫助患者自殺懷孕婦女經診斷患有礙優生之傳染性疾病者，得自願施行人工流產國家為改良農民之生活，增進其生產技能，應制定保護農民之法律，實施保護農民之政策",
    "answer": "A",
    "accepted_answers": [
     "A"
@@ -161,23 +104,13 @@
   },
   {
    "n": 7,
-   "stem": "下列何者為憲法上未明文的一般平等要求？",
-   "options": [
-    "不分宗教在法律上一律平等",
-    "不分黨派在法律上一律平等",
-    "不分男女在法律上一律平等",
-    "不分學歷在法律上一律平等"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=3)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "下列何者為憲法上未明文的一般平等要求？不分黨派在法律上一律平等不分男女在法律上一律平等 不分學歷在法律上一律平等",
    "answer": "D",
    "accepted_answers": [
     "D"

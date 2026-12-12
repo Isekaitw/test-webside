@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -973,7 +973,7 @@
   },
   {
    "n": 44,
-   "stem": "",
+   "stem": "The noise level on the dance floor of most clubs is well into 100 decibels—the noise level you would expect from a power saw or loud outboard motor. The industrial-strength vibration that gives you that sought-after “upbeat” feeling is stressful for the body, which reacts to loud noise as to danger—it gets the adrenaline flowing and the heart pumping. _____ 45 46 _____ But opponents say that enforcing maximum interior noise levels of 90 decibels or under will drive patrons to illegal venues. Not long ago, bar owners were worrying that customers would stay away in droves if smoking was banned. In fact, it is non-smokers who were staying away, fed up with sucking in clouds of second-hand smoke. _____ 47 44",
    "options": [
     "One possible method is through devices that flash amber once the noise approaches a set level.",
     "Management believes the music creates an “upbeat” atmosphere.",
@@ -982,7 +982,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "These days, clubs are not just loud; they are organ-shuffling. An occupational audiologist once described her experience of standing at the back of a busy night club in the downtown area as being punched in the chest. Another news reporter complained that the thumping club music made his stomach churn. What is changed is that far more establishments have shifted to foreground music as opposed to background. 44 The noise level on the dance floor of most clubs is well into 100 decibels—the noise level you would expect from a power saw or loud outboard motor. The industrial-strength vibration that gives you that sought-after “upbeat” feeling is stressful for the body, which reacts to loud noise as to danger—it gets the adrenaline flowing and the heart pumping. 45 46 But opponents say that enforcing maximum interior noise levels of 90 decibels or under will drive patrons to illegal venues. Not long ago, bar owners were worrying that customers would stay away in droves if smoking was banned. In fact, it is non-smokers who were staying away, fed up with sucking in clouds of second-hand smoke. 47",
    "labels": [
     "A",
     "B",
@@ -1003,9 +1002,10 @@
     "In other words, it is hard to find a place to go where the music is not intrusively loud.",
     "Over time, it results in stress and fatigue, not to mention hearing damage."
    ],
-   "flags": [],
+   "flags": [
+    "HARD:stem_empty"
+   ],
    "method": "marker",
-   "passage": "These days, clubs are not just loud; they are organ-shuffling. An occupational audiologist once described her experience of standing at the back of a busy night club in the downtown area as being punched in the chest. Another news reporter complained that the thumping club music made his stomach churn. What is changed is that far more establishments have shifted to foreground music as opposed to background. 44 The noise level on the dance floor of most clubs is well into 100 decibels—the noise level you would expect from a power saw or loud outboard motor. The industrial-strength vibration that gives you that sought-after “upbeat” feeling is stressful for the body, which reacts to loud noise as to danger—it gets the adrenaline flowing and the heart pumping. 45 46 But opponents say that enforcing maximum interior noise levels of 90 decibels or under will drive patrons to illegal venues. Not long ago, bar owners were worrying that customers would stay away in droves if smoking was banned. In fact, it is non-smokers who were staying away, fed up with sucking in clouds of second-hand smoke. 47",
    "labels": [
     "A",
     "B",
@@ -1026,9 +1026,10 @@
     "One possible method is through devices that flash amber once the noise approaches a set level.",
     "Who knows how many people are similarly avoiding clubs and bars because they are fed up with yelling at each other to be heard?"
    ],
-   "flags": [],
+   "flags": [
+    "HARD:stem_empty"
+   ],
    "method": "marker",
-   "passage": "These days, clubs are not just loud; they are organ-shuffling. An occupational audiologist once described her experience of standing at the back of a busy night club in the downtown area as being punched in the chest. Another news reporter complained that the thumping club music made his stomach churn. What is changed is that far more establishments have shifted to foreground music as opposed to background. 44 The noise level on the dance floor of most clubs is well into 100 decibels—the noise level you would expect from a power saw or loud outboard motor. The industrial-strength vibration that gives you that sought-after “upbeat” feeling is stressful for the body, which reacts to loud noise as to danger—it gets the adrenaline flowing and the heart pumping. 45 46 But opponents say that enforcing maximum interior noise levels of 90 decibels or under will drive patrons to illegal venues. Not long ago, bar owners were worrying that customers would stay away in droves if smoking was banned. In fact, it is non-smokers who were staying away, fed up with sucking in clouds of second-hand smoke. 47",
    "labels": [
     "A",
     "B",
@@ -1049,9 +1050,10 @@
     "At noise levels exceeding 90 decibels, even the best construction cannot keep the sound of pounding bass inside.",
     "Who knows how many people are similarly avoiding these places because they are fed up with waking up with reeking clothes?"
    ],
-   "flags": [],
+   "flags": [
+    "HARD:stem_empty"
+   ],
    "method": "marker",
-   "passage": "These days, clubs are not just loud; they are organ-shuffling. An occupational audiologist once described her experience of standing at the back of a busy night club in the downtown area as being punched in the chest. Another news reporter complained that the thumping club music made his stomach churn. What is changed is that far more establishments have shifted to foreground music as opposed to background. 44 The noise level on the dance floor of most clubs is well into 100 decibels—the noise level you would expect from a power saw or loud outboard motor. The industrial-strength vibration that gives you that sought-after “upbeat” feeling is stressful for the body, which reacts to loud noise as to danger—it gets the adrenaline flowing and the heart pumping. 45 46 But opponents say that enforcing maximum interior noise levels of 90 decibels or under will drive patrons to illegal venues. Not long ago, bar owners were worrying that customers would stay away in droves if smoking was banned. In fact, it is non-smokers who were staying away, fed up with sucking in clouds of second-hand smoke. 47",
    "labels": [
     "A",
     "B",
@@ -1072,9 +1074,11 @@
     "The heart is self-evidently a pump.",
     "The mystery of consciousness requires careful study."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
+   "passage": "第48題至第50題為篇章結構，各題請依文意，從四個選項中選出最合適者，各題答案內容不重複 Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
    "labels": [
     "A",
     "B",
@@ -1095,9 +1099,11 @@
     "The mystery of consciousness requires careful study.",
     "The heart is self-evidently a pump."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
+   "passage": "第48題至第50題為篇章結構，各題請依文意，從四個選項中選出最合適者，各題答案內容不重複 Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
    "labels": [
     "A",
     "B",
@@ -1118,9 +1124,11 @@
     "The mystery of consciousness requires careful study.",
     "Some maintain that solving the problem of consciousness is controversial."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
+   "passage": "第48題至第50題為篇章結構，各題請依文意，從四個選項中選出最合適者，各題答案內容不重複 Trying to map the brain has always been cartography for fools. Most of the other parts of the body reveal their workings with little more than a glance. 48 The lungs are clearly bellows; the stomach, technically, a grinder. 49 The 1.4-kg lump of wrinkled tissue apparently has no moving parts. 50 However, it not only serves as the motherboard for all the body’s other systems but also is the seat of your mind, your thoughts, your sense that you exist at all.",
    "labels": [
     "A",
     "B",

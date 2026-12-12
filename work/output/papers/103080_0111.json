@@ -12,8 +12,10 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
- "paper_flags": [],
+ "parser_version": "0.2",
+ "paper_flags": [
+  "HARD:layout_unsupported(21/50 questions failed)"
+ ],
  "questions": [
   {
    "n": 1,
@@ -547,15 +549,15 @@
    "n": 25,
    "stem": "以抵押權擔保之債權，其請求權已因時效而消滅，如抵押權人於消滅時效完成後，最遲幾年不實行其抵押權者，其抵押權消滅？",
    "options": [
-    "1 年",
-    "2 年",
-    "5 年",
-    "15 年"
+    "年",
+    "年",
+    "年",
+    "年"
    ],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:duplicate_options"
    ],
-   "method": "manual_image",
+   "method": "marker",
    "labels": [
     "A",
     "B",
@@ -637,15 +639,15 @@
    "n": 29,
    "stem": "A公開發行公司之董事甲，選任董事當時所持有之公司普通股為50萬股，惟其近期因投資需求，將其中45 萬股向銀行設定質權借款。之後，當A公司召開股東會時，甲得行使表決權之股數有多少？",
    "options": [
-    "5 萬股",
-    "20 萬股",
-    "25 萬股",
-    "30 萬股"
+    "萬股",
+    "萬股",
+    "萬股",
+    "萬股"
    ],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:duplicate_options"
    ],
-   "method": "manual_image",
+   "method": "marker",
    "labels": [
     "A",
     "B",
@@ -681,23 +683,14 @@
   },
   {
    "n": 31,
-   "stem": "When presenting information, good presenters try to be as____as possible. They usually speak effectively and get their point across.",
-   "options": [
-    "adjacent",
-    "rampant",
-    "stormy",
-    "succinct"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "When presenting information, good presenters try to be as____as possible. They usually speak effectively and get their point across.",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -705,23 +698,14 @@
   },
   {
    "n": 32,
-   "stem": "The approval of film reviewers can be_____to a film’s success and can actually determine its future at the box office.",
-   "options": [
-    "critical",
-    "flexible",
-    "potential",
-    "striking"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "The approval of film reviewers can be_____to a film’s success and can actually determine its future at the box office.",
    "answer": "A",
    "accepted_answers": [
     "A"
@@ -729,23 +713,14 @@
   },
   {
    "n": 33,
-   "stem": "Steven was not able to finish his assignment on time, and, instead of being honest about it, he_____an excuse in order to gain more time to complete it.",
-   "options": [
-    "contemplated",
-    "dedicated",
-    "fabricated",
-    "stipulated"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "Steven was not able to finish his assignment on time, and, instead of being honest about it, he_____an excuse in order to gain more time to complete it.",
    "answer": "C",
    "accepted_answers": [
     "C"
@@ -753,23 +728,14 @@
   },
   {
    "n": 34,
-   "stem": "Kevin never liked cats before taking care of his sister’s cat Lily. The kitten just______Kevin, and he actually enjoyed her company.",
-   "options": [
-    "advocated",
-    "enchanted",
-    "patronized",
-    "retrieved"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "Kevin never liked cats before taking care of his sister’s cat Lily. The kitten just______Kevin, and he actually enjoyed her company.",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -777,23 +743,14 @@
   },
   {
    "n": 35,
-   "stem": "When small businesses start to grow, they move into bigger______and take on extra staff.",
-   "options": [
-    "assemblies",
-    "liabilities",
-    "overheads",
-    "premises"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "When small businesses start to grow, they move into bigger______and take on extra staff. lies",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -801,23 +758,14 @@
   },
   {
    "n": 36,
-   "stem": "I insisted upon confidentiality and the “right to_____”—people were free not to participate if they felt uncomfortable about any particular investigation.",
-   "options": [
-    "perceptibility",
-    "reticence",
-    "senility",
-    "unanimity"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "I insisted upon confidentiality and the “right to_____”—people were free not to participate if they felt uncomfortable about any particular investigation.",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -825,23 +773,14 @@
   },
   {
    "n": 37,
-   "stem": "Vertical gardens are cropping up all over cities these days, transforming drab urban______into vibrant jungles of color.",
-   "options": [
-    "facades",
-    "interiors",
-    "peasants",
-    "securities"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "Vertical gardens are cropping up all over cities these days, transforming drab urban______into vibrant jungles of color.",
    "answer": "A",
    "accepted_answers": [
     "A"
@@ -871,23 +810,14 @@
   },
   {
    "n": 39,
-   "stem": "An addiction is anything that has more power over you than you do.",
-   "options": [
-    "Being addicted to something makes you weak.",
-    "The power of any addiction excels your will to control it.",
-    "Addiction is something strong, but you can always control it.",
-    "You always know whether you get addicted to something or not."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "An addiction is anything that has more power over you than you do. ol it.",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -895,23 +825,14 @@
   },
   {
    "n": 40,
-   "stem": "It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.",
-   "options": [
-    "The species that respond are not only the most intelligent but also the strongest.",
-    "The species that survive are not the strongest, nor the cleverest, but the most adaptable.",
-    "The strongest are the species that are the most intelligent and most responsive to survival.",
-    "The most intelligent are the species that are the most responsive to strong change and survive."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
+   "method": "",
+   "raw": "It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change. that respond are not only the most intelligent but also the strongest. are the species that are the most intelligent and most responsive to survival. the species that are the most r",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -919,24 +840,14 @@
   },
   {
    "n": 41,
-   "stem": "Which of the following statements about corn is NOT true?",
-   "options": [
-    "The original corn ears were three or four centimeters long.",
-    "We have corn with large ears because of selective breeding.",
-    "Biological advances help produce varieties of corn.",
-    "Corn can hardly adapt itself."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "To a great extent, we owe our current high standard of living to biological advances in food production. Plant and animal breeders have developed organisms that provide better sources of food than the original varieties. Corn is a grass that produces its seeds on a cob. The original corn plant had very small ears that were perhaps only three or four centimeters long. Through selective breeding, varieties of corn with much larger ears and more seeds per cob plant have been adapted to produce other kinds of corn, such as sweet corn and popcorn. Animal breeders also have had much success. The pig, chicken, and cow of today are much different animals from those available even 100 years ago. Chickens lay more eggs, dairy cows give more milk, and beef cattle grow faster. All of these improvements raise our standard of living. One interesting example is the change in the kind of hogs that are raised. At one time, farmers wanted pigs that were fatty. The fat could be made into lard, soap, and various other products. As the demand for fat products of pigs declined, animal breeders developed pigs that gave a high yield of meat and relatively little fat. Today, plant and animal breeders can produce plants and animals almost to specifications.",
+   "method": "",
+   "raw": "Which of the following statements about corn is NOT true? s of corn.",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -944,24 +855,14 @@
   },
   {
    "n": 42,
-   "stem": "According to the passage, which of the following statements is true?",
-   "options": [
-    "Farmers have nothing to do with raising our standard of living.",
-    "Thanks to selective breeding, animal breeders raise more fatty chickens.",
-    "Biological advances in food production give us a higher standard of living.",
-    "Sweet corn and popcorn add variety to our lifestyle."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "To a great extent, we owe our current high standard of living to biological advances in food production. Plant and animal breeders have developed organisms that provide better sources of food than the original varieties. Corn is a grass that produces its seeds on a cob. The original corn plant had very small ears that were perhaps only three or four centimeters long. Through selective breeding, varieties of corn with much larger ears and more seeds per cob plant have been adapted to produce other kinds of corn, such as sweet corn and popcorn. Animal breeders also have had much success. The pig, chicken, and cow of today are much different animals from those available even 100 years ago. Chickens lay more eggs, dairy cows give more milk, and beef cattle grow faster. All of these improvements raise our standard of living. One interesting example is the change in the kind of hogs that are raised. At one time, farmers wanted pigs that were fatty. The fat could be made into lard, soap, and various other products. As the demand for fat products of pigs declined, animal breeders developed pigs that gave a high yield of meat and relatively little fat. Today, plant and animal breeders can produce plants and animals almost to specifications.",
+   "method": "",
+   "raw": "According to the passage, which of the following statements is true? gical advances in food production give us a higher standard of living.",
    "answer": "C",
    "accepted_answers": [
     "C"
@@ -969,24 +870,13 @@
   },
   {
    "n": 43,
-   "stem": "According to the passage, what is the new trend in raising pigs?",
-   "options": [
-    "To raise pigs for a high yield of meat and a high yield of fat.",
-    "To raise pigs for a low yield of meat and a high yield of fat.",
-    "To raise pigs for a high yield of meat and a low yield of fat.",
-    "To raise pigs for producing more piglets."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=1)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "To a great extent, we owe our current high standard of living to biological advances in food production. Plant and animal breeders have developed organisms that provide better sources of food than the original varieties. Corn is a grass that produces its seeds on a cob. The original corn plant had very small ears that were perhaps only three or four centimeters long. Through selective breeding, varieties of corn with much larger ears and more seeds per cob plant have been adapted to produce other kinds of corn, such as sweet corn and popcorn. Animal breeders also have had much success. The pig, chicken, and cow of today are much different animals from those available even 100 years ago. Chickens lay more eggs, dairy cows give more milk, and beef cattle grow faster. All of these improvements raise our standard of living. One interesting example is the change in the kind of hogs that are raised. At one time, farmers wanted pigs that were fatty. The fat could be made into lard, soap, and various other products. As the demand for fat products of pigs declined, animal breeders developed pigs that gave a high yield of meat and relatively little fat. Today, plant and animal breeders can produce plants and animals almost to specifications.",
+   "method": "",
+   "raw": "According to the passage, what is the new trend in raising pigs? To raise pigs for a low yield of meat and a high yield of fat.",
    "answer": "C",
    "accepted_answers": [
     "C"
@@ -994,24 +884,14 @@
   },
   {
    "n": 44,
-   "stem": "What is this passage mainly about?",
-   "options": [
-    "The history of horror movies",
-    "The production of a good horror movie",
-    "The experience of watching horror movies",
-    "The distinction between good and bad horror movies"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "Horror movies are more than a genre produced for commercial and entertaining reasons. There are good and bad horror movies, and a good horror movie is easily distinguished from a bad one. A good horror movie, first of all, has both male and female victims. Both sexes suffer terrible fates at the hands of monsters and maniacs. Therefore, everyone in the audience has a chance to identify with the victim. Bad horror movies, on the other hand, tend to concentrate on women, especially half-dressed ones. These movies are obviously prejudiced against half the human race. Second, a good horror movie inspires compassion for its characters. For example, the audience will feel sympathy for the Wolfman’s victims and also for the Wolfman, who is shown to be a sad victim of fate. In contrast, a bad horror movie encourages feelings of aggression and violence in viewers. For instance, in the Halloween films, the murder scenes use the murderer’s point of view. The effect is that the audience stalks the victims along with the killer and feels the same thrill he does. Finally, every good horror movie has a sense of humor. In Dracula, the Count says meaningfully at dinner, “I don’t drink wine,” as he stares at a young woman’s juicy neck. Humor provides relief from the horror and makes the characters more human. A bad horror movie, though, is humorless and boring. One murder is piled on top of another, and the characters are just cardboard figures. Bad horror movies may provide cheap thrills, but the good ones touch our emotions and live forever.",
+   "method": "",
+   "raw": "What is this passage mainly about?",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -1019,24 +899,14 @@
   },
   {
    "n": 45,
-   "stem": "How would the audience feel when watching a good horror movie?",
-   "options": [
-    "The audience will be thrilled all the time.",
-    "The audience will sympathize with the victims.",
-    "The audience will follow the murderer’s point of view.",
-    "The audience will have a prejudice against female victims."
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "Horror movies are more than a genre produced for commercial and entertaining reasons. There are good and bad horror movies, and a good horror movie is easily distinguished from a bad one. A good horror movie, first of all, has both male and female victims. Both sexes suffer terrible fates at the hands of monsters and maniacs. Therefore, everyone in the audience has a chance to identify with the victim. Bad horror movies, on the other hand, tend to concentrate on women, especially half-dressed ones. These movies are obviously prejudiced against half the human race. Second, a good horror movie inspires compassion for its characters. For example, the audience will feel sympathy for the Wolfman’s victims and also for the Wolfman, who is shown to be a sad victim of fate. In contrast, a bad horror movie encourages feelings of aggression and violence in viewers. For instance, in the Halloween films, the murder scenes use the murderer’s point of view. The effect is that the audience stalks the victims along with the killer and feels the same thrill he does. Finally, every good horror movie has a sense of humor. In Dracula, the Count says meaningfully at dinner, “I don’t drink wine,” as he stares at a young woman’s juicy neck. Humor provides relief from the horror and makes the characters more human. A bad horror movie, though, is humorless and boring. One murder is piled on top of another, and the characters are just cardboard figures. Bad horror movies may provide cheap thrills, but the good ones touch our emotions and live forever.",
+   "method": "",
+   "raw": "How would the audience feel when watching a good horror movie?",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -1044,24 +914,13 @@
   },
   {
    "n": 46,
-   "stem": "According to this passage, who tends to be the victims in a bad horror movie?",
-   "options": [
-    "Men",
-    "Women",
-    "Both men and women",
-    "Monsters and maniacs"
-   ],
+   "stem": "",
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:split_failed(marks=1)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "Horror movies are more than a genre produced for commercial and entertaining reasons. There are good and bad horror movies, and a good horror movie is easily distinguished from a bad one. A good horror movie, first of all, has both male and female victims. Both sexes suffer terrible fates at the hands of monsters and maniacs. Therefore, everyone in the audience has a chance to identify with the victim. Bad horror movies, on the other hand, tend to concentrate on women, especially half-dressed ones. These movies are obviously prejudiced against half the human race. Second, a good horror movie inspires compassion for its characters. For example, the audience will feel sympathy for the Wolfman’s victims and also for the Wolfman, who is shown to be a sad victim of fate. In contrast, a bad horror movie encourages feelings of aggression and violence in viewers. For instance, in the Halloween films, the murder scenes use the murderer’s point of view. The effect is that the audience stalks the victims along with the killer and feels the same thrill he does. Finally, every good horror movie has a sense of humor. In Dracula, the Count says meaningfully at dinner, “I don’t drink wine,” as he stares at a young woman’s juicy neck. Humor provides relief from the horror and makes the characters more human. A bad horror movie, though, is humorless and boring. One murder is piled on top of another, and the characters are just cardboard figures. Bad horror movies may provide cheap thrills, but the good ones touch our emotions and live forever.",
+   "method": "",
+   "raw": "According to this passage, who tends to be the victims in a bad horror movie? ",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -1070,23 +929,13 @@
   {
    "n": 47,
    "stem": "",
-   "options": [
-    "However, the most productive use of one’s time depends on the skills that others can provide.",
-    "What is even more valuable is the time taken away from managing the company.",
-    "The existence of prices and wages makes it possible to answer these questions.",
-    "The same lesson applies to a country."
-   ],
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "The lesson of comparative advantage is that while anything we do is worth doing well, not everything we do well is worth doing. A CEO who is a great cook still orders take-out, even take-out that is not as good as what the CEO can make. The cost of cooking is not just the grocery bill. 47 Consider Jane Galt, the pseudonym of an accomplished journalist who blogs on economics and policy. 48 She recently blogged on the best kitchen gadgets. Her descriptions made us want to buy all of them—Jane writes very well and her passion for cool stuff is contagious. A visitor to the site commented, perhaps tongue-in-cheek, that the failure of Jane to be hired as a copywriter for a kitchenware catalog was proof that markets do not work well. 49 Jane remains a journalist precisely because markets do work well—as good as she is at writing catalog copy, she is even better at journalism. For Jane to become a copywriter for a catalog would be very costly even though she is very good at it. I presume the kitchenware makers cannot pay her enough to bid her away from her day job as a journalist. 50 Just because America could make fabulous televisions does not mean we should have a television industry. The cost of producing televisions means less of something else. It might be better to make that something else and trade with foreigners for televisions. Letting people outside the United States sell us televisions and cars and watches and steel and shoes frees up resources that allow us to make more of other things we value.",
+   "method": "",
+   "raw": "provide.",
    "answer": "B",
    "accepted_answers": [
     "B"
@@ -1095,23 +944,13 @@
   {
    "n": 48,
    "stem": "",
-   "options": [
-    "Evidently, she loves to cook.",
-    "However, the most productive use of one’s time depends on the skills that others can provide.",
-    "The same lesson applies to a country.",
-    "But of course, just the opposite is true."
-   ],
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "The lesson of comparative advantage is that while anything we do is worth doing well, not everything we do well is worth doing. A CEO who is a great cook still orders take-out, even take-out that is not as good as what the CEO can make. The cost of cooking is not just the grocery bill. 47 Consider Jane Galt, the pseudonym of an accomplished journalist who blogs on economics and policy. 48 She recently blogged on the best kitchen gadgets. Her descriptions made us want to buy all of them—Jane writes very well and her passion for cool stuff is contagious. A visitor to the site commented, perhaps tongue-in-cheek, that the failure of Jane to be hired as a copywriter for a kitchenware catalog was proof that markets do not work well. 49 Jane remains a journalist precisely because markets do work well—as good as she is at writing catalog copy, she is even better at journalism. For Jane to become a copywriter for a catalog would be very costly even though she is very good at it. I presume the kitchenware makers cannot pay her enough to bid her away from her day job as a journalist. 50 Just because America could make fabulous televisions does not mean we should have a television industry. The cost of producing televisions means less of something else. It might be better to make that something else and trade with foreigners for televisions. Letting people outside the United States sell us televisions and cars and watches and steel and shoes frees up resources that allow us to make more of other things we value.",
+   "method": "",
+   "raw": "productive use of one’s time depends on the skills that others can provide.",
    "answer": "A",
    "accepted_answers": [
     "A"
@@ -1120,23 +959,13 @@
   {
    "n": 49,
    "stem": "",
-   "options": [
-    "What is even more valuable is the time taken away from managing the company.",
-    "However, the most productive use of one’s time depends on the skills that others can provide.",
-    "The existence of prices and wages makes it possible to answer these questions.",
-    "But of course, just the opposite is true."
-   ],
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "The lesson of comparative advantage is that while anything we do is worth doing well, not everything we do well is worth doing. A CEO who is a great cook still orders take-out, even take-out that is not as good as what the CEO can make. The cost of cooking is not just the grocery bill. 47 Consider Jane Galt, the pseudonym of an accomplished journalist who blogs on economics and policy. 48 She recently blogged on the best kitchen gadgets. Her descriptions made us want to buy all of them—Jane writes very well and her passion for cool stuff is contagious. A visitor to the site commented, perhaps tongue-in-cheek, that the failure of Jane to be hired as a copywriter for a kitchenware catalog was proof that markets do not work well. 49 Jane remains a journalist precisely because markets do work well—as good as she is at writing catalog copy, she is even better at journalism. For Jane to become a copywriter for a catalog would be very costly even though she is very good at it. I presume the kitchenware makers cannot pay her enough to bid her away from her day job as a journalist. 50 Just because America could make fabulous televisions does not mean we should have a television industry. The cost of producing televisions means less of something else. It might be better to make that something else and trade with foreigners for televisions. Letting people outside the United States sell us televisions and cars and watches and steel and shoes frees up resources that allow us to make more of other things we value.",
+   "method": "",
+   "raw": "roductive use of one’s time depends on the skills that others can provide.",
    "answer": "D",
    "accepted_answers": [
     "D"
@@ -1145,23 +974,13 @@
   {
    "n": 50,
    "stem": "",
-   "options": [
-    "The same lesson applies to a country.",
-    "But of course, just the opposite is true.",
-    "What is even more valuable is the time taken away from managing the company.",
-    "The existence of prices and wages makes it possible to answer these questions."
-   ],
+   "options": [],
    "flags": [
-    "SOFT:manual_transcription"
+    "HARD:option_boundary_ambiguous",
+    "HARD:split_failed(marks=0)"
    ],
-   "method": "manual_image",
-   "labels": [
-    "A",
-    "B",
-    "C",
-    "D"
-   ],
-   "passage": "The lesson of comparative advantage is that while anything we do is worth doing well, not everything we do well is worth doing. A CEO who is a great cook still orders take-out, even take-out that is not as good as what the CEO can make. The cost of cooking is not just the grocery bill. 47 Consider Jane Galt, the pseudonym of an accomplished journalist who blogs on economics and policy. 48 She recently blogged on the best kitchen gadgets. Her descriptions made us want to buy all of them—Jane writes very well and her passion for cool stuff is contagious. A visitor to the site commented, perhaps tongue-in-cheek, that the failure of Jane to be hired as a copywriter for a kitchenware catalog was proof that markets do not work well. 49 Jane remains a journalist precisely because markets do work well—as good as she is at writing catalog copy, she is even better at journalism. For Jane to become a copywriter for a catalog would be very costly even though she is very good at it. I presume the kitchenware makers cannot pay her enough to bid her away from her day job as a journalist. 50 Just because America could make fabulous televisions does not mean we should have a television industry. The cost of producing televisions means less of something else. It might be better to make that something else and trade with foreigners for televisions. Letting people outside the United States sell us televisions and cars and watches and steel and shoes frees up resources that allow us to make more of other things we value.",
+   "method": "",
+   "raw": "t the opposite is true.",
    "answer": "A",
    "accepted_answers": [
     "A"

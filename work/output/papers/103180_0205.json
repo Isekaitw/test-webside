@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -774,9 +774,11 @@
     "alleged",
     "approved"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
+   "passage": "第35題至第39題為題組 After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
    "labels": [
     "A",
     "B",
@@ -797,9 +799,11 @@
     "had been linked to",
     "was linked to"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
+   "passage": "第35題至第39題為題組 After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
    "labels": [
     "A",
     "B",
@@ -820,9 +824,11 @@
     "Proponents",
     "Proprietors"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
+   "passage": "第35題至第39題為題組 After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
    "labels": [
     "A",
     "B",
@@ -843,9 +849,11 @@
     "remote",
     "tempting"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
+   "passage": "第35題至第39題為題組 After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
    "labels": [
     "A",
     "B",
@@ -866,9 +874,11 @@
     "however",
     "in addition"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
+   "passage": "第35題至第39題為題組 After terrorists struck New York City on September 11, 2001, airport videotapes from Boston revealed a lost opportunity. One of the 35 hijackers, Mohammed Atta, was captured on the security cameras at Boston’s Logan Airport just before boarding his flight. What if that camera 36 a computer database with Atta’s picture in it? Could security personnel have identified him as a risk and removed him from the plane? 37 of face-recognition technology say yes. It is technically possible, they say, to build a reliable system to pick suspicious people out of a crowd by digitally photographing their faces. The possibility of preventing a terrorist attack by spotting the bad guys is 38 . Face-recognition sweeps have been used at football stadiums, in crowded streets, and at airports in the hope of doing just that. The world’s best face-recognition device is the human brain. You may wonder, 39 , how a mother or father can tell the difference between identical twins. The two children may look exactly the same to you, but the parent has no trouble telling one from the other. Somehow, the parent has focused on small combinations of features that distinguish each child. No matter how hard you try, you cannot see the same patterns.",
    "labels": [
     "A",
     "B",
@@ -889,9 +899,11 @@
     "reminders",
     "recollections"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
+   "passage": "第40題至第44題為題組 Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
    "labels": [
     "A",
     "B",
@@ -912,9 +924,11 @@
     "Sometime",
     "Sometimes"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
+   "passage": "第40題至第44題為題組 Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
    "labels": [
     "A",
     "B",
@@ -935,9 +949,11 @@
     "recording",
     "representing"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
+   "passage": "第40題至第44題為題組 Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
    "labels": [
     "A",
     "B",
@@ -958,9 +974,11 @@
     "debate",
     "decree"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
+   "passage": "第40題至第44題為題組 Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
    "labels": [
     "A",
     "B",
@@ -981,9 +999,11 @@
     "catered",
     "cared"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
+   "passage": "第40題至第44題為題組 Cave men did not live in caves. But some died in them and their 40 thus protected from scavengers and the elements, lasted long enough for palaeontologists to discover and examine them. 41 between 600,000 and 300,000 years ago, quite a few died in La Sima de los Huesos near Burgos, in Spain. The Bone Pit, as the name translates into English, has yielded 6,500 pieces of human skeletons, 42 at least 28 individuals. Who those people were is a matter of 43 --one that shows the difficulty of popping fossils neatly into boxes marked “species.” They are usually 44 as Homo heidelbergensis, the name given to the first humans who lived in Europe, starting about 600,000 years ago. But they also have features of Homo neanderthalensis (Neanderthal man), a younger species believed to have evolved from heidelbergensis.",
    "labels": [
     "A",
     "B",
@@ -1030,7 +1050,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Are you a Mac user? For many, home computers have become synonymous with Windows and Bill Gates, but there has always been a loyal band of Apple and Macintosh users whose devotion to the Apple brand and its co-founder Steven Jobs is almost religious. Steven Jobs and Steven Wozniak dropped out of college and got jobs in Silicon Valley, where they founded the Apple Computer company in 1976, the name based on Jobs’s favorite fruit. They designed the Apple I computer in Jobs’s bedroom, having raised the capital by selling their most valued possessions—an old Volkswagen bus and a scientific calculator. The later model, the Apple Macintosh, introduced the public to point and click graphics. It was the first home computer to be truly user friendly, or as their advertisements put it, \"the computer for the rest of us.\"When IBM released its first PC in 1981, Jobs realized that Apple would have to become a more grown-up company to compete effectively. He brought in John Sculley, the president of Pepsi-Cola, to do the job, asking him, \"Do you want to just sell sugared water, or do you want to change the world?\"Sculley and Jobs began to argue bitterly, however, and after a power struggle, Jobs was reluctantly forced to resign. By 1996 Apple was in trouble due to the dominance of Windows software and the increasing number of PC clones that used it. Jobs, having had great success with his animation studio Pixar, was brought back to the ailing firm for an annual salary of$1, and the company gradually returned to profitability. Apple’s computers cost more than most PCs and have a more limited range of software available for them, but their great appeal has been the attention to design, making Apple the cool computer company. The launch of the stunning multicolored iMac in 1997, followed by the sleek new iMac in 2002, marked the end of the computer as an ugly, utilitarian machine and brought the home computer out of the study and into the lounge. As Steve Jobs put it, \"Other companies don’t care about design. We think it’s vitally important.\" Apple’s fortunes were transformed again with the development of the iPod in 2003 and the iPhone in 2007, which soon became must-have gadgets that brought about a boom in Internet music sales and transformed the cell phone industry. And, of course, they were beautifully stylish.",
    "labels": [
     "A",
     "B",
@@ -1053,7 +1072,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Are you a Mac user? For many, home computers have become synonymous with Windows and Bill Gates, but there has always been a loyal band of Apple and Macintosh users whose devotion to the Apple brand and its co-founder Steven Jobs is almost religious. Steven Jobs and Steven Wozniak dropped out of college and got jobs in Silicon Valley, where they founded the Apple Computer company in 1976, the name based on Jobs’s favorite fruit. They designed the Apple I computer in Jobs’s bedroom, having raised the capital by selling their most valued possessions—an old Volkswagen bus and a scientific calculator. The later model, the Apple Macintosh, introduced the public to point and click graphics. It was the first home computer to be truly user friendly, or as their advertisements put it, \"the computer for the rest of us.\"When IBM released its first PC in 1981, Jobs realized that Apple would have to become a more grown-up company to compete effectively. He brought in John Sculley, the president of Pepsi-Cola, to do the job, asking him, \"Do you want to just sell sugared water, or do you want to change the world?\"Sculley and Jobs began to argue bitterly, however, and after a power struggle, Jobs was reluctantly forced to resign. By 1996 Apple was in trouble due to the dominance of Windows software and the increasing number of PC clones that used it. Jobs, having had great success with his animation studio Pixar, was brought back to the ailing firm for an annual salary of$1, and the company gradually returned to profitability. Apple’s computers cost more than most PCs and have a more limited range of software available for them, but their great appeal has been the attention to design, making Apple the cool computer company. The launch of the stunning multicolored iMac in 1997, followed by the sleek new iMac in 2002, marked the end of the computer as an ugly, utilitarian machine and brought the home computer out of the study and into the lounge. As Steve Jobs put it, \"Other companies don’t care about design. We think it’s vitally important.\" Apple’s fortunes were transformed again with the development of the iPod in 2003 and the iPhone in 2007, which soon became must-have gadgets that brought about a boom in Internet music sales and transformed the cell phone industry. And, of course, they were beautifully stylish.",
    "labels": [
     "A",
     "B",
@@ -1076,7 +1094,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Are you a Mac user? For many, home computers have become synonymous with Windows and Bill Gates, but there has always been a loyal band of Apple and Macintosh users whose devotion to the Apple brand and its co-founder Steven Jobs is almost religious. Steven Jobs and Steven Wozniak dropped out of college and got jobs in Silicon Valley, where they founded the Apple Computer company in 1976, the name based on Jobs’s favorite fruit. They designed the Apple I computer in Jobs’s bedroom, having raised the capital by selling their most valued possessions—an old Volkswagen bus and a scientific calculator. The later model, the Apple Macintosh, introduced the public to point and click graphics. It was the first home computer to be truly user friendly, or as their advertisements put it, \"the computer for the rest of us.\"When IBM released its first PC in 1981, Jobs realized that Apple would have to become a more grown-up company to compete effectively. He brought in John Sculley, the president of Pepsi-Cola, to do the job, asking him, \"Do you want to just sell sugared water, or do you want to change the world?\"Sculley and Jobs began to argue bitterly, however, and after a power struggle, Jobs was reluctantly forced to resign. By 1996 Apple was in trouble due to the dominance of Windows software and the increasing number of PC clones that used it. Jobs, having had great success with his animation studio Pixar, was brought back to the ailing firm for an annual salary of$1, and the company gradually returned to profitability. Apple’s computers cost more than most PCs and have a more limited range of software available for them, but their great appeal has been the attention to design, making Apple the cool computer company. The launch of the stunning multicolored iMac in 1997, followed by the sleek new iMac in 2002, marked the end of the computer as an ugly, utilitarian machine and brought the home computer out of the study and into the lounge. As Steve Jobs put it, \"Other companies don’t care about design. We think it’s vitally important.\" Apple’s fortunes were transformed again with the development of the iPod in 2003 and the iPhone in 2007, which soon became must-have gadgets that brought about a boom in Internet music sales and transformed the cell phone industry. And, of course, they were beautifully stylish.",
    "labels": [
     "A",
     "B",
@@ -1099,7 +1116,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Are you a Mac user? For many, home computers have become synonymous with Windows and Bill Gates, but there has always been a loyal band of Apple and Macintosh users whose devotion to the Apple brand and its co-founder Steven Jobs is almost religious. Steven Jobs and Steven Wozniak dropped out of college and got jobs in Silicon Valley, where they founded the Apple Computer company in 1976, the name based on Jobs’s favorite fruit. They designed the Apple I computer in Jobs’s bedroom, having raised the capital by selling their most valued possessions—an old Volkswagen bus and a scientific calculator. The later model, the Apple Macintosh, introduced the public to point and click graphics. It was the first home computer to be truly user friendly, or as their advertisements put it, \"the computer for the rest of us.\"When IBM released its first PC in 1981, Jobs realized that Apple would have to become a more grown-up company to compete effectively. He brought in John Sculley, the president of Pepsi-Cola, to do the job, asking him, \"Do you want to just sell sugared water, or do you want to change the world?\"Sculley and Jobs began to argue bitterly, however, and after a power struggle, Jobs was reluctantly forced to resign. By 1996 Apple was in trouble due to the dominance of Windows software and the increasing number of PC clones that used it. Jobs, having had great success with his animation studio Pixar, was brought back to the ailing firm for an annual salary of$1, and the company gradually returned to profitability. Apple’s computers cost more than most PCs and have a more limited range of software available for them, but their great appeal has been the attention to design, making Apple the cool computer company. The launch of the stunning multicolored iMac in 1997, followed by the sleek new iMac in 2002, marked the end of the computer as an ugly, utilitarian machine and brought the home computer out of the study and into the lounge. As Steve Jobs put it, \"Other companies don’t care about design. We think it’s vitally important.\" Apple’s fortunes were transformed again with the development of the iPod in 2003 and the iPhone in 2007, which soon became must-have gadgets that brought about a boom in Internet music sales and transformed the cell phone industry. And, of course, they were beautifully stylish.",
    "labels": [
     "A",
     "B",
@@ -1122,7 +1138,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Are you a Mac user? For many, home computers have become synonymous with Windows and Bill Gates, but there has always been a loyal band of Apple and Macintosh users whose devotion to the Apple brand and its co-founder Steven Jobs is almost religious. Steven Jobs and Steven Wozniak dropped out of college and got jobs in Silicon Valley, where they founded the Apple Computer company in 1976, the name based on Jobs’s favorite fruit. They designed the Apple I computer in Jobs’s bedroom, having raised the capital by selling their most valued possessions—an old Volkswagen bus and a scientific calculator. The later model, the Apple Macintosh, introduced the public to point and click graphics. It was the first home computer to be truly user friendly, or as their advertisements put it, \"the computer for the rest of us.\"When IBM released its first PC in 1981, Jobs realized that Apple would have to become a more grown-up company to compete effectively. He brought in John Sculley, the president of Pepsi-Cola, to do the job, asking him, \"Do you want to just sell sugared water, or do you want to change the world?\"Sculley and Jobs began to argue bitterly, however, and after a power struggle, Jobs was reluctantly forced to resign. By 1996 Apple was in trouble due to the dominance of Windows software and the increasing number of PC clones that used it. Jobs, having had great success with his animation studio Pixar, was brought back to the ailing firm for an annual salary of$1, and the company gradually returned to profitability. Apple’s computers cost more than most PCs and have a more limited range of software available for them, but their great appeal has been the attention to design, making Apple the cool computer company. The launch of the stunning multicolored iMac in 1997, followed by the sleek new iMac in 2002, marked the end of the computer as an ugly, utilitarian machine and brought the home computer out of the study and into the lounge. As Steve Jobs put it, \"Other companies don’t care about design. We think it’s vitally important.\" Apple’s fortunes were transformed again with the development of the iPod in 2003 and the iPhone in 2007, which soon became must-have gadgets that brought about a boom in Internet music sales and transformed the cell phone industry. And, of course, they were beautifully stylish.",
    "labels": [
     "A",
     "B",

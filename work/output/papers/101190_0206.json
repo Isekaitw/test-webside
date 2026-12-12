@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -860,9 +860,11 @@
     "in spite of buying",
     "as well as to buy"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
+   "passage": "第39題至第42題為題組 A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
    "labels": [
     "A",
     "B",
@@ -883,9 +885,11 @@
     "takes up",
     "calls up"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
+   "passage": "第39題至第42題為題組 A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
    "labels": [
     "A",
     "B",
@@ -906,9 +910,11 @@
     "required",
     "requiring"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
+   "passage": "第39題至第42題為題組 A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
    "labels": [
     "A",
     "B",
@@ -929,9 +935,11 @@
     "exactly",
     "purposely"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
+   "passage": "第39題至第42題為題組 A big goal of advertising is to increase your consumption. Everyone needs to consume; we all need to eat, drink and buy basic necessities. But a lot of advertising is aimed at convincing us that we should have much more than we need. This involves encouraging us to throw out possessions that are still good or which could be recycled, 39 extra things we may never use. This excess consumption not only 40 the world’s resources but also increases pollution and waste. Children born today in London or New York, for example, will consume, pollute, and waste fifty times more than children born in a developing country. It’s estimated that more than 1.7 billion people make up the world’s consumer society: people who have more money to spend than 41 to cover their basic needs. This number is increasing every year. But these 1.7 billion do not spend 42 . A fifth of the world’s population, mostly people in Japan, North America, and Europe, are responsible for 90 percent of consumption.",
    "labels": [
     "A",
     "B",
@@ -974,9 +982,11 @@
     "How much does the dinner cost?",
     "Do you have a reservation?"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
+   "passage": "第44題至第46題為題組 A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
    "labels": [
     "A",
     "B",
@@ -997,9 +1007,11 @@
     "if you can wait for a moment",
     "if we can take your order"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
+   "passage": "第44題至第46題為題組 A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
    "labels": [
     "A",
     "B",
@@ -1020,9 +1032,11 @@
     "We’ll be leaving at 7:30.",
     "We’ll be coming at 7:30."
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
+   "passage": "第44題至第46題為題組 A: Good afternoon. Henry’s Russian Restaurant. B: Hello. I’d like to make reservations for dinner tonight. A: Yes. 44 B: Five. We’d also like a table near the window, too, please. A: I’ll certainly see 45 . What time do you want your reservation for? B: 46 A: And what is the name, please? B: The name is Miller.",
    "labels": [
     "A",
     "B",
@@ -1045,7 +1059,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The melting waters of the Ruwenzori Mountains feed the headwaters of the Nile. Here, for hundreds of thousands of years, people have depended on the river for basic necessities: water, transportation, farming, and fishing. Now, the glaciers of the Ruwenzori are melting so rapidly that they will soon disappear. Within the next twenty or thirty years, most glaciers in Africa and South America will vanish completely. The shrinking of the world’s glaciers will have massive consequences for communities that depend on ice melt. In the short-term, these consequences may appear beneficial. For example, extra water from glaciers means that hydroelectric dams will run at maximum power. In the long run, however, the melting of earth’s glaciers could be catastrophic. Today’s extra hydroelectric power has been stolen from the future. Communities with ample power now may have none after the glaciers have melted, and the loss of ice will increase sea levels worldwide. Temperature change and a lack of snow is causing the retreat of the glaciers. Glaciers are no longer getting built up during the snowy winter months, so they are no longer able to maintain their size over the long run. Unless there are some changes in the current rate of global warming, the glaciers are essentially doomed.",
    "labels": [
     "A",
     "B",
@@ -1068,7 +1081,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The melting waters of the Ruwenzori Mountains feed the headwaters of the Nile. Here, for hundreds of thousands of years, people have depended on the river for basic necessities: water, transportation, farming, and fishing. Now, the glaciers of the Ruwenzori are melting so rapidly that they will soon disappear. Within the next twenty or thirty years, most glaciers in Africa and South America will vanish completely. The shrinking of the world’s glaciers will have massive consequences for communities that depend on ice melt. In the short-term, these consequences may appear beneficial. For example, extra water from glaciers means that hydroelectric dams will run at maximum power. In the long run, however, the melting of earth’s glaciers could be catastrophic. Today’s extra hydroelectric power has been stolen from the future. Communities with ample power now may have none after the glaciers have melted, and the loss of ice will increase sea levels worldwide. Temperature change and a lack of snow is causing the retreat of the glaciers. Glaciers are no longer getting built up during the snowy winter months, so they are no longer able to maintain their size over the long run. Unless there are some changes in the current rate of global warming, the glaciers are essentially doomed.",
    "labels": [
     "A",
     "B",
@@ -1091,7 +1103,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The melting waters of the Ruwenzori Mountains feed the headwaters of the Nile. Here, for hundreds of thousands of years, people have depended on the river for basic necessities: water, transportation, farming, and fishing. Now, the glaciers of the Ruwenzori are melting so rapidly that they will soon disappear. Within the next twenty or thirty years, most glaciers in Africa and South America will vanish completely. The shrinking of the world’s glaciers will have massive consequences for communities that depend on ice melt. In the short-term, these consequences may appear beneficial. For example, extra water from glaciers means that hydroelectric dams will run at maximum power. In the long run, however, the melting of earth’s glaciers could be catastrophic. Today’s extra hydroelectric power has been stolen from the future. Communities with ample power now may have none after the glaciers have melted, and the loss of ice will increase sea levels worldwide. Temperature change and a lack of snow is causing the retreat of the glaciers. Glaciers are no longer getting built up during the snowy winter months, so they are no longer able to maintain their size over the long run. Unless there are some changes in the current rate of global warming, the glaciers are essentially doomed.",
    "labels": [
     "A",
     "B",
@@ -1114,7 +1125,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "The melting waters of the Ruwenzori Mountains feed the headwaters of the Nile. Here, for hundreds of thousands of years, people have depended on the river for basic necessities: water, transportation, farming, and fishing. Now, the glaciers of the Ruwenzori are melting so rapidly that they will soon disappear. Within the next twenty or thirty years, most glaciers in Africa and South America will vanish completely. The shrinking of the world’s glaciers will have massive consequences for communities that depend on ice melt. In the short-term, these consequences may appear beneficial. For example, extra water from glaciers means that hydroelectric dams will run at maximum power. In the long run, however, the melting of earth’s glaciers could be catastrophic. Today’s extra hydroelectric power has been stolen from the future. Communities with ample power now may have none after the glaciers have melted, and the loss of ice will increase sea levels worldwide. Temperature change and a lack of snow is causing the retreat of the glaciers. Glaciers are no longer getting built up during the snowy winter months, so they are no longer able to maintain their size over the long run. Unless there are some changes in the current rate of global warming, the glaciers are essentially doomed.",
    "labels": [
     "A",
     "B",

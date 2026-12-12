@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.3",
+ "parser_version": "0.2",
  "paper_flags": [],
  "questions": [
   {
@@ -957,9 +957,11 @@
     "spare-time",
     "extra-time"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
+   "passage": "第43題至第45題為題組 In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
    "labels": [
     "A",
     "B",
@@ -980,9 +982,11 @@
     "spending",
     "taking"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
+   "passage": "第43題至第45題為題組 In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
    "labels": [
     "A",
     "B",
@@ -1003,9 +1007,11 @@
     "consumed",
     "conducted"
    ],
-   "flags": [],
+   "flags": [
+    "SOFT:passage_without_header"
+   ],
    "method": "marker",
-   "passage": "In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
+   "passage": "第43題至第45題為題組 In different countries and cultures around the world free time is spent in different ways. The results of a 2001 Harris Poll showed that reading was the most popular 43 activity in the United States. This was followed by watching TV, then 44 time with family. In a similar survey 45 in Japan, the most popular free-time activity was eating out. The second most popular activity was driving.",
    "labels": [
     "A",
     "B",
@@ -1028,7 +1034,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Cleanliness has long been next to godliness for the hygiene-conscious Japanese, but fortune-tellers are now advising those who want to succeed in life to start by scrubbing the smallest room. Cleaning the Toilet to Attract Luck published this month is the latest in a series of books advising readers on how to attract good fortune using a brush and an array of cleaning fluids. “Don’t just wipe the floor, polish it,” the book instructs. “It’s important to maintain a positive mood while cleaning.” The books are inspired by Buddhist teachings and feng shui, a traditional Chinese belief that people’s fortunes are determined by their surroundings. The idea that Lady Luck may be hiding in the lavatory has been taken up by magazines and television programs. “I won the lottery! I married my ideal person! I got pregnant!” read some of the claims on the cover of another book on the topic, published last year. The idea that a clean toilet can bring good fortune, or even make you more beautiful, has existed in Japan for many years, according to Yuka Soma of Makino Publishing in Tokyo, editor of one of the toilet books. But she is still waiting for a big stroke of luck. “I’ve always cleaned my toilet every day, so it never really gets dirty,” she said. “At least it’s easy that way and it probably helps keep my family healthy,” she said.",
    "labels": [
     "A",
     "B",
@@ -1051,7 +1056,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Cleanliness has long been next to godliness for the hygiene-conscious Japanese, but fortune-tellers are now advising those who want to succeed in life to start by scrubbing the smallest room. Cleaning the Toilet to Attract Luck published this month is the latest in a series of books advising readers on how to attract good fortune using a brush and an array of cleaning fluids. “Don’t just wipe the floor, polish it,” the book instructs. “It’s important to maintain a positive mood while cleaning.” The books are inspired by Buddhist teachings and feng shui, a traditional Chinese belief that people’s fortunes are determined by their surroundings. The idea that Lady Luck may be hiding in the lavatory has been taken up by magazines and television programs. “I won the lottery! I married my ideal person! I got pregnant!” read some of the claims on the cover of another book on the topic, published last year. The idea that a clean toilet can bring good fortune, or even make you more beautiful, has existed in Japan for many years, according to Yuka Soma of Makino Publishing in Tokyo, editor of one of the toilet books. But she is still waiting for a big stroke of luck. “I’ve always cleaned my toilet every day, so it never really gets dirty,” she said. “At least it’s easy that way and it probably helps keep my family healthy,” she said.",
    "labels": [
     "A",
     "B",
@@ -1074,7 +1078,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Cleanliness has long been next to godliness for the hygiene-conscious Japanese, but fortune-tellers are now advising those who want to succeed in life to start by scrubbing the smallest room. Cleaning the Toilet to Attract Luck published this month is the latest in a series of books advising readers on how to attract good fortune using a brush and an array of cleaning fluids. “Don’t just wipe the floor, polish it,” the book instructs. “It’s important to maintain a positive mood while cleaning.” The books are inspired by Buddhist teachings and feng shui, a traditional Chinese belief that people’s fortunes are determined by their surroundings. The idea that Lady Luck may be hiding in the lavatory has been taken up by magazines and television programs. “I won the lottery! I married my ideal person! I got pregnant!” read some of the claims on the cover of another book on the topic, published last year. The idea that a clean toilet can bring good fortune, or even make you more beautiful, has existed in Japan for many years, according to Yuka Soma of Makino Publishing in Tokyo, editor of one of the toilet books. But she is still waiting for a big stroke of luck. “I’ve always cleaned my toilet every day, so it never really gets dirty,” she said. “At least it’s easy that way and it probably helps keep my family healthy,” she said.",
    "labels": [
     "A",
     "B",
@@ -1097,7 +1100,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Cleanliness has long been next to godliness for the hygiene-conscious Japanese, but fortune-tellers are now advising those who want to succeed in life to start by scrubbing the smallest room. Cleaning the Toilet to Attract Luck published this month is the latest in a series of books advising readers on how to attract good fortune using a brush and an array of cleaning fluids. “Don’t just wipe the floor, polish it,” the book instructs. “It’s important to maintain a positive mood while cleaning.” The books are inspired by Buddhist teachings and feng shui, a traditional Chinese belief that people’s fortunes are determined by their surroundings. The idea that Lady Luck may be hiding in the lavatory has been taken up by magazines and television programs. “I won the lottery! I married my ideal person! I got pregnant!” read some of the claims on the cover of another book on the topic, published last year. The idea that a clean toilet can bring good fortune, or even make you more beautiful, has existed in Japan for many years, according to Yuka Soma of Makino Publishing in Tokyo, editor of one of the toilet books. But she is still waiting for a big stroke of luck. “I’ve always cleaned my toilet every day, so it never really gets dirty,” she said. “At least it’s easy that way and it probably helps keep my family healthy,” she said.",
    "labels": [
     "A",
     "B",
@@ -1120,7 +1122,6 @@
    ],
    "flags": [],
    "method": "marker",
-   "passage": "Cleanliness has long been next to godliness for the hygiene-conscious Japanese, but fortune-tellers are now advising those who want to succeed in life to start by scrubbing the smallest room. Cleaning the Toilet to Attract Luck published this month is the latest in a series of books advising readers on how to attract good fortune using a brush and an array of cleaning fluids. “Don’t just wipe the floor, polish it,” the book instructs. “It’s important to maintain a positive mood while cleaning.” The books are inspired by Buddhist teachings and feng shui, a traditional Chinese belief that people’s fortunes are determined by their surroundings. The idea that Lady Luck may be hiding in the lavatory has been taken up by magazines and television programs. “I won the lottery! I married my ideal person! I got pregnant!” read some of the claims on the cover of another book on the topic, published last year. The idea that a clean toilet can bring good fortune, or even make you more beautiful, has existed in Japan for many years, according to Yuka Soma of Makino Publishing in Tokyo, editor of one of the toilet books. But she is still waiting for a big stroke of luck. “I’ve always cleaned my toilet every day, so it never really gets dirty,” she said. “At least it’s easy that way and it probably helps keep my family healthy,” she said.",
    "labels": [
     "A",
     "B",
