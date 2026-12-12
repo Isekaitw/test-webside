@@ -1,8 +1,8 @@
 # 03 程式檔案與職責
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[04 流程](04_workflows.md)、[05 資料與依賴](05_data_and_dependencies.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[04 流程](04_workflows.md)、[05 資料與依賴](05_data_and_dependencies.md)
 
-> 本文只描述職責，不複製程式碼。行號約略（以 2026-12-10 的 `exam_pipeline.py` 643 行版本為準）`[程式碼]`。修改程式後請更新本文。
+> 本文只描述職責，不複製程式碼。行號會隨修改變動，請以目前檔案為準`[程式碼]`。修改程式後請更新本文。
 
 ## 1. `exam_pipeline.py`（核心，解析版本 0.2）
 單一 Python 檔，用標準函式庫＋`pdfplumber`（含其相依的 pdfminer）。入口為 `main()`，有兩個指令：`run`（下載＋解析）與 `parse`（只解析已下載的檔案）。
