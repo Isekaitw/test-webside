@@ -62,14 +62,14 @@
 - `FIG_RE`、`GAP`、各種門檻（寬間距 8、折行 18、群集容差 3、題號位置容差 8…）都是**經驗值**，只在手上看過的試卷上驗證過。
 - 助理端與使用者電腦端的檔案是否逐位元組相同**未驗證**。
 
-## 2. `practice-prototype.html`（網站原型）
-單檔 HTML（CSS＋JS＋內嵌題庫資料，約 145 KB），不依賴外部資源。`[程式碼]`
-- **資料：** 內嵌 `DATA = {papers:[{id,label,qs:[{n,s,o,a,p?}]}]}`，目前 5 份試卷共 250 題（115080_0114、113080_0113、112090_0118、108090_0214、101090_0402）。
-- **預留功能：** `FEATURES` 旗標（`explanation`、`laws`、`topics`、`sync`、`premium` 全為 false）；`Slots` 註冊表；`SLOT_TITLE`（詳解／相關法條／考點與命題熱度，目前顯示「準備中」）；`REPORT_URL`（空字串，目前只顯示題號）。
-- **畫面（hash 路由）：** `#home` 首頁、`#practice` 練習、`#notebook` 錯題本、`#stats` 統計、`#about` 關於。
-- **狀態：** `localStorage` 鍵 `eb:v1`，存 `cards`（每題熟練度）與 `log`（作答紀錄，只保留最後 800 筆）。
-- **主題：** 淺色／深色變數，跟隨系統。
-- 不含：PWA 設定檔、離線支援、登入、付費、完整題庫。
+## 2. `site/index.html`（目前網站前端）
+單頁靜態 HTML（CSS＋JavaScript），從 `site/data/index.json` 讀取試卷索引，再依需要載入 `site/data/papers/{試卷鍵}.json`。題庫由 `export_site.py` 產生。
+- **主要功能：** 首頁選年度／考試等級／試卷；整份依序作答；隨機抽題；今日複習；錯題本；統計；關於。
+- **作答：** 可選「確定」或「用猜的」；選答案後即時批改並顯示官方答案；多個可接受答案均可判對。
+- **狀態保存：** 使用瀏覽器 `localStorage`，鍵名為 `exam_v1`；不需登入，但清除瀏覽器資料或更換裝置可能失去紀錄。
+- **功能插槽：** `CONFIG.FEATURES` 與 `PLUGINS` 預留詳解、法條、考點熱度、雲端同步及進階功能，目前均關閉。
+- **回報：** `REPORT_URL` 尚未設定，現階段只顯示題號。
+- **限制：** 尚無 PWA manifest／service worker、帳號、雲端同步或付款功能；尚未完成手機與桌面瀏覽器驗收。
 
 ## 3. 資料檔案
 | 檔案／資料夾 | 內容 |
@@ -82,7 +82,12 @@
 | `work/output/review_list.csv`、`summary.txt` | 待確認清單與統計。 |
 | `work/verify_report.csv` | 不同類科的檔案是否相同的抽查。 |
 
-## 4. 不存在於任何檔案、只存在對話的東西（見 [10](10_conversation_only_knowledge.md)）
+## 4. 網站匯出與自動化
+- `export_site.py` 已存在：讀取解析 JSON、套用 `manual_fixes.json`、排除不可用題目，產生 `site/data/`、`site/excluded.csv` 與 `site/check_long_stems.csv`。
+- `.github/workflows/rebuild-v02.yml` 手動觸發 v0.2 解析與網站匯出，成功後提交產出回 `main`。
+- Actions run `48950475971` 已成功完成此流程。
+
+、只存在對話的東西（見 [10](10_conversation_only_knowledge.md)）
 - 網站**題庫匯出腳本**（原型時用臨時指令產生，沒有存成檔案）。
 - 網站原型的**範本檔**（含 `/*DATA*/` 占位的版本在沙箱暫存，已不可依賴；現存的 `practice-prototype.html` 已是內嵌資料的成品）。
 - 所有測試用的臨時指令、模擬下載的測試程式。
