@@ -87,7 +87,3 @@
 - `.github/workflows/rebuild-v02.yml` 手動觸發 v0.2 解析與網站匯出，成功後提交產出回 `main`。
 - Actions run `48950475971` 已成功完成此流程。
 
-、只存在對話的東西（見 [10](10_conversation_only_knowledge.md)）
-- 網站**題庫匯出腳本**（原型時用臨時指令產生，沒有存成檔案）。
-- 網站原型的**範本檔**（含 `/*DATA*/` 占位的版本在沙箱暫存，已不可依賴；現存的 `practice-prototype.html` 已是內嵌資料的成品）。
-- 所有測試用的臨時指令、模擬下載的測試程式。
