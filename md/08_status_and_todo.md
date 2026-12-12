@@ -1,6 +1,6 @@
 # 08 目前進度與待辦
 
-返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)、[12 題庫品質稽核](12_quality_audit.md)
 
 > 快照時間：2026-12-12。依 GitHub `main` 分支已提交內容及 Actions 執行結果整理；使用者本機檔案是否同步未知。
 
@@ -9,21 +9,23 @@
 | 項目 | 結果 | 證據 |
 |---|---|---|
 | 解析程式版本回復 | 三份解析程式均為 v0.2，內容一致 | `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` |
-| v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 35 | `work/output/summary.txt` |
+| v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35 | `work/output/summary.txt` |
+| REVIEW 清單盤點 | 35 題目列 + 1 列試卷層級警示，共 36 列 | `work/output/review_list.csv`、`md/12_quality_audit.md` |
 | 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
-| 長題幹檢查 | 1 題、745 字 | `site/check_long_stems.csv` |
-| 人工修正檔 | 36 筆修正對應 | `manual_fixes.json` |
+| 人工修正對應 | 36 筆全部能對應到網站匯出題目，沒有未匹配鍵 | `manual_fixes.json`、`site/data/papers/` |
+| 長題幹檢查 | 1 題、745 字，已列為優先核對候選 | `site/check_long_stems.csv` |
+| 品質稽核初盤 | 已分類 REVIEW／CAUTION、排除題與人工修正，列出下一步 | [12_quality_audit.md](12_quality_audit.md) |
 | 自動化流程 | GitHub Actions 成功執行並提交產出 | run `48950475971`；commit `fa860c723249070f4a858ae0b640b7d2dd6d5466` |
 
 ## 2. 目前待辦（依優先順序）
 
-### P0 — 題庫品質驗收
+### P0 — 原始 PDF 品質核對
 
-1. 分析 35 題 REVIEW 的旗標原因，找出可批次處理的共同問題。
-2. 分類 338 題 CAUTION，區分合理提醒與可能解析錯誤。
-3. 核對 8 題排除紀錄，確認是否真的缺少可用答案或選項；不要為提高收錄數而直接放寬規則。
-4. 核對 36 筆 `manual_fixes.json` 是否都有套用、是否有未匹配鍵及內容錯誤。
-5. 檢查 `101090_0401` 第 42 題 745 字長題幹，確認是否應拆分 passage。
+1. 優先核對 `101090_0401` 第 42 題 745 字題幹；目前輸出顯示題幹與 passage 疑似重疊。
+2. 分層抽查 36 筆人工修正，優先核對數字／股數選項、舊式特殊字元及英文無標記版面。
+3. 抽查 8 題排除紀錄，確認是否真的缺少可用答案或選項；不要為提高收錄數而直接放寬規則。
+4. 抽查 41 題多答案與 4 題更正答案，確認答案 PDF 的更正說明及網站批改邏輯。
+5. 抽查 200 題 passage_without_header、93 題 english_blank_unverified，確認文章是否接對、英文題是否只是合理提醒。
 6. 對不同年度、版面與題型分層抽樣，核對題幹、全部選項、官方答案及更正答案。
 
 ### P1 — 網站功能驗收
@@ -42,7 +44,7 @@
 
 ## 3. 暫緩項目
 
-- 不修改 parser、不升 `PARSER_VERSION`，除非品質驗收找到可重現的解析錯誤。
+- 不修改 parser、不升 `PARSER_VERSION`，除非原始 PDF 核對找到可重現、可跨題驗證的解析錯誤。
 - 暫緩 AI 詳解、法條配對、考點熱度、帳號同步、訂閱與金流。
 - 暫緩擴充其他科目、申論題或混合題。
 - 不刪除 v0.2／v0.3 快取、PDF、manifest 或人工修正檔。
@@ -52,7 +54,8 @@
 - Workflow：`Rebuild question bank with parser v0.2`
 - Run：[48950475971](https://github.com/Isekaitw/test-webside/actions/runs/48950475971)
 - 產出 commit：[fa860c723249070f4a858ae0b640b7d2dd6d5466](https://github.com/Isekaitw/test-webside/commit/fa860c723249070f4a858ae0b640b7d2dd6d5466)
+- 本次品質稽核文件 commit：[a15e2ad5435e55b8bf0171316526388ff8b1d6ee](https://github.com/Isekaitw/test-webside/commit/a15e2ad5435e55b8bf0171316526388ff8b1d6ee)
 
 ## 5. 下一個明確工作
 
-**先做題庫品質稽核，不要先改程式。** 優先檢視 `work/output/review_list.csv`，依旗標分類 REVIEW／CAUTION；同步檢查排除清單、長題幹清單與人工修正套用情形。只有找到具體、可重現的錯誤後，才決定是否開發 v0.3。
+**先對照原始 PDF，不要先改 parser。** 第一個目標是 `101090_0401#42` 的長題幹異常；確認後再抽查人工修正與答案更正。只有找到具體、可重現的系統性錯誤後，才決定是否開發 v0.3。
