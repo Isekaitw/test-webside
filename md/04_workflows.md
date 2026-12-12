@@ -1,6 +1,6 @@
 # 04 重要功能的實際運作流程
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[05 資料與依賴](05_data_and_dependencies.md)、[07 已知問題](07_known_issues.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[05 資料與依賴](05_data_and_dependencies.md)、[07 已知問題](07_known_issues.md)
 
 > 以下 A～F 是**已實作**（依 `exam_pipeline.py` v0.2 與原型 `[程式碼]`）；G 是**規劃中**，標示來源（使用者決定 vs 助理建議）。
 
