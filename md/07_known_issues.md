@@ -1,12 +1,14 @@
 # 07 已知問題、限制與容易出錯的地方
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[04 流程](04_workflows.md)、[08 進度](08_status_and_todo.md)、[10 僅對話知識](10_conversation_only_knowledge.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[04 流程](04_workflows.md)、[08 進度](08_status_and_todo.md)、[10 僅對話知識](10_conversation_only_knowledge.md)
 
-## 1. 目前最大的未知
-1. **35 題需人工確認是什麼：** 完整 `review_list.csv` 尚未給助理看。不要猜原因，先要檔案。
-2. **338 題輕微旗標的組成：** 完整跑的分布未看過。較早 40 份的 14 題輕微旗標全部有解釋（多答案、更正為單一答案、短文無標題、英文空格、一個含圖誤報），但這不能外推到 183 份。
-3. 完整的 `verify_report.csv`（不同類科檔案是否相同）未看過。
-4. **逐字正確率沒有量過。** 助理人工抽看的只有約十餘題；使用者尚未做抽樣核對。
+## 1. 目前已確認的專案狀態（2026-12-12）
+1. **程式版本與產物版本不一致：** 三份解析程式均為 v0.2；但 `work/output/summary.txt` 與抽查的輸出 JSON 仍標示 v0.3。必須在使用者電腦以 v0.2 執行 `python exam_pipeline.py parse` 後，重新檢查輸出。
+2. **網站題庫尚未重新匯出：** `site/data/index.json` 有 183 份、9,142 題；解析輸出摘要為 9,150 題，差額 8 題列於 `site/excluded.csv`。重新解析後應再執行 `python export_site.py`。
+3. **快取有兩套版本：** `work/cache/` 內 v0.2 與 v0.3 各 183 份。暫時保留兩套，不要手動刪除；由程式依版本與 PDF 雜湊選用。
+4. **目前品質統計：** GitHub 上的舊輸出摘要為 OK 8,923、CAUTION 227、REVIEW 0。這是 v0.3 產物的統計，不能當作 v0.2 重跑後的結果。
+5. **人工正確率仍未驗證：** 沒有逐題對照官方 PDF 完成抽樣審核；OK 只表示未觸發程式旗標，不代表題幹、選項與答案絕對正確。
+6. **完整 verify 結果未確認：** 應保留並檢查 `work/verify_report.csv`，確認不同類科 PDF 的雜湊比對結果。
 
 ## 2. 解析的假設與盲點
 | 項目 | 狀態 |
