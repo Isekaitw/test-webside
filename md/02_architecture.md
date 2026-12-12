@@ -1,6 +1,6 @@
 # 02 系統架構
 
-返回 [PROJECT_INDEX](../PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[04 流程](04_workflows.md)、[05 資料與依賴](05_data_and_dependencies.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[03 檔案職責](03_code_files.md)、[04 流程](04_workflows.md)、[05 資料與依賴](05_data_and_dependencies.md)
 
 ## 1. 總覽（已實作 vs 規劃）
 ```
@@ -11,11 +11,11 @@
         │  下載 PDF → 解析題目/答案 → 檢查旗標 → 輸出   │
         └──────┬──────────────────┬───────────────────┘
                ▼                  ▼
-   work/output/papers/*.json   review_list.csv / summary.txt（待人工確認清單）
+   work/output/papers/*.json   review_list.csv / summary.txt
                │
-               │  (尚無正式匯出腳本；原型時以臨時腳本產生)    ◀── 缺口
+               │  export_site.py（已存在）
                ▼
-   網站題庫資料（精簡 JSON）──▶ 靜態網站（HTML/JS，PWA 規劃）    ◀── 僅單頁原型
+   網站題庫資料（精簡 JSON）──▶ site/index.html（靜態網站）
                │                         │
                │                         ├─ 瀏覽器 localStorage：作答進度、錯題本（已實作）
                │                         ├─ 回報錯誤連結 → 免費表單（未設定）
