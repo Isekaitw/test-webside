@@ -32,17 +32,18 @@
 | [08_status_and_todo.md](08_status_and_todo.md) | 目前進度、待辦、待使用者決定的事 | 一定要讀 |
 | [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話 AI 必知事項、與使用者合作方式、常見誤解 | 一定要讀 |
 | [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 只有對話知道、無法從檔案驗證的資訊與實測紀錄 | 想引用數字前 |
-| [11_external_facts.md](11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |
+| [11_external_facts.md](11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |\n| [12_quality_audit.md](12_quality_audit.md) | v0.2 題庫品質稽核、REVIEW／CAUTION、人工修正與下一步 | 品質驗收／改 parser 前 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
 ## 4. 現況快照（2026-12-12）
 - 三份解析程式（`exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py`）均為 v0.2，內容一致。
 - GitHub Actions run `48950475971` 已成功完成 v0.2 解析及網站匯出；產出 commit：`fa860c723249070f4a858ae0b640b7d2dd6d5466`。
-- 解析摘要：183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
+- 解析摘要：183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35。\n- `review_list.csv` 共 36 列：35 題目 REVIEW + 1 列 `103080_0111` 試卷層級版面警示。
 - 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`。
 - `site/check_long_stems.csv` 有 1 題 745 字長題幹，需確認是否混入閱讀短文。
-- `manual_fixes.json` 有 36 筆修正對應；仍需核對套用及內容。
+- `manual_fixes.json` 有 36 筆修正對應，已確認 36/36 均能對應網站匯出題目；內容仍需抽查官方 PDF。\n- 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
+- `101090_0401#42` 有 745 字長題幹，疑似與 passage 重疊，列為下一個優先核對項目。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
 - AI 詳解、法條對照、考點熱度、帳號、付款均未實作。
 
@@ -65,4 +66,4 @@
 
 ## 變更紀錄
 - 2026-12-10：初版，依整段對話建立。
-- 2026-12-12：更新 v0.2 Actions 成功結果、網站資料狀態及下一階段待辦。
+- 2026-12-12：更新 v0.2 Actions 成功結果、網站資料狀態及下一階段待辦。\n- 2026-12-12：新增 v0.2 題庫品質稽核，釐清 REVIEW 題目數與 CSV 列數差異，確認 36 筆人工修正均有對應匯出題目。
