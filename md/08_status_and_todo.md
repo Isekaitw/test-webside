@@ -11,9 +11,9 @@
 | 解析程式版本回復 | 三份解析程式均為 v0.2，內容一致 | `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` |
 | v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35 | `work/output/summary.txt` |
 | 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
-| 人工修正對應 | 36 筆均能對應網站匯出題目；內容仍需抽查官方 PDF | `manual_fixes.json` |
+| 人工修正對應 | 41 筆均能對應網站匯出題目；其中 101090_0401 第 42～46 題已核對官方 PDF | `manual_fixes.json` |
 | AI 審查資料包 | JSONL、完整 CSV、AI-only、人工確認、排除清單及 prompt 已產生 | `work/output/ai_review/` |
-| AI 審查資料完整性修正 | Actions 已成功驗證：排除 8、人工修正 36、人工確認清單含 36 筆修正；三項完整性檢查均為 true | run `49073831911`、產出 commit `23c8914` |
+| AI 審查資料完整性修正 | 最新 Actions 驗證：排除 8、人工修正 41、人工確認清單含 41 筆修正；三項完整性檢查均為 true | run `49074674772` |
 | Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase，降低遠端更新造成的推送衝突 | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
 
 ## 2. AI 審查資料包
@@ -34,8 +34,8 @@
 
 ### P0 — 原始 PDF 品質核對
 
-1. 核對 `101090_0401#42` 的 745 字長題幹，確認是否混入 passage 或相鄰題目。
-2. 逐筆核對 36 筆人工修正與官方 PDF。
+1. ~~核對 `101090_0401#42` 的 745 字長題幹~~（已完成：修正後長題幹清單為 0 題）。
+2. 逐筆核對其餘 36 筆人工修正與官方 PDF（目前總數 41 筆，已完成其中 5 筆）。
 3. 抽查 8 題排除紀錄；未核實前不要放寬排除條件。
 4. 抽查多答案、更正答案及 passage／英文題旗標。
 5. 依年度、版面與題型分層抽樣核對題幹、選項及答案。
@@ -55,6 +55,8 @@
 
 ## 5. 最近執行紀錄
 
+- 2026-12-13：依考選部原始試題 PDF 第 4 頁及標準答案 PDF，修正 `101090_0401#42` 至 `#46` 的共用文章；長題幹由 1 降為 0，Actions run [49074674772](https://github.com/Isekaitw/test-webside/actions/runs/49074674772) 成功。
+
 - 修正程式後第一次自動執行已成功產生完整統計，但推送遇到遠端更新衝突；workflow 已加上 `git fetch` + `git rebase origin/main` 再推送。
 - 修正後自動觸發 run：[49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功。
 - 最新產出 commit：[23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
@@ -62,4 +64,4 @@
 
 ## 6. 下一步
 
-AI 審查資料包的產出與完整性檢查已通過。下一步回到 P0 品質核對：先處理 `101090_0401#42` 的原始 PDF 核對，再分批核對 36 筆人工修正及 8 題排除紀錄。
+AI 審查資料包完整性檢查已通過。已完成 `101090_0401#42` 原始 PDF 核對及第 42～46 題人工修正；最新共 41 筆人工修正。下一步分批核對其餘 36 筆人工修正及 8 題排除紀錄。
