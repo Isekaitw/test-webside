@@ -50,6 +50,9 @@ jobs:
       - name: Prepare AI quality-review package
         run: python prepare_ai_review.py
 
+      - name: Audit source coverage
+        run: python coverage_audit.py
+
       - name: Commit rebuilt data
         run: |
           git config user.name "github-actions[bot]"
