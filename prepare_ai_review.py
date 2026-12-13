@@ -205,12 +205,39 @@ def main():
             x[field] = json.dumps(x.get(field), ensure_ascii=False) if x.get(field) is not None else ""
         flattened.append(x)
     write_csv(OUT_DIR / "ai_review.csv", flattened, csv_fields)
-    write_csv(OUT_DIR / "human_confirmation.csv",
-              [x for x in flattened if x["classification"] in ("human_confirmation", "hard_and_soft", "manual_fix_verification", "paper_level")],
-              csv_fields)
-    write_csv(OUT_DIR / "ai_only_review.csv",
-              [x for x in flattened if x["classification"] == "ai_review"],
-              csv_fields)
+    human_rows = [
+        x for x in flattened
+        if x["classification"] in (
+            "human_confirmation", "hard_and_soft", "manual_fix_verification", "paper_level"
+        ) or x["manual_fix_exists"]
+    ]
+    ai_only_rows = [
+        x for x in flattened
+        if x["classification"] == "ai_review" and not x["manual_fix_exists"]
+    ]
+
+    # Fail loudly if a manual fix or excluded question silently disappears.
+    record_keys = {
+        (str(x.get("paper", "")), str(x.get("question", "")))
+        for x in all_records if x.get("question") not in (None, "")
+    }
+    missing_fix_keys = sorted(set(fixes) - {f"{p}#{q}" for p, q in record_keys})
+    missing_excluded_keys = sorted(set(excluded_map) - record_keys)
+    human_fix_keys = {
+        f'{x["paper"]}#{x["question"]}'
+        for x in human_rows if x.get("manual_fix_exists")
+    }
+    missing_human_fix_keys = sorted(set(fixes) - human_fix_keys)
+    if missing_fix_keys or missing_excluded_keys or missing_human_fix_keys:
+        raise RuntimeError(
+            "AI review package validation failed: "
+            f"missing_fix_keys={missing_fix_keys}; "
+            f"missing_excluded_keys={missing_excluded_keys}; "
+            f"missing_human_fix_keys={missing_human_fix_keys}"
+        )
+
+    write_csv(OUT_DIR / "human_confirmation.csv", human_rows, csv_fields)
+    write_csv(OUT_DIR / "ai_only_review.csv", ai_only_rows, csv_fields)
     write_csv(OUT_DIR / "excluded_review.csv",
               [x for x in flattened if x["record_type"] == "excluded_question" or x["excluded_reason"]],
               csv_fields)
@@ -221,9 +248,20 @@ def main():
         "paper_level_issue_records": len(paper_issue_records),
         "classification_counts": dict(question_counts),
         "flag_occurrences": dict(flag_counts),
-        "excluded_records": sum(1 for x in records if x["record_type"] == "excluded_question"),
+        "excluded_records": len(excluded_map),
+        "excluded_records_in_review_package": sum(1 for x in records if x.get("excluded_reason")),
         "manual_fix_records": sum(1 for x in records if x["manual_fix_exists"]),
+        "manual_fix_records_in_human_confirmation": sum(
+            1 for x in human_rows if x.get("manual_fix_exists")
+        ),
+        "human_confirmation_csv_records": len(human_rows),
+        "ai_only_csv_records": len(ai_only_rows),
         "long_stem_records": sum(1 for x in records if x["long_stem"]),
+        "validation": {
+            "all_manual_fixes_in_review_package": not missing_fix_keys,
+            "all_manual_fixes_in_human_confirmation": not missing_human_fix_keys,
+            "all_excluded_questions_in_review_package": not missing_excluded_keys,
+        },
         "files": [
             "ai_review.jsonl",
             "ai_review.csv",
