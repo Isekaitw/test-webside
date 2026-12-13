@@ -13,8 +13,8 @@
 | 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
 | 人工修正對應 | 36 筆均能對應網站匯出題目；內容仍需抽查官方 PDF | `manual_fixes.json` |
 | AI 審查資料包 | JSONL、完整 CSV、AI-only、人工確認、排除清單及 prompt 已產生 | `work/output/ai_review/` |
-| AI 審查資料完整性修正 | 已修正排除題統計；加入人工修正與排除題完整性檢查 | `prepare_ai_review.py` commit `4ad537fb5efd9cac93bcdd8ab817c76c8657a5de` |
-| Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建，並以 concurrency 避免同組工作同時推送 | `.github/workflows/rebuild-v02.yml` |
+| AI 審查資料完整性修正 | Actions 已成功驗證：排除 8、人工修正 36、人工確認清單含 36 筆修正；三項完整性檢查均為 true | run `49073831911`、產出 commit `23c8914` |
+| Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase，降低遠端更新造成的推送衝突 | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
 
 ## 2. AI 審查資料包
 
@@ -28,7 +28,7 @@
 - `summary.json`：分類與旗標統計、資料列數及完整性驗證結果。
 - `AI_REVIEW_PROMPT.md`：交給 AI 的檢查指示。
 
-最新程式會在輸出前驗證 36 筆人工修正是否全部進入審查包及人工確認清單，以及 8 筆排除題是否全部出現在審查包；若有缺漏就停止，不會回報成功摘要。
+最新程式會在輸出前驗證 36 筆人工修正是否全部進入審查包及人工確認清單，以及 8 筆排除題是否全部出現在審查包；若有缺漏就停止，不會回報成功摘要。已由 Actions 實際執行驗證：排除 8、人工修正 36、人工確認清單人工修正 36、人工確認 CSV 46 列、AI-only CSV 330 列；三項 validation 全部 true。
 
 ## 3. 仍待完成的品質工作
 
@@ -55,15 +55,11 @@
 
 ## 5. 最近執行紀錄
 
-- 曾有一次執行在推送時遇到遠端更新衝突；後續同組執行成功推送。workflow 已設定 concurrency，降低並行推送衝突風險。
-- 最新成功產出 commit：`f25db9d`（完整 SHA 可於 GitHub main 查看）。
+- 修正程式後第一次自動執行已成功產生完整統計，但推送遇到遠端更新衝突；workflow 已加上 `git fetch` + `git rebase origin/main` 再推送。
+- 修正後自動觸發 run：[49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功。
+- 最新產出 commit：`23c8914`（完整 SHA：`23c8914`，位於 GitHub main）。
 - AI 審查程式修正 commit：`4ad537fb5efd9cac93bcdd8ab817c76c8657a5de`。
 
 ## 6. 下一步
 
-等待本次程式更新觸發 Actions，檢查新摘要中的：
-- `excluded_records` 應為 8。
-- `manual_fix_records` 應為 36。
-- `manual_fix_records_in_human_confirmation` 應為 36。
-- 三項 `validation` 均應為 true。
-- `excluded_review.csv` 應包含 8 筆排除題。
+AI 審查資料包的產出與完整性檢查已通過。下一步回到 P0 品質核對：先處理 `101090_0401#42` 的原始 PDF 核對，再分批核對 36 筆人工修正及 8 題排除紀錄。
