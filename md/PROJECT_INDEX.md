@@ -45,7 +45,7 @@
 - `manual_fixes.json` 有 36 筆修正對應，已確認 36/36 均能對應網站匯出題目；內容仍需抽查官方 PDF。\n- 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
 - `101090_0401#42` 有 745 字長題幹，疑似與 passage 重疊，列為下一個優先核對項目。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
-- AI 審查資料包：`summary.json` 已驗證排除 8 題、人工修正 36 筆且全部進入人工確認清單、完整性驗證均為 true；Actions run [49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功，產出 commit `23c8914`。
+- AI 審查資料包：`summary.json` 已驗證排除 8 題、人工修正 36 筆且全部進入人工確認清單、完整性驗證均為 true；Actions run [49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功，產出 commit [23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
 - AI 詳解、法條對照、考點熱度、帳號、付款均未實作。
 
 ## 5. 檔案位置
