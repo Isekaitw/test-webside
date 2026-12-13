@@ -41,7 +41,12 @@
 python prepare_ai_review.py
 ```
 
-GitHub Actions 的 `Rebuild question bank with parser v0.2` 已加入此程式。下一次手動執行 workflow 時，會在重建解析及網站匯出後產生資料包，並與 `work/output` 一起提交。
+GitHub Actions 的 `Rebuild question bank with parser v0.2` 已加入此程式，並支援兩種觸發方式：
+
+- **自動觸發**：`main` 分支上的解析程式、AI 審查程式、網站匯出程式、人工修正檔、題庫來源 CSV、原始 PDF 或 workflow 設定變更時，自動重建及產生資料包。
+- **手動觸發**：保留 `workflow_dispatch`，可在 GitHub Actions 頁面按 Run workflow。
+
+workflow 使用 GitHub Actions 的 `GITHUB_TOKEN` 提交產出；GitHub 預設不會讓這類 push 再觸發另一個 workflow，因此可避免因自動提交產出而形成循環執行。
 
 ## 安全與品質界線
 
