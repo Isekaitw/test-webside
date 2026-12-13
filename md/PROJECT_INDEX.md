@@ -34,6 +34,8 @@
 | [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 只有對話知道、無法從檔案驗證的資訊與實測紀錄 | 想引用數字前 |
 | [11_external_facts.md](11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |
 | [12_quality_audit.md](12_quality_audit.md) | v0.2 題庫品質稽核、REVIEW／CAUTION、人工修正與下一步 | 品質驗收／改 parser 前 |
+| [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 審查資料包的分類、輸出與完整性驗證 | 交付 AI 審查前 |
+| [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與已下載／解析／網站匯出題庫的涵蓋範圍比對 | 查詢年度與類科涵蓋範圍 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
