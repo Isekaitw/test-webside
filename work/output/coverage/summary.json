@@ -1,0 +1,182 @@
+{
+  "scope": {
+    "source_csv": "ExamQandA_Csv.csv",
+    "subject_filter": "法學知識與英文",
+    "question_type_filter": "測驗題",
+    "note": "Coverage is limited to rows matching these exact pipeline filters; it is not all exams or all subjects."
+  },
+  "source_rows": 5813,
+  "source_papers": 183,
+  "year_range": [
+    "101",
+    "115"
+  ],
+  "year_count": 15,
+  "downloaded_papers": 183,
+  "parsed_papers": 183,
+  "website_papers": 183,
+  "parsed_questions": 9150,
+  "website_questions": 9142,
+  "excluded_questions": 8,
+  "status_counts": {
+    "website_exported": 183
+  },
+  "years": [
+    {
+      "year": "101",
+      "source_papers": 14,
+      "downloaded_papers": 14,
+      "parsed_papers": 14,
+      "website_papers": 14,
+      "parsed_questions": 700,
+      "website_questions": 699,
+      "excluded_questions": 1
+    },
+    {
+      "year": "102",
+      "source_papers": 15,
+      "downloaded_papers": 15,
+      "parsed_papers": 15,
+      "website_papers": 15,
+      "parsed_questions": 750,
+      "website_questions": 749,
+      "excluded_questions": 1
+    },
+    {
+      "year": "103",
+      "source_papers": 12,
+      "downloaded_papers": 12,
+      "parsed_papers": 12,
+      "website_papers": 12,
+      "parsed_questions": 600,
+      "website_questions": 600,
+      "excluded_questions": 0
+    },
+    {
+      "year": "104",
+      "source_papers": 14,
+      "downloaded_papers": 14,
+      "parsed_papers": 14,
+      "website_papers": 14,
+      "parsed_questions": 700,
+      "website_questions": 699,
+      "excluded_questions": 1
+    },
+    {
+      "year": "105",
+      "source_papers": 12,
+      "downloaded_papers": 12,
+      "parsed_papers": 12,
+      "website_papers": 12,
+      "parsed_questions": 600,
+      "website_questions": 600,
+      "excluded_questions": 0
+    },
+    {
+      "year": "106",
+      "source_papers": 15,
+      "downloaded_papers": 15,
+      "parsed_papers": 15,
+      "website_papers": 15,
+      "parsed_questions": 750,
+      "website_questions": 750,
+      "excluded_questions": 0
+    },
+    {
+      "year": "107",
+      "source_papers": 11,
+      "downloaded_papers": 11,
+      "parsed_papers": 11,
+      "website_papers": 11,
+      "parsed_questions": 550,
+      "website_questions": 550,
+      "excluded_questions": 0
+    },
+    {
+      "year": "108",
+      "source_papers": 14,
+      "downloaded_papers": 14,
+      "parsed_papers": 14,
+      "website_papers": 14,
+      "parsed_questions": 700,
+      "website_questions": 698,
+      "excluded_questions": 2
+    },
+    {
+      "year": "109",
+      "source_papers": 12,
+      "downloaded_papers": 12,
+      "parsed_papers": 12,
+      "website_papers": 12,
+      "parsed_questions": 600,
+      "website_questions": 600,
+      "excluded_questions": 0
+    },
+    {
+      "year": "110",
+      "source_papers": 12,
+      "downloaded_papers": 12,
+      "parsed_papers": 12,
+      "website_papers": 12,
+      "parsed_questions": 600,
+      "website_questions": 599,
+      "excluded_questions": 1
+    },
+    {
+      "year": "111",
+      "source_papers": 12,
+      "downloaded_papers": 12,
+      "parsed_papers": 12,
+      "website_papers": 12,
+      "parsed_questions": 600,
+      "website_questions": 598,
+      "excluded_questions": 2
+    },
+    {
+      "year": "112",
+      "source_papers": 13,
+      "downloaded_papers": 13,
+      "parsed_papers": 13,
+      "website_papers": 13,
+      "parsed_questions": 650,
+      "website_questions": 650,
+      "excluded_questions": 0
+    },
+    {
+      "year": "113",
+      "source_papers": 9,
+      "downloaded_papers": 9,
+      "parsed_papers": 9,
+      "website_papers": 9,
+      "parsed_questions": 450,
+      "website_questions": 450,
+      "excluded_questions": 0
+    },
+    {
+      "year": "114",
+      "source_papers": 10,
+      "downloaded_papers": 10,
+      "parsed_papers": 10,
+      "website_papers": 10,
+      "parsed_questions": 500,
+      "website_questions": 500,
+      "excluded_questions": 0
+    },
+    {
+      "year": "115",
+      "source_papers": 8,
+      "downloaded_papers": 8,
+      "parsed_papers": 8,
+      "website_papers": 8,
+      "parsed_questions": 400,
+      "website_questions": 400,
+      "excluded_questions": 0
+    }
+  ],
+  "limitations": [
+    "The source CSV defines the comparison universe; it does not prove that the source dataset itself contains every exam administered.",
+    "The parser groups source rows by exam code and session, matching exam_pipeline.py behavior.",
+    "A paper is considered downloaded only when both manifest records are ok and both local PDFs exist.",
+    "Website question counts exclude questions intentionally listed in site/excluded.csv."
+  ]
+}
