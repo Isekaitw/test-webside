@@ -1,6 +1,6 @@
 # 08 目前進度與待辦
 
-返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)、[12 題庫品質稽核](12_quality_audit.md)、[13 AI 審查資料包](13_ai_review_pipeline.md)
+返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)、[12 題庫品質稽核](12_quality_audit.md)、[13 AI 審查資料包](13_ai_review_pipeline.md)、[14 題庫涵蓋範圍稽核](14_coverage_audit.md)
 
 > 快照時間：2026-12-13。依 GitHub `main` 分支檔案與 Actions 執行結果整理；使用者本機檔案是否同步未知。
 
@@ -14,7 +14,8 @@
 | 人工修正對應 | 41 筆均能對應網站匯出題目；其中 101090_0401 第 42～46 題已核對官方 PDF | `manual_fixes.json` |
 | AI 審查資料包 | JSONL、完整 CSV、AI-only、人工確認、排除清單及 prompt 已產生 | `work/output/ai_review/` |
 | AI 審查資料完整性修正 | 最新 Actions 驗證：排除 8、人工修正 41、人工確認清單含 41 筆修正；三項完整性檢查均為 true | run `49074674772` |
-| Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase，降低遠端更新造成的推送衝突 | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
+| Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
+| 題庫涵蓋範圍稽核 | 來源 CSV 符合預設篩選的 183 份試卷（民國 101–115 年）全部下載、解析並匯出；5,813 列來源資料、9,150 題解析、9,142 題網站可用 | `coverage_audit.py`、`work/output/coverage/`、run `49084355344` |
 
 ## 2. AI 審查資料包
 
@@ -28,7 +29,7 @@
 - `summary.json`：分類與旗標統計、資料列數及完整性驗證結果。
 - `AI_REVIEW_PROMPT.md`：交給 AI 的檢查指示。
 
-最新程式會在輸出前驗證 36 筆人工修正是否全部進入審查包及人工確認清單，以及 8 筆排除題是否全部出現在審查包；若有缺漏就停止，不會回報成功摘要。已由 Actions 實際執行驗證：排除 8、人工修正 36、人工確認清單人工修正 36、人工確認 CSV 46 列、AI-only CSV 330 列；三項 validation 全部 true。
+最新程式會在輸出前驗證 41 筆人工修正是否全部進入審查包及人工確認清單，以及 8 筆排除題是否全部出現在審查包；若有缺漏就停止，不會回報成功摘要。已由 Actions 實際執行驗證：排除 8、人工修正 41、人工確認清單人工修正 41；三項 validation 全部 true。
 
 ## 3. 仍待完成的品質工作
 
@@ -55,6 +56,8 @@
 
 ## 5. 最近執行紀錄
 
+- 2026-12-13：新增 `coverage_audit.py`，交叉比對官方來源 CSV、manifest、解析 JSON 及網站索引；183/183 份來源試卷均已下載、解析及匯出，涵蓋民國 101–115 年；Actions run [49084355344](https://github.com/Isekaitw/test-webside/actions/runs/49084355344) 成功。
+
 - 2026-12-13：依考選部原始試題 PDF 第 4 頁及標準答案 PDF，修正 `101090_0401#42` 至 `#46` 的共用文章；長題幹由 1 降為 0，Actions run [49074674772](https://github.com/Isekaitw/test-webside/actions/runs/49074674772) 成功。
 
 - 修正程式後第一次自動執行已成功產生完整統計，但推送遇到遠端更新衝突；workflow 已加上 `git fetch` + `git rebase origin/main` 再推送。
@@ -64,4 +67,4 @@
 
 ## 6. 下一步
 
-AI 審查資料包完整性檢查已通過。已完成 `101090_0401#42` 原始 PDF 核對及第 42～46 題人工修正；最新共 41 筆人工修正。下一步分批核對其餘 36 筆人工修正及 8 題排除紀錄。
+題庫涵蓋範圍稽核已完成：預設篩選範圍內的 183 份來源試卷全部下載、解析及網站匯出，年度為民國 101–115 年。下一步分批核對其餘 36 筆人工修正及 8 題排除紀錄，並進行網站瀏覽器實際驗收。
