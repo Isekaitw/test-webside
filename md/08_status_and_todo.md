@@ -17,7 +17,15 @@
 | 品質稽核初盤 | 已分類 REVIEW／CAUTION、排除題與人工修正，列出下一步 | [12_quality_audit.md](12_quality_audit.md) |
 | 自動化流程 | GitHub Actions 成功執行並提交產出 | run `48950475971`；commit `fa860c723249070f4a858ae0b640b7d2dd6d5466` |
 
-## 2. 目前待辦（依優先順序）
+## 2. AI 品質稽核資料包（新增）
+
+- 新增根目錄程式 `prepare_ai_review.py`，讀取 v0.2 解析結果、HARD／SOFT 旗標、試卷層級警示、人工修正、排除清單及長題幹清單。
+- 輸出至 `work/output/ai_review/`：`ai_review.jsonl`、`ai_review.csv`、`ai_only_review.csv`、`human_confirmation.csv`、`excluded_review.csv`、`summary.json`，並附 AI 指示模板。
+- `rebuild-v02.yml` 已加入產生步驟，下一次手動執行重建 workflow 時會一併產生並提交資料包。
+- 程式只讀取既有資料，不修改 parser、正式題庫或 `manual_fixes.json`；AI 結果必須人工核對後才可採用。
+- 目前程式與 workflow 已提交；**資料包尚未由 Actions 實際產生，需執行一次 workflow 才會出現完整輸出檔**。
+
+## 3. 目前待辦（依優先順序）
 
 ### P0 — 原始 PDF 品質核對
 
@@ -42,20 +50,20 @@
 2. 定義開始練習率、每週回訪、每次完成題數、錯題複習使用率等指標。
 3. 研究競品與考生需求，再決定差異化功能。
 
-## 3. 暫緩項目
+## 4. 暫緩項目
 
 - 不修改 parser、不升 `PARSER_VERSION`，除非原始 PDF 核對找到可重現、可跨題驗證的解析錯誤。
 - 暫緩 AI 詳解、法條配對、考點熱度、帳號同步、訂閱與金流。
 - 暫緩擴充其他科目、申論題或混合題。
 - 不刪除 v0.2／v0.3 快取、PDF、manifest 或人工修正檔。
 
-## 4. 最新執行紀錄
+## 5. 最新執行紀錄
 
 - Workflow：`Rebuild question bank with parser v0.2`
 - Run：[48950475971](https://github.com/Isekaitw/test-webside/actions/runs/48950475971)
 - 產出 commit：[fa860c723249070f4a858ae0b640b7d2dd6d5466](https://github.com/Isekaitw/test-webside/commit/fa860c723249070f4a858ae0b640b7d2dd6d5466)
 - 本次品質稽核文件 commit：[a15e2ad5435e55b8bf0171316526388ff8b1d6ee](https://github.com/Isekaitw/test-webside/commit/a15e2ad5435e55b8bf0171316526388ff8b1d6ee)
 
-## 5. 下一個明確工作
+## 6. 下一個明確工作
 
 **先完成原始 PDF 頁面核對，不要先改 parser。** `101090_0401#42` 的原始 PDF 已在 GitHub 找到，並已讀取對應 cache 確認解析輸出結構異常；目前工具可取回 PDF base64，但無法直接渲染頁面，因此逐頁核對尚未完成。確認原文後再抽查人工修正與答案更正。只有找到具體、可重現的系統性錯誤後，才決定是否開發 v0.3。
