@@ -43,9 +43,9 @@
 - 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`。
 - `site/check_long_stems.csv` 有 1 題 745 字長題幹，需確認是否混入閱讀短文。
 - `manual_fixes.json` 有 36 筆修正對應，已確認 36/36 均能對應網站匯出題目；內容仍需抽查官方 PDF。\n- 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
-- `101090_0401#42` 有 745 字長題幹，疑似與 passage 重疊，列為下一個優先核對項目。
+- `101090_0401#42` 長題幹已依官方 PDF 修正；第 42～46 題共用完整 passage，長題幹異常清單目前為 0 題。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
-- AI 審查資料包：`summary.json` 已驗證排除 8 題、人工修正 36 筆且全部進入人工確認清單、完整性驗證均為 true；Actions run [49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功，產出 commit [23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
+- AI 審查資料包：最新 summary 已驗證排除 8 題、人工修正 41 筆且全部進入人工確認清單、完整性驗證均為 true；最新 Actions run [49074674772](https://github.com/Isekaitw/test-webside/actions/runs/49074674772) 成功。
 - AI 詳解、法條對照、考點熱度、帳號、付款均未實作。
 
 ## 5. 檔案位置
@@ -68,6 +68,7 @@
 ## 變更紀錄
 - 2026-12-10：初版，依整段對話建立。
 - 2026-12-12：更新 v0.2 Actions 成功結果、網站資料狀態及下一階段待辦。\n- 2026-12-12：新增 v0.2 題庫品質稽核，釐清 REVIEW 題目數與 CSV 列數差異，確認 36 筆人工修正均有對應匯出題目。
-- 2026-12-13：修正 AI 審查包統計與完整性檢查；Actions 自動執行成功，驗證 8 題排除、36 筆人工修正及 46 列人工確認資料。
+- 2026-12-13：修正 AI 審查包統計與完整性檢查；Actions 自動執行成功，驗證 8 題排除、41 筆人工修正及 50 列人工確認資料。
+- 2026-12-13：完成 101090_0401 第 42～46 題官方 PDF 核對，修正共用文章及第 42 題錯誤長題幹；Actions run 49074674772 成功。
 
 - [13 AI 品質稽核資料包](13_ai_review_pipeline.md)
