@@ -9,6 +9,7 @@ on:
       - '.github/workflows/rebuild-v02.yml'
       - 'exam_pipeline.py'
       - 'prepare_ai_review.py'
+      - 'coverage_audit.py'
       - 'export_site.py'
       - 'manual_fixes.json'
       - 'ExamQandA_Csv.csv'
