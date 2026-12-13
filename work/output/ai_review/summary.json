@@ -21,9 +21,18 @@
     "HARD:split_failed(marks=3)": 5,
     "SOFT:corrected_answer": 4
   },
-  "excluded_records": 0,
+  "excluded_records": 8,
+  "excluded_records_in_review_package": 8,
   "manual_fix_records": 36,
+  "manual_fix_records_in_human_confirmation": 36,
+  "human_confirmation_csv_records": 46,
+  "ai_only_csv_records": 330,
   "long_stem_records": 1,
+  "validation": {
+    "all_manual_fixes_in_review_package": true,
+    "all_manual_fixes_in_human_confirmation": true,
+    "all_excluded_questions_in_review_package": true
+  },
   "files": [
     "ai_review.jsonl",
     "ai_review.csv",
