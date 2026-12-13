@@ -36,6 +36,7 @@
 | [12_quality_audit.md](12_quality_audit.md) | v0.2 題庫品質稽核、REVIEW／CAUTION、人工修正與下一步 | 品質驗收／改 parser 前 |
 | [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 審查資料包的分類、輸出與完整性驗證 | 交付 AI 審查前 |
 | [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與已下載／解析／網站匯出題庫的涵蓋範圍比對 | 查詢年度與類科涵蓋範圍 |
+| [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正逐題對照官方 PDF 的進度與結果 | 人工核對題目內容 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
@@ -46,7 +47,7 @@
 - `review_list.csv` 共 36 列：35 題目 REVIEW + 1 列 `103080_0111` 試卷層級版面警示。
 - 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`。
 - `site/check_long_stems.csv` 目前只有標題列，長題幹異常 0 題（101090_0401 第 42～46 題共用 passage 已修正）。
-- `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；目前只有第 42～46 題已逐題核對官方 PDF，其餘內容仍待核對。
+- `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 12/41（101090_0401#42～46、103080_0112#1～7），尚餘 29 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 - 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
 - `101090_0401#42` 長題幹已依官方 PDF 修正；第 42～46 題共用完整 passage，長題幹異常清單目前為 0 題。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
@@ -78,5 +79,6 @@
 - 2026-12-13：修正 AI 審查包統計與完整性檢查；Actions 自動執行成功，驗證 8 題排除、41 筆人工修正及 50 列人工確認資料。
 - 2026-12-13：完成 101090_0401 第 42～46 題官方 PDF 核對，修正共用文章及第 42 題錯誤長題幹；Actions run 49074674772 成功。
 - 2026-12-13：新增來源涵蓋範圍稽核，確認預設科目範圍內 183/183 份來源試卷均已下載、解析及網站匯出，年度為民國 101–115 年；Actions run 49084355344 成功。
+- 2026-12-13：完成第二批官方 PDF 核對，103080_0112 第 1～7 題的題幹、選項及標準答案均相符；人工修正核對累計 12/41。
 
 - [13 AI 品質稽核資料包](13_ai_review_pipeline.md)
