@@ -15,15 +15,15 @@
 | 人工修正對應 | 36 筆全部能對應到網站匯出題目，沒有未匹配鍵 | `manual_fixes.json`、`site/data/papers/` |
 | 長題幹檢查 | 1 題、745 字；已檢查 GitHub PDF 檔案存在及 v0.2 cache，確認解析輸出有文章／題幹切分異常；尚未逐頁目視核對 PDF | `site/check_long_stems.csv`、`work/pdf/101090_301_0401_Q.pdf`、`md/12_quality_audit.md` |
 | 品質稽核初盤 | 已分類 REVIEW／CAUTION、排除題與人工修正，列出下一步 | [12_quality_audit.md](12_quality_audit.md) |
-| 自動化流程 | GitHub Actions 成功執行並提交產出 | run `48950475971`；commit `fa860c723249070f4a858ae0b640b7d2dd6d5466` |
+| 自動化流程 | GitHub Actions 支援手動執行及來源檔案變更時自動重建 | run `48950475971`；自動觸發設定 commit `6fd89ae315acea72b4d838d97a9bd2c1d3bda076` |
 
 ## 2. AI 品質稽核資料包（新增）
 
 - 新增根目錄程式 `prepare_ai_review.py`，讀取 v0.2 解析結果、HARD／SOFT 旗標、試卷層級警示、人工修正、排除清單及長題幹清單。
 - 輸出至 `work/output/ai_review/`：`ai_review.jsonl`、`ai_review.csv`、`ai_only_review.csv`、`human_confirmation.csv`、`excluded_review.csv`、`summary.json`，並附 AI 指示模板。
-- `rebuild-v02.yml` 已加入產生步驟，下一次手動執行重建 workflow 時會一併產生並提交資料包。
+- `rebuild-v02.yml` 已加入產生步驟；現在 `main` 上解析程式、AI 審查程式、網站匯出程式、人工修正檔、題庫來源 CSV、原始 PDF 或 workflow 設定有變更時，會自動執行重建。仍保留手動 Run workflow。
 - 程式只讀取既有資料，不修改 parser、正式題庫或 `manual_fixes.json`；AI 結果必須人工核對後才可採用。
-- 目前程式與 workflow 已提交；**資料包尚未由 Actions 實際產生，需執行一次 workflow 才會出現完整輸出檔**。
+- 目前程式與自動觸發設定已提交；**資料包仍需等待下一次符合條件的 push 或手動執行 workflow，才會由 Actions 實際產生完整輸出檔**。
 
 ## 3. 目前待辦（依優先順序）
 
@@ -66,4 +66,4 @@
 
 ## 6. 下一個明確工作
 
-**先完成原始 PDF 頁面核對，不要先改 parser。** `101090_0401#42` 的原始 PDF 已在 GitHub 找到，並已讀取對應 cache 確認解析輸出結構異常；目前工具可取回 PDF base64，但無法直接渲染頁面，因此逐頁核對尚未完成。確認原文後再抽查人工修正與答案更正。只有找到具體、可重現的系統性錯誤後，才決定是否開發 v0.3。
+**先讓自動觸發 workflow 執行一次，驗證 AI 審查資料包產出；之後完成原始 PDF 頁面核對，不要先改 parser。** `101090_0401#42` 的原始 PDF 已在 GitHub 找到，並已讀取對應 cache 確認解析輸出結構異常；目前工具可取回 PDF base64，但無法直接渲染頁面，因此逐頁核對尚未完成。確認原文後再抽查人工修正與答案更正。只有找到具體、可重現的系統性錯誤後，才決定是否開發 v0.3。
