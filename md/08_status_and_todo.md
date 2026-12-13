@@ -57,7 +57,7 @@
 
 - 修正程式後第一次自動執行已成功產生完整統計，但推送遇到遠端更新衝突；workflow 已加上 `git fetch` + `git rebase origin/main` 再推送。
 - 修正後自動觸發 run：[49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功。
-- 最新產出 commit：`23c8914`（完整 SHA：`23c8914`，位於 GitHub main）。
+- 最新產出 commit：[23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
 - AI 審查程式修正 commit：`4ad537fb5efd9cac93bcdd8ab817c76c8657a5de`。
 
 ## 6. 下一步
