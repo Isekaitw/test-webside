@@ -1,0 +1,37 @@
+{
+  "parser_version": "0.2",
+  "flagged_or_special_question_records": 375,
+  "paper_level_issue_records": 1,
+  "classification_counts": {
+    "ai_review": 330,
+    "human_confirmation": 44,
+    "manual_fix_verification": 1
+  },
+  "flag_occurrences": {
+    "SOFT:english_blank_unverified": 93,
+    "SOFT:multi_answer": 41,
+    "SOFT:passage_without_header": 200,
+    "HARD:text_not_conserved": 2,
+    "HARD:private_use_chars": 2,
+    "HARD:stem_empty": 3,
+    "HARD:duplicate_options": 2,
+    "HARD:option_boundary_ambiguous": 20,
+    "HARD:split_failed(marks=0)": 20,
+    "HARD:split_failed(marks=1)": 3,
+    "HARD:split_failed(marks=3)": 5,
+    "SOFT:corrected_answer": 4
+  },
+  "excluded_records": 0,
+  "manual_fix_records": 36,
+  "long_stem_records": 1,
+  "files": [
+    "ai_review.jsonl",
+    "ai_review.csv",
+    "ai_only_review.csv",
+    "human_confirmation.csv",
+    "excluded_review.csv",
+    "README_AI_REVIEW.md",
+    "AI_REVIEW_PROMPT.md"
+  ],
+  "important": "AI output is advisory only. Never overwrite parser JSON, website data, or manual_fixes.json automatically."
+}
