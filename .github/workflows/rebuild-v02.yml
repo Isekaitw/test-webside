@@ -2,6 +2,17 @@ name: Rebuild question bank with parser v0.2
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/rebuild-v02.yml'
+      - 'exam_pipeline.py'
+      - 'prepare_ai_review.py'
+      - 'export_site.py'
+      - 'manual_fixes.json'
+      - 'ExamQandA_Csv.csv'
+      - 'work/pdf/**'
 
 permissions:
   contents: write
