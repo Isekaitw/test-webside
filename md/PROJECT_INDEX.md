@@ -49,6 +49,7 @@
 - `site/check_long_stems.csv` 目前只有標題列，長題幹異常 0 題（101090_0401 第 42～46 題共用 passage 已修正）。
 - `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 33/41（101090_0401#42～46、103080_0112#1～7、103080_0111#25、#29、#31～37、#39～50），尚餘 8 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 - 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
+- 2026-12-14 來源檢查：`102140_0220#44～47` 官方 PDF 端點無法讀取，4 題維持 CANNOT_VERIFY；`104120_0309#2、#30` 僅取得 c=142 的官方答案頁線索，與 cache 的 c=141 URL 不一致，尚未完成試題 PDF 對照。未修改正式題庫，核對數仍為 33/41。
 - `101090_0401#42` 長題幹已依官方 PDF 修正；第 42～46 題共用完整 passage，長題幹異常清單目前為 0 題。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
 - AI 審查資料包：最新 summary 已驗證排除 8 題、人工修正 41 筆且全部進入人工確認清單、完整性驗證均為 true；最新 Actions run [49074674772](https://github.com/Isekaitw/test-webside/actions/runs/49074674772) 成功。
