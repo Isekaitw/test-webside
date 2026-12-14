@@ -121,7 +121,7 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 - [官方標準答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=103080&q=1&s=0112&t=S)
 - 詳細逐題紀錄：[15_manual_fix_verification.md](15_manual_fix_verification.md)
 
-截至本次，41 筆人工修正已有 12 筆逐題核對官方 PDF，尚餘 8 筆。這個結果只涵蓋上述 12 題，不代表其他人工修正或整份試卷均已驗證。
+截至本次，41 筆人工修正已有 33 筆逐題核對官方 PDF，尚餘 8 筆。這個結果只涵蓋上述 12 題，不代表其他人工修正或整份試卷均已驗證。
 
 ## 5B. 第三批官方 PDF 核對：103080_0111
 
@@ -148,7 +148,7 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 
 ### P0-A：對照原始 PDF
 1. ~~核對 `101090_0401#42` 的 745 字題幹~~（已完成：原始 PDF 核對並修正，見第 5 節）。
-2. 分批核對 41 筆人工修正（目前已核對 12 筆，尚餘 8 筆），優先抽查數字／股數選項、舊式特殊字元及英文無標記版面。
+2. 分批核對 41 筆人工修正（目前已核對 33 筆，尚餘 8 筆），優先抽查數字／股數選項、舊式特殊字元及英文無標記版面。
 3. 抽查 8 題排除項目，確認排除原因是否正確。
 4. 抽查 CAUTION：先看 41 筆多答案與 4 筆更正答案，再看 passage 及英文題旗標。
 
