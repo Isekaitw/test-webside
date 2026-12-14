@@ -47,7 +47,7 @@
 - `review_list.csv` 共 36 列：35 題目 REVIEW + 1 列 `103080_0111` 試卷層級版面警示。
 - 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`。
 - `site/check_long_stems.csv` 目前只有標題列，長題幹異常 0 題（101090_0401 第 42～46 題共用 passage 已修正）。
-- `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 33/41（101090_0401#42～46、103080_0112#1～7），尚餘 8 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
+- `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 33/41（101090_0401#42～46、103080_0112#1～7、103080_0111#25、#29、#31～37、#39～50），尚餘 8 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 - 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
 - `101090_0401#42` 長題幹已依官方 PDF 修正；第 42～46 題共用完整 passage，長題幹異常清單目前為 0 題。
 - 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
