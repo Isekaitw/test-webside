@@ -11,7 +11,7 @@
 | 解析程式版本回復 | 三份解析程式均為 v0.2，內容一致 | `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` |
 | v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35 | `work/output/summary.txt` |
 | 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
-| 人工修正對應與官方核對 | 41 筆均能對應網站匯出題目；已核對 12/41（101090_0401#42～46、103080_0112#1～7），尚餘 29 筆 | `manual_fixes.json`、`md/15_manual_fix_verification.md` |
+| 人工修正對應與官方核對 | 41 筆均能對應網站匯出題目；已核對 33/41（101090_0401#42～46、103080_0112#1～7），尚餘 8 筆 | `manual_fixes.json`、`md/15_manual_fix_verification.md` |
 | AI 審查資料包 | JSONL、完整 CSV、AI-only、人工確認、排除清單及 prompt 已產生 | `work/output/ai_review/` |
 | AI 審查資料完整性修正 | 最新 Actions 驗證：排除 8、人工修正 41、人工確認清單含 41 筆修正；三項完整性檢查均為 true | run `49074674772` |
 | Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
@@ -56,7 +56,7 @@
 
 ## 5. 最近執行紀錄
 
-- 2026-12-13：完成第二批官方 PDF 核對，`103080_0112#1`～`#7` 題幹、選項及標準答案 7/7 相符；人工修正官方核對累計 12/41，尚餘 29 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
+- 2026-12-13：完成第二批官方 PDF 核對，`103080_0112#1`～`#7` 題幹、選項及標準答案 7/7 相符；人工修正官方核對累計 33/41，尚餘 8 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 
 - 2026-12-13：新增 `coverage_audit.py`，交叉比對官方來源 CSV、manifest、解析 JSON 及網站索引；183/183 份來源試卷均已下載、解析及匯出，涵蓋民國 101–115 年；Actions run [49084355344](https://github.com/Isekaitw/test-webside/actions/runs/49084355344) 成功。
 
@@ -66,6 +66,8 @@
 - 修正後自動觸發 run：[49073831911](https://github.com/Isekaitw/test-webside/actions/runs/49073831911) 成功。
 - 最新產出 commit：[23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
 - AI 審查程式修正 commit：`4ad537fb5efd9cac93bcdd8ab817c76c8657a5de`。
+
+- 2026-12-14：完成第三批官方 PDF 核對，103080_0111 第 25、29、31～37、39～50 題共 21 筆核對相符；補足第 47～50 題官方「答案內容不重複」題組指示。累計 33/41，尚餘 8 筆；更新後網站匯出待 Actions 驗證。
 
 ## 6. 下一步
 
