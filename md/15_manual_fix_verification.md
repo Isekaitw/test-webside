@@ -50,7 +50,7 @@
 - 第 47～50 題：四組選項順序與共用文章相符。原人工修正的題組提示未包含官方「各題答案內容不重複」規則，已依官方題組指示補入各題 stem，避免網站漏掉作答條件。
 - 以上 21 題答案均與官方標準答案 PDF 相符：25=C、29=D、31=D、32=A、33=C、34=B、35=D、36=B、37=A、39=B、40=B、41=D、42=C、43=C、44=D、45=B、46=B、47=B、48=A、49=D、50=A。
 
-**結論：21/21 題已完成官方 PDF 核對；其中第 47～50 題已修正題組提示文字。** 本次只核對 manual_fixes.json 中列出的修正欄位與答案，不代表整份試卷所有題目均已人工驗證。GitHub Actions run [49213360227](https://github.com/Isekaitw/test-webside/actions/runs/49213360227) 已成功重建；第 25、29、47～50 題的最新題幹及選項已在網站 JSON 再次核對。第二次補正第 25、29 題題幹後，run [49213531543](https://github.com/Isekaitw/test-webside/actions/runs/49213531543) 的解析、匯出與稽核步驟成功，但最後推送因 `main` 同時更新而遭拒；需重新觸發建置確認最新輸出。
+**結論：21/21 題已完成官方 PDF 核對；其中第 47～50 題已修正題組提示文字。** 本次只核對 manual_fixes.json 中列出的修正欄位與答案，不代表整份試卷所有題目均已人工驗證。GitHub Actions run [49213360227](https://github.com/Isekaitw/test-webside/actions/runs/49213360227) 已成功重建；第 25、29、47～50 題的最新題幹及選項已在網站 JSON 再次核對。第二次補正第 25、29 題題幹後，run [49213531543](https://github.com/Isekaitw/test-webside/actions/runs/49213531543) 的解析、匯出與稽核步驟成功，但最後推送因 `main` 同時更新而遭拒。隨後 run [49213641667](https://github.com/Isekaitw/test-webside/actions/runs/49213641667) 全部步驟成功；已重新讀取網站 JSON，確認第 25、29 題題幹與選項，以及第 47～50 題補充後的題組指示均已進入正式匯出。
 
 
 
