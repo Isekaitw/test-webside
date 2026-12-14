@@ -67,7 +67,7 @@
 - 最新產出 commit：[23c8914ca0fdf20074ab4047adf33f55ad0ff4d9](https://github.com/Isekaitw/test-webside/commit/23c8914ca0fdf20074ab4047adf33f55ad0ff4d9)。
 - AI 審查程式修正 commit：`4ad537fb5efd9cac93bcdd8ab817c76c8657a5de`。
 
-- 2026-12-14：完成第三批官方 PDF 核對，103080_0111 第 25、29、31～37、39～50 題共 21 筆核對相符；補足第 47～50 題官方「答案內容不重複」題組指示。累計 33/41，尚餘 8 筆；更新後網站匯出待 Actions 驗證。
+- 2026-12-14：完成第三批官方 PDF 核對，103080_0111 第 25、29、31～37、39～50 題共 21 筆核對相符；補足第 47～50 題官方「答案內容不重複」題組指示。累計 33/41，尚餘 8 筆；首次更新後網站匯出已由 Actions run [49213360227](https://github.com/Isekaitw/test-webside/actions/runs/49213360227) 成功重建並檢查；其後再依 PDF 補正第 25、29 題題幹，第二次重建 run 49213531543 執行中。
 
 ## 6. 下一步
 
