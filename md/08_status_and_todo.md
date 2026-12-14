@@ -2,7 +2,7 @@
 
 返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[07 已知問題](07_known_issues.md)、[09 新對話必知](09_ai_onboarding.md)、[12 題庫品質稽核](12_quality_audit.md)、[13 AI 審查資料包](13_ai_review_pipeline.md)、[14 題庫涵蓋範圍稽核](14_coverage_audit.md)、[15 人工修正 PDF 核對紀錄](15_manual_fix_verification.md)
 
-> 快照時間：2026-12-13。依 GitHub `main` 分支檔案與 Actions 執行結果整理；使用者本機檔案是否同步未知。
+> 快照時間：2026-12-14。依 GitHub `main` 分支檔案與 Actions 執行結果整理；使用者本機檔案是否同步未知。
 
 ## 1. 已完成
 
@@ -11,7 +11,7 @@
 | 解析程式版本回復 | 三份解析程式均為 v0.2，內容一致 | `exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py` |
 | v0.2 全量解析 | 183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35 | `work/output/summary.txt` |
 | 網站題庫匯出 | 183 份、9,142 題；8 題排除 | `site/data/index.json`、`site/excluded.csv` |
-| 人工修正對應與官方核對 | 41 筆均能對應網站匯出題目；已核對 33/41（101090_0401#42～46、103080_0112#1～7），尚餘 8 筆 | `manual_fixes.json`、`md/15_manual_fix_verification.md` |
+| 人工修正對應與官方核對 | 41 筆均能對應網站匯出題目；已核對 33/41（101090_0401#42～46、103080_0112#1～7、103080_0111#25、#29、#31～37、#39～50），尚餘 8 筆 | `manual_fixes.json`、`md/15_manual_fix_verification.md` |
 | AI 審查資料包 | JSONL、完整 CSV、AI-only、人工確認、排除清單及 prompt 已產生 | `work/output/ai_review/` |
 | AI 審查資料完整性修正 | 最新 Actions 驗證：排除 8、人工修正 41、人工確認清單含 41 筆修正；三項完整性檢查均為 true | run `49074674772` |
 | Actions 自動化 | 保留手動觸發；來源程式／資料變更時自動重建；加入 concurrency 與 push 前 rebase | `.github/workflows/rebuild-v02.yml`、run `49073831911` |
@@ -36,7 +36,7 @@
 ### P0 — 原始 PDF 品質核對
 
 1. ~~核對 `101090_0401#42` 的 745 字長題幹~~（已完成：修正後長題幹清單為 0 題）。
-2. 逐筆核對其餘 29 筆人工修正與官方 PDF（目前總數 41 筆，已完成其中 5 筆）。
+2. 逐筆核對其餘 8 筆人工修正與官方 PDF（目前總數 41 筆，已完成其中 33 筆）。
 3. 抽查 8 題排除紀錄；未核實前不要放寬排除條件。
 4. 抽查多答案、更正答案及 passage／英文題旗標。
 5. 依年度、版面與題型分層抽樣核對題幹、選項及答案。
@@ -56,7 +56,7 @@
 
 ## 5. 最近執行紀錄
 
-- 2026-12-13：完成第二批官方 PDF 核對，`103080_0112#1`～`#7` 題幹、選項及標準答案 7/7 相符；人工修正官方核對累計 33/41，尚餘 8 筆。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
+- 2026-12-13：完成第二批官方 PDF 核對，`103080_0112#1`～`#7` 題幹、選項及標準答案 7/7 相符；人工修正官方核對累計 12/41。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 
 - 2026-12-13：新增 `coverage_audit.py`，交叉比對官方來源 CSV、manifest、解析 JSON 及網站索引；183/183 份來源試卷均已下載、解析及匯出，涵蓋民國 101–115 年；Actions run [49084355344](https://github.com/Isekaitw/test-webside/actions/runs/49084355344) 成功。
 
@@ -71,4 +71,4 @@
 
 ## 6. 下一步
 
-題庫涵蓋範圍稽核已完成：預設篩選範圍內的 183 份來源試卷全部下載、解析及網站匯出，年度為民國 101–115 年。下一步分批核對其餘 29 筆人工修正及 8 題排除紀錄，並進行網站瀏覽器實際驗收。
+題庫涵蓋範圍稽核已完成：預設篩選範圍內的 183 份來源試卷全部下載、解析及網站匯出，年度為民國 101–115 年。下一步分批核對其餘 8 筆人工修正及 8 題排除紀錄，並進行網站瀏覽器實際驗收。
