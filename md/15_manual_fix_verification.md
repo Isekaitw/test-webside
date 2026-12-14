@@ -54,7 +54,21 @@
 
 
 
-## 3. 尚待核對清單
+## 2B. 本輪來源可用性檢查（未計入已核對數）
+
+### 102140_0220 第 44～47 題
+
+已從 v0.2 cache 取得官方原始檔案 URL：
+- 試題 PDF：`https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=102140&c=701&s=0220&q=1`
+- 答案 PDF：`https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=102140&c=701&s=0220&q=1`
+
+本輪嘗試讀取考選部 PDF 端點，但查詢工具回傳不可存取；考選部公開查閱說明確認 92 年以後的考畢試題與測驗題標準答案應由其考畢試題查詢平台查閱（[官方查閱說明](https://wwwq.moex.gov.tw/content/wfrmContent.aspx?menu_id=242)）。目前無法取得可直接逐字比對的官方 PDF 內容，因此第 44～47 題一律維持待核對，狀態為 `CANNOT_VERIFY`，不以 cache、網站 JSON 或第三方文字替代官方核對，也不修改人工修正。
+
+### 104120_0309 第 2、30 題
+
+已找到考選部一份 104 年司法特考四等、科目代號 1141 的官方標準答案 PDF；其中第 2 題 D、第 30 題 A，與 cache 內答案一致（[官方答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=142&code=104120&q=1&s=0309&t=S#page=1)）。但 cache 記錄的題目／答案 URL 使用 `c=141`，目前找到的官方答案頁使用 `c=142`，且未能取得對應試題 PDF；無法確認兩個端點是否為同一類科檔案。因此只記為答案線索，不計入正式核對，題目第 2、30 題仍為待核對，未修改人工修正。
+
+
 
 以下 8 筆尚未完成官方 PDF 逐欄核對：
 
