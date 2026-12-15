@@ -173,3 +173,38 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 - `manual_fixes.json`
 - `export_site.py`
 - `site/data/papers/*.json`
+
+
+## 5D. 2026-12-15 排除題逐筆抽查
+
+`site/excluded.csv` 的 8 筆都能對應到 v0.2 cache 中的實際題目；每題均有題幹及 4 個選項，且旗標為 `SOFT:multi_answer`、`accepted_answers=["ALL"]`。因此，這 8 題並非缺少選項；真正的排除原因是答案紀錄表示「一律給分」，沒有可供一般單選練習使用的唯一正解。
+
+### 官方答案核對
+
+| 試卷／題號 | 官方答案 PDF 備註 | 題目／選項對照 | 結果 |
+|---|---|---|---|
+| `101120_0106#21` | 第 21 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `104080_0112#30` | 第 30 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `108070_0202#45` | 第 45 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `108130_0223#25` | 第 25 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `110170_0105#14` | 第 14 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `111170_0104#29` | 第 29 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `111190_0205#10` | 第 10 題一律給分 | 官方試題 PDF 可對上題號、題幹及四選項 | PASS |
+| `102190_0204#39` | 本輪無法讀取官方答案 PDF | cache 有完整題幹、四選項及 `ALL` 紀錄，但未重新核對官方答案頁 | CANNOT_VERIFY |
+
+官方來源（考選部）：
+- [101120_0106 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=101120&q=1&s=0106&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=101120&q=1&s=0106&t=M)
+- [104080_0112 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=104080&q=1&s=0112&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=104080&q=1&s=0112&t=M)
+- [108070_0202 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=131&code=108070&q=1&s=0202&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=131&code=108070&q=1&s=0202&t=M)
+- [108130_0223 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=108130&q=1&s=0223&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=108130&q=1&s=0223&t=M)
+- [110170_0105 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=110170&q=1&s=0105&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=110170&q=1&s=0105&t=M)
+- [111170_0104 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=111170&q=1&s=0104&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=111170&q=1&s=0104&t=M)
+- [111190_0205 試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=111190&q=1&s=0205&t=Q)／[答案更正 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=111190&q=1&s=0205&t=M)
+- `102190_0204` 的題目與答案 PDF 已列在 `work/pdf/`，但本輪無法重新讀取答案檔；先保留待核對，不以 cache 取代官方文件。
+
+### 結論與整理建議
+
+- 7/8 題已由官方答案 PDF 確認為「一律給分」；第 8 題維持 `CANNOT_VERIFY`。
+- 這 7 題從一般單選計分題庫排除是合理的；若日後要保留其學習價值，可另設「不計分／官方一律給分」呈現方式，不應假設某一選項為唯一正解。
+- 目前 `export_site.py` 將此情況與缺答案／缺選項共用 `no_usable_answer_or_options`，文字不夠精確。建議下一個小修正只將原因標籤改為 `all_answers_accepted`，不改排除規則、不改題目數；待核對 `102190_0204#39` 後再一併完成。
+- 本次沒有修改 `site/excluded.csv`、`export_site.py`、parser 或任何題目內容；8 題仍維持排除。
