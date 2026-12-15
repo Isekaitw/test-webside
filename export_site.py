@@ -1,6 +1,6 @@
 """把 work/output/papers/*.json 轉成網站用資料。
 用法：python export_site.py            （預設讀 work/output/papers，輸出到 site/data）
-規則：有 HARD 旗標的題目一律不輸出，另列在 site/excluded.csv；CAUTION 題照常輸出並帶 c=1。
+規則：有 HARD 旗標的題目一律不輸出，另列在 site/excluded.csv；accepted_answers=["ALL"] 標記為 all_answers_accepted；CAUTION 題照常輸出並帶 c=1。
 """
 import csv, json, os, sys, glob
 
