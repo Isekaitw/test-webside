@@ -268,3 +268,44 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 - 更正答案：4/4 題官方答案註記與現有 accepted_answers 相符。
 - 多答案：41 題中 8 題為 ALL 並已排除；其餘 33 題尚待逐題核對官方答案更正說明。
 - 本批沒有發現需要修改答案或題目內容的證據；未修改 parser、`manual_fixes.json`、網站題庫或排除清單。
+
+
+## 5H. 2026-12-15 33 題多答案官方備註核對
+
+依 `work/output/ai_review/ai_review.jsonl` 中 33 題非 ALL 的 `SOFT:multi_answer`，逐份開啟對應考選部官方答案 PDF，核對備註中的題號與可接受選項。**33/33 題均找到對應官方備註，且現有 `accepted_answers` 的字母集合與官方備註的單一選項集合一致。**本次沒有發現應新增或刪除單一選項字母的題目。
+
+| 題目 | 官方備註接受的單一選項 | 題目 | 官方備註接受的單一選項 |
+|---|---|---|---|
+| `101090_0402#13` | B、D | `102170_0106#25` | A、D |
+| `103120_0412#8` | A、D | `104120_0308#47` | A、B |
+| `104140_0213#25` | A、D | `105180_0205#20` | B、C |
+| `106130_0415#47` | B、D | `106150_0216#35` | A、D |
+| `106190_0205#23` | B、C | `106190_0206#17` | A、D |
+| `106190_0206#20` | A、C | `107070_0202#7` | B、C |
+| `107090_0210#9` | C、D | `107090_0210#22` | B、D |
+| `107090_0211#2` | A、B | `108090_0213#7` | B、C |
+| `108090_0213#13` | B、D | `108130_0223#33` | B、C |
+| `108130_0414#41` | A、C | `108170_0203#28` | A、B |
+| `110130_0206#11` | A、D | `110150_0214#24` | A、B、C |
+| `111090_0116#22` | B、D | `111090_0116#24` | B、D |
+| `111130_0206#6` | C、D | `111170_0105#24` | A、C |
+| `111190_0206#22` | A、C | `113080_0112#14` | A、D |
+| `113080_0113#3` | A、B、D | `113080_0113#26` | A、C |
+| `113080_0113#29` | B、C | `114120_0204#18` | A、B、C |
+| `115080_0114#19` | B、C | | |
+
+### 重要的資料模型限制（需另行處理）
+
+官方備註不只列出單一選項，也常列出可接受的組合，例如「答Ａ或Ｄ或AD者均給分」、「答Ａ或Ｂ或C或AB或AC或BC或ABC者均給分」。目前 `exam_pipeline.py` 的 `parse_answers()` 使用 `re.findall("[A-E]", ...)`，會把備註中的字母攤平成集合；例如 A、D、AD 會變成 `accepted_answers=["A","D"]`，無法保留「AD」這個完整組合。
+
+因此，本次 33/33 的結果只確認「單一選項集合」相符，**不代表所有官方允許的複選組合已被網站評分邏輯完整支援**。另有 8 題官方一律給分，已由既有排除機制處理。本項需在確認網站作答介面及評分函式如何處理多選後，再設計能保留完整允許組合的資料欄位與測試；在此之前不直接改 parser 或正式題庫。
+
+### 官方來源（答案更正 PDF）
+
+以下均為考選部官方答案／更正答案 PDF：
+- [101090_0402](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=101090&q=1&s=0402&t=M)、[102170_0106](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=507&code=102170&q=1&s=0106&t=M)、[103120_0412](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=103120&q=1&s=0412&t=M)、[104120_0308](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=104120&q=1&s=0308&t=M)、[104140_0213](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=104140&q=1&s=0213&t=M)、[105180_0205](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=105180&q=1&s=0205&t=M)。
+- [106130_0415](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=106130&q=1&s=0415&t=M)、[106150_0216](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=801&code=106150&q=1&s=0216&t=M)、[106190_0205](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=106190&q=1&s=0205&t=M)、[106190_0206](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=106190&q=1&s=0206&t=M)、[107070_0202](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=107070&q=1&s=0202&t=M)、[107090_0210](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=107090&q=1&s=0210&t=M)、[107090_0211](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=107090&q=1&s=0211&t=M)。
+- [108090_0213](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=108090&q=1&s=0213&t=M)、[108130_0223](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=108130&q=1&s=0223&t=M)、[108130_0414](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=101&code=108130&q=1&s=0414&t=M)、[108170_0203](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=511&code=108170&q=1&s=0203&t=M)、[110130_0206](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=110130&q=1&s=0206&t=M)、[110150_0214](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=501&code=110150&q=1&s=0214&t=M)。
+- [111090_0116](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=111090&q=1&s=0116&t=M)、[111130_0206](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=111130&q=1&s=0206&t=M)、[111170_0105](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=111170&q=1&s=0105&t=M)、[111190_0206](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=111190&q=1&s=0206&t=M)、[113080_0112](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=113080&q=1&s=0112&t=M)、[113080_0113](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=113080&q=1&s=0113&t=M)、[114120_0204](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=114120&q=1&s=0204&t=M)、[115080_0114](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=115080&q=1&s=0114&t=M)。
+
+**結論：33/33 題官方備註已核對；字母集合正確，但複選組合資訊有被 parser 簡化的風險。此輪僅新增稽核紀錄，未修改 parser、題目、答案或網站評分功能。**
