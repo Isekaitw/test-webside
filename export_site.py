@@ -39,7 +39,9 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
             why.append("multi_select_unverified")
         if q.get("options") and any(len(a) != 1 or ord(a) - 65 >= len(q["options"]) for a in acc if a != "ALL"):
             why.append("answer_not_in_options")
-        if not acc or acc == ["ALL"] or not q.get("options"):
+        if acc == ["ALL"]:
+            why.append("all_answers_accepted")
+        elif not acc or not q.get("options"):
             why.append("no_usable_answer_or_options")
         if why:
             excluded.append([key, q["n"], ";".join(dict.fromkeys(why))])
