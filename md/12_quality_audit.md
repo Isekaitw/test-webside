@@ -240,3 +240,31 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 - `review_list.csv` 是依原始 parser v0.2 旗標產生的稽核清單，並不會因 `manual_fixes.json` 已補正就自動清除原始 HARD 旗標。因此應保留原始解析警示作為追溯資料，另以人工修正／官方核對狀態呈現目前處理結果；不可直接刪除原始警示或把未核對項目標為通過。
 
 **結論：35 筆 REVIEW 並非 35 筆未處理。現有紀錄顯示 35/35 均有人工修正，32/35 有官方 PDF 核對紀錄；真正尚待官方來源確認的 REVIEW 題目為 `102140_0220#45～47`。本次只完成清單交叉清查，沒有修改題目、答案、`manual_fixes.json` 或 parser。**
+
+
+## 5G. 2026-12-15 CAUTION 多答案／更正答案首批抽查
+
+依 `work/output/ai_review/ai_review.jsonl` 篩選 `SOFT:multi_answer` 與 `SOFT:corrected_answer`：共 45 題，其中 41 題多答案、4 題更正答案。41 題多答案中有 8 題 `accepted_answers=["ALL"])，已列入 8 題官方一律給分排除清單；其餘 33 題仍需逐題核對答案 PDF 的可接受答案，不可把多答案自動當成錯誤或直接改成單一答案。
+
+### 更正答案 4 題：官方 PDF 首批核對
+
+| 題目 | 官方更正答案 PDF 註記 | 現有 accepted_answers | 結果 |
+|---|---|---|---|
+| `106090_0211#41` | 第 41 題答 D 給分 | D | PASS |
+| `108070_0202#39` | 第 39 題答 A 給分 | A | PASS |
+| `111190_0205#24` | 第 24 題答 C 給分 | C | PASS |
+| `112090_0118#12` | 第 12 題答 D 給分 | D | PASS |
+
+四題現有答案均與考選部官方更正答案 PDF 備註一致。前兩題為篇章結構題，`stem` 欄位留空，但共同文章已放在 `passage`，官方試題 PDF 也明確列出題組文章與該題選項；不應僅因 stem 空白就判為資料缺漏。尤其 `108070_0202` 官方題組另註明答案選用不能重複，該限制需隨題組資料保留。
+
+官方來源：
+- `106090_0211#41`：[官方試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=106090&q=1&s=0211&t=Q)；[官方更正答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=401&code=106090&q=1&s=0211&t=M)，備註「第41題答Ｄ給分」。
+- `108070_0202#39`：[官方試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=131&code=108070&q=1&s=0202&t=Q)；[官方更正答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=131&code=108070&q=1&s=0202&t=M)，備註「第39題答Ａ給分，第45題一律給分」。第45題屬既有排除題。
+- `111190_0205#24`：[官方試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=111190&q=1&s=0205&t=Q)；[官方更正答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=111190&q=1&s=0205&t=M)，備註「第24題答Ｃ給分」。
+- `112090_0118#12`：[官方試題 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=112090&q=1&s=0118&t=Q)；[官方更正答案 PDF](https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=301&code=112090&q=1&s=0118&t=M)，備註「第12題答Ｄ給分」。
+
+### 本批結論
+
+- 更正答案：4/4 題官方答案註記與現有 accepted_answers 相符。
+- 多答案：41 題中 8 題為 ALL 並已排除；其餘 33 題尚待逐題核對官方答案更正說明。
+- 本批沒有發現需要修改答案或題目內容的證據；未修改 parser、`manual_fixes.json`、網站題庫或排除清單。
