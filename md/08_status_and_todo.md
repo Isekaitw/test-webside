@@ -107,3 +107,10 @@
 
 
 - 2026-12-15：完成 8 題排除紀錄抽查。7 題官方答案 PDF 明確註記「一律給分」，其餘 `102190_0204#39` 因官方答案 PDF 本輪無法讀取而維持待核對。8 題在 cache 中均有四個選項，排除原因實為無唯一計分答案；目前 exporter 的 `no_usable_answer_or_options` 標籤不夠精確。建議下次只調整原因文字為 `all_answers_accepted`，不改排除邏輯。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
+
+
+## 8. 2026-12-15 排除題官方核對完成與原因標籤修正
+
+使用者提供官方答案更正 PDF `102190_301_0204_M.pdf`，第 1 頁明確記載第 39 題「一律給分」。8/8 題排除項目均已由官方答案 PDF 確認為一律給分題。已更新 `export_site.py`：`accepted_answers=["ALL"]` 使用 `all_answers_accepted`，缺答案／缺選項才使用 `no_usable_answer_or_options`；`site/excluded.csv` 第 39 題原因已同步修正。排除邏輯與題庫數量不變（8 題排除、9,142 題匯出）。
+
+下一步：等待 GitHub Actions 自動重建並檢查匯出結果；接著分層抽查 REVIEW／CAUTION，再進行網站瀏覽器驗收。人工修正官方核對仍為 37/41，剩餘 `102140_0220#44～47` 4 題維持 `CANNOT_VERIFY`，與本次排除題核對是不同工作項目。
