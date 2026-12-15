@@ -46,7 +46,7 @@
 - GitHub Actions run `49074674772` 已成功完成 v0.2 解析、網站匯出及 AI 審查資料包；題庫涵蓋範圍稽核另由 run `49084355344` 完成。
 - 解析摘要：183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35。
 - `review_list.csv` 共 36 列：35 題目 REVIEW + 1 列 `103080_0111` 試卷層級版面警示。
-- 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`。
+- 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`，官方答案均確認一律給分，原因標籤為 `all_answers_accepted`。
 - `site/check_long_stems.csv` 目前只有標題列，長題幹異常 0 題（101090_0401 第 42～46 題共用 passage 已修正）。
 - `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 37/41；新增核對 `104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7`，尚餘 `102140_0220#44～47` 4 筆因官方 PDF 無法讀取而維持 `CANNOT_VERIFY`。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 - 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
@@ -95,4 +95,6 @@
 - 2026-12-15：追加官方 PDF 核對 `104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7`，累計 37/41；剩餘 4 題 `102140_0220#44～47` 維持 `CANNOT_VERIFY`。下一步轉為抽查 8 題排除紀錄。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
 
 
-- 2026-12-15：完成 8 題排除項目抽查；7 題官方答案 PDF 確認一律給分，1 題 `102190_0204#39` 待重新讀取答案 PDF。排除邏輯暫維持；目前 exporter 原因標籤較籠統，下一步建議改為 `all_answers_accepted`。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
+- 2026-12-15：完成 8 題排除項目官方答案核對；`102190_0204#39` 官方答案更正 PDF 第 1 頁明確記載「一律給分」。已將 exporter 與 CSV 原因標籤改為 `all_answers_accepted`，不改排除邏輯。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
+
+- 2026-12-15：收到 `102190_301_0204_M.pdf` 官方答案更正 PDF，確認第 39 題一律給分；8/8 排除題官方答案核對完成。`export_site.py` 與 `site/excluded.csv` 已修正原因標籤為 `all_answers_accepted`，排除數量及題庫題數不變。
