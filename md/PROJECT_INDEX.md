@@ -93,3 +93,6 @@
 
 
 - 2026-12-15：追加官方 PDF 核對 `104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7`，累計 37/41；剩餘 4 題 `102140_0220#44～47` 維持 `CANNOT_VERIFY`。下一步轉為抽查 8 題排除紀錄。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
+
+
+- 2026-12-15：完成 8 題排除項目抽查；7 題官方答案 PDF 確認一律給分，1 題 `102190_0204#39` 待重新讀取答案 PDF。排除邏輯暫維持；目前 exporter 原因標籤較籠統，下一步建議改為 `all_answers_accepted`。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
