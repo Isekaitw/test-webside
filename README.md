@@ -6,7 +6,7 @@
 
 - 正式解析器：`exam_pipeline.py`，版本 **v0.2**；三份程式備份內容一致。
 - 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
-- 網站題庫：183 份、9,142 題；另有 8 題因沒有可用答案或選項而排除。
+- 網站題庫：183 份、9,142 題；另有 8 題因官方答案註記「一律給分」而排除（原因標籤 `all_answers_accepted`）。
 - 長題幹異常：0 題。
 - 人工修正：41 筆；已逐題核對官方 PDF 37 筆，尚有 4 筆待核對。
 - AI 品質審查包：已產生並通過完整性驗證；AI 結果只供參考，不會自動覆寫正式題庫。
@@ -83,10 +83,10 @@ python coverage_audit.py
 2. 不要把 `work/output/papers/` 與 `site/data/papers/` 當成重複檔；兩者用途與格式不同。
 3. 不要把 `site/data/imported/` 的 AI／人工比對 JSON 自動併入正式網站題庫。
 4. 不要把 OK、AI 審查通過或 JSON 格式正確稱為官方內容已驗證。
-5. 8 題排除項目在原始 PDF 核實前，維持排除。
+5. 8 題排除項目均為官方一律給分題，維持排除；不得假設有唯一正解。
 6. AI 審查輸出僅供參考，經官方資料核對後才可人工更新正式資料。
 7. Actions 成功不代表網站已部署或前端瀏覽器驗收完成。
 
 ## 下一步
 
-目前最優先的是把 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）；8 題排除紀錄中 7 題已由官方答案 PDF 確認一律給分，`102190_0204#39` 待重新讀取官方答案 PDF。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+8 題排除紀錄均已由官方答案 PDF 確認一律給分，並已將 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
