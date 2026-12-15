@@ -64,7 +64,7 @@
 
 ## 5. 排除題
 
-網站匯出時排除 8 題。重新檢查 v0.2 cache 後，8 題均有題幹及四個選項，並標記 `SOFT:multi_answer`、`accepted_answers=[\"ALL\"]`；真正原因是官方答案記錄為「一律給分」，沒有一般單選計分所需的唯一正解。7 題已由官方試題及答案 PDF 確認，1 題 `102190_0204#39` 因本輪無法讀取官方答案 PDF，維持 `CANNOT_VERIFY`。排除題仍保留在 `site/excluded.csv` 及 AI 審查資料包中，不代表來源試卷缺漏。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
+網站匯出時排除 8 題。重新檢查 v0.2 cache 後，8 題均有題幹及四個選項，並標記 `SOFT:multi_answer`、`accepted_answers=[\"ALL\"]`；真正原因是官方答案記錄為「一律給分」，沒有一般單選計分所需的唯一正解。8 題均已由官方答案 PDF 確認為「一律給分」；`102190_0204#39` 由使用者提供的官方答案更正 PDF 第 1 頁確認。排除題仍保留在 `site/excluded.csv` 及 AI 審查資料包中，不代表來源試卷缺漏。原因標籤統一為 `all_answers_accepted`，排除邏輯不變。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
 
 年度分布：101 年 1 題、102 年 1 題、104 年 1 題、108 年 2 題、110 年 1 題、111 年 2 題。
 
