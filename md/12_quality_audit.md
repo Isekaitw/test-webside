@@ -218,3 +218,25 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 - `export_site.py`：先判斷 `accepted_answers == ["ALL"]`，排除原因寫入 `all_answers_accepted`；只有真正缺答案或缺選項時才使用 `no_usable_answer_or_options`。
 - `site/excluded.csv`：`102190_0204,39` 改為 `all_answers_accepted`；其餘 7 題原本已完成官方確認，原因標籤也將在匯出程式重建時一致更新。
 - 排除邏輯、排除題數（8）、網站可用題數（9,142）均不變；未修改 parser、題目內容或答案。
+
+
+## 5F. 2026-12-15 REVIEW 與人工修正交叉清查
+
+本次以 `work/output/review_list.csv` 的 35 筆 REVIEW 題目列，逐筆比對 `manual_fixes.json`，並參照 `md/15_manual_fix_verification.md` 的官方 PDF 核對紀錄。
+
+| 項目 | 數量 | 判讀 |
+|---|---:|---|
+| REVIEW 題目列 | 35 | 不含 `103080_0111` 的試卷層級警示列 |
+| 有對應 manual_fixes | 35/35 | 每筆 REVIEW 題目均已有人工修正資料 |
+| 已有官方 PDF 核對紀錄 | 32/35 | 依現有 37/41 核對紀錄，扣除 4 筆待核對項目；其中 REVIEW 清單內有 3 題 |
+| REVIEW 中仍待官方核對 | 3 | `102140_0220#45～47` |
+| 額外待核對人工修正 | 1 | `102140_0220#44`，不在 35 筆 REVIEW 題目列內 |
+
+### 判讀與後續
+
+- `103080_0111` 的 21 筆 REVIEW 題目已由人工修正補回題幹／選項，且 `md/15_manual_fix_verification.md` 記錄已逐題核對官方試題及答案 PDF。試卷層級 `layout_unsupported(21/50)` 是原始解析層級警示，不能單憑該列推論目前網站匯出仍缺 21 題。
+- `103080_0112#1～7`、`104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7` 亦有既有官方核對紀錄。
+- `102140_0220#44～47` 的官方 PDF 目前仍不可讀取；不以 cache 或網站 JSON 取代官方文件。#45～47 是 REVIEW 題目列中的 3 筆待核對項目，#44 是額外的人工修正待核對項目。
+- `review_list.csv` 是依原始 parser v0.2 旗標產生的稽核清單，並不會因 `manual_fixes.json` 已補正就自動清除原始 HARD 旗標。因此應保留原始解析警示作為追溯資料，另以人工修正／官方核對狀態呈現目前處理結果；不可直接刪除原始警示或把未核對項目標為通過。
+
+**結論：35 筆 REVIEW 並非 35 筆未處理。現有紀錄顯示 35/35 均有人工修正，32/35 有官方 PDF 核對紀錄；真正尚待官方來源確認的 REVIEW 題目為 `102140_0220#45～47`。本次只完成清單交叉清查，沒有修改題目、答案、`manual_fixes.json` 或 parser。**
