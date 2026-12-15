@@ -37,6 +37,7 @@
 | [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 審查資料包的分類、輸出與完整性驗證 | 交付 AI 審查前 |
 | [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與已下載／解析／網站匯出題庫的涵蓋範圍比對 | 查詢年度與類科涵蓋範圍 |
 | [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正逐題對照官方 PDF 的進度與結果 | 人工核對題目內容 |
+| [16_project_audit.md](16_project_audit.md) | 2026-12-15 專案整體盤點、資料夾用途、風險與下一步 | 全專案盤點／交接 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
@@ -72,6 +73,12 @@
 - 每次完成重要進展，更新 `08_status_and_todo.md` 與對應文件，並在下方「變更紀錄」加一行。
 - 修改 `exam_pipeline.py` 的解析規則時，**必須同步提高 `PARSER_VERSION`**（否則舊快取會被誤用），並更新 03、04、05。
 - 外部事實（價格、額度、條款）寫進 11 時，標明查證日期。
+
+## 2026-12-15 整體盤點補充
+
+- 已盤點 GitHub main 的主要目錄、解析器、匯出程式、AI 審查包、來源涵蓋報表及 Actions workflow。正式題庫 183 份／9,142 題；解析 9,150 題；排除 8 題；人工修正 41 筆，官方 PDF 已核對 33/41；長題幹異常 0 題。
+- 根目錄四份 AI／人工比對原始 JSON 均保留；另在 `site/data/imported/` 保留三份整理副本，並新增資料夾說明。該資料夾不會自動併入網站題庫。
+- 新增 [16_project_audit.md](16_project_audit.md) 作為本次整體盤點及下一步依據。未搬動或刪除 PDF、快取、parser 輸出及正式題庫。
 
 ## 變更紀錄
 - 2026-12-10：初版，依整段對話建立。
