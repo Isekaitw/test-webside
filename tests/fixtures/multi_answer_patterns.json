@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "source_note": "Manually transcribed from the official answer-note audit documented in md/12_quality_audit.md section 5I. These are test vectors, not raw PDF extraction fixtures.",
+  "cases": [
+    {
+      "paper": "101090_0402",
+      "question": 13,
+      "accepted_patterns": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "102170_0106",
+      "question": 25,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "103120_0412",
+      "question": 8,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "104120_0308",
+      "question": 47,
+      "accepted_patterns": [
+        "A",
+        "B",
+        "AB"
+      ]
+    },
+    {
+      "paper": "104140_0213",
+      "question": 25,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "105180_0205",
+      "question": 20,
+      "accepted_patterns": [
+        "B",
+        "C",
+        "BC"
+      ]
+    },
+    {
+      "paper": "106130_0415",
+      "question": 47,
+      "accepted_patterns": [
+        "B",
+        "D",
+        "BD"
+      ]
+    },
+    {
+      "paper": "106150_0216",
+      "question": 35,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "106190_0205",
+      "question": 23,
+      "accepted_patterns": [
+        "B",
+        "C",
+        "BC"
+      ]
+    },
+    {
+      "paper": "106190_0206",
+      "question": 17,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "106190_0206",
+      "question": 20,
+      "accepted_patterns": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "paper": "107070_0202",
+      "question": 7,
+      "accepted_patterns": [
+        "B",
+        "C",
+        "BC"
+      ]
+    },
+    {
+      "paper": "107090_0210",
+      "question": 9,
+      "accepted_patterns": [
+        "C",
+        "D",
+        "CD"
+      ]
+    },
+    {
+      "paper": "107090_0210",
+      "question": 22,
+      "accepted_patterns": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "107090_0211",
+      "question": 2,
+      "accepted_patterns": [
+        "A",
+        "B",
+        "AB"
+      ]
+    },
+    {
+      "paper": "108090_0213",
+      "question": 7,
+      "accepted_patterns": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "paper": "108090_0213",
+      "question": 13,
+      "accepted_patterns": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "108130_0223",
+      "question": 33,
+      "accepted_patterns": [
+        "B",
+        "C",
+        "BC"
+      ]
+    },
+    {
+      "paper": "108130_0414",
+      "question": 41,
+      "accepted_patterns": [
+        "A",
+        "C",
+        "AC"
+      ]
+    },
+    {
+      "paper": "108170_0203",
+      "question": 28,
+      "accepted_patterns": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "paper": "110130_0206",
+      "question": 11,
+      "accepted_patterns": [
+        "A",
+        "D",
+        "AD"
+      ]
+    },
+    {
+      "paper": "110150_0214",
+      "question": 24,
+      "accepted_patterns": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "paper": "111090_0116",
+      "question": 22,
+      "accepted_patterns": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "111090_0116",
+      "question": 24,
+      "accepted_patterns": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "111130_0206",
+      "question": 6,
+      "accepted_patterns": [
+        "C",
+        "D",
+        "CD"
+      ]
+    },
+    {
+      "paper": "111170_0105",
+      "question": 24,
+      "accepted_patterns": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "paper": "111190_0206",
+      "question": 22,
+      "accepted_patterns": [
+        "A",
+        "C",
+        "AC"
+      ]
+    },
+    {
+      "paper": "113080_0112",
+      "question": 14,
+      "accepted_patterns": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "paper": "113080_0113",
+      "question": 3,
+      "accepted_patterns": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "paper": "113080_0113",
+      "question": 26,
+      "accepted_patterns": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "paper": "113080_0113",
+      "question": 29,
+      "accepted_patterns": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "paper": "114120_0204",
+      "question": 18,
+      "accepted_patterns": [
+        "A",
+        "B",
+        "C",
+        "AB",
+        "AC",
+        "BC",
+        "ABC"
+      ]
+    },
+    {
+      "paper": "115080_0114",
+      "question": 19,
+      "accepted_patterns": [
+        "B",
+        "C"
+      ]
+    }
+  ]
+}
