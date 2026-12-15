@@ -8,7 +8,7 @@
 - 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
 - 網站題庫：183 份、9,142 題；另有 8 題因沒有可用答案或選項而排除。
 - 長題幹異常：0 題。
-- 人工修正：41 筆；已逐題核對官方 PDF 33 筆，尚有 8 筆待核對。
+- 人工修正：41 筆；已逐題核對官方 PDF 37 筆，尚有 4 筆待核對。
 - AI 品質審查包：已產生並通過完整性驗證；AI 結果只供參考，不會自動覆寫正式題庫。
 - GitHub Actions：手動觸發的 v0.2 重建流程仍啟用。
 
@@ -89,4 +89,4 @@ python coverage_audit.py
 
 ## 下一步
 
-目前最優先的是完成剩餘 8 筆人工修正的官方 PDF 核對；接著抽查 8 題排除紀錄，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+目前最優先的是抽查 8 題排除紀錄；另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
