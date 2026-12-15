@@ -1,17 +1,40 @@
 # 國考測驗題練習站
 
-本專案將考選部公開的國家考試測驗題與標準答案，整理成可供網站使用的題庫資料。
+本專案將考選部公開的「法學知識與英文」測驗題與標準答案整理成網站題庫，並提供可重現的 PDF 下載、解析、品質稽核及網站匯出流程。
 
-## 目前專案狀態（2026-12-12）
+## 目前狀態（2026-12-15）
 
-- 解析主程式：`exam_pipeline.py`，解析版本 **v0.2**；三份程式備份已確認一致。
-- GitHub Actions：手動觸發的 v0.2 解析及網站匯出流程已成功執行。
-- 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35。
-- REVIEW 清單另有 1 列試卷層級版面警示，因此 `review_list.csv` 共 36 列（35 題 + 1 試卷）。
-- 網站資料：183 份、9,142 題；8 題因無可用答案或選項而排除。
-- 人工修正檔：`manual_fixes.json` 有 36 筆，已確認全部對應到網站匯出題目。
-- 長題幹檢查：1 題，`101090_0401#42`，745 字，待對照原始 PDF。
-- 品質稽核結果及待辦：見 [md/12_quality_audit.md](md/12_quality_audit.md)。
+- 正式解析器：`exam_pipeline.py`，版本 **v0.2**；三份程式備份內容一致。
+- 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
+- 網站題庫：183 份、9,142 題；另有 8 題因沒有可用答案或選項而排除。
+- 長題幹異常：0 題。
+- 人工修正：41 筆；已逐題核對官方 PDF 33 筆，尚有 8 筆待核對。
+- AI 品質審查包：已產生並通過完整性驗證；AI 結果只供參考，不會自動覆寫正式題庫。
+- GitHub Actions：手動觸發的 v0.2 重建流程仍啟用。
+
+**注意：** OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。AI／人工比對資料與網站正式題庫分開保存。
+
+## 專案目錄
+
+| 路徑 | 用途 |
+|---|---|
+| `ExamQandA_Csv.csv` | 考選部來源清單 |
+| `exam_pipeline.py` | 官方 PDF 下載與解析主程式 |
+| `export_site.py` | 將解析結果匯出成網站資料 |
+| `prepare_ai_review.py` | 產生 AI／人工品質審查資料包 |
+| `coverage_audit.py` | 檢查來源試卷涵蓋範圍 |
+| `manual_fixes.json` | 人工補正；不得由 AI 結果自動覆蓋 |
+| `work/pdf/` | 已下載 PDF；不要任意刪除 |
+| `work/manifest.csv` | PDF 來源、雜湊及下載狀態 |
+| `work/cache/` | v0.2／v0.3 解析快取；不要任意刪除 |
+| `work/output/papers/` | 解析器原始輸出 |
+| `work/output/ai_review/` | AI／人工審查資料包 |
+| `work/output/coverage/` | 涵蓋範圍稽核報表 |
+| `site/data/papers/` | 網站正式載入的精簡題庫 |
+| `site/data/imported/` | AI／人工比對 JSON 歸檔副本；不會自動匯入網站 |
+| `site/index.html` | 靜態網站前端 |
+| `md/PROJECT_INDEX.md` | 專案文件入口 |
+| `md/16_project_audit.md` | 2026-12-15 整體盤點與下一步 |
 
 ## 環境需求
 
@@ -30,32 +53,40 @@ python -m pip install pdfplumber
 # 小量測試
 python exam_pipeline.py run --csv ExamQandA_Csv.csv --limit 10 --verify 3
 
-# 全量下載與解析
+# 全量下載與解析（只在確定需要時執行）
 python exam_pipeline.py run --csv ExamQandA_Csv.csv
 
-# 使用已下載 PDF 重新解析
+# 使用已下載 PDF 重新解析，不重新下載
 python exam_pipeline.py parse
 
 # 匯出網站題庫
 python export_site.py
+
+# 產生 AI 品質審查資料包
+python prepare_ai_review.py
+
+# 稽核來源涵蓋範圍
+python coverage_audit.py
 ```
 
-網站入口為 `site/index.html`，題庫資料位於 `site/data/`。
+網站入口為 `site/index.html`，正式題庫索引位於 `site/data/index.json`。
 
 ## GitHub Actions
 
-到 GitHub 儲存庫的 **Actions → Rebuild question bank with parser v0.2 → Run workflow**，即可手動執行雲端重解析及匯出。工作流程會確認解析版本為 0.2，完成後將產出提交回 `main`。
+到 GitHub 儲存庫的 **Actions → Rebuild question bank with parser v0.2 → Run workflow**，可手動執行雲端重解析、網站匯出、AI 審查包及涵蓋範圍稽核。
 
-## 重要注意事項
+工作流程目前鎖定 parser v0.2。若要修改解析規則，必須先建立真實 PDF 重現案例、同步提高 `PARSER_VERSION`，再驗證快取與輸出；不要只修改 JSON 的版本欄位。
 
-1. 不要只修改 JSON 的 `parser_version` 欄位；必須實際執行解析。
-2. `work/cache/` 可能同時保留不同版本快取，請勿任意刪除。
-3. 不要任意刪除 `work/pdf/`、`work/cache/`、`work/manifest.csv` 或 `manual_fixes.json`。
-4. OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。
-5. CAUTION 題會匯出並帶提醒；不符合匯出條件的題目會列於 `site/excluded.csv`。
-6. 35 題 REVIEW、338 題 CAUTION、8 題排除及 1 題長題幹仍需原始 PDF 抽樣核對。
-7. 本次品質稽核確認人工修正均對應到匯出題目，但尚未逐題與官方 PDF 核對；不要將「已套用」視為「內容已驗證」。
+## 重要維護規則
 
-## 專案文件
+1. 不要任意刪除 `work/pdf/`、`work/cache/`、`work/manifest.csv` 或 `manual_fixes.json`。
+2. 不要把 `work/output/papers/` 與 `site/data/papers/` 當成重複檔；兩者用途與格式不同。
+3. 不要把 `site/data/imported/` 的 AI／人工比對 JSON 自動併入正式網站題庫。
+4. 不要把 OK、AI 審查通過或 JSON 格式正確稱為官方內容已驗證。
+5. 8 題排除項目在原始 PDF 核實前，維持排除。
+6. AI 審查輸出僅供參考，經官方資料核對後才可人工更新正式資料。
+7. Actions 成功不代表網站已部署或前端瀏覽器驗收完成。
 
-詳細架構、資料格式、已知限制與待辦請見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+## 下一步
+
+目前最優先的是完成剩餘 8 筆人工修正的官方 PDF 核對；接著抽查 8 題排除紀錄，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
