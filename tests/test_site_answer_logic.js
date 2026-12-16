@@ -5,10 +5,10 @@ const vm = require("node:vm");
 const A = require("../site/answer_logic.js");
 
 const alternateSingles = { a:["B","D"], accepted_patterns:["B","D"] };
-assert.equal(A.isMultiSelect(alternateSingles), false);
+assert.equal(A.isMultiSelect(alternateSingles), true, "multiple accepted single-letter alternatives use multi-select controls");
 assert.equal(A.isCorrect(alternateSingles, ["B"]), true);
 assert.equal(A.isCorrect(alternateSingles, ["D"]), true);
-assert.equal(A.isCorrect(alternateSingles, ["B","D"]), false);
+assert.equal(A.isCorrect(alternateSingles, ["B","D"]), false, "selecting both is wrong unless the exact combination is officially accepted");
 
 const singleOrPair = { a:["A","D"], accepted_patterns:["A","D","AD"] };
 assert.equal(A.isMultiSelect(singleOrPair), true);
