@@ -345,15 +345,15 @@ def parse_accepted_answer_notes(text):
     t = text.translate(FW)
     accepted = {}
     pattern = re.compile(
-        r"第(\\d+)題[^，。；\\n]*?答\\s*"
-        r"([A-E]{1,5}(?:\\s*(?:或|、|及|,|，)\\s*[A-E]{1,5})*)"
-        r"\\s*(?:者)?(?:均)?給分"
+        r"第(\d+)題[^，。；\n]*?答\s*"
+        r"([A-E]{1,5}(?:\s*(?:或|、|及|,|，)\s*[A-E]{1,5})*)"
+        r"\s*(?:者)?(?:均)?給分"
     )
     for m in pattern.finditer(t):
         tokens = re.findall(r"[A-E]{1,5}", m.group(2))
         if tokens:
             accepted[int(m.group(1))] = list(dict.fromkeys(tokens))
-    for m in re.finditer(r"第(\\d+)題[^，。；\\n]*?(一律給分|均給分|送分)", t):
+    for m in re.finditer(r"第(\d+)題[^，。；\n]*?(一律給分|均給分|送分)", t):
         accepted.setdefault(int(m.group(1)), ["ALL"])
     return accepted
 
