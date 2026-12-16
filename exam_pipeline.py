@@ -422,10 +422,12 @@ def build_paper(q_path, a_path, meta):
         if a is None:
             q["flags"].append("HARD:answer_missing")
             continue
+        # Preserve the official correction/disposition note for every affected
+        # question, including cases whose answer grid still contains A-E.
+        if n in correction_reasons:
+            q["official_correction_reason"] = correction_reasons[n]
         if a == "#":
             acc = accepted.get(n)
-            if n in correction_reasons:
-                q["official_correction_reason"] = correction_reasons[n]
             q["answer"] = None
             q["accepted_patterns"] = acc or []
             q["accepted_answers"] = acc or []
