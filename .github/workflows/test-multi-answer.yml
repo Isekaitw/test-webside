@@ -1,10 +1,22 @@
-name: Multi-answer contract tests
+name: Multi-answer and site answer contract tests
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "exam_pipeline.py"
+      - "site_answer_contract.py"
+      - "export_site.py"
+      - "site/**"
+      - "tests/**"
+      - ".github/workflows/test-multi-answer.yml"
   push:
     branches: [main]
     paths:
+      - "exam_pipeline.py"
+      - "site_answer_contract.py"
+      - "export_site.py"
+      - "site/**"
       - "tests/**"
       - ".github/workflows/test-multi-answer.yml"
 
@@ -19,7 +31,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Install PDF parser dependency
         run: python -m pip install pdfplumber
-      - name: Run multi-answer contract tests
+      - name: Run Python regression tests
         run: python -m unittest discover -s tests -v
+      - name: Run browser answer-logic tests
+        run: node tests/test_site_answer_logic.js
