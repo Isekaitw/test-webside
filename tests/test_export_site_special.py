@@ -17,15 +17,15 @@ class ExportSpecialCreditTests(unittest.TestCase):
             paper = {
                 "meta": {
                     "key": "demo", "exam": "測試考試", "level": "測試級別",
-                    "year": "2026", "answer_url": "https://official.example/answer.pdf",
-                    "question_url": "https://official.example/question.pdf"
+                    "year": "2026"
                 },
                 "paper_flags": [],
                 "questions": [
                     {
                         "n": 1, "stem": "多答案給分題", "options": ["甲", "乙", "丙", "丁"],
                         "accepted_patterns": ["A", "D"], "accepted_answers": ["A", "D"],
-                        "flags": ["SOFT:multi_answer"]
+                        "flags": ["SOFT:multi_answer"],
+                        "official_correction_reason": "第1題答Ａ或Ｄ者均給分"
                     },
                     {
                         "n": 2, "stem": "全題給分", "options": ["甲", "乙", "丙", "丁"],
@@ -55,8 +55,10 @@ class ExportSpecialCreditTests(unittest.TestCase):
                 [q["category"] for q in special],
                 ["multiple_accepted_answers", "all_answers_accepted"]
             )
-            self.assertTrue(all(q["official_answer_url"].endswith("answer.pdf") for q in special))
             self.assertEqual(special[0]["accepted_patterns"], ["A", "D"])
+            self.assertEqual(special[0]["official_correction_reason"], "第1題答Ａ或Ｄ者均給分")
+            self.assertNotIn("official_answer_url", special[0])
+            self.assertNotIn("official_question_url", special[0])
 
 
 if __name__ == "__main__":
