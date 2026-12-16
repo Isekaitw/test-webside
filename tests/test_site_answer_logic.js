@@ -29,7 +29,7 @@ assert.equal(A.isCorrect(threeOptionPatterns, ["A","D"]), false);
 assert.equal(A.acceptedLetters(threeOptionPatterns).size, 3);
 
 const legacy = { a:["A","C"] };
-assert.equal(A.isMultiSelect(legacy), false);
+assert.equal(A.isMultiSelect(legacy), true, "legacy records with multiple accepted answers also use multi-select controls");
 assert.equal(A.isCorrect(legacy, ["C"]), true);
 assert.equal(A.isCorrect(legacy, ["A","C"]), false);
 
