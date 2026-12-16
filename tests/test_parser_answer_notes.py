@@ -73,7 +73,8 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
         text = "備註：第25題答Ａ或Ｄ或AD者均給分，第26題一律給分。"
         reasons = PARSER.extract_official_correction_reasons(text)
         self.assertEqual(reasons[25], "第25題答A或D或AD者均給分")
-        self.assertEqual(reasons[26], "第26題一律給分")\n        self.assertEqual(PARSER.extract_official_correction_reasons("備註：第27題答Ｂ或Ｃ者均給分。").get(27), "第27題答B或C者均給分")
+        self.assertEqual(reasons[26], "第26題一律給分")
+        self.assertEqual(PARSER.extract_official_correction_reasons("備註：第27題答Ｂ或Ｃ者均給分。").get(27), "第27題答B或C者均給分")
 
     def test_transcribed_note_lines_match_expected_patterns(self):
         for case in self.cases:
