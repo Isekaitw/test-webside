@@ -13,7 +13,7 @@ nav button.on{background:var(--ac);color:#fff}main{max-width:760px;margin:0 auto
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}.opt.selected{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
 .mut{color:var(--mut);font-size:14px}.pass{white-space:pre-wrap;background:var(--bg);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-size:15px}
 .slot{border:1px dashed var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0;color:var(--mut);font-size:14px}
 .tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-left:6px}
@@ -22,6 +22,7 @@ button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:va
 </style></head><body>
 <header><b>國考題庫練習</b><nav id="nav"></nav></header>
 <main id="app">載入中…</main>
+<script src="answer_logic.js"></script>
 <script>
 "use strict";
 // ===== 設定區（之後要開功能、填網址都改這裡）=====
@@ -92,12 +93,14 @@ async function startDue(){
 }
 function start(qs,rev){
   if(!qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
-  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0}; view = "quiz"; render();
+  sess = {qs, i:0, sure:null, selected:[], picked:null, right:0, wrong:0}; view = "quiz"; render();
 }
+function questionPatterns(q){ return AnswerLogic.patternsOf(q); }
+function formatPatterns(q){ return questionPatterns(q).map(p=>p==="ALL"?"全部給分":p.split("").join("＋")).join(" 或 "); }
 function vQuiz(){
-  const q = sess.qs[sess.i], done = sess.picked!==null;
-  const ok = done && q.a.includes(L[sess.picked]);
-  let h = `<div class="mut">第 ${sess.i+1} / ${sess.qs.length} 題 · ${esc(q.id)}${q.c?'<span class="tag">答案請以官方公告為準</span>':""}</div>
+  const q = sess.qs[sess.i], done = sess.picked!==null, multi = AnswerLogic.isMultiSelect(q);
+  const ok = done && AnswerLogic.isCorrect(q, sess.picked.map(i=>L[i]));
+  let h = `<div class="mut">第 ${sess.i+1} / ${sess.qs.length} 題 · ${esc(q.id)}${q.c?'<span class="tag">答案請以官方公告為準</span>':""}${multi?'<span class="tag">複選題</span>':""}</div>
   <div class="bar"><i style="width:${sess.i/sess.qs.length*100}%"></i></div><div class="card">`;
   if(q.p) h += `<div class="pass">${esc(q.p)}</div>`;
   if(q.s) h += `<div class="stem">${esc(q.s)}</div>`;
@@ -105,16 +108,51 @@ function vQuiz(){
     h += `<p class="mut">先選信心程度，再選答案：</p><div class="row"><button class="b" onclick="setSure(true)">確定</button><button class="b" onclick="setSure(false)">用猜的</button></div></div>`;
     app.innerHTML = h; return;
   }
-  h += q.o.map((o,i)=>{ let c = "opt"; if(done){ if(q.a.includes(L[i])) c+=" right"; else if(i===sess.picked) c+=" wrong"; }
-    return `<button class="${c}" ${done?"disabled":""} onclick="pick(${i})"><b>${L[i]}.</b> ${esc(o)}</button>`; }).join("");
+  const chosen = done ? sess.picked : (sess.selected||[]);
+  const acceptedLetters = multi ? AnswerLogic.acceptedLetters(q) : new Set(q.a||[]);
+  h += q.o.map((o,i)=>{
+    let c = "opt";
+    if(done){
+      if(acceptedLetters.has(L[i])) c+=" right";
+      else if(chosen.includes(i)) c+=" wrong";
+    } else if(multi && chosen.includes(i)) c+=" selected";
+    const action = multi ? "toggleMultiPick" : "pick";
+    return `<button class="${c}" ${done?"disabled":""} aria-pressed="${multi&&chosen.includes(i)?"true":"false"}" onclick="${action}(${i})"><b>${L[i]}.</b> ${esc(o)}</button>`;
+  }).join("");
+  if(!done && multi){
+    h += `<p class="mut">可複選，請選取所有符合的選項。已選 ${chosen.length} 個。</p>
+      <div class="row"><button class="b p" ${chosen.length?"":"disabled"} onclick="submitMultiPick()">確認答案</button>
+      <button class="b" ${chosen.length?"":"disabled"} onclick="clearMultiPick()">清除選取</button></div>`;
+  }
   if(done){
-    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方答案：${q.a.join(" 或 ")}${q.a.length>1?'<span class="mut">（選任一個皆給分）</span>':""}</p>`;
+    const note = multi ? '<span class="mut">（需完整符合其中一種組合）</span>' : (questionPatterns(q).length>1 ? '<span class="mut">（單選任一答案皆給分）</span>' : "");
+    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方接受答案：${esc(formatPatterns(q))}${note}</p>`;
     h += `<div class="slot" ${CONFIG.FEATURES.explanation?"hidden":""}>詳解：準備中</div><div class="slot" ${CONFIG.FEATURES.statutes?"hidden":""}>相關法條：準備中</div><div class="slot" ${CONFIG.FEATURES.hotness?"hidden":""}>考點與命題熱度：準備中</div>`;
     for(const f of ["explanation","statutes","hotness"]) if(CONFIG.FEATURES[f] && PLUGINS[f]) h += PLUGINS[f](q.id,q);
     h += `<div class="row"><button class="b p" onclick="next()">${sess.i+1<sess.qs.length?"下一題":"完成"}</button>${report(q)}</div>`;
   }
   app.innerHTML = h + "</div>";
 }
+function submitAnswer(indices){
+  const q = sess.qs[sess.i];
+  sess.picked = [...new Set(indices)].sort((a,b)=>a-b);
+  const ok = AnswerLogic.isCorrect(q, sess.picked.map(i=>L[i]));
+  const s = STATE[q.id] || {box:0,due:0,w:0,r:0};
+  if(ok){ s.r++; sess.right++;
+    if(sess.sure){ s.box = Math.min(s.box+1, CONFIG.SRS_DAYS.length); s.due = today()+CONFIG.SRS_DAYS[s.box-1]; }
+    else s.due = today()+1;
+  } else { s.w++; sess.wrong++; s.box = 0; s.due = today(); }
+  s.last = Date.now(); STATE[q.id] = s; save(); render();
+}
+function pick(i){ submitAnswer([i]); }
+function toggleMultiPick(i){
+  if(sess.picked!==null) return;
+  const selected = sess.selected||[];
+  sess.selected = selected.includes(i) ? selected.filter(x=>x!==i) : [...selected,i];
+  render();
+}
+function clearMultiPick(){ if(sess.picked===null){ sess.selected=[]; render(); } }
+function submitMultiPick(){ if(sess.picked===null && sess.selected.length) submitAnswer(sess.selected); }
 function report(q){ const u = CONFIG.REPORT_URL ? CONFIG.REPORT_URL+(CONFIG.REPORT_URL.includes("?")?"&":"?")+"q="+encodeURIComponent(q.id) : "";
   return u ? `<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">回報錯誤</a>` : `<span class="mut">回報錯誤請告知題號：${esc(q.id)}</span>`; }
 function setSure(v){ sess.sure = v; render(); }
@@ -128,7 +166,7 @@ function pick(i){
   s.last = Date.now(); STATE[q.id] = s; save(); render();
 }
 function next(){
-  if(sess.i+1<sess.qs.length){ sess.i++; sess.sure = null; sess.picked = null; render(); return; }
+  if(sess.i+1<sess.qs.length){ sess.i++; sess.sure = null; sess.selected = []; sess.picked = null; render(); return; }
   const r = sess; sess = null; view = "home"; nav();
   app.innerHTML = `<div class="card"><h2>完成</h2><p>答對 ${r.right} 題，答錯 ${r.wrong} 題。</p><button class="b p" onclick="go('home')">回首頁</button></div>`;
 }
@@ -139,7 +177,7 @@ async function vWrong(){
   const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id));
   window._w = qs;
   app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),true)">重做全部錯題</button></div>` +
-    qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")}</div></div>`).join("");
+    qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${formatPatterns(q)}</div></div>`).join("");
 }
 function vStats(){
   const v = Object.values(STATE), r = v.reduce((s,x)=>s+x.r,0), w = v.reduce((s,x)=>s+x.w,0);
