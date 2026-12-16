@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from site_answer_contract import build_site_answer_fields
+from site_answer_contract import build_site_answer_fields, special_credit_category
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,6 +16,12 @@ class SiteAnswerContractTests(unittest.TestCase):
             self.assertIsNone(issue, case["paper"])
             self.assertEqual(patterns, case["accepted_patterns"], case["paper"])
             self.assertEqual(singles, [p for p in case["accepted_patterns"] if len(p) == 1], case["paper"])
+
+    def test_special_credit_categories_are_separate(self):
+        self.assertEqual(special_credit_category(["A", "D"]), "multiple_accepted_answers")
+        self.assertEqual(special_credit_category(["A", "D", "AD"]), "multiple_accepted_answers")
+        self.assertEqual(special_credit_category(["ALL"]), "all_answers_accepted")
+        self.assertIsNone(special_credit_category(["C"]))
 
     def test_all_accepted_questions_remain_excluded(self):
         singles, patterns, issue = build_site_answer_fields({
