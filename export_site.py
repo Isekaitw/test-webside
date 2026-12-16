@@ -3,7 +3,7 @@
 規則：有 HARD 旗標的題目一律不輸出，另列在 site/excluded.csv；accepted_answers=["ALL"] 標記為 all_answers_accepted；CAUTION 題照常輸出並帶 c=1。
 """
 import csv, json, os, sys, glob
-from site_answer_contract import build_site_answer_fields
+from site_answer_contract import build_site_answer_fields, special_credit_category
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join("work", "output", "papers")
 OUT = os.path.join("site", "data")
@@ -43,8 +43,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         if why:
             excluded.append([key, q["n"], ";".join(dict.fromkeys(why))])
             continue
-        category = ("all_answers_accepted" if patterns == ["ALL"] else
-                    "multiple_accepted_answers" if len(patterns) > 1 else None)
+        category = special_credit_category(patterns)
         if category:
             special.append({
                 "k": key, "n": q["n"], "category": category,
