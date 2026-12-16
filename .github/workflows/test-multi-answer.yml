@@ -48,3 +48,5 @@ jobs:
 # Re-run regression workflow after special-credit no-PDF update.
 
 # Trigger regression tests after the special-credit test fix.
+
+# Re-run after updating the browser archive assertions.
