@@ -1,4 +1,4 @@
-name: Rebuild question bank with parser v0.3
+name: Rebuild question bank with parser v0.3.1
 
 # Rebuilds are manual only. Merging parser changes must not automatically
 # trigger a full production-data rebuild or commit generated site data.
@@ -35,7 +35,7 @@ jobs:
 
       - name: Confirm parser version and single rebuild workflow
         run: |
-          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3'"
+          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3.1'"
           test ! -e .github/workflows/rebuild-v02.yml
 
       - name: Run Python regression tests
@@ -64,7 +64,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No generated data changes."
           else
-            git commit -m "Rebuild question bank with parser v0.3"
+            git commit -m "Rebuild question bank with parser v0.3.1"
             git fetch origin main
             git rebase origin/main
             git push
