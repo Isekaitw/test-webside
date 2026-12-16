@@ -338,7 +338,24 @@ def parse_exam(path):
     return qs, expected, passages
 
 # ---------------------------------------------------------------- 解析：答案
-FW = str.maketrans("ＡＢＣＤ", "ABCD")
+FW = str.maketrans("ＡＢＣＤＥ", "ABCDE")
+
+def parse_accepted_answer_notes(text):
+    """Parse official correction notes while preserving complete tokens such as AD and ABC."""
+    t = text.translate(FW)
+    accepted = {}
+    pattern = re.compile(
+        r"第(\\d+)題[^，。；\\n]*?答\\s*"
+        r"([A-E]{1,5}(?:\\s*(?:或|、|及|,|，)\\s*[A-E]{1,5})*)"
+        r"\\s*(?:者)?(?:均)?給分"
+    )
+    for m in pattern.finditer(t):
+        tokens = re.findall(r"[A-E]{1,5}", m.group(2))
+        if tokens:
+            accepted[int(m.group(1))] = list(dict.fromkeys(tokens))
+    for m in re.finditer(r"第(\\d+)題[^，。；\\n]*?(一律給分|均給分|送分)", t):
+        accepted.setdefault(int(m.group(1)), ["ALL"])
+    return accepted
 
 def parse_answers(path):
     """兩種獨立讀法：(1) 依座標對回題號；(2) 依閱讀順序（由上到下、由左到右）依序編號。"""
@@ -364,12 +381,7 @@ def parse_answers(path):
     for i, t in enumerate(ordered, 1):
         seq[i] = t
     conflicts = sorted(n for n in set(ans) | set(seq) if ans.get(n) != seq.get(n))
-    accepted = {}
-    t2 = text.translate(FW)
-    for m in re.finditer(r"第(\d+)題[^，。；\n]*?答([A-E、或及,\s]+?)(?:者)?(?:均)?給分", t2):
-        accepted[int(m.group(1))] = sorted(set(re.findall("[A-E]", m.group(2))))
-    for m in re.finditer(r"第(\d+)題[^，。；\n]*?(一律給分|均給分|送分)", t2):
-        accepted.setdefault(int(m.group(1)), ["ALL"])
+    accepted = parse_accepted_answer_notes(text)
     return ans, accepted, conflicts
 
 # ---------------------------------------------------------------- 組合一份試卷
