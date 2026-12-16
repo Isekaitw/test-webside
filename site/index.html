@@ -156,15 +156,6 @@ function submitMultiPick(){ if(sess.picked===null && sess.selected.length) submi
 function report(q){ const u = CONFIG.REPORT_URL ? CONFIG.REPORT_URL+(CONFIG.REPORT_URL.includes("?")?"&":"?")+"q="+encodeURIComponent(q.id) : "";
   return u ? `<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">回報錯誤</a>` : `<span class="mut">回報錯誤請告知題號：${esc(q.id)}</span>`; }
 function setSure(v){ sess.sure = v; render(); }
-function pick(i){
-  const q = sess.qs[sess.i]; sess.picked = i; const ok = q.a.includes(L[i]);
-  const s = STATE[q.id] || {box:0,due:0,w:0,r:0};
-  if(ok){ s.r++; sess.right++;
-    if(sess.sure){ s.box = Math.min(s.box+1, CONFIG.SRS_DAYS.length); s.due = today()+CONFIG.SRS_DAYS[s.box-1]; }
-    else s.due = today()+1;                              // 猜對：隔天再來
-  } else { s.w++; sess.wrong++; s.box = 0; s.due = today(); }
-  s.last = Date.now(); STATE[q.id] = s; save(); render();
-}
 function next(){
   if(sess.i+1<sess.qs.length){ sess.i++; sess.sure = null; sess.selected = []; sess.picked = null; render(); return; }
   const r = sess; sess = null; view = "home"; nav();
