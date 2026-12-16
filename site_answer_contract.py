@@ -36,3 +36,12 @@ def build_site_answer_fields(question):
 
     single_answers = [pattern for pattern in patterns if len(pattern) == 1]
     return single_answers, patterns, None
+
+
+def special_credit_category(patterns):
+    """Return the browse-only category for official multi-credit or all-credit questions."""
+    if patterns == ["ALL"]:
+        return "all_answers_accepted"
+    if len(patterns or []) > 1:
+        return "multiple_accepted_answers"
+    return None
