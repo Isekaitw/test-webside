@@ -17,7 +17,7 @@ class ExportSpecialCreditTests(unittest.TestCase):
             paper = {
                 "meta": {
                     "key": "demo", "exam": "測試考試", "level": "測試級別",
-                    "year": "2026"
+                    "year": "2026", "subject": "法學知識與英文"
                 },
                 "paper_flags": [],
                 "questions": [
