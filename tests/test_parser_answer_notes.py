@@ -1,4 +1,4 @@
-"""Regression tests using raw note lines extracted from official MOEX answer PDFs."""
+"""Regression tests using the actual official MOEX answer PDFs."""
 import importlib.util
 import json
 import unittest
@@ -15,8 +15,24 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cases = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
+        cls.parsed_papers = {}
+        for case in cls.cases:
+            pdf_path = case["answer_pdf"]
+            if pdf_path not in cls.parsed_papers:
+                # Exercise the same pdfplumber extraction path used by the production parser.
+                _, accepted, _ = PARSER.parse_answers(str(ROOT / pdf_path))
+                cls.parsed_papers[pdf_path] = accepted
 
-    def test_all_33_patterns_from_actual_official_pdf_text(self):
+    def test_all_33_patterns_from_actual_official_pdfs(self):
+        for case in self.cases:
+            accepted = self.parsed_papers[case["answer_pdf"]]
+            self.assertEqual(
+                accepted.get(case["question"]),
+                case["accepted_patterns"],
+                msg=f'{case["paper"]}#{case["question"]}: {case["answer_pdf"]}',
+            )
+
+    def test_transcribed_note_lines_match_expected_patterns(self):
         for case in self.cases:
             parsed = PARSER.parse_accepted_answer_notes(case["raw_note"])
             self.assertEqual(
