@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_note": "Exact note-line transcriptions from official MOEX answer PDF text extraction; URLs and question IDs are recorded in md/12_quality_audit.md section 5H. Raw notes are tested directly, not synthesized.",
+  "source_note": "answer_pdf points to the corresponding official answer PDF stored in work/pdf and is parsed in CI with pdfplumber via exam_pipeline.parse_answers(); raw_note preserves the observed official note-line transcription as a readable audit aid.",
   "cases": [
     {
       "paper": "101090_0402",
@@ -9,7 +9,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第13題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第13題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/101090_401_0402_M.pdf"
     },
     {
       "paper": "102170_0106",
@@ -19,7 +20,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第25題答Ａ或Ｄ或AD者均給分。"
+      "raw_note": "備　　註： 第25題答Ａ或Ｄ或AD者均給分。",
+      "answer_pdf": "work/pdf/102170_507_0106_M.pdf"
     },
     {
       "paper": "103120_0412",
@@ -29,7 +31,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第8題答Ａ或Ｄ或AD者均給分。"
+      "raw_note": "備　　註： 第8題答Ａ或Ｄ或AD者均給分。",
+      "answer_pdf": "work/pdf/103120_101_0412_M.pdf"
     },
     {
       "paper": "104120_0308",
@@ -39,7 +42,8 @@
         "B",
         "AB"
       ],
-      "raw_note": "備　　註： 第47題答Ａ或Ｂ或AB者均給分。"
+      "raw_note": "備　　註： 第47題答Ａ或Ｂ或AB者均給分。",
+      "answer_pdf": "work/pdf/104120_101_0308_M.pdf"
     },
     {
       "paper": "104140_0213",
@@ -49,7 +53,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第25題答Ａ或Ｄ或AD者均給分。"
+      "raw_note": "備　　註： 第25題答Ａ或Ｄ或AD者均給分。",
+      "answer_pdf": "work/pdf/104140_401_0213_M.pdf"
     },
     {
       "paper": "105180_0205",
@@ -59,7 +64,8 @@
         "C",
         "BC"
       ],
-      "raw_note": "備　　註： 第20題答Ｂ或Ｃ或BC者均給分。"
+      "raw_note": "備　　註： 第20題答Ｂ或Ｃ或BC者均給分。",
+      "answer_pdf": "work/pdf/105180_301_0205_M.pdf"
     },
     {
       "paper": "106130_0415",
@@ -69,7 +75,8 @@
         "D",
         "BD"
       ],
-      "raw_note": "備　　註： 第47題答Ｂ或Ｄ或BD者均給分。"
+      "raw_note": "備　　註： 第47題答Ｂ或Ｄ或BD者均給分。",
+      "answer_pdf": "work/pdf/106130_101_0415_M.pdf"
     },
     {
       "paper": "106150_0216",
@@ -79,7 +86,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第35題答Ａ或Ｄ或AD者均給分。"
+      "raw_note": "備　　註： 第35題答Ａ或Ｄ或AD者均給分。",
+      "answer_pdf": "work/pdf/106150_801_0216_M.pdf"
     },
     {
       "paper": "106190_0205",
@@ -89,7 +97,8 @@
         "C",
         "BC"
       ],
-      "raw_note": "備　　註： 第23題答Ｂ或Ｃ或BC者均給分。"
+      "raw_note": "備　　註： 第23題答Ｂ或Ｃ或BC者均給分。",
+      "answer_pdf": "work/pdf/106190_301_0205_M.pdf"
     },
     {
       "paper": "106190_0206",
@@ -99,7 +108,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第17題答Ａ或Ｄ或AD者均給分，第20題答Ａ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第17題答Ａ或Ｄ或AD者均給分，第20題答Ａ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/106190_401_0206_M.pdf"
     },
     {
       "paper": "106190_0206",
@@ -108,7 +118,8 @@
         "A",
         "C"
       ],
-      "raw_note": "備　　註： 第17題答Ａ或Ｄ或AD者均給分，第20題答Ａ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第17題答Ａ或Ｄ或AD者均給分，第20題答Ａ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/106190_401_0206_M.pdf"
     },
     {
       "paper": "107070_0202",
@@ -118,7 +129,8 @@
         "C",
         "BC"
       ],
-      "raw_note": "備　　註： 第7題答Ｂ或Ｃ或BC者均給分。"
+      "raw_note": "備　　註： 第7題答Ｂ或Ｃ或BC者均給分。",
+      "answer_pdf": "work/pdf/107070_301_0202_M.pdf"
     },
     {
       "paper": "107090_0210",
@@ -128,7 +140,8 @@
         "D",
         "CD"
       ],
-      "raw_note": "備　　註： 第9題答Ｃ或Ｄ或CD者均給分，第22題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第9題答Ｃ或Ｄ或CD者均給分，第22題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/107090_301_0210_M.pdf"
     },
     {
       "paper": "107090_0210",
@@ -137,7 +150,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第9題答Ｃ或Ｄ或CD者均給分，第22題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第9題答Ｃ或Ｄ或CD者均給分，第22題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/107090_301_0210_M.pdf"
     },
     {
       "paper": "107090_0211",
@@ -147,7 +161,8 @@
         "B",
         "AB"
       ],
-      "raw_note": "備　　註： 第2題答Ａ或Ｂ或AB者均給分。"
+      "raw_note": "備　　註： 第2題答Ａ或Ｂ或AB者均給分。",
+      "answer_pdf": "work/pdf/107090_401_0211_M.pdf"
     },
     {
       "paper": "108090_0213",
@@ -156,7 +171,8 @@
         "B",
         "C"
       ],
-      "raw_note": "備　　註： 第7題答Ｂ或Ｃ者均給分，第13題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第7題答Ｂ或Ｃ者均給分，第13題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/108090_201_0213_M.pdf"
     },
     {
       "paper": "108090_0213",
@@ -165,7 +181,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第7題答Ｂ或Ｃ者均給分，第13題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第7題答Ｂ或Ｃ者均給分，第13題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/108090_201_0213_M.pdf"
     },
     {
       "paper": "108130_0223",
@@ -175,7 +192,8 @@
         "C",
         "BC"
       ],
-      "raw_note": "備　　註： 第25題一律給分，第33題答Ｂ或Ｃ或BC者均給分。"
+      "raw_note": "備　　註： 第25題一律給分，第33題答Ｂ或Ｃ或BC者均給分。",
+      "answer_pdf": "work/pdf/108130_201_0223_M.pdf"
     },
     {
       "paper": "108130_0414",
@@ -185,7 +203,8 @@
         "C",
         "AC"
       ],
-      "raw_note": "備　　註： 第41題答Ａ或Ｃ或ＡＣ者均給分。"
+      "raw_note": "備　　註： 第41題答Ａ或Ｃ或ＡＣ者均給分。",
+      "answer_pdf": "work/pdf/108130_101_0414_M.pdf"
     },
     {
       "paper": "108170_0203",
@@ -194,7 +213,8 @@
         "A",
         "B"
       ],
-      "raw_note": "備　　註： 第28題答Ａ或Ｂ者均給分。"
+      "raw_note": "備　　註： 第28題答Ａ或Ｂ者均給分。",
+      "answer_pdf": "work/pdf/108170_511_0203_M.pdf"
     },
     {
       "paper": "110130_0206",
@@ -204,7 +224,8 @@
         "D",
         "AD"
       ],
-      "raw_note": "備　　註： 第11題答Ａ或Ｄ或AD者均給分。"
+      "raw_note": "備　　註： 第11題答Ａ或Ｄ或AD者均給分。",
+      "answer_pdf": "work/pdf/110130_201_0206_M.pdf"
     },
     {
       "paper": "110150_0214",
@@ -214,7 +235,8 @@
         "B",
         "C"
       ],
-      "raw_note": "備　　註： 第24題答Ａ或Ｂ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第24題答Ａ或Ｂ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/110150_501_0214_M.pdf"
     },
     {
       "paper": "111090_0116",
@@ -223,7 +245,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第22題答Ｂ或Ｄ者均給分，第24題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第22題答Ｂ或Ｄ者均給分，第24題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/111090_401_0116_M.pdf"
     },
     {
       "paper": "111090_0116",
@@ -232,7 +255,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第22題答Ｂ或Ｄ者均給分，第24題答Ｂ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第22題答Ｂ或Ｄ者均給分，第24題答Ｂ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/111090_401_0116_M.pdf"
     },
     {
       "paper": "111130_0206",
@@ -242,7 +266,8 @@
         "D",
         "CD"
       ],
-      "raw_note": "備　　註： 第6題答Ｃ或Ｄ或CD者均給分。"
+      "raw_note": "備　　註： 第6題答Ｃ或Ｄ或CD者均給分。",
+      "answer_pdf": "work/pdf/111130_201_0206_M.pdf"
     },
     {
       "paper": "111170_0105",
@@ -251,7 +276,8 @@
         "A",
         "C"
       ],
-      "raw_note": "備　　註： 第24題答Ａ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第24題答Ａ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/111170_301_0105_M.pdf"
     },
     {
       "paper": "111190_0206",
@@ -261,7 +287,8 @@
         "C",
         "AC"
       ],
-      "raw_note": "備　　註： 第22題答Ａ或Ｃ或ＡＣ者均給分。"
+      "raw_note": "備　　註： 第22題答Ａ或Ｃ或ＡＣ者均給分。",
+      "answer_pdf": "work/pdf/111190_401_0206_M.pdf"
     },
     {
       "paper": "113080_0112",
@@ -270,7 +297,8 @@
         "A",
         "D"
       ],
-      "raw_note": "備　　註： 第14題答Ａ或Ｄ者均給分。"
+      "raw_note": "備　　註： 第14題答Ａ或Ｄ者均給分。",
+      "answer_pdf": "work/pdf/113080_301_0112_M.pdf"
     },
     {
       "paper": "113080_0113",
@@ -280,7 +308,8 @@
         "B",
         "D"
       ],
-      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/113080_401_0113_M.pdf"
     },
     {
       "paper": "113080_0113",
@@ -289,7 +318,8 @@
         "A",
         "C"
       ],
-      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/113080_401_0113_M.pdf"
     },
     {
       "paper": "113080_0113",
@@ -298,7 +328,8 @@
         "B",
         "C"
       ],
-      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第3題答Ａ或Ｂ或Ｄ者均給分，第26題答Ａ或Ｃ者均給分，第29題答Ｂ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/113080_401_0113_M.pdf"
     },
     {
       "paper": "114120_0204",
@@ -312,7 +343,8 @@
         "BC",
         "ABC"
       ],
-      "raw_note": "備　　註： 第18題答Ａ或Ｂ或C或AB或AC或BC或ABC者均給分。"
+      "raw_note": "備　　註： 第18題答Ａ或Ｂ或C或AB或AC或BC或ABC者均給分。",
+      "answer_pdf": "work/pdf/114120_201_0204_M.pdf"
     },
     {
       "paper": "115080_0114",
@@ -321,7 +353,8 @@
         "B",
         "C"
       ],
-      "raw_note": "備　　註： 第19題答Ｂ或Ｃ者均給分。"
+      "raw_note": "備　　註： 第19題答Ｂ或Ｃ者均給分。",
+      "answer_pdf": "work/pdf/115080_401_0114_M.pdf"
     }
   ]
 }
