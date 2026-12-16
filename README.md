@@ -8,7 +8,7 @@
 - 已有 183 份試卷、9,150 題的 v0.2 正式解析基線；網站原有正式資料為 183 份、9,142 題，8 題因官方註記「一律給分」而排除。
 - v0.3 新增完整 `accepted_patterns`，可保留官方列出的單選與組合答案。
 - 官方多答案給分題與全選項給分題改存於 `site/data/special_questions.json`，只供瀏覽題目、官方給分模式及考選部公告 PDF；不進入一般作答、隨機練習、錯題本或複習計分。原始單選題不會改成複選題。
-- v0.3 整合目前在 Draft PR #1；21 項 Python 測試及 Node.js 網站判分／語法測試均通過。
+- v0.3 整合目前在 Draft PR #1；22 項 Python 測試及 Node.js 單選／特殊給分專區測試均通過（GitHub Actions Run 49737980953）。
 - **全量 v0.3 重建、正式題庫更新及網站發布尚未執行。**
 
 **注意：** OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。AI／人工比對資料與網站正式題庫分開保存。
@@ -21,7 +21,7 @@
 | `exam_pipeline.py` | 官方 PDF 下載與解析主程式 |
 | `export_site.py` | 將解析結果匯出成網站資料 |
 | `site_answer_contract.py` | 驗證匯出網站的答案模式 |
-| `site/answer_logic.js` | 網站單選／複選正規化與判分 |
+| `site/answer_logic.js` | 網站單選判分 |
 | `prepare_ai_review.py` | 產生 AI／人工品質審查資料包 |
 | `coverage_audit.py` | 檢查來源試卷涵蓋範圍 |
 | `manual_fixes.json` | 人工補正；不得由 AI 結果自動覆蓋 |
