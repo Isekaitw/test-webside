@@ -3,6 +3,7 @@
 規則：有 HARD 旗標的題目一律不輸出，另列在 site/excluded.csv；accepted_answers=["ALL"] 標記為 all_answers_accepted；CAUTION 題照常輸出並帶 c=1。
 """
 import csv, json, os, sys, glob
+from site_answer_contract import build_site_answer_fields
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join("work", "output", "papers")
 OUT = os.path.join("site", "data")
@@ -31,24 +32,21 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
             used.add(f"{key}#{q['n']}")
             q = {**q, **fx}
             flags = [f for f in flags if not f.startswith("HARD") or f.startswith(ANSWER_HARD)]
-        acc = q.get("accepted_answers") or ([q["answer"]] if q.get("answer") else [])
+        acc, patterns, answer_issue = build_site_answer_fields(q)
         why = [f for f in flags if f.startswith("HARD")]
         if paper_bad:
             why += paper_bad
-        if "SOFT:multi_select_unverified" in flags:
-            why.append("multi_select_unverified")
-        if q.get("options") and any(len(a) != 1 or ord(a) - 65 >= len(q["options"]) for a in acc if a != "ALL"):
-            why.append("answer_not_in_options")
-        if acc == ["ALL"]:
-            why.append("all_answers_accepted")
-        elif not acc or not q.get("options"):
+        if answer_issue:
+            why.append(answer_issue)
+        if not q.get("options") and not answer_issue:
             why.append("no_usable_answer_or_options")
         if why:
             excluded.append([key, q["n"], ";".join(dict.fromkeys(why))])
             continue
         if len(q.get("stem", "")) > 350 and f"{key}#{q['n']}" not in FIXES:
             longstem.append([key, q["n"], len(q["stem"]), q["stem"][:80]])   # 題幹異常地長：可能混進了短文
-        item = {"n": q["n"], "s": q.get("stem", ""), "o": q["options"], "a": acc}
+        item = {"n": q["n"], "s": q.get("stem", ""), "o": q["options"], "a": acc,
+                "accepted_patterns": patterns}
         if q.get("passage"):
             item["p"] = q["passage"]
         if any(f.startswith("SOFT") for f in flags):
