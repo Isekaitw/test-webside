@@ -7,7 +7,7 @@
 - `exam_pipeline.py` Parser v0.3 已完成程式整合；v0.3 快取版本會與 v0.2 分開，確保新版規則重新解析。
 - 已有 183 份試卷、9,150 題的 v0.2 正式解析基線；網站原有正式資料為 183 份、9,142 題，8 題因官方註記「一律給分」而排除。
 - v0.3 新增完整 `accepted_patterns`，可保留官方列出的單選與組合答案。
-- 網站對官方列出多種可接受答案的題目顯示複選 UI，並依完整接受模式精確判分；未驗證的複選答案仍排除，8 題 `ALL` 題仍不進入一般計分測驗。
+- 官方多答案給分題與全選項給分題改存於 `site/data/special_questions.json`，只供瀏覽題目、官方給分模式及考選部公告 PDF；不進入一般作答、隨機練習、錯題本或複習計分。原始單選題不會改成複選題。
 - v0.3 整合目前在 Draft PR #1；21 項 Python 測試及 Node.js 網站判分／語法測試均通過。
 - **全量 v0.3 重建、正式題庫更新及網站發布尚未執行。**
 
@@ -31,7 +31,8 @@
 | `work/output/papers/` | 解析器原始輸出 |
 | `work/output/ai_review/` | AI／人工審查資料包 |
 | `work/output/coverage/` | 涵蓋範圍稽核報表 |
-| `site/data/papers/` | 網站正式載入的精簡題庫 |
+| `site/data/papers/` | 一般練習用精簡題庫（不含特殊給分題） |
+| `site/data/special_questions.json` | 多答案給分／全選項給分題瀏覽專區 |
 | `site/data/imported/` | AI／人工比對 JSON 歸檔副本；不會自動匯入網站 |
 | `site/index.html` | 靜態網站前端 |
 | `tests/` | Parser、匯出契約及網站判分回歸測試 |
@@ -86,10 +87,10 @@ python coverage_audit.py
 2. 不要把 `work/output/papers/` 與 `site/data/papers/` 當成重複檔；兩者用途與格式不同。
 3. 不要把 `site/data/imported/` 的 AI／人工比對 JSON 自動併入正式網站題庫。
 4. 不要把 OK、AI 審查通過或 JSON 格式正確稱為官方內容已驗證。
-5. 8 題官方一律給分題維持排除；不得假設有唯一正解。
+5. 多答案給分題與 8 題官方一律給分題保留在特殊給分專區，不進入一般練習或計分。
 6. 未經官方公告核實的複選模式不得進入正式計分流程。
 7. Actions 成功不代表網站已正式部署或完成手機實機驗收。
 
 ## 下一步
 
-先審查 Draft PR #1，再合併後執行 v0.3 全量重解析與網站資料匯出。接著比較 183 份試卷、9,150 題解析、正式輸出數量及 33 題多答案模式，確認 8 題 `ALL` 仍被排除，並檢查網站的單選／複選作答與計分。完整品質稽核見 [md/12_quality_audit.md](md/12_quality_audit.md)，專案文件入口見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+先審查 Draft PR #1，再合併後執行 v0.3 全量重解析與網站資料匯出。接著比較 183 份試卷、9,150 題解析、一般題庫輸出數量及特殊給分專區內容，確認 33 題多答案給分題與 8 題 `ALL` 題均只供瀏覽，並檢查一般單選作答與計分。完整品質稽核見 [md/12_quality_audit.md](md/12_quality_audit.md)，專案文件入口見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
