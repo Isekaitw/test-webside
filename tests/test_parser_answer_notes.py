@@ -1,4 +1,4 @@
-"""Regression tests for official answer-note parsing, including full-width A-E and intact combinations."""
+"""Regression tests using raw note lines extracted from official MOEX answer PDFs."""
 import importlib.util
 import json
 import unittest
@@ -16,34 +16,35 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cases = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
 
-    def test_all_33_official_patterns_are_preserved(self):
-        # Build text in the same shape as official answer-note sentences.
-        notes = []
-        expected = {}
+    def test_all_33_patterns_from_actual_official_pdf_text(self):
         for case in self.cases:
-            number = case["question"]
-            patterns = case["accepted_patterns"]
-            notes.append(f"第{number}題答" + "或".join(patterns) + "者均給分")
-            # Different papers may reuse question numbers, so test each note separately below.
-        for case in self.cases:
-            note = f"第{case['question']}題答" + "或".join(case["accepted_patterns"]) + "者均給分"
-            parsed = PARSER.parse_accepted_answer_notes(note)
-            self.assertEqual(parsed.get(case["question"]), case["accepted_patterns"],
-                             msg=f"{case['paper']}#{case['question']}: {note}")
+            parsed = PARSER.parse_accepted_answer_notes(case["raw_note"])
+            self.assertEqual(
+                parsed.get(case["question"]),
+                case["accepted_patterns"],
+                msg=f'{case["paper"]}#{case["question"]}: {case["raw_note"]}',
+            )
 
-    def test_full_width_letters_and_combination_tokens(self):
-        parsed = PARSER.parse_accepted_answer_notes("第25題答Ａ或Ｄ或AD者均給分")
-        self.assertEqual(parsed[25], ["A", "D", "AD"])
+    def test_multi_question_note_line_parses_each_clause(self):
+        note = (
+            "備　　註： 第17題答Ａ或Ｄ或AD者均給分，"
+            "第20題答Ａ或Ｃ者均給分。"
+        )
+        parsed = PARSER.parse_accepted_answer_notes(note)
+        self.assertEqual(parsed[17], ["A", "D", "AD"])
+        self.assertEqual(parsed[20], ["A", "C"])
 
-    def test_three_letter_combinations_are_not_flattened(self):
+    def test_all_answers_accepted_and_multi_answer_can_share_one_note(self):
+        note = "備　　註： 第25題一律給分，第33題答Ｂ或Ｃ或BC者均給分。"
+        parsed = PARSER.parse_accepted_answer_notes(note)
+        self.assertEqual(parsed[25], ["ALL"])
+        self.assertEqual(parsed[33], ["B", "C", "BC"])
+
+    def test_full_width_letters_and_three_letter_combinations(self):
         parsed = PARSER.parse_accepted_answer_notes(
-            "第18題答A或B或C或AB或AC或BC或ABC者均給分"
+            "備　　註： 第18題答Ａ或Ｂ或C或AB或AC或BC或ABC者均給分。"
         )
         self.assertEqual(parsed[18], ["A", "B", "C", "AB", "AC", "BC", "ABC"])
-
-    def test_all_answers_accepted_remains_all(self):
-        parsed = PARSER.parse_accepted_answer_notes("第39題一律給分")
-        self.assertEqual(parsed[39], ["ALL"])
 
     def test_single_answer_correction_remains_single(self):
         parsed = PARSER.parse_accepted_answer_notes("第12題答Ｄ者均給分")
