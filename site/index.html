@@ -120,7 +120,7 @@ function vQuiz(){
     return `<button class="${c}" ${done?"disabled":""} aria-pressed="${multi&&chosen.includes(i)?"true":"false"}" onclick="${action}(${i})"><b>${L[i]}.</b> ${esc(o)}</button>`;
   }).join("");
   if(!done && multi){
-    h += `<p class="mut">可複選，請選取所有符合的選項。已選 ${chosen.length} 個。</p>
+    h += `<p class="mut">可選一個或多個選項；依官方接受的完整組合判分。已選 ${chosen.length} 個。</p>
       <div class="row"><button class="b p" ${chosen.length?"":"disabled"} onclick="submitMultiPick()">確認答案</button>
       <button class="b" ${chosen.length?"":"disabled"} onclick="clearMultiPick()">清除選取</button></div>`;
   }
