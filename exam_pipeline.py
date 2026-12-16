@@ -361,7 +361,7 @@ def extract_official_correction_reasons(text):
     """Extract the official per-question correction/disposition clause for display."""
     t = text.translate(FW)
     reasons = {}
-    pattern = re.compile(r"(第(\\d+)題[^，。；\\n]*?(?:均給分|一律給分|送分))")
+    pattern = re.compile(r"(第(\d+)題[^，。；\n]*?(?:均給分|一律給分|送分))")
     for m in pattern.finditer(t):
         reasons[int(m.group(2))] = clean(m.group(1))
     return reasons
@@ -371,7 +371,7 @@ def parse_official_correction_reasons(path):
     """Read the answer PDF and return the official correction note text by question."""
     import pdfplumber
     with pdfplumber.open(path) as pdf:
-        text = "\\n".join((page.extract_text() or "") for page in pdf.pages)
+        text = "\n".join((page.extract_text() or "") for page in pdf.pages)
     return extract_official_correction_reasons(text)
 
 
