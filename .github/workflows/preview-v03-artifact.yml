@@ -38,7 +38,7 @@ jobs:
 
       - name: Verify parser version
         run: |
-          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3'"
+          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3.1'"
 
       - name: Run regression tests
         run: |
