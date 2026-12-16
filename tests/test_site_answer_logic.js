@@ -37,6 +37,10 @@ assert.match(html, /特殊給分題/);
 assert.match(html, /special_questions\.json/);
 assert.doesNotMatch(html, /official_answer_url|official_question_url/);
 assert.match(html, /official_correction_reason/);
+assert.match(html, /特殊題目資料目前無法載入/);
+assert.match(html, /尚無可用的官方修正原因原文/);
+assert.match(html, /id="fs"/);
+assert.match(html, /id="fq"/);
 assert.match(html, /目前原始題庫沒有提供逐題解析/);
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
