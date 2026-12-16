@@ -69,6 +69,12 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
                     question_pdf,
                 )
 
+    def test_extract_official_correction_reasons_keeps_original_reason_text(self):
+        text = "備註：第25題答Ａ或Ｄ或AD者均給分，第26題一律給分。"
+        reasons = PARSER.extract_official_correction_reasons(text)
+        self.assertEqual(reasons[25], "第25題答A或D或AD者均給分")
+        self.assertEqual(reasons[26], "第26題一律給分")
+
     def test_transcribed_note_lines_match_expected_patterns(self):
         for case in self.cases:
             parsed = PARSER.parse_accepted_answer_notes(case["raw_note"])
