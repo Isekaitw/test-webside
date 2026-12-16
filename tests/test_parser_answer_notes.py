@@ -16,12 +16,16 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cases = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
         cls.parsed_papers = {}
+        cls.correction_reasons = {}
         for case in cls.cases:
             pdf_path = case["answer_pdf"]
             if pdf_path not in cls.parsed_papers:
                 # Exercise the same pdfplumber extraction path used by the production parser.
                 _, accepted, _ = PARSER.parse_answers(str(ROOT / pdf_path))
                 cls.parsed_papers[pdf_path] = accepted
+                cls.correction_reasons[pdf_path] = PARSER.parse_official_correction_reasons(
+                    str(ROOT / pdf_path)
+                )
 
     def test_all_33_patterns_from_actual_official_pdfs(self):
         for case in self.cases:
@@ -32,6 +36,14 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
                 msg=f'{case["paper"]}#{case["question"]}: {case["answer_pdf"]}',
             )
 
+
+    def test_all_33_official_multi_answer_notes_are_preserved_for_display(self):
+        for case in self.cases:
+            reasons = self.correction_reasons[case["answer_pdf"]]
+            self.assertTrue(
+                reasons.get(case["question"]),
+                msg=f'No official correction reason for {case["paper"]}#{case["question"]}',
+            )
 
     def test_build_paper_carries_full_patterns_into_question_records(self):
         examples = [
