@@ -57,14 +57,33 @@ const today = () => Math.floor(Date.now()/DAY);
 const due = () => Object.entries(STATE).filter(([,s])=>s.due<=today()).map(([id])=>id);
 
 function nav(){
-  const t = {home:"首頁",wrong:"錯題本",stats:"統計",about:"關於"};
+  const t = {home:"首頁",special:"特殊給分題",wrong:"錯題本",stats:"統計",about:"關於"};
   $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("");
 }
 function go(v){ view = v; sess = null; render(); }
 
 function render(){
   nav();
-  ({home:vHome,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz})[view]();
+  ({home:vHome,special:vSpecial,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz})[view]();
+}
+let SPECIAL = [];
+async function vSpecial(){
+  if(!SPECIAL.length){
+    try{ SPECIAL = await (await fetch("data/special_questions.json")).json(); }
+    catch(e){ SPECIAL = []; }
+  }
+  const multi = SPECIAL.filter(q=>q.category==="multiple_accepted_answers");
+  const all = SPECIAL.filter(q=>q.category==="all_answers_accepted");
+  const card = q => `<article class="card"><div class="mut">${esc(q.year)}年 ${esc(q.level)} · ${esc(q.k)}#${q.n}</div>
+    ${q.p?`<div class="pass">${esc(q.p)}</div>`:""}<div class="stem">${esc(q.s||"")}</div>
+    ${q.o.map((o,i)=>`<p><b>${L[i]}.</b> ${esc(o)}</p>`).join("")}
+    <p><b>官方給分方式：</b>${q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／"))}</p>
+    <p class="mut">此題不列入一般練習與答題統計。</p>
+    ${q.official_answer_url?`<p><a target="_blank" rel="noopener" href="${esc(q.official_answer_url)}">查看考選部官方答案／修正公告（PDF）</a></p>`:""}
+    ${q.official_question_url?`<a target="_blank" rel="noopener" href="${esc(q.official_question_url)}">查看官方試題（PDF）</a>`:""}</article>`;
+  app.innerHTML = `<div class="card"><h2>特殊給分題</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
+    <h2>多答案給分 <span class="mut">${multi.length} 題</span></h2>${multi.map(card).join("")||'<div class="card">目前沒有資料。</div>'}
+    <h2>全選項給分 <span class="mut">${all.length} 題</span></h2>${all.map(card).join("")||'<div class="card">目前沒有資料。</div>'}`;
 }
 function vHome(){
   const years = [...new Set(INDEX.map(p=>p.year))].sort((a,b)=>b-a);
@@ -98,7 +117,7 @@ function start(qs,rev){
 function questionPatterns(q){ return AnswerLogic.patternsOf(q); }
 function formatPatterns(q){ return questionPatterns(q).map(p=>p==="ALL"?"全部給分":p.split("").join("＋")).join(" 或 "); }
 function vQuiz(){
-  const q = sess.qs[sess.i], done = sess.picked!==null, multi = AnswerLogic.isMultiSelect(q);
+  const q = sess.qs[sess.i], done = sess.picked!==null, multi = false;
   const ok = done && AnswerLogic.isCorrect(q, sess.picked.map(i=>L[i]));
   let h = `<div class="mut">第 ${sess.i+1} / ${sess.qs.length} 題 · ${esc(q.id)}${q.c?'<span class="tag">答案請以官方公告為準</span>':""}${multi?'<span class="tag">複選題</span>':""}</div>
   <div class="bar"><i style="width:${sess.i/sess.qs.length*100}%"></i></div><div class="card">`;
@@ -109,7 +128,7 @@ function vQuiz(){
     app.innerHTML = h; return;
   }
   const chosen = done ? sess.picked : (sess.selected||[]);
-  const acceptedLetters = multi ? AnswerLogic.acceptedLetters(q) : new Set(q.a||[]);
+  const acceptedLetters = new Set(q.a||[]);
   h += q.o.map((o,i)=>{
     let c = "opt";
     if(done){
@@ -125,8 +144,10 @@ function vQuiz(){
       <button class="b" ${chosen.length?"":"disabled"} onclick="clearMultiPick()">清除選取</button></div>`;
   }
   if(done){
-    const note = multi ? '<span class="mut">（需完整符合其中一種組合）</span>' : (questionPatterns(q).length>1 ? '<span class="mut">（單選任一答案皆給分）</span>' : "");
-    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方接受答案：${esc(formatPatterns(q))}${note}</p>`;
+    const alternatives = questionPatterns(q).filter(p=>p.length===1);
+    const note = alternatives.length>1
+      ? '<span class="mut">（本題屬特殊給分題，已移至「特殊給分題」專區查閱。）</span>' : "";
+    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方答案：${esc((q.a||[]).join(" 或 "))}${note}</p>`;
     h += `<div class="slot" ${CONFIG.FEATURES.explanation?"hidden":""}>詳解：準備中</div><div class="slot" ${CONFIG.FEATURES.statutes?"hidden":""}>相關法條：準備中</div><div class="slot" ${CONFIG.FEATURES.hotness?"hidden":""}>考點與命題熱度：準備中</div>`;
     for(const f of ["explanation","statutes","hotness"]) if(CONFIG.FEATURES[f] && PLUGINS[f]) h += PLUGINS[f](q.id,q);
     h += `<div class="row"><button class="b p" onclick="next()">${sess.i+1<sess.qs.length?"下一題":"完成"}</button>${report(q)}</div>`;
