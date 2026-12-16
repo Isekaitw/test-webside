@@ -14,7 +14,8 @@
       .sort().join("");
   }
   function isMultiSelect(question) {
-    return patternsOf(question).some(p => p !== "ALL" && p.length > 1);
+    const patterns = patternsOf(question).filter(p => p !== "ALL");
+    return patterns.length > 1;
   }
   function isCorrect(question, letters) {
     const selected = normalizeSelection(letters);
