@@ -17,7 +17,7 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
 
-index, excluded, longstem, total = [], [], [], 0
+index, excluded, longstem, special, total = [], [], [], [], 0
 for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     key = os.path.basename(path)[:-5]
     p = json.load(open(path, encoding="utf-8"))
@@ -36,12 +36,26 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         why = [f for f in flags if f.startswith("HARD")]
         if paper_bad:
             why += paper_bad
-        if answer_issue:
+        if answer_issue and answer_issue != "all_answers_accepted":
             why.append(answer_issue)
         if not q.get("options") and not answer_issue:
             why.append("no_usable_answer_or_options")
         if why:
             excluded.append([key, q["n"], ";".join(dict.fromkeys(why))])
+            continue
+        category = ("all_answers_accepted" if patterns == ["ALL"] else
+                    "multiple_accepted_answers" if len(patterns) > 1 else None)
+        if category:
+            special.append({
+                "k": key, "n": q["n"], "category": category,
+                "exam": m.get("exam", ""), "level": m.get("level", ""),
+                "year": m.get("year", ""), "s": q.get("stem", ""),
+                "o": q["options"], "accepted_patterns": patterns,
+                "official_answer_url": m.get("answer_url", ""),
+                "official_question_url": m.get("question_url", "")
+            })
+            if q.get("passage"):
+                special[-1]["p"] = q["passage"]
             continue
         if len(q.get("stem", "")) > 350 and f"{key}#{q['n']}" not in FIXES:
             longstem.append([key, q["n"], len(q["stem"]), q["stem"][:80]])   # 題幹異常地長：可能混進了短文
@@ -62,6 +76,8 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
 
 json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
+json.dump(special, open(os.path.join(OUT, "special_questions.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
 with open(os.path.join("site", "excluded.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f); w.writerow(["paper", "question", "reason"]); w.writerows(excluded)
 with open(os.path.join("site", "check_long_stems.csv"), "w", encoding="utf-8-sig", newline="") as f:
@@ -72,4 +88,4 @@ unused = sorted(set(FIXES) - used)
 if unused:
     print("注意：這些修正沒有套用（找不到對應題目）：", ", ".join(unused))
 print(f"套用人工修正 {len(used)} 題")
-print(f"輸出試卷 {len(index)} 份、題目 {total} 題；排除 {len(excluded)} 題（見 site/excluded.csv）")
+print(f"輸出一般試卷 {len(index)} 份、一般題目 {total} 題；特殊給分題 {len(special)} 題；排除 {len(excluded)} 題（見 site/excluded.csv）")
