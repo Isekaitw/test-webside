@@ -50,7 +50,8 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
                 "exam": m.get("exam", ""), "level": m.get("level", ""),
                 "year": m.get("year", ""), "s": q.get("stem", ""),
                 "o": q["options"], "accepted_patterns": patterns,
-                "official_correction_reason": q.get("official_correction_reason", ""),\n                "explanation": q.get("explanation", q.get("analysis", ""))
+                "official_correction_reason": q.get("official_correction_reason", ""),
+                "explanation": q.get("explanation", q.get("analysis", ""))
 
             })
             if q.get("passage"):
