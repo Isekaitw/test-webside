@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.2"
+PARSER_VERSION = "0.3"
 MK = "\ue18c\ue18d\ue18e\ue18f"          # 選項前的隱形標記字元（有些試卷用）
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -406,6 +406,7 @@ def build_paper(q_path, a_path, meta):
         if a == "#":
             acc = accepted.get(n)
             q["answer"] = None
+            q["accepted_patterns"] = acc or []
             q["accepted_answers"] = acc or []
             if acc and acc != ["ALL"] and len(acc) == 1:      # 更正為單一答案
                 q["answer"] = acc[0]
@@ -415,6 +416,8 @@ def build_paper(q_path, a_path, meta):
         else:
             q["answer"] = a
             q["accepted_answers"] = [a]
+            if len(a) == 1:
+                q["accepted_patterns"] = [a]
             if q["options"] and any(ch > chr(64 + len(q["options"])) for ch in a):
                 q["flags"].append("HARD:answer_not_in_options")
             if len(a) > 1:                                    # 複選題（我還沒有實際樣本驗證）
