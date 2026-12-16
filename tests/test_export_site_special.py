@@ -56,7 +56,8 @@ class ExportSpecialCreditTests(unittest.TestCase):
                 ["multiple_accepted_answers", "all_answers_accepted"]
             )
             self.assertEqual(special[0]["accepted_patterns"], ["A", "D"])
-            self.assertEqual(special[0]["official_correction_reason"], "第1題答Ａ或Ｄ者均給分")\n            self.assertEqual(special[0]["explanation"], "測試解析內容")
+            self.assertEqual(special[0]["official_correction_reason"], "第1題答Ａ或Ｄ者均給分")
+            self.assertEqual(special[0]["explanation"], "測試解析內容")
             self.assertNotIn("official_answer_url", special[0])
             self.assertNotIn("official_question_url", special[0])
 
