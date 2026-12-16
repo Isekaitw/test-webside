@@ -357,6 +357,24 @@ def parse_accepted_answer_notes(text):
         accepted.setdefault(int(m.group(1)), ["ALL"])
     return accepted
 
+def extract_official_correction_reasons(text):
+    """Extract the official per-question correction/disposition clause for display."""
+    t = text.translate(FW)
+    reasons = {}
+    pattern = re.compile(r"(第(\\d+)題[^，。；\\n]*?(?:均給分|一律給分|送分))")
+    for m in pattern.finditer(t):
+        reasons[int(m.group(2))] = clean(m.group(1))
+    return reasons
+
+
+def parse_official_correction_reasons(path):
+    """Read the answer PDF and return the official correction note text by question."""
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        text = "\\n".join((page.extract_text() or "") for page in pdf.pages)
+    return extract_official_correction_reasons(text)
+
+
 def parse_answers(path):
     """兩種獨立讀法：(1) 依座標對回題號；(2) 依閱讀順序（由上到下、由左到右）依序編號。"""
     import pdfplumber
@@ -388,6 +406,7 @@ def parse_answers(path):
 def build_paper(q_path, a_path, meta):
     qs, expected, passages = parse_exam(q_path)
     ans, accepted, conflicts = parse_answers(a_path)
+    correction_reasons = parse_official_correction_reasons(a_path)
     paper_flags = []
     nfail = sum(1 for q in qs.values() if any(f.startswith("HARD") for f in q["flags"]))
     if qs and nfail / len(qs) > 0.2:
@@ -405,6 +424,8 @@ def build_paper(q_path, a_path, meta):
             continue
         if a == "#":
             acc = accepted.get(n)
+            if n in correction_reasons:
+                q["official_correction_reason"] = correction_reasons[n]
             q["answer"] = None
             q["accepted_patterns"] = acc or []
             q["accepted_answers"] = acc or []
