@@ -1,5 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
 const A = require("../site/answer_logic.js");
 
 const alternateSingles = { a:["B","D"], accepted_patterns:["B","D"] };
@@ -35,4 +37,10 @@ const allAccepted = { a:[], accepted_patterns:["ALL"] };
 assert.equal(A.isMultiSelect(allAccepted), false);
 assert.equal(A.isCorrect(allAccepted, ["A"]), false);
 
-console.log("Site answer logic: all tests passed.");
+const html = fs.readFileSync(require("node:path").join(__dirname, "../site/index.html"), "utf8");
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map(match => match[1]).filter(source => source.trim());
+assert.ok(inlineScripts.length, "site should contain an inline application script");
+assert.doesNotThrow(() => new vm.Script(inlineScripts[inlineScripts.length - 1]), "site inline JavaScript must parse");
+
+console.log("Site answer logic and inline syntax: all tests passed.");
