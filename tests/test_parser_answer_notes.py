@@ -32,6 +32,43 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
                 msg=f'{case["paper"]}#{case["question"]}: {case["answer_pdf"]}',
             )
 
+
+    def test_build_paper_carries_full_patterns_into_question_records(self):
+        examples = [
+            (
+                "work/pdf/102170_507_0106_Q.pdf",
+                "work/pdf/102170_507_0106_M.pdf",
+                25,
+                ["A", "D", "AD"],
+            ),
+            (
+                "work/pdf/114120_201_0204_Q.pdf",
+                "work/pdf/114120_201_0204_M.pdf",
+                18,
+                ["A", "B", "C", "AB", "AC", "BC", "ABC"],
+            ),
+            (
+                "work/pdf/108130_201_0223_Q.pdf",
+                "work/pdf/108130_201_0223_M.pdf",
+                25,
+                ["ALL"],
+            ),
+        ]
+        for question_pdf, answer_pdf, number, expected in examples:
+            paper = PARSER.build_paper(
+                str(ROOT / question_pdf),
+                str(ROOT / answer_pdf),
+                {"key": question_pdf},
+            )
+            question = next(q for q in paper["questions"] if q["n"] == number)
+            self.assertEqual(question.get("accepted_patterns"), expected, question_pdf)
+            if expected != ["ALL"]:
+                self.assertEqual(
+                    question.get("accepted_answers"),
+                    expected,
+                    question_pdf,
+                )
+
     def test_transcribed_note_lines_match_expected_patterns(self):
         for case in self.cases:
             parsed = PARSER.parse_accepted_answer_notes(case["raw_note"])
