@@ -1,4 +1,4 @@
-"""Regression tests for official answer-note parsing in exam_pipeline.py."""
+"""Regression tests for official answer-note parsing, including full-width A-E and intact combinations."""
 import importlib.util
 import json
 import unittest
