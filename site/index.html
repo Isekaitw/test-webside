@@ -66,11 +66,20 @@ function render(){
   nav();
   ({home:vHome,special:vSpecial,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz})[view]();
 }
-let SPECIAL = [];
+let SPECIAL = null, SPECIAL_ERROR = "";
 async function vSpecial(){
-  if(!SPECIAL.length){
-    try{ SPECIAL = await (await fetch("data/special_questions.json")).json(); }
-    catch(e){ SPECIAL = []; }
+  if(SPECIAL===null && !SPECIAL_ERROR){
+    try{
+      const r = await fetch("data/special_questions.json");
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const data = await r.json();
+      if(!Array.isArray(data)) throw new Error("資料格式不正確");
+      SPECIAL = data;
+    }catch(e){ SPECIAL_ERROR = String(e.message||e); }
+  }
+  if(SPECIAL_ERROR){
+    app.innerHTML = '<div class="card"><h2>特殊給分題</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
+    return;
   }
   const multi = SPECIAL.filter(q=>q.category==="multiple_accepted_answers");
   const all = SPECIAL.filter(q=>q.category==="all_answers_accepted");
@@ -78,7 +87,7 @@ async function vSpecial(){
     ${q.p?`<div class="pass">${esc(q.p)}</div>`:""}<div class="stem">${esc(q.s||"")}</div>
     ${q.o.map((o,i)=>`<p><b>${L[i]}.</b> ${esc(o)}</p>`).join("")}
     <p><b>解析：</b>${q.explanation?esc(q.explanation):"目前原始題庫沒有提供逐題解析。"}</p>
-    <p><b>官方修正原因：</b>${esc(q.official_correction_reason|| (q.category==="all_answers_accepted"?"官方公告本題一律給分。":"官方公告本題有多種可接受答案。"))}</p>
+    <p><b>官方修正原因：</b>${esc(q.official_correction_reason||"尚無可用的官方修正原因原文。")}</p>
     <p><b>官方給分方式：</b>${q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／"))}</p>
     <p class="mut">此題僅供查看題目、解析與官方修正原因，不列入一般練習與答題統計。</p></article>`;
   app.innerHTML = `<div class="card"><h2>特殊給分題</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
@@ -88,21 +97,25 @@ async function vSpecial(){
 function vHome(){
   const years = [...new Set(INDEX.map(p=>p.year))].sort((a,b)=>b-a);
   const levels = [...new Set(INDEX.map(p=>p.level))].filter(Boolean);
+  const subjects = [...new Set(INDEX.map(p=>p.subject).filter(Boolean))].sort();
   const nDue = due().length, total = INDEX.reduce((s,p)=>s+p.n,0);
   app.innerHTML = `<div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
     <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div>
   <div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題</p>
     <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
-    <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select></div>
+    <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
+    <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select></div>
+    <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目或試卷代碼" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
     <p><select id="fp" style="max-width:100%"></select></p>
     <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
     <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
-  const fill = () => { const y=$("#fy").value,l=$("#fl").value;
-    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).sort((a,b)=>b.k.localeCompare(a.k))
+  const fill = () => { const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
+    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).sort((a,b)=>b.k.localeCompare(a.k))
       .map(p=>`<option value="${esc(p.k)}">${esc(p.year)}年 ${esc(p.level)}（${p.n} 題）${esc(p.k)}</option>`).join(""); };
-  $("#fy").onchange = $("#fl").onchange = fill; fill();
+  $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
+  $("#fq").oninput = fill; fill();
 }
-function filtered(){ const y=$("#fy").value,l=$("#fl").value; return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).map(p=>p.k); }
+function filtered(){ const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase(); return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).map(p=>p.k); }
 async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), false); }
 async function startRandom(){ app.textContent="載入題目中…"; start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), false); }
 async function startDue(){
