@@ -498,3 +498,15 @@ GitHub Actions run [49074674772](https://github.com/Isekaitw/test-webside/action
 ### 本輪結論
 
 官方 PDF 原始文字中的 33 題答案備註已直接作為 parser 回歸測試輸入，不再只依賴人工合成句。此結果證明目前已測到的官方備註格式可保留完整 token；不代表已覆蓋所有年份、所有 PDF 版型或所有可能的文字擷取異常。未修改網站 UI、判分方式、正式題庫資料或部署設定。
+
+
+## 5M. 2026-12-16 實際 PDF → pdfplumber → Parser 端到端驗證
+
+5L 的原文備註 fixture 已再升級為直接讀取專案內的官方答案 PDF。`tests/fixtures/multi_answer_patterns.json` 為 33 筆案例加入 `answer_pdf` 路徑；新增測試會對每份不同 PDF 呼叫正式 `exam_pipeline.parse_answers()`，由該函式內部使用 `pdfplumber` 擷取文字，再呼叫 `parse_accepted_answer_notes()`，最後逐題比對完整接受模式。
+
+- 涉及 27 份實際官方答案 PDF、33 題稽核案例。
+- GitHub Actions workflow 新增 `pdfplumber` 安裝步驟，確保測試環境具備正式解析器依賴。
+- Run 49717227053（commit 34bbc50c5896ab4a86845c57249bfb036de07fbe）成功；15 tests 全數通過，包含 `test_all_33_patterns_from_actual_official_pdfs`。
+- 33/33 題均由實際 PDF 經 `parse_answers()` 解析後，得到與官方備註相符的完整模式；同一 PDF 內多題備註、全形／半形混合字母、雙／三字母組合，以及 ALL 與一般多答案同列的情況均通過。
+
+**結論：已完成 33 題、27 份 PDF 的實際 pdfplumber→Parser 端到端回歸驗證。這仍是針對已收錄 PDF 與已知備註版型的測試，不代表涵蓋所有可能的 PDF 版型。未修改正式題庫輸出、網站 UI、判分方式或部署設定。**
