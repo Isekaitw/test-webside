@@ -35,7 +35,9 @@ assert.equal(A.isCorrect(allAccepted, ["A"]), false);
 const html = fs.readFileSync(require("node:path").join(__dirname, "../site/index.html"), "utf8");
 assert.match(html, /特殊給分題/);
 assert.match(html, /special_questions\.json/);
-assert.match(html, /official_answer_url/);
+assert.doesNotMatch(html, /official_answer_url|official_question_url/);
+assert.match(html, /official_correction_reason/);
+assert.match(html, /目前原始題庫沒有提供逐題解析/);
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
 assert.ok(inlineScripts.length);
