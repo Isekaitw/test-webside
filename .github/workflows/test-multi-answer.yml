@@ -44,3 +44,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run browser answer-logic tests
         run: node tests/test_site_answer_logic.js
+
+# Re-run regression workflow after special-credit no-PDF update.
