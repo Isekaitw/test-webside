@@ -153,6 +153,28 @@ test("appends an attempt once and updates its active session count", () => {
   assert.equal(data.sessions[0].completed_count, 1);
 });
 
+test("rejects attempts outside the session plan and attempts beyond its question count", () => {
+  const data = createV2();
+  data.sessions.push(createSession({
+    sessionId: "s-guard", sourceMode: "paper", questionIds: ["paper#1"]
+  }));
+  const base = {
+    attempt_id: "a-guard", session_id: "s-guard", question_id: "paper#2",
+    selected_answer: "A", is_correct: true, confidence: "sure",
+    answered_at: "2026-12-17T01:01:00.000Z", scoring_status: "scored",
+    source_mode: "paper", duration_ms: 1000
+  };
+  assert.deepEqual(appendAttempt(data, base), {added:false,reason:"invalid_session"});
+  assert.equal(data.attempts.length, 0);
+  const valid = {...base, question_id:"paper#1"};
+  assert.deepEqual(appendAttempt(data, valid), {added:true});
+  assert.deepEqual(appendAttempt(data, {...valid,attempt_id:"a-guard-2"}), {
+    added:false,reason:"invalid_session"
+  });
+  assert.equal(data.attempts.length, 1);
+  assert.throws(() => appendAttempt(data, {...valid,attempt_id:42}), /required or valid fields/);
+});
+
 test("closes sessions once with a supported terminal status", () => {
   const data = createV2();
   data.sessions.push(createSession({
