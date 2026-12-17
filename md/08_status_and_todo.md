@@ -77,3 +77,24 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html)。PR #1 另改 
 - PR #1 預覽 workflow：49779626679 曾成功。
 - PR #1／#2 仍為 draft、未合併、未部署。
 - 以上 CI 是分支快照驗證；後續文件更新不代表重新執行了測試。
+
+
+## 9. PR 整合實作進度（2026-12-17）
+
+已建立獨立整合分支 `integration/exam-v2-parser-v03`，以 PR #2 的 exam_v2 head 為基底；未修改 main，PR #1／#2 均未合併。
+
+已移植：
+- parser v0.3.1、官方答案備註解析與相關測試。
+- 特殊題答案契約模組、匯出測試、網站答案邏輯測試。
+- v0.3.1 preview／rebuild workflow；整合分支移除舊 v0.2 rebuild workflow。
+- 特殊題匯出邏輯與 PR #2 的 subject_id、topic metadata 預設欄位。
+- 特殊給分題瀏覽入口與 PR #2 的 exam_v2、錯題、統計頁面並存。
+- 12 號品質稽核文件補入 5O–5R 特殊題決策與驗收紀錄。
+
+尚待：
+1. 檢查 README／MD 的所有分支狀態與 parser 版本描述。
+2. 建立整合 draft PR 觸發 PR CI，處理測試失敗。
+3. 進行真實 PDF artifact preview，確認 9,109 一般題＋41 特殊題。
+4. 完成 exporter／前端端到端契約檢查及最終差異審查。
+
+目前尚未全量重建正式題庫、尚未部署，也未合併任何 PR。
