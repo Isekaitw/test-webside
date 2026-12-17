@@ -85,3 +85,25 @@ python scripts/build_topic_review_queue.py
 - 自動化驗收：Node 20 測試 32 項通過，Python 測試 7 項通過，合計 39 項；另以 py_compile 檢查匯出器、subject metadata helper 與清單產生器語法。
 - 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
 - 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
+
+
+## 6. 標註匯入與稽核 sidecar
+
+新增 `scripts/import_topic_annotations.py`，將人工填寫的 CSV 轉成獨立 JSONL sidecar；不會直接改寫正式題庫，也不會自動把標籤套用到網站。
+
+待審清單新增 `reviewer`、`reviewed_at`、`source_version` 欄位。填寫後可執行：
+
+```powershell
+python scripts/import_topic_annotations.py --annotations work/output/topic_annotations_filled.csv
+```
+
+預設讀取 `work/output/topic_review_queue.csv` 與 `site/data/taxonomy.json`，輸出 `work/output/topic_annotations.jsonl`。匯入器採全有或全無驗證：只要有一列錯誤就停止，不產生部分成功檔案。
+
+驗證規則：
+- 題號必須存在於本次待審清單，且不得重複。
+- topic ID 必須存在於 taxonomy，並適用該題的 subject；共用憲法節點依 taxonomy 的 component reuse 設定跨科目共用，不會把法學緒論節點錯誤套到原住民族科目。
+- `topic_status` 僅允許 `unclassified`、`draft`、`verified`；`difficulty` 僅允許 `unknown`、`easy`、`medium`、`hard`。
+- `unclassified` 不可帶 topic IDs；`verified` 至少要有一個 topic ID，且必填 reviewer、ISO 8601 reviewed_at 與 source_version。
+- draft 可供後續人工檢查，但不會進入分析；匯入器不會替人工補上審查者或來源版本。
+
+JSONL sidecar 每列保留 question_id、paper_id、subject_id、topic_ids、狀態、難度、審查者、審查時間、來源版本與備註。只有後續經過明確整合及測試，且狀態為 verified 的標籤才可進入知識點分析。現階段仍未宣稱任何實際題目已完成逐題核對。
