@@ -18,6 +18,7 @@ test("main site application script has valid JavaScript syntax", () => {
 
 test("site loads the versioned storage module before the application", () => {
   assert.ok(html.indexOf('<script src="storage-v2.js"></script>') < html.indexOf("<script>"));
+  assert.ok(html.indexOf('<script src="learning-analytics.js"></script>') < html.indexOf("<script>"));
 });
 
 test("site records answer events and session lifecycle through storage v2", () => {
@@ -31,4 +32,10 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /qs = qs\.filter\(isScoredQuestion\)/);
   assert.match(html, /紀錄儲存提醒/);
   assert.doesNotMatch(html, /localStorage\.setItem\(["']exam_v1["']/);
+  assert.match(html, /LearningAnalytics\.summarize\(DATA\)/);
+  assert.match(html, /LearningAnalytics\.progressSeries\(DATA,30\)/);
+  assert.match(html, /LearningAnalytics\.weakQuestionCandidates/);
+  assert.match(html, /LearningAnalytics\.verifiedTopicAnalysis/);
+  assert.match(html, /exportLearningData/);
+  assert.match(html, /function startRecommended/);
 });
