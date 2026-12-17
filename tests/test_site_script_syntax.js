@@ -40,4 +40,7 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /function startRecommended/);
   assert.match(html, /candidateQuestions=\(await papers\(candidatePapers\)\)\.filter\(isScoredQuestion\)/);
   assert.match(html, /const weakIds=weak\.map/);
+  assert.match(html, /data\/taxonomy\.json/);
+  assert.match(html, /function renderTaxonomyOutline/);
+  assert.match(html, /topic_status/);
 });
