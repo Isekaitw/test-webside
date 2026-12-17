@@ -124,17 +124,27 @@ function createSession({
 
 function appendAttempt(data, event) {
   if (!validateV2(data)) throw new TypeError("Invalid exam_v2 data");
+  const modes = ["paper","random","review","wrong_retry","recommended"];
   if (!isRecord(event) || !event.attempt_id || !event.question_id ||
-      typeof event.is_correct !== "boolean" || !event.answered_at) {
-    throw new TypeError("Attempt is missing required fields");
+      typeof event.is_correct !== "boolean" ||
+      !["A","B","C","D","E"].includes(event.selected_answer) ||
+      !["sure","guess"].includes(event.confidence) ||
+      event.scoring_status !== "scored" ||
+      !modes.includes(event.source_mode) ||
+      !event.session_id || !Number.isFinite(Date.parse(event.answered_at)) ||
+      !(event.duration_ms === null ||
+        (Number.isFinite(event.duration_ms) && event.duration_ms >= 0))) {
+    throw new TypeError("Attempt is missing required or valid fields");
   }
   if (data.attempts.some(item => item.attempt_id === event.attempt_id)) {
     return { added: false, reason: "duplicate" };
   }
+  const session = data.sessions.find(item => item.session_id === event.session_id);
+  if (!session || session.status !== "active") {
+    return { added: false, reason: "invalid_session" };
+  }
   data.attempts.push(event);
-  const session = event.session_id &&
-    data.sessions.find(item => item.session_id === event.session_id);
-  if (session && session.status === "active") session.completed_count += 1;
+  session.completed_count += 1;
   data.updated_at = event.answered_at;
   return { added: true };
 }
