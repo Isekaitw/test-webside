@@ -86,6 +86,14 @@ test("topic analysis excludes draft and unclassified questions",()=>{
   assert.deepEqual(result,[{topic_id:"law",attempts:1,correct:1,accuracy:1}]);
 });
 
+test("priority candidates include due and unresolved wrong IDs",()=>{
+  const d=data([
+    event("a1","p#2",false,"2026-12-16T10:00:00Z"),
+    event("a2","p#3",true,"2026-12-16T11:00:00Z")
+  ]);
+  assert.deepEqual(A.priorityCandidates(d,{"p#1":{due:100}},101).sort(),["p#1","p#2"]);
+});
+
 test("recommendations prioritize due, then unresolved wrong, then unseen",()=>{
   const d=data([
     event("a1","p#2",false,"2026-12-16T10:00:00Z"),
