@@ -53,9 +53,9 @@ def _state(row, label):
         raise ValueError(f"{label} 的 topic_ids 必須是字串陣列")
     if len(set(topic_ids)) != len(topic_ids):
         raise ValueError(f"{label} 的 topic_ids 不可重複")
-    if status not in STATUSES:
+    if not isinstance(status, str) or status not in STATUSES:
         raise ValueError(f"{label} 的 topic_status 無效：{status}")
-    if difficulty not in DIFFICULTIES:
+    if not isinstance(difficulty, str) or difficulty not in DIFFICULTIES:
         raise ValueError(f"{label} 的 difficulty 無效：{difficulty}")
     if status == "unclassified" and topic_ids:
         raise ValueError(f"{label} 為 unclassified 卻帶有 topic_ids")
@@ -65,11 +65,14 @@ def _state(row, label):
 def _validate_verified_audit(row, label):
     if row.get("topic_status") != "verified":
         return
-    if not (row.get("reviewer") or "").strip():
+    reviewer = row.get("reviewer")
+    source_version = row.get("source_version")
+    stamp_value = row.get("reviewed_at")
+    if not isinstance(reviewer, str) or not reviewer.strip():
         raise ValueError(f"{label} verified 缺少 reviewer")
-    if not (row.get("source_version") or "").strip():
+    if not isinstance(source_version, str) or not source_version.strip():
         raise ValueError(f"{label} verified 缺少 source_version")
-    stamp = (row.get("reviewed_at") or "").strip()
+    stamp = stamp_value.strip() if isinstance(stamp_value, str) else ""
     try:
         parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
         if parsed.tzinfo is None or parsed.utcoffset() is None:
@@ -139,10 +142,15 @@ def reconcile_annotations(annotations_path, index_path, papers_dir):
         accepted = question.get("a") or []
         scoring_status = question.get(
             "scoring_status",
-            "scored" if len(accepted) == 1 and accepted[0] != "ALL"
+            "scored" if isinstance(accepted, list) and len(accepted) == 1 and accepted[0] != "ALL"
             else "special_credit_browse_only",
         )
-        if scoring_status != "scored":
+        if (
+            scoring_status != "scored"
+            or not isinstance(accepted, list)
+            or len(accepted) != 1
+            or accepted[0] == "ALL"
+        ):
             raise ValueError(f"{qid} 不是一般計分題，禁止匯入知識點標註")
 
         existing = {
