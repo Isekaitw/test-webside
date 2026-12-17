@@ -6,11 +6,14 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const html = fs.readFileSync("site/index.html", "utf8");
-const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
-assert.ok(match, "main inline application script should exist");
+const scriptStart = html.indexOf("<script>") + "<script>".length;
+const scriptEnd = html.indexOf("</script>", scriptStart);
+assert.ok(scriptStart >= "<script>".length && scriptEnd > scriptStart,
+  "main inline application script should exist");
+const inlineScript = html.slice(scriptStart, scriptEnd);
 
 test("main site application script has valid JavaScript syntax", () => {
-  assert.doesNotThrow(() => new vm.Script(match[1]));
+  assert.doesNotThrow(() => new vm.Script(inlineScript));
 });
 
 test("site loads the versioned storage module before the application", () => {
