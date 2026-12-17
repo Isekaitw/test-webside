@@ -171,6 +171,9 @@ function closeSession(data, sessionId, status, closedAt = new Date().toISOString
   }
   const session = data.sessions.find(item => item.session_id === sessionId);
   if (!session || session.status !== "active") return false;
+  if (status === "completed" &&
+      (!Number.isInteger(session.question_count) ||
+       session.completed_count !== session.question_count)) return false;
   session.status = status;
   session.completed_at = closedAt;
   data.updated_at = closedAt;
