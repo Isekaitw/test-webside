@@ -49,12 +49,15 @@ class TopicAnnotationImportTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows(rows)
 
-    def test_verified_annotation_requires_audit_metadata_and_valid_topic(self):
-        self.write_annotations([{
+    def verified_row(self, reviewed_at="2026-12-17T10:00:00+08:00"):
+        return {
             "question_id":"p1#1","topic_ids":"constitution.rights",
             "topic_status":"verified","difficulty":"medium","reviewer":"reviewer-a",
-            "reviewed_at":"2026-12-17T10:00:00+08:00","source_version":"moex_constitution_2026"
-        }])
+            "reviewed_at":reviewed_at,"source_version":"moex_constitution_2026"
+        }
+
+    def test_verified_annotation_requires_audit_metadata_and_valid_topic(self):
+        self.write_annotations([self.verified_row()])
         records = MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
         self.assertEqual(records[0]["topic_status"], "verified")
         self.assertEqual(records[0]["topic_ids"], ["constitution.rights"])
@@ -83,12 +86,18 @@ class TopicAnnotationImportTests(unittest.TestCase):
             MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
 
     def test_verified_requires_reviewer_source_and_timestamp(self):
-        self.write_annotations([{
-            "question_id":"p1#1","topic_ids":"constitution.rights",
-            "topic_status":"verified","difficulty":"unknown"
-        }])
+        row = self.verified_row()
+        row.update({"reviewer":"", "source_version":"", "reviewed_at":""})
+        self.write_annotations([row])
         with self.assertRaisesRegex(ValueError, "reviewer|source_version|reviewed_at"):
             MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
+
+    def test_verified_timestamp_must_include_timezone_offset(self):
+        for timestamp in ("2026-12-17T10:00:00", "2026-12-17"):
+            self.write_annotations([self.verified_row(timestamp)])
+            with self.subTest(timestamp=timestamp):
+                with self.assertRaisesRegex(ValueError, "含時區 offset"):
+                    MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
 
     def test_unclassified_cannot_contain_topics_and_difficulty_is_enum(self):
         self.write_annotations([{
@@ -96,6 +105,33 @@ class TopicAnnotationImportTests(unittest.TestCase):
             "topic_status":"unclassified","difficulty":"extreme"
         }])
         with self.assertRaisesRegex(ValueError, "unclassified|difficulty"):
+            MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
+
+    def test_empty_annotation_csv_is_rejected(self):
+        self.write_annotations([])
+        with self.assertRaisesRegex(ValueError, "沒有任何資料列"):
+            MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
+
+    def test_duplicate_question_ids_in_queue_are_rejected(self):
+        with self.queue.open("a", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["p1#1", "p1-duplicate", "general"])
+        self.write_annotations([{"question_id":"p1#1","topic_status":"unclassified"}])
+        with self.assertRaisesRegex(ValueError, "待審清單.*重複題號"):
+            MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
+
+    def test_atomic_writer_replaces_complete_sidecar_without_temp_files(self):
+        output = self.root / "nested" / "annotations.jsonl"
+        output.parent.mkdir()
+        output.write_text("old content\n", encoding="utf-8")
+        MODULE.write_jsonl_atomic(output, [{"question_id":"p1#1","topic_status":"draft"}])
+        lines = output.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(json.loads(lines[0]), {"question_id":"p1#1","topic_status":"draft"})
+        self.assertEqual(list(output.parent.glob(".annotations.jsonl.*.tmp")), [])
+
+    def test_missing_annotation_header_is_rejected(self):
+        self.annotations.write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "缺少必要欄位 question_id"):
             MODULE.validate_annotations(self.queue, self.annotations, self.taxonomy)
 
 
