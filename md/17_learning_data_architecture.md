@@ -217,6 +217,17 @@
 - localStorage 仍只存在單一瀏覽器，不提供帳號或雲端備份。
 - 需繼續測試瀏覽器關閉、儲存空間不足、重複提交及不同練習來源的場次結束情境。
 
+### 6.4 官方命題大綱 taxonomy（第一版）
+
+新增 `site/data/taxonomy.json` 與 [md/19_official_taxonomy.md](19_official_taxonomy.md)：
+- 盤點 183 份試卷來源科目後，正規化為一般「法學知識與英文」159 份，以及含「原住民族行政及法規」24 份；原始科目文字保留於網站索引。
+- 依考選部大綱建立中華民國憲法、法學緒論、原住民族行政及法規的分類節點。
+- 考選部 FAQ 說明英文尚未建置命題大綱，因此英文節點標記為 `no_official_outline_found`，不自創官方考點。
+- 題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`；只有人工核對後的 `verified` 標籤可以進入知識點分析。
+- `scripts/build_topic_review_queue.py` 可產生一般計分題的人工核對 CSV；不會從題幹猜測考點，也不會將任何題目自動標為 verified。
+- 網站統計頁呈現官方大綱樹，分類資料載入失敗不會阻斷題庫載入。
+- 尚未完成逐題標註，因此目前仍不輸出知識點弱點排名。
+
 ### 6.3 事件式統計、待加強提示與推薦（階段 C–F 初版）
 
 本分支已新增 `site/learning-analytics.js`，把統計計算與畫面分離，採純函式處理：
