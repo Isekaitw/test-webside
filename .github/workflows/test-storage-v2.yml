@@ -59,7 +59,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js
+      - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js tests/test_search_index.js
       - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/reconcile_topic_annotations.py scripts/split_topic_review_batches.py
       - run: python tests/test_topic_review_queue.py
       - run: python tests/test_topic_annotation_import.py
