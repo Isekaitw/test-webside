@@ -2,15 +2,15 @@
 
 本專案將考選部公開的「法學知識與英文」測驗題與標準答案整理成網站題庫，並提供可重現的 PDF 下載、解析、品質稽核及網站匯出流程。
 
-## 目前狀態（2026-12-15）
+## main 分支歷史基準（2026-12-15）
 
-- 正式解析器：`exam_pipeline.py`，版本 **v0.2**；三份程式備份內容一致。
+- 當時 main 的解析器：`exam_pipeline.py`，版本 **v0.2**；此為歷史基準，不代表目前整合分支版本。
 - 解析結果：183 份試卷、9,150 題；OK 8,777、CAUTION 338、REVIEW 35。
 - 網站題庫：183 份、9,142 題；另有 8 題因官方答案註記「一律給分」而排除（原因標籤 `all_answers_accepted`）。
 - 長題幹異常：0 題。
 - 人工修正：41 筆；已逐題核對官方 PDF 37 筆，尚有 4 筆待核對。
 - AI 品質審查包：已產生並通過完整性驗證；AI 結果只供參考，不會自動覆寫正式題庫。
-- GitHub Actions：手動觸發的 v0.2 重建流程仍啟用。
+- 此段記錄的是 2026-12-15 的 main 工作流程狀態；目前整合分支使用手動觸發的 v0.3.1 重建流程。
 
 **注意：** OK 只代表沒有觸發程式旗標，不代表逐字正確率已經人工驗證。AI／人工比對資料與網站正式題庫分開保存。
 
@@ -73,9 +73,7 @@ python coverage_audit.py
 
 ## GitHub Actions
 
-到 GitHub 儲存庫的 **Actions → Rebuild question bank with parser v0.2 → Run workflow**，可手動執行雲端重解析、網站匯出、AI 審查包及涵蓋範圍稽核。
-
-工作流程目前鎖定 parser v0.2。若要修改解析規則，必須先建立真實 PDF 重現案例、同步提高 `PARSER_VERSION`，再驗證快取與輸出；不要只修改 JSON 的版本欄位。
+整合分支的 **Actions → Rebuild question bank with parser v0.3.1** 是手動觸發流程；執行前應先確認目前選取的是 `integration/exam-v2-parser-v03`，並確認預覽與測試已通過。工作流程鎖定 `PARSER_VERSION == 0.3.1`，會使用已存在的 PDF，不自動下載新試題或部署網站。
 
 ## 重要維護規則
 
@@ -87,7 +85,9 @@ python coverage_audit.py
 6. AI 審查輸出僅供參考，經官方資料核對後才可人工更新正式資料。
 7. Actions 成功不代表網站已部署或前端瀏覽器驗收完成。
 
-## 下一步
+## 歷史待辦（2026-12-16）
+
+以下內容是當時的待辦快照；目前優先順序請以 `md/08_status_and_todo.md` 與 `md/21_development_roadmap.md` 為準。
 
 8 題排除紀錄均已由官方答案 PDF 確認一律給分，並已將 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
 
