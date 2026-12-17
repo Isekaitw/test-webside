@@ -1,9 +1,19 @@
 name: Rebuild question bank with parser v0.3.1
 
-# Rebuilds are manual only. Merging parser changes must not automatically
-# trigger a full production-data rebuild or commit generated site data.
+# Rebuilds are automatic only on the isolated integration branch when parser
+# inputs change. They commit generated data to that branch only, never deploy.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - integration/exam-v2-parser-v03
+    paths:
+      - '.github/workflows/rebuild-v03.yml'
+      - 'exam_pipeline.py'
+      - 'export_site.py'
+      - 'manual_fixes.json'
+      - 'ExamQandA_Csv.csv'
+      - 'work/pdf/**'
 
 permissions:
   contents: write
