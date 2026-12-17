@@ -213,7 +213,18 @@ async function startRandom(){
   await HOME_FILTER_PROMISE;
   const keys=HOME_FILTERED_KEYS.slice();
   if(!keys.length){app.innerHTML='<div class="card">沒有符合篩選條件的試卷。</div>';return;}
-  start(shuffle(await papers(keys)).slice(0,CONFIG.SESSION_SIZE), "random", filters);
+  try{
+    // Sample question IDs from the compact index first; do not download every paper just to build a 20-question session.
+    const keySet=new Set(keys), index=await loadSearchIndex();
+    const selected=shuffle(index.filter(item=>keySet.has(item.k))).slice(0,CONFIG.SESSION_SIZE);
+    if(!selected.length){app.innerHTML='<div class="card">目前篩選條件下沒有可練習的題目。</div>';return;}
+    const loaded=await papers([...new Set(selected.map(item=>item.k))]);
+    const byId=new Map(loaded.map(q=>[q.id,q]));
+    const questions=selected.map(item=>byId.get(item.k+"#"+item.n)).filter(Boolean);
+    start(shuffle(questions),"random",filters);
+  }catch(e){
+    app.innerHTML='<div class="card">隨機練習題目索引載入失敗，請稍後重試。<button class="b" onclick="render()">重新載入</button></div>';
+  }
 }
 async function startSearchQuestion(k,n){
   app.textContent="載入題目中…";
