@@ -105,8 +105,13 @@ function createSession({
   sessionId, userKey = null, sourceMode, questionIds,
   filters = {}, startedAt = new Date().toISOString()
 }) {
-  if (!sessionId || !sourceMode || !Array.isArray(questionIds)) {
-    throw new TypeError("Session requires an ID, source mode, and question IDs");
+  const modes = ["paper","random","review","wrong_retry","recommended"];
+  if (typeof sessionId !== "string" || !sessionId ||
+      !modes.includes(sourceMode) || !Array.isArray(questionIds) ||
+      questionIds.some(id => typeof id !== "string" || !id) ||
+      new Set(questionIds).size !== questionIds.length ||
+      !isRecord(filters) || !Number.isFinite(Date.parse(startedAt))) {
+    throw new TypeError("Session requires a unique ID, supported source mode, unique question IDs, valid filters, and timestamp");
   }
   return {
     session_id: sessionId,
@@ -144,7 +149,11 @@ function appendAttempt(data, event) {
   }
   const session = data.sessions.find(item => item.session_id === event.session_id);
   if (!session || session.status !== "active" ||
+      session.source_mode !== event.source_mode ||
       !Array.isArray(session.question_ids) ||
+      !Number.isInteger(session.question_count) ||
+      !Number.isInteger(session.completed_count) ||
+      session.question_count !== session.question_ids.length ||
       !session.question_ids.includes(event.question_id) ||
       session.completed_count >= session.question_count) {
     return { added: false, reason: "invalid_session" };
