@@ -80,7 +80,7 @@ test("result page renders score, accuracy, duration, and missed questions", () =
   assert.match(app.innerHTML, /50%/);
   assert.match(app.innerHTML, /1 分 5 秒/);
   assert.match(app.innerHTML, /paper#7/);
-  assert.match(app.innerHTML, /正確答案：<\\/b>B/);
+  assert.match(app.innerHTML, /正確答案：<\/b>B/);
 });
 
 test("site records answer events and session lifecycle through storage v2", () => {
