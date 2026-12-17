@@ -46,6 +46,16 @@ test("homepage supports searchable question text and direct single-question prac
   assert.match(html, /題幹搜尋找到/);
 });
 
+test("completed practice renders a result summary and supports wrong-answer retry", () => {
+  assert.match(inlineScript, /function vResult\(\)/);
+  assert.match(inlineScript, /LAST_RESULT = \{/);
+  assert.match(inlineScript, /本次練習完成/);
+  assert.match(inlineScript, /正確率/);
+  assert.match(inlineScript, /function startResultWrongRetry/);
+  assert.match(inlineScript, /wrongQuestions:r\.qs\.filter/);
+  assert.match(inlineScript, /view = "result"/);
+});
+
 test("site records answer events and session lifecycle through storage v2", () => {
   assert.match(html, /ExamStorageV2\.appendAttempt\(DATA,event\)/);
   assert.match(html, /ExamStorageV2\.createSession/);
