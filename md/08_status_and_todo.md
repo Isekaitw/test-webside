@@ -75,7 +75,8 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html`。PR #1 另改 
 
 - 整合 PR #3 CI run 50013311370：Python 回歸測試 61 項通過，網站答案邏輯測試通過。
 - 整合 PR #3 CI run 50013311575：Node storage／analytics／syntax／taxonomy 測試及所有 Python metadata 工具測試通過。
-- 整合 preview run 50013311508：Parser v0.3.1 全量解析、網站匯出及 artifact 上傳成功。
+- 整合 preview run 50013311508／50014058526：Parser v0.3.1 全量解析、網站匯出及 artifact 上傳成功。
+- 整合 rebuild run 50014344265：v0.3.1 生成資料已提交至 integration 分支，包含一般題庫與 special_questions.json；未寫入 main。
 - Preview 輸出：183 份試卷、9,109 題一般題、41 題特殊給分（33 題多答案＋8 題 ALL）；缺官方修正原因 0、格式異常 0、特殊題含答案控制 0。
 - PR #3 仍為 draft、未合併、未部署；PR #1／#2 亦保持 draft。
 - CI／preview 是自動化與資料輸出驗證，不等於手機／桌面瀏覽器實際操作驗收。
@@ -104,4 +105,4 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html`。PR #1 另改 
 2. 端到端驗收選卷→作答→結果→錯題→重做的完整流程。
 3. 手機／桌面瀏覽器操作驗收。
 
-目前尚未全量重建正式題庫、尚未部署，也未合併任何 PR。
+main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 網站資料。尚未部署，也未合併任何 PR。
