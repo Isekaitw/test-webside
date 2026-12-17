@@ -5,7 +5,9 @@ on:
     branches: [main, "feature/exam-v2-storage"]
     paths:
       - "site/storage-v2.js"
+      - "site/index.html"
       - "tests/test_storage_v2.js"
+      - "tests/test_site_script_syntax.js"
       - ".github/workflows/test-storage-v2.yml"
   pull_request:
     paths:
@@ -22,4 +24,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test tests/test_storage_v2.js
+      - run: node --test tests/test_storage_v2.js tests/test_site_script_syntax.js
