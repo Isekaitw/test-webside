@@ -41,6 +41,9 @@ assert.match(html, /特殊題目資料目前無法載入/);
 assert.match(html, /尚無可用的官方修正原因原文/);
 assert.match(html, /id="fs"/);
 assert.match(html, /id="fq"/);
+assert.match(html, /HOME_SEARCH_LIMIT/);
+assert.match(html, /showMoreSearchResults/);
+assert.match(html, /顯示更多/);
 assert.match(html, /目前原始題庫沒有提供逐題解析/);
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
