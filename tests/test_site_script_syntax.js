@@ -57,6 +57,32 @@ test("completed practice renders a result summary and supports wrong-answer retr
   assert.match(inlineScript, /view = "result"/);
 });
 
+const resultStart = inlineScript.indexOf("function vResult(){");
+const resultEnd = inlineScript.indexOf("function startResultWrongRetry()", resultStart);
+assert.ok(resultStart >= 0 && resultEnd > resultStart, "result renderer should be extractable");
+const resultRenderer = inlineScript.slice(resultStart, resultEnd);
+
+test("result page renders score, accuracy, duration, and missed questions", () => {
+  const app = {innerHTML:""};
+  const context = {
+    app,
+    LAST_RESULT: {
+      sourceMode:"search",total:2,right:1,wrong:1,durationMs:65000,
+      wrongQuestions:[{id:"paper#7",s:"測試題幹",a:["B"]}]
+    },
+    esc: value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[ch]))
+  };
+  vm.runInNewContext(resultRenderer, context);
+  context.vResult();
+  assert.match(app.innerHTML, /本次練習完成/);
+  assert.match(app.innerHTML, /50%/);
+  assert.match(app.innerHTML, /1 分 5 秒/);
+  assert.match(app.innerHTML, /paper#7/);
+  assert.match(app.innerHTML, /正確答案：B/);
+});
+
 test("site records answer events and session lifecycle through storage v2", () => {
   assert.match(html, /ExamStorageV2\.appendAttempt\(DATA,event\)/);
   assert.match(html, /ExamStorageV2\.createSession/);
