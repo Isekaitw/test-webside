@@ -192,3 +192,8 @@ PR #2 分支的 `site/index.html` 已包含：
 專案已具備題庫資料管線、靜態前端、基本練習，以及兩個未合併分支中的特殊題瀏覽與學習資料 v2 初版。**目前最大的工程風險不是缺少更多計分演算法，而是兩個功能分支尚未整合、前端完整使用流程尚未驗收，以及搜尋／篩選與手機版體驗仍需補齊。**
 
 下一步以 [21_development_roadmap.md](21_development_roadmap.md) 為準。
+
+
+## 10. 整合分支執行狀態（2026-12-17）
+
+依本文件第 2.1 節策略，已建立 `integration/exam-v2-parser-v03`，以 PR #2 head 為基底。parser v0.3.1、特殊題答案契約／測試、特殊題匯出及瀏覽入口已移植；exporter 已合併 subject_id 與 question taxonomy defaults。整合仍需 CI 與真實 PDF 預覽驗證。此分支不是 main，沒有合併或部署。
