@@ -92,19 +92,28 @@ python coverage_audit.py
 8 題排除紀錄均已由官方答案 PDF 確認一律給分，並已將 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
 
 
-## 跨分支開發狀態（2026-12-17）
+## 整合分支開發狀態（2026-12-17）
 
-本 README 的 parser v0.2 與題庫數字描述的是 `main` 基準，不代表未合併分支。另有兩個仍為 draft 的開發 PR：
+目前新增整合分支 `integration/exam-v2-parser-v03`，以 PR #2 的 exam_v2 學習資料架構為基底，逐步移植 PR #1 的 parser v0.3.1 與特殊給分題瀏覽專區。
 
-- [PR #1：parser v0.3.1 與特殊給分題瀏覽專區](https://github.com/Isekaitw/test-webside/pull/1)，分支 `feature/parser-v03-multiselect`。
-- [PR #2：exam_v2 學習紀錄、統計與 taxonomy](https://github.com/Isekaitw/test-webside/pull/2)，分支 `feature/exam-v2-storage`。
+已移植／整合：
+- parser v0.3.1 與官方答案備註解析。
+- 特殊給分題答案契約模組與相關測試。
+- 特殊題匯出流程，並保留 PR #2 的 subject_id、topic metadata 預設欄位。
+- 特殊給分題獨立瀏覽入口，並保留 exam_v2 的學習紀錄與統計頁面。
+- v0.3.1 重建與預覽 workflow。
 
-兩個 PR 尚未整合；共用修改 `export_site.py` 與 `site/index.html`，需先完成分支整合及回歸驗收，不能把各分支功能視為 main 已有。
+整合仍在進行中；完整 CI、實際 PDF 預覽與前端回歸尚待執行。此分支不代表正式題庫已重建或網站已部署。
 
-新文件：
-- [專案架構總覽](md/20_project_architecture.md)
-- [後續開發路線圖](md/21_development_roadmap.md)
-- [專案文件入口](md/PROJECT_INDEX.md)
+原 PR 狀態：
+- [PR #1](https://github.com/Isekaitw/test-webside/pull/1)：draft、未合併。
+- [PR #2](https://github.com/Isekaitw/test-webside/pull/2)：draft、未合併。
+- [整合分支](https://github.com/Isekaitw/test-webside/tree/integration/exam-v2-parser-v03)：開發中。
+
+專案文件：
+- [架構總覽](md/20_project_architecture.md)
+- [開發路線圖](md/21_development_roadmap.md)
+- [文件入口](md/PROJECT_INDEX.md)
 - [最新進度](md/08_status_and_todo.md)
 
-開發階段與驗收條件以 21 為準；最新完成狀態以 08 為準。PR 合併與正式部署仍須使用者明確要求。
+正式合併與部署仍需使用者明確指示。
