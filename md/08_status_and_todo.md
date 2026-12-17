@@ -20,7 +20,7 @@
 
 ## 3. PR #2：學習資料 v2 與分析
 
-- [PR #2](https://github.com/Isekaitw/test-webside/pull/2)，分支 `feature/exam-v2-storage)。
+- [PR #2](https://github.com/Isekaitw/test-webside/pull/2)，分支 `feature/exam-v2-storage`。
 - exam_v1 安全備份遷移至 exam_v2；新增 attempts、sessions、錯題、日／週進度、待加強提示、SRS、規則推薦與 JSON 匯出。
 - 新增試卷 subject metadata、官方 taxonomy、人工分類 queue、annotation importer、reconciliation 與分批工具。
 - CI run 50007002760 通過：Node 36 項、Python 32 項及 Python 語法編譯。
@@ -28,9 +28,9 @@
 
 ## 4. 關鍵整合問題
 
-PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html)。PR #1 另改 parser v0.3.1；PR #2 仍以 main 的 parser v0.2 為基底。兩個 PR 不能直接當成已整合的完整網站。
+PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html`。PR #1 另改 parser v0.3.1；PR #2 仍以 main 的 parser v0.2 為基底。兩個 PR 原本不能直接當成已整合的完整網站；目前已建立 PR #3 整合分支，詳見下方第 9 節。
 
-**下一個工程優先事項：** 以 PR #2 分支為暫時整合基底，將 PR #1 的 parser、特殊題資料契約、瀏覽專區與測試移植進單一整合分支；解決共用檔案差異，重跑所有 CI 與真實 PDF 預覽。這不是合併 main 或部署。
+**目前整合結果：** PR #1 的 parser v0.3.1、特殊題資料契約與瀏覽入口已移植至 PR #2 的 exam_v2 分支；兩套 CI 及真實 PDF artifact preview 已通過。整合 PR #3 仍為 draft，尚待最終差異審查與瀏覽器端使用流程驗收。
 
 ## 5. 功能完成度（以目前程式碼盤點，不等於瀏覽器驗收）
 
@@ -54,8 +54,8 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html)。PR #1 另改 
 
 依 [21_development_roadmap.md](21_development_roadmap.md)：
 1. 完成文件與分支基準統一（本輪）。
-2. 整合 PR #1／#2，建立單一可測試的整合分支。
-3. 完成題庫分類、關鍵字搜尋、組合篩選及特殊題獨立入口。
+2. 完成 PR #3 最終差異審查，確認兩套功能共存與特殊題排除規則。
+3. 完成題庫搜尋／篩選的結果狀態與端到端驗收（整合分支已有科目篩選及關鍵字搜尋初版）。
 4. 完成作答→結果→錯題→重做→到期複習的完整流程。
 5. 完成統計、進度、推薦與資料備份驗收。
 6. 完成手機／桌面整合測試。
@@ -73,17 +73,19 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html)。PR #1 另改 
 
 ## 8. 最近驗證
 
-- PR #2 CI run：50007002760，Node 36 項、Python 32 項通過，含 Python 語法編譯。
-- PR #1 預覽 workflow：49779626679 曾成功。
-- PR #1／#2 仍為 draft、未合併、未部署。
-- 以上 CI 是分支快照驗證；後續文件更新不代表重新執行了測試。
+- 整合 PR #3 CI run 50013311370：Python 回歸測試 61 項通過，網站答案邏輯測試通過。
+- 整合 PR #3 CI run 50013311575：Node storage／analytics／syntax／taxonomy 測試及所有 Python metadata 工具測試通過。
+- 整合 preview run 50013311508：Parser v0.3.1 全量解析、網站匯出及 artifact 上傳成功。
+- Preview 輸出：183 份試卷、9,109 題一般題、41 題特殊給分（33 題多答案＋8 題 ALL）；缺官方修正原因 0、格式異常 0、特殊題含答案控制 0。
+- PR #3 仍為 draft、未合併、未部署；PR #1／#2 亦保持 draft。
+- CI／preview 是自動化與資料輸出驗證，不等於手機／桌面瀏覽器實際操作驗收。
 
 
 ## 9. PR 整合實作進度（2026-12-17）
 
 已建立獨立整合分支 `integration/exam-v2-parser-v03`，以 PR #2 的 exam_v2 head 為基底；未修改 main，PR #1／#2 均未合併。
 
-已移植：
+已移植並通過自動化驗證：
 - parser v0.3.1、官方答案備註解析與相關測試。
 - 特殊題答案契約模組、匯出測試、網站答案邏輯測試。
 - v0.3.1 preview／rebuild workflow；整合分支移除舊 v0.2 rebuild workflow。
@@ -91,10 +93,15 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html)。PR #1 另改 
 - 特殊給分題瀏覽入口與 PR #2 的 exam_v2、錯題、統計頁面並存。
 - 12 號品質稽核文件補入 5O–5R 特殊題決策與驗收紀錄。
 
+驗證結果：
+- PR #3 的 parser／特殊題 CI 與 exam_v2／taxonomy CI 均通過。
+- 真實 PDF artifact preview 成功，數量與特殊題品質檢查均符合預期。
+- exporter 測試同時確認 subject_id、topic metadata 預設值與特殊題分流。
+- 首頁已加入科目篩選與關鍵字搜尋初版。
+
 尚待：
-1. 檢查 README／MD 的所有分支狀態與 parser 版本描述。
-2. 建立整合 draft PR 觸發 PR CI，處理測試失敗。
-3. 進行真實 PDF artifact preview，確認 9,109 一般題＋41 特殊題。
-4. 完成 exporter／前端端到端契約檢查及最終差異審查。
+1. 最終逐檔審查 exporter／前端合併差異及資料契約。
+2. 端到端驗收選卷→作答→結果→錯題→重做的完整流程。
+3. 手機／桌面瀏覽器操作驗收。
 
 目前尚未全量重建正式題庫、尚未部署，也未合併任何 PR。

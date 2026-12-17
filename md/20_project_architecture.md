@@ -196,4 +196,4 @@ PR #2 分支的 `site/index.html` 已包含：
 
 ## 10. 整合分支執行狀態（2026-12-17）
 
-依本文件第 2.1 節策略，已建立 `integration/exam-v2-parser-v03`，以 PR #2 head 為基底。parser v0.3.1、特殊題答案契約／測試、特殊題匯出及瀏覽入口已移植；exporter 已合併 subject_id 與 question taxonomy defaults。整合仍需 CI 與真實 PDF 預覽驗證。此分支不是 main，沒有合併或部署。
+依本文件第 2.1 節策略，已建立 `integration/exam-v2-parser-v03`，以 PR #2 head 為基底。parser v0.3.1、特殊題答案契約／測試、特殊題匯出及瀏覽入口已移植；exporter 已合併 subject_id 與 question taxonomy defaults。整合 PR #3 的 parser／特殊題 CI、exam_v2／taxonomy CI 及真實 PDF artifact preview 均已通過：183 份試卷、9,109 題一般題、41 題特殊瀏覽題；缺官方原因、格式異常及答案控制均為 0。此分支不是 main，沒有合併或部署；仍需最終差異審查與瀏覽器操作驗收。

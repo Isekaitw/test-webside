@@ -177,4 +177,4 @@ AI 詳解研究（階段 7）
 - 階段 1（PR 整合）：進行中；整合分支為 `integration/exam-v2-parser-v03`。
 - 階段 2–8：尚未開始正式驗收。
 
-階段 1 已移植 parser v0.3.1、答案契約與測試、特殊題匯出及瀏覽入口；exporter 同時保留 PR #2 taxonomy metadata。下一個驗收點是 PR CI 與真實 PDF preview。只有這些檢查通過後，才進入搜尋／篩選與完整作答流程開發。
+階段 1 已移植 parser v0.3.1、答案契約與測試、特殊題匯出及瀏覽入口；exporter 同時保留 PR #2 taxonomy metadata。PR #3 的兩套 CI 及真實 PDF preview 已通過（183 份、9,109 題一般題、41 題特殊題）。階段 1 的自動化驗證完成，仍需最終差異審查；下一個開發階段是完善搜尋／篩選與完整作答流程。

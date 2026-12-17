@@ -103,7 +103,7 @@ python coverage_audit.py
 - 特殊給分題獨立瀏覽入口，並保留 exam_v2 的學習紀錄與統計頁面。
 - v0.3.1 重建與預覽 workflow。
 
-整合仍在進行中；完整 CI、實際 PDF 預覽與前端回歸尚待執行。此分支不代表正式題庫已重建或網站已部署。
+整合 PR #3 的 parser／特殊題 CI 與 exam_v2／taxonomy CI 均已通過；真實 PDF artifact preview 亦成功：183 份試卷、9,109 題一般題、41 題特殊題（33 題多答案＋8 題 ALL），缺官方修正原因 0、格式異常 0、特殊題答案控制 0。此為分支預覽，不代表正式題庫已重建或網站已部署；手機／桌面瀏覽器操作仍待驗收。
 
 原 PR 狀態：
 - [PR #1](https://github.com/Isekaitw/test-webside/pull/1)：draft、未合併。
