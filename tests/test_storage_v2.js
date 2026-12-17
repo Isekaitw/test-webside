@@ -30,6 +30,8 @@ test("creates the documented empty v2 schema", () => {
   assert.deepEqual(value.attempts, []);
   assert.deepEqual(value.sessions, []);
   assert.deepEqual(value.question_state, {});
+  assert.equal(value.migration.source_key, null);
+  assert.equal(value.migration.source_version, null);
   assert.equal(validateV2(value), true);
 });
 
