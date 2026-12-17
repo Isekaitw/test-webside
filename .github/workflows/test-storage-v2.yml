@@ -1,0 +1,68 @@
+name: Test learning storage v2
+
+on:
+  push:
+    branches: [main, "feature/exam-v2-storage"]
+    paths:
+      - "site/storage-v2.js"
+      - "site/learning-analytics.js"
+      - "site/index.html"
+      - "site/data/index.json"
+      - "site/data/taxonomy.json"
+      - "export_site.py"
+      - "taxonomy_metadata.py"
+      - "scripts/build_topic_review_queue.py"
+      - "scripts/import_topic_annotations.py"
+      - "scripts/reconcile_topic_annotations.py"
+      - "scripts/split_topic_review_batches.py"
+      - "tests/test_storage_v2.js"
+      - "tests/test_learning_analytics.js"
+      - "tests/test_site_script_syntax.js"
+      - "tests/test_taxonomy.js"
+      - "tests/test_topic_review_queue.py"
+      - "tests/test_topic_annotation_import.py"
+      - "tests/test_topic_annotation_reconciliation.py"
+      - "tests/test_topic_review_batches.py"
+      - "tests/test_taxonomy_metadata.py"
+      - ".github/workflows/test-storage-v2.yml"
+  pull_request:
+    paths:
+      - "site/storage-v2.js"
+      - "site/learning-analytics.js"
+      - "site/index.html"
+      - "site/data/index.json"
+      - "site/data/taxonomy.json"
+      - "export_site.py"
+      - "scripts/build_topic_review_queue.py"
+      - "scripts/import_topic_annotations.py"
+      - "scripts/reconcile_topic_annotations.py"
+      - "taxonomy_metadata.py"
+      - "tests/test_storage_v2.js"
+      - "tests/test_learning_analytics.js"
+      - "tests/test_site_script_syntax.js"
+      - "tests/test_taxonomy.js"
+      - "tests/test_topic_review_queue.py"
+      - "tests/test_topic_annotation_import.py"
+      - "tests/test_topic_annotation_reconciliation.py"
+      - "tests/test_taxonomy_metadata.py"
+      - ".github/workflows/test-storage-v2.yml"
+  workflow_dispatch:
+
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js
+      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/reconcile_topic_annotations.py scripts/split_topic_review_batches.py
+      - run: python tests/test_topic_review_queue.py
+      - run: python tests/test_topic_annotation_import.py
+      - run: python tests/test_topic_annotation_reconciliation.py
+      - run: python tests/test_topic_review_batches.py
+      - run: python tests/test_taxonomy_metadata.py

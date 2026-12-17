@@ -90,3 +90,21 @@ python coverage_audit.py
 ## 下一步
 
 8 題排除紀錄均已由官方答案 PDF 確認一律給分，並已將 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+
+
+## 跨分支開發狀態（2026-12-17）
+
+本 README 的 parser v0.2 與題庫數字描述的是 `main` 基準，不代表未合併分支。另有兩個仍為 draft 的開發 PR：
+
+- [PR #1：parser v0.3.1 與特殊給分題瀏覽專區](https://github.com/Isekaitw/test-webside/pull/1)，分支 `feature/parser-v03-multiselect`。
+- [PR #2：exam_v2 學習紀錄、統計與 taxonomy](https://github.com/Isekaitw/test-webside/pull/2)，分支 `feature/exam-v2-storage`。
+
+兩個 PR 尚未整合；共用修改 `export_site.py` 與 `site/index.html`，需先完成分支整合及回歸驗收，不能把各分支功能視為 main 已有。
+
+新文件：
+- [專案架構總覽](md/20_project_architecture.md)
+- [後續開發路線圖](md/21_development_roadmap.md)
+- [專案文件入口](md/PROJECT_INDEX.md)
+- [最新進度](md/08_status_and_todo.md)
+
+開發階段與驗收條件以 21 為準；最新完成狀態以 08 為準。PR 合併與正式部署仍須使用者明確要求。

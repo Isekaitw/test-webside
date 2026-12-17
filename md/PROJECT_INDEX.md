@@ -1,102 +1,82 @@
-# PROJECT_INDEX：國考練習站專案知識庫（入口）
+# PROJECT_INDEX：國考練習站專案知識庫
 
-> 專案文件入口；以下狀態以 GitHub main 分支目前檔案為準。解析程式與最新輸出均為 v0.2；AI 審查資料包已成功產生並通過完整性檢查。
-> 新對話的 AI 請**先讀本檔，再依「建議閱讀順序」讀文件**。不要只憑本檔動手。
+> 文件快照：2026-12-17。新對話與開發工作先讀本檔、[20 專案架構](20_project_architecture.md)、[21 開發路線圖](21_development_roadmap.md) 及 [08 最新進度](08_status_and_todo.md)。
 
-## 1. 專案一句話
-用 AI 輔助（使用者本人不寫程式）建立一個**台灣國家考試測驗題練習網站**：把考選部公開的歷屆試題與標準答案轉成結構化題庫，做成免費刷題、付費解鎖複習／分析功能的訂閱網站。目標是**零預算**拿到第一筆收入。網站本身**不呼叫任何 AI API**。
+## 1. 專案目標與範圍
 
-## 2. 標記說明（所有文件共用，務必讀懂）
-| 標記 | 意思 | 可信度 |
-|---|---|---|
-| `[程式碼]` | 可直接在 `exam_pipeline.py` 或 `site/index.html` 驗證 | 高 |
-| `[資料]` | 可用使用者的 CSV 或輸出檔驗證 | 高 |
-| `[實測]` | 助理在對話沙箱用使用者上傳的 PDF 實測；那些 PDF **不在知識庫內** | 中，需重現才算驗證 |
-| `[搜尋]` | 2026-12 網路搜尋所得，原始頁面沒有存檔 | 中，價格／額度／條款**使用前必須重查** |
-| `[使用者]` | 使用者明確說過或決定的事 | 高 |
-| `[建議]` | 助理提出，使用者**沒有明確採納** | 低，勿當成已決定 |
-| `[推測]` | 推論，未驗證 | 低 |
-| `[已更正]` | 對話中曾說錯、後來更正的資訊 | 見 07 |
-| `[僅對話]` | 只存在於當時對話，無法從現有檔案驗證 | 見 10 |
+建立台灣國家考試測驗題練習網站。現有題庫涵蓋考選部來源中「法學知識與英文／測驗題」，民國 101–115 年、183 份試卷。網站採靜態前端，使用者學習資料目前存於瀏覽器 localStorage。AI 詳解、帳號、雲端同步、付款與訂閱尚未實作。
+
+## 2. 唯一重要現況
+
+- `main`：parser v0.2、183 份試卷、9,142 題一般題；8 題全選項給分題排除於一般計分。
+- PR #1：parser v0.3.1 與 41 題特殊給分題瀏覽專區（33 題多答案給分＋8 題 ALL）；draft、未合併、未部署。
+- PR #2：exam_v2、attempt/session、分析初版、taxonomy 與人工標註工具；draft、未合併、未部署。
+- PR #1／#2 都修改 `export_site.py` 與 `site/index.html`，而 PR #2 仍以 main parser v0.2 為基底；兩個 PR 尚未整合。
+- PR #2 CI run 50007002760 通過 Node 36 項、Python 32 項及 Python 語法編譯。這是 PR #2 分支的自動化測試，不等於瀏覽器驗收或正式網站部署。
 
 ## 3. 文件地圖
-| 文件 | 內容 | 何時讀 |
-|---|---|---|
-| [01_overview.md](01_overview.md) | 目的、範圍、功能分層、商業模式、被否決的方案 | 一定要讀 |
-| [02_architecture.md](02_architecture.md) | 系統架構、模組關係、已實作 vs 規劃中 | 一定要讀 |
-| [03_code_files.md](03_code_files.md) | 每個檔案與函式的職責 | 改程式前 |
-| [04_workflows.md](04_workflows.md) | 下載、解析、旗標、快取、網站、規劃流程的實際運作 | 改程式／除錯前 |
-| [05_data_and_dependencies.md](05_data_and_dependencies.md) | 資料格式、欄位、ID 規則、模組依賴、版本耦合 | 動到資料格式前 |
-| [06_decisions.md](06_decisions.md) | 技術與產品決策及原因、誰決定的 | 想推翻設計前 |
-| [07_known_issues.md](07_known_issues.md) | 已知問題、限制、容易出錯處、已更正的錯誤資訊 | 一定要讀 |
-| [08_status_and_todo.md](08_status_and_todo.md) | 目前進度、待辦、待使用者決定的事 | 一定要讀 |
-| [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話 AI 必知事項、與使用者合作方式、常見誤解 | 一定要讀 |
-| [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 只有對話知道、無法從檔案驗證的資訊與實測紀錄 | 想引用數字前 |
-| [11_external_facts.md](11_external_facts.md) | 主機、金流、AI 價格、版權等外部事實（含查證狀態） | 做商業／部署決策前 |
-| [12_quality_audit.md](12_quality_audit.md) | v0.2 題庫品質稽核、REVIEW／CAUTION、人工修正與下一步 | 品質驗收／改 parser 前 |
-| [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 審查資料包的分類、輸出與完整性驗證 | 交付 AI 審查前 |
-| [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與已下載／解析／網站匯出題庫的涵蓋範圍比對 | 查詢年度與類科涵蓋範圍 |
-| [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正逐題對照官方 PDF 的進度與結果 | 人工核對題目內容 |
-| [16_project_audit.md](16_project_audit.md) | 2026-12-16 專案整體盤點、資料夾用途、風險與下一步 | 全專案盤點／交接 |\n| [17_learning_data_architecture.md](17_learning_data_architecture.md) | 學習資料架構、作答事件、弱點分析／進步曲線／複習演算法規格（規劃中） | 開始學習分析系統前 |\n| [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md) | 183 份試卷的欄位覆蓋、題目分類缺口及 exam_v1 遷移盤點 | 開始作答事件實作前 |
 
-**建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
+### 先讀與專案總覽
+| 文件 | 責任 |
+|---|---|
+| [20_project_architecture.md](20_project_architecture.md) | 跨分支系統架構、目錄樹、資料流、文件治理與目前功能邊界 |
+| [21_development_roadmap.md](21_development_roadmap.md) | 開發階段、依賴順序、交付物與驗收條件 |
+| [01_overview.md](01_overview.md) | 產品定位、範圍與商業構想 |
+| [02_architecture.md](02_architecture.md) | 系統模組架構 |
+| [08_status_and_todo.md](08_status_and_todo.md) | 唯一最新進度與下一步 |
+| [07_known_issues.md](07_known_issues.md) | 已知風險與限制 |
+| [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話合作規則與重要限制 |
 
-## 4. 現況快照（2026-12-15）
-- 三份解析程式（`exam_pipeline.py`、`exam_pipeline_v02.py`、`upload/exam_pipeline.py`）均為 v0.2，內容一致。
-- GitHub Actions run `49074674772` 已成功完成 v0.2 解析、網站匯出及 AI 審查資料包；題庫涵蓋範圍稽核另由 run `49084355344` 完成。
-- 解析摘要：183 份、9,150 題；OK 8,777、CAUTION 338、REVIEW 題目 35。
-- `review_list.csv` 共 36 列：35 題目 REVIEW + 1 列 `103080_0111` 試卷層級版面警示。
-- 網站索引：183 份、9,142 題；8 題列於 `site/excluded.csv`，官方答案均確認一律給分，原因標籤為 `all_answers_accepted`。
-- `site/check_long_stems.csv` 目前只有標題列，長題幹異常 0 題（101090_0401 第 42～46 題共用 passage 已修正）。
-- `manual_fixes.json` 有 41 筆修正對應，41/41 均能對應網站匯出題目；已逐題核對官方 PDF 37/41；新增核對 `104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7`，尚餘 `102140_0220#44～47` 4 筆因官方 PDF 無法讀取而維持 `CANNOT_VERIFY`。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
-- 品質稽核文件：[12_quality_audit.md](12_quality_audit.md)。
-- 2026-12-15 追加來源核對：`104120_0309#2、#30` 已取得同一 `c=141` 官方試題及答案 PDF；`101170_0102#16`、`111090_0116#7` 亦已完成官方試題及標準答案／更正答案核對。四題均 PASS，累計 37/41。`102140_0220#44～47` 仍因官方 PDF 端點無法讀取而維持 CANNOT_VERIFY。
-- `101090_0401#42` 長題幹已依官方 PDF 修正；第 42～46 題共用完整 passage，長題幹異常清單目前為 0 題。
-- 解析與匯出已完成；逐題正確率、異常題處理與瀏覽器實際操作尚未驗收。
-- AI 審查資料包：最新 summary 已驗證排除 8 題、人工修正 41 筆且全部進入人工確認清單、完整性驗證均為 true；最新 Actions run [49074674772](https://github.com/Isekaitw/test-webside/actions/runs/49074674772) 成功。
-- 題庫涵蓋範圍稽核：來源 CSV 中符合「法學知識與英文／測驗題」的 5,813 列資料，合併為 183 份試卷，涵蓋民國 101–115 年；183/183 均已下載、解析及匯出網站，解析 9,150 題、網站 9,142 題、排除 8 題。詳見 [14_coverage_audit.md](14_coverage_audit.md)，Actions run [49084355344](https://github.com/Isekaitw/test-webside/actions/runs/49084355344) 成功。
-- AI 詳解、法條對照、考點熱度、帳號、付款均未實作。
+### 工程與資料
+| 文件 | 責任 |
+|---|---|
+| [03_code_files.md](03_code_files.md) | 程式檔案職責 |
+| [04_workflows.md](04_workflows.md) | PDF 解析、匯出、作答與分析流程 |
+| [05_data_and_dependencies.md](05_data_and_dependencies.md) | 資料欄位、ID、儲存與相依性 |
+| [17_learning_data_architecture.md](17_learning_data_architecture.md) | exam_v2、attempt/session、統計演算法與測試條件 |
+| [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md) | 題庫 metadata 缺口與遷移盤點 |
+| [19_official_taxonomy.md](19_official_taxonomy.md) | 官方命題大綱、分類治理與人工標註工具 |
+| [06_decisions.md](06_decisions.md) | 已確認決策與被否決方案 |
 
-## 5. 檔案位置
-| 項目 | 位置 | 備註 |
-|---|---|---|
-| 流程腳本 | `exam_pipeline.py` | GitHub main 的解析版本為 v0.2；本機版本是否同步未知 |
-| 網站前端 | `site/index.html` | 讀取 `site/data/index.json` 與各試卷 JSON；作答狀態存在 localStorage |
-| 官方資料集 | `ExamQandA_Csv.csv`（考選部開放資料，約 28 MB） | 使用者持有 |
-| 工作資料夾 | GitHub 的 `work/`（PDF、manifest、cache、output） | Actions 已使用提交內容完成 v0.2 解析；本機是否同步未知 |
-| 本知識庫 | `project_kb/`（本資料夾） | 建議連同上述檔案一起備份 |
+### 題庫品質、來源與歷史
+| 文件 | 責任 |
+|---|---|
+| [11_external_facts.md](11_external_facts.md) | 法規、授權及外部事實查證 |
+| [12_quality_audit.md](12_quality_audit.md) | 題庫品質、答案模式與核對證據 |
+| [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 品質審查資料包流程（不是網站 AI 詳解） |
+| [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與題庫涵蓋範圍 |
+| [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正與官方 PDF 核對 |
+| [16_project_audit.md](16_project_audit.md) | 有日期的階段性專案風險盤點 |
+| [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 僅存在對話中的歷史資訊 |
 
-## 6. 開新對話的建議開場（複製使用）
-> 這是一個既有專案。請先閱讀 PROJECT_INDEX.md 與 09_ai_onboarding.md、08_status_and_todo.md、07_known_issues.md，再回答。文件中標示 `[建議]`、`[推測]`、`[僅對話]` 的內容不要當成已確認事實；涉及價格、額度、條款的資訊請重新查證。我不會寫程式，指令請給我可直接貼到 Windows PowerShell 的完整版本。我接下來要做的是：＿＿＿＿。
+## 4. 題庫與品質基準
 
-## 7. 維護規則
-- 每次完成重要進展，更新 `08_status_and_todo.md` 與對應文件，並在下方「變更紀錄」加一行。
-- 修改 `exam_pipeline.py` 的解析規則時，**必須同步提高 `PARSER_VERSION`**（否則舊快取會被誤用），並更新 03、04、05。
-- 外部事實（價格、額度、條款）寫進 11 時，標明查證日期。
+- 解析器處理 9,150 題；main 一般題庫 9,142 題；8 題 ALL 排除於一般計分。
+- 解析旗標：OK 8,777、CAUTION 338、REVIEW 題目 35，另有 1 筆試卷層級警示。
+- 人工修正 41 筆；官方 PDF 已核對 37 筆；`102140_0220#44–47` 仍為 CANNOT_VERIFY。
+- PR #1 將 33 題多答案給分及 8 題 ALL 分流至特殊瀏覽專區，總計 41 題；預覽資料為 9,109 題一般題＋41 題特殊題。
+- 此範圍只代表來源 CSV 中符合指定科目與題型的 183 份試卷，不代表所有國考完整。
 
-## 2026-12-15 整體盤點補充
+## 5. 開發現況與下一步
 
-- 已盤點 GitHub main 的主要目錄、解析器、匯出程式、AI 審查包、來源涵蓋報表及 Actions workflow。正式題庫 183 份／9,142 題；解析 9,150 題；排除 8 題；人工修正 41 筆，官方 PDF 已核對 37/41；長題幹異常 0 題。
-- 根目錄四份 AI／人工比對原始 JSON 均保留；另在 `site/data/imported/` 保留三份整理副本，並新增資料夾說明。該資料夾不會自動併入網站題庫。
-- 新增 [16_project_audit.md](16_project_audit.md) 作為本次整體盤點及下一步依據。未搬動或刪除 PDF、快取、parser 輸出及正式題庫。
+當前主要工作不是繼續擴充計分細節，而是先整合 PR #1／#2，再完成使用者可直接操作的搜尋、篩選、作答、結果、錯題與複習流程。詳細階段與驗收條件以 [21_development_roadmap.md](21_development_roadmap.md) 為準。
+
+## 6. 不可自行執行
+
+- 不合併 PR、不部署正式網站，除非使用者明確要求。
+- 不支付費用、不呼叫付費 AI API、不啟用金流或收款。
+- 不刪除 PDF、manifest、cache、exam_v1 或其備份。
+- 不將 AI 建議或未經人工核對的分類自動寫回正式題庫。
+- 不猜測 4 題 CANNOT_VERIFY 的答案。
+
+## 7. 文件維護規則
+
+1. 最新狀態只維護於 08；專案入口只維護文件地圖與基準。
+2. 架構／路線圖的長期內容分別維護於 20／21。
+3. 修改程式後更新對應的 03／04／05／17／18／19，再更新 08 與本檔。
+4. 保留有日期的歷史文件，但明確標示其快照日期，不把歷史狀態當作現在。
+5. 明確區分 main、PR 分支、CI 通過、預覽成功與正式部署。
 
 ## 變更紀錄
-- 2026-12-10：初版，依整段對話建立。
-- 2026-12-12：更新 v0.2 Actions 成功結果、網站資料狀態及下一階段待辦。
-- 2026-12-12：新增 v0.2 題庫品質稽核，釐清 REVIEW 題目數與 CSV 列數差異，確認 36 筆人工修正均有對應匯出題目。
-- 2026-12-13：修正 AI 審查包統計與完整性檢查；Actions 自動執行成功，驗證 8 題排除、41 筆人工修正及 50 列人工確認資料。
-- 2026-12-13：完成 101090_0401 第 42～46 題官方 PDF 核對，修正共用文章及第 42 題錯誤長題幹；Actions run 49074674772 成功。
-- 2026-12-13：新增來源涵蓋範圍稽核，確認預設科目範圍內 183/183 份來源試卷均已下載、解析及網站匯出，年度為民國 101–115 年；Actions run 49084355344 成功。
-- 2026-12-13：完成第二批官方 PDF 核對，103080_0112 第 1～7 題的題幹、選項及標準答案均相符；人工修正核對累計 12/41。
 
-- [13 AI 品質稽核資料包](13_ai_review_pipeline.md)
-
-
-- 2026-12-15：追加官方 PDF 核對 `104120_0309#2、#30`、`101170_0102#16`、`111090_0116#7`，累計 37/41；剩餘 4 題 `102140_0220#44～47` 維持 `CANNOT_VERIFY`。下一步轉為抽查 8 題排除紀錄。詳見 [15_manual_fix_verification.md](15_manual_fix_verification.md)。
-
-
-- 2026-12-15：完成 8 題排除項目官方答案核對；`102190_0204#39` 官方答案更正 PDF 第 1 頁明確記載「一律給分」。已將 exporter 與 CSV 原因標籤改為 `all_answers_accepted`，不改排除邏輯。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
-
-- 2026-12-15：收到 `102190_301_0204_M.pdf` 官方答案更正 PDF，確認第 39 題一律給分；8/8 排除題官方答案核對完成。`export_site.py` 與 `site/excluded.csv` 已修正原因標籤為 `all_answers_accepted`，排除數量及題庫題數不變。
-\n- 2026-12-17：新增 [17_learning_data_architecture.md](17_learning_data_architecture.md)，記錄目前 localStorage 作答狀態的限制、逐次作答事件與場次資料模型、題目分類治理、分析指標、弱點分析／進步曲線／SRS／推薦規格及測試驗收條件。此文件是規劃規格，尚未實作；不含 AI API、帳號、付款或部署變更。\n
-- 2026-12-17：完成階段 A 題目中繼資料盤點。確認 183/183 份來源試卷有科目欄位，但網站索引尚未匯出；題目層級尚無知識點／難度標籤；exam_v1 只有每題累計狀態，無法還原逐次作答。新增 [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md)，建議下一步先實作 exam_v2 schema、備份與遷移測試。未修改網站程式或題庫輸出。
+- 2026-12-17：新增 20／21，統一文件地圖、分支狀態與開發優先順序。
