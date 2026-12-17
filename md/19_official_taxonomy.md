@@ -1,0 +1,87 @@
+# 19 官方命題大綱知識點分類
+
+> 建立日期：2026-12-17。依考選部公開命題大綱與本專案 183 份試卷來源 metadata 建立。
+> 本文件建立的是「官方命題範圍分類架構」，不是已完成的逐題分類；尚未人工核對的題目不得用於知識點弱點分析。
+
+## 1. 題庫科目盤點
+
+`work/output/coverage/coverage_by_paper.csv` 的 183 份試卷只有三種科目文字形式，正規化後分為兩種：
+
+| 正規化科目 | 試卷數 | 備註 |
+|---|---:|---|
+| 法學知識與英文 | 159 | 含全形／半形括號兩種文字形式 |
+| 法學知識與英文（含原住民族行政及法規） | 24 | 原住民族考試三、四等 |
+| 合計 | 183 | 183/183 都有來源科目 |
+
+`export_site.py` 現在會把原始 `subject` 與正規化 `subject_id` 寫入網站索引。原始名稱保留，不因正規化而丟失來源差異。
+
+## 2. 官方大綱架構
+
+分類資料位於 `site/data/taxonomy.json`。主要組成如下：
+
+### 2.1 中華民國憲法
+
+依考選部公布的憲法命題大綱，建立憲法基本原理、憲法本文各章、增修條文、大法官解釋及相關法律等節點。官方大綱來源：
+- [考選部命題大綱總覽](https://wwwc.moex.gov.tw/main/content/wfrmcontentlink4.aspx?inc_url=1&menu_id=154&sub_menu_id=611)
+- [考選部普通考試命題大綱彙編：中華民國憲法](https://wwwc.moex.gov.tw/Main/Exam/..%5C..%5Cmain/content/wHandMenuFile.ashx?file_id=5223#page=82)
+
+考選部於民國 115 年 9 月 17 日公告修正「中華民國憲法」命題大綱。現行架構供網站建立分類導覽；歷年題目實際適用版本仍需依各年度公告判斷。
+
+### 2.2 法學緒論
+
+依考選部法學緒論大綱建立十個主題：法的概念與淵源、法律繼受、法律效力、法律適用、公法、民法、刑法、財經法、勞動與社會法、性別相關法律。
+- [考選部高普考命題大綱彙編：法學緒論](https://wwwc.moex.gov.tw/Main/Exam/..%5C..%5Cmain/content/wHandMenuFile.ashx?file_id=5221#page=146)
+
+大綱內容是命題範圍例示，不代表每題只能對應單一節點；綜合題可多標籤或暫不分類。
+
+### 2.3 原住民族行政及法規
+
+依考選部「原住民族行政與法規概要（同：原住民族行政及法規）」大綱，建立四個主題：原住民族行政、原住民族法規、原住民族權利、原住民族重要施政。
+- [考選部普通考試命題大綱彙編：原住民族行政與法規概要](https://wwwc.moex.gov.tw/Main/Exam/..%5C..%5Cmain/content/wHandMenuFile.ashx?file_id=5223#page=85)
+
+### 2.4 英文
+
+考選部 FAQ 說明英文尚未建置命題大綱，因此本專案不自創「官方英文考點」。
+- [考選部常見問答：國文、英文考試範圍](https://wwwc.moex.gov.tw/main/Questions/wfrmQuestions.aspx?menu_id=72&questions_id=459)
+
+## 3. 分類狀態與治理
+
+每題預留欄位：
+- `topic_ids`：可為空陣列；一題可以對應多個知識點。
+- `topic_status`：`unclassified`、`draft`、`verified`。
+- `difficulty`：初始為 `unknown`，不以直覺或答對率推斷題目難度。
+- `scoring_status`：只有一般單一正解題可進入一般計分分析；特殊給分題維持瀏覽用途。
+
+分析規則：
+1. 只有 `topic_status=verified` 的標籤可以進入知識點統計。
+2. `draft` 僅供人工檢查，不影響弱點分析、複習排程或推薦。
+3. `unclassified` 不等於沒有考點，只代表尚未完成可靠標註。
+4. 不從題幹關鍵字直接自動產生 verified 標籤。
+5. 跨年度命題大綱有修訂時，須保留來源版本與適用年度；不能把最新大綱視為所有舊年度的唯一依據。
+6. 大綱明示範圍為例示，實際試題可能為綜合性命題；可多標籤或留白，不強迫分類。
+
+## 4. 逐題人工核對工作流程
+
+已新增 `scripts/build_topic_review_queue.py`，在專案根目錄執行：
+
+```powershell
+python scripts/build_topic_review_queue.py
+```
+
+預設產生 `work/output/topic_review_queue.csv`，欄位包含題號、試卷、科目、目前 topic_ids、分類狀態、難度及審查備註。它會：
+- 只列一般可計分題。
+- 對舊題庫缺少 metadata 的題目，安全預設為 `unclassified`、`unknown`。
+- 不分析題幹、不猜知識點、不自動把任何題目設為 verified。
+- 若索引中的試卷 JSON 缺漏，直接報錯，不輸出看似完整的清單。
+
+人工審核時，應對照該年度適用的官方命題大綱及題目本身；確認後才填入 topic IDs 並將狀態設為 `verified`。如無法明確歸類，維持 `unclassified`。
+
+## 5. 驗收與限制
+
+- 183 份試卷均已在網站索引補上來源科目與正規化科目 ID：一般法學知識與英文 159 份、含原住民族行政及法規 24 份。
+- exporter 新輸出的題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`。
+- 網站統計頁顯示官方大綱分類架構，並明確提示逐題分類尚未開始。
+- taxonomy 檔案載入失敗時，不阻斷題庫索引與一般練習。
+- 新增 taxonomy 結構、科目覆蓋、英文無官方大綱及審核清單產生器測試。
+- 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
+- 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
