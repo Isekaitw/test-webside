@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-17",
+  "language": "zh-Hant",
+  "basis": "考選部官方命題大綱；此分類是命題範圍導覽，不代表每題已完成知識點標註。",
+  "assignment_policy": {
+    "default_status": "unclassified",
+    "allowed_status": [
+      "unclassified",
+      "draft",
+      "verified"
+    ],
+    "analytics_rule": "只有 topic_status=verified 的題目標籤可納入知識點統計；draft 與 unclassified 一律排除。",
+    "difficulty_default": "unknown",
+    "no_outline_rule": "官方未公布命題大綱的子科目不自行建立正式考點。"
+  },
+  "sources": [
+    {
+      "id": "moex_syllabus_index",
+      "title": "考選部－公務人員考試部分應試專業科目命題大綱",
+      "url": "https://wwwc.moex.gov.tw/main/content/wfrmcontentlink4.aspx?inc_url=1&menu_id=154&sub_menu_id=611",
+      "publisher": "考選部",
+      "accessed_at": "2026-12-17"
+    },
+    {
+      "id": "moex_constitution_2026",
+      "title": "中華民國憲法命題大綱（考選部普通考試命題大綱彙編）",
+      "url": "https://wwwc.moex.gov.tw/Main/Exam/../../main/content/wHandMenuFile.ashx?file_id=5223#page=82",
+      "publisher": "考選部",
+      "accessed_at": "2026-12-17",
+      "note": "官方頁面顯示憲法命題大綱於民國115年9月17日修正公告；彙編章節列出命題範圍。"
+    },
+    {
+      "id": "moex_law_intro_2026",
+      "title": "法學緒論命題大綱（考選部高普考命題大綱彙編）",
+      "url": "https://wwwc.moex.gov.tw/Main/Exam/../../main/content/wHandMenuFile.ashx?file_id=5221#page=146",
+      "publisher": "考選部",
+      "accessed_at": "2026-12-17",
+      "note": "依考選部公布之法學緒論命題大綱整理。"
+    },
+    {
+      "id": "moex_indigenous_law_2026",
+      "title": "原住民族行政與法規概要命題大綱（考選部普通考試命題大綱彙編）",
+      "url": "https://wwwc.moex.gov.tw/Main/Exam/../../main/content/wHandMenuFile.ashx?file_id=5223#page=85",
+      "publisher": "考選部",
+      "accessed_at": "2026-12-17",
+      "note": "大綱明示原住民族行政與法規概要（同：原住民族行政及法規）。"
+    },
+    {
+      "id": "moex_english_faq",
+      "title": "考選部常見問答：國文、英文考試範圍",
+      "url": "https://wwwc.moex.gov.tw/main/Questions/wfrmQuestions.aspx?menu_id=72&questions_id=459",
+      "publisher": "考選部",
+      "accessed_at": "2026-12-17",
+      "note": "考選部說明英文尚未建置命題大綱；因此不自行建立正式英文考點。"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "law_knowledge_english",
+      "name": "法學知識與英文",
+      "source_subject_names": [
+        "法學知識與英文（包括中華民國憲法、法學緒論、英文）",
+        "法學知識與英文(包括中華民國憲法、法學緒論、英文)"
+      ],
+      "papers_in_inventory": 159,
+      "components": [
+        {
+          "id": "constitutional_law",
+          "name": "中華民國憲法",
+          "outline_status": "official_outline",
+          "source_ids": [
+            "moex_constitution_2026"
+          ],
+          "question_assignment_status": "not_started",
+          "topics": [
+            {
+              "id": "constitution.principles",
+              "name": "憲法基本原理原則"
+            },
+            {
+              "id": "constitution.text.general",
+              "name": "憲法本文：總綱"
+            },
+            {
+              "id": "constitution.text.rights_duties",
+              "name": "憲法本文：人民之權利義務"
+            },
+            {
+              "id": "constitution.text.president",
+              "name": "憲法本文：總統"
+            },
+            {
+              "id": "constitution.text.executive",
+              "name": "憲法本文：行政"
+            },
+            {
+              "id": "constitution.text.legislature",
+              "name": "憲法本文：立法"
+            },
+            {
+              "id": "constitution.text.judiciary",
+              "name": "憲法本文：司法"
+            },
+            {
+              "id": "constitution.text.examination",
+              "name": "憲法本文：考試"
+            },
+            {
+              "id": "constitution.text.control",
+              "name": "憲法本文：監察"
+            },
+            {
+              "id": "constitution.text.central_local",
+              "name": "中央與地方權限、地方制度"
+            },
+            {
+              "id": "constitution.text.elections",
+              "name": "選舉、罷免、創制、複決"
+            },
+            {
+              "id": "constitution.text.national_policy",
+              "name": "基本國策"
+            },
+            {
+              "id": "constitution.amendments",
+              "name": "憲法增修條文"
+            },
+            {
+              "id": "constitution.interpretations",
+              "name": "司法院大法官解釋"
+            },
+            {
+              "id": "constitution.related_laws",
+              "name": "相關組織法及公法：五院組織法、國家安全會議組織法、立法院職權行使法、監察法"
+            },
+            {
+              "id": "constitution.election_law",
+              "name": "公職人員選舉罷免法、公民投票法"
+            },
+            {
+              "id": "constitution.state_compensation",
+              "name": "國家賠償法"
+            }
+          ]
+        },
+        {
+          "id": "introduction_to_law",
+          "name": "法學緒論",
+          "outline_status": "official_outline",
+          "source_ids": [
+            "moex_law_intro_2026"
+          ],
+          "question_assignment_status": "not_started",
+          "topics": [
+            {
+              "id": "law_intro.concept_sources",
+              "name": "法的概念、淵源與種類"
+            },
+            {
+              "id": "law_intro.legal_history",
+              "name": "法律繼受與臺灣法律發展"
+            },
+            {
+              "id": "law_intro.validity",
+              "name": "法律效力及制定、公布、修正、廢止"
+            },
+            {
+              "id": "law_intro.application",
+              "name": "法律適用與法律解釋"
+            },
+            {
+              "id": "law_intro.public_law",
+              "name": "公法：憲法、行政法及法治國原則"
+            },
+            {
+              "id": "law_intro.civil_law",
+              "name": "民法：總則、債、物權、親屬、繼承"
+            },
+            {
+              "id": "law_intro.criminal_law",
+              "name": "刑法總則及與公務員職務相關之刑法分則"
+            },
+            {
+              "id": "law_intro.economic_law",
+              "name": "財經相關法律：著作權法、公司法、消費者保護法"
+            },
+            {
+              "id": "law_intro.labor_social",
+              "name": "勞動與社會法"
+            },
+            {
+              "id": "law_intro.gender_law",
+              "name": "性別相關法律"
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "英文",
+          "outline_status": "no_official_outline_found",
+          "source_ids": [
+            "moex_english_faq"
+          ],
+          "question_assignment_status": "not_applicable",
+          "topics": [],
+          "note": "考選部 FAQ 說明英文尚未建置命題大綱；本系統不自行杜撰官方考點。"
+        }
+      ]
+    },
+    {
+      "id": "law_knowledge_english_indigenous",
+      "name": "法學知識與英文（含原住民族行政及法規）",
+      "source_subject_names": [
+        "法學知識與英文(包括中華民國憲法、原住民族行政及法規、英文)"
+      ],
+      "papers_in_inventory": 24,
+      "components": [
+        {
+          "id": "constitutional_law",
+          "name": "中華民國憲法",
+          "outline_status": "official_outline",
+          "source_ids": [
+            "moex_constitution_2026"
+          ],
+          "question_assignment_status": "not_started",
+          "topics": [],
+          "reuse_subject_component": "law_knowledge_english/constitutional_law"
+        },
+        {
+          "id": "indigenous_administration_law",
+          "name": "原住民族行政及法規",
+          "outline_status": "official_outline",
+          "source_ids": [
+            "moex_indigenous_law_2026"
+          ],
+          "question_assignment_status": "not_started",
+          "topics": [
+            {
+              "id": "indigenous.administration",
+              "name": "原住民族行政",
+              "children": [
+                {
+                  "id": "indigenous.administration.central",
+                  "name": "中央原住民族事務機關組織與職掌"
+                },
+                {
+                  "id": "indigenous.administration.local",
+                  "name": "地方政府原住民族事務機關組織與職掌"
+                }
+              ]
+            },
+            {
+              "id": "indigenous.laws",
+              "name": "原住民族法規",
+              "children": [
+                {
+                  "id": "indigenous.laws.constitution_basic",
+                  "name": "憲法與原住民族基本法"
+                },
+                {
+                  "id": "indigenous.laws.categories",
+                  "name": "原住民族法規類型與基本內涵"
+                }
+              ]
+            },
+            {
+              "id": "indigenous.rights",
+              "name": "原住民族權利",
+              "children": [
+                {
+                  "id": "indigenous.rights.political",
+                  "name": "參政權"
+                },
+                {
+                  "id": "indigenous.rights.identity",
+                  "name": "原住民身分與族別認定"
+                },
+                {
+                  "id": "indigenous.rights.education_culture",
+                  "name": "民族教育及文化發展"
+                },
+                {
+                  "id": "indigenous.rights.welfare_work",
+                  "name": "社會福利及工作保障"
+                },
+                {
+                  "id": "indigenous.rights.land_resources",
+                  "name": "土地與自然資源利用"
+                },
+                {
+                  "id": "indigenous.rights.traditional_ip",
+                  "name": "傳統智慧財產"
+                }
+              ]
+            },
+            {
+              "id": "indigenous.policy",
+              "name": "原住民族重要施政",
+              "children": [
+                {
+                  "id": "indigenous.policy.strategy",
+                  "name": "施政方針與策略"
+                },
+                {
+                  "id": "indigenous.policy.implementation",
+                  "name": "法政制度、國際交流、教育文化、衛生福利、工作權、住宅、公共建設、經濟產業及土地規劃管理利用"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "english",
+          "name": "英文",
+          "outline_status": "no_official_outline_found",
+          "source_ids": [
+            "moex_english_faq"
+          ],
+          "question_assignment_status": "not_applicable",
+          "topics": [],
+          "note": "考選部 FAQ 說明英文尚未建置命題大綱。"
+        }
+      ]
+    }
+  ],
+  "rollout": {
+    "paper_subject_metadata": "available_from_source_inventory",
+    "question_topic_assignment": "not_started",
+    "rule": "只有人工核對官方大綱與題目內容後，才將題目 topic_status 設為 verified；初始值一律 unclassified。",
+    "warning": "官方命題大綱為命題範圍例示，實際試題仍可能包含綜合性題目；不應把題目強制塞入單一章節。"
+  }
+}
