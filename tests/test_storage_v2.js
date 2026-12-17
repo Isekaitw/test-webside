@@ -1,0 +1,111 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage
+} = require("../site/storage-v2.js");
+
+function memoryStorage(seed = {}, failOn = null) {
+  const data = new Map(Object.entries(seed));
+  return {
+    getItem(key) { return data.has(key) ? data.get(key) : null; },
+    setItem(key, value) {
+      if (key === failOn) throw new Error("quota");
+      data.set(key, String(value));
+    },
+    snapshot() { return Object.fromEntries(data); }
+  };
+}
+
+const legacyFixture = {
+  "113080_0112#14": { box: 2, due: 21000, w: 3, r: 5, last: 1700000000000 },
+  "114120_0204#18": { box: 0, due: 0, w: 1, r: 0, last: 1700000001000 }
+};
+
+test("creates the documented empty v2 schema", () => {
+  const value = createV2({}, "2026-12-17T00:00:00.000Z");
+  assert.equal(value.schema_version, 2);
+  assert.deepEqual(value.attempts, []);
+  assert.deepEqual(value.sessions, []);
+  assert.deepEqual(value.question_state, {});
+  assert.equal(validateV2(value), true);
+});
+
+test("migrates legacy aggregate state without fabricating attempts", () => {
+  const raw = JSON.stringify(legacyFixture);
+  const storage = memoryStorage({ [LEGACY_KEY]: raw });
+  const result = migrateStorage(storage, "2026-12-17T00:00:00.000Z");
+  const saved = storage.snapshot();
+
+  assert.equal(result.status, "migrated");
+  assert.equal(saved[BACKUP_KEY], raw);
+  assert.equal(saved[LEGACY_KEY], raw);
+  const v2 = JSON.parse(saved[V2_KEY]);
+  assert.deepEqual(v2.legacy_summary, legacyFixture);
+  assert.deepEqual(v2.attempts, []);
+  assert.deepEqual(v2.sessions, []);
+  assert.equal(validateV2(v2), true);
+});
+
+test("is idempotent and never overwrites existing v2 data", () => {
+  const storage = memoryStorage({ [LEGACY_KEY]: JSON.stringify(legacyFixture) });
+  assert.equal(migrateStorage(storage).status, "migrated");
+  const before = storage.getItem(V2_KEY);
+  assert.equal(migrateStorage(storage, "2030-01-01T00:00:00.000Z").status, "already_migrated");
+  assert.equal(storage.getItem(V2_KEY), before);
+});
+
+test("does not overwrite an existing raw backup", () => {
+  const storage = memoryStorage({
+    [LEGACY_KEY]: JSON.stringify(legacyFixture),
+    [BACKUP_KEY]: "older-backup"
+  });
+  assert.equal(migrateStorage(storage).status, "migrated");
+  assert.equal(storage.getItem(BACKUP_KEY), "older-backup");
+});
+
+test("refuses malformed legacy JSON without writing v2", () => {
+  const storage = memoryStorage({ [LEGACY_KEY]: "{broken" });
+  assert.equal(migrateStorage(storage).status, "invalid_legacy_json");
+  assert.equal(storage.getItem(V2_KEY), null);
+});
+
+test("refuses non-object legacy data", () => {
+  const storage = memoryStorage({ [LEGACY_KEY]: "[]" });
+  assert.equal(migrateStorage(storage).status, "invalid_legacy_shape");
+  assert.equal(storage.getItem(V2_KEY), null);
+});
+
+test("does not migrate if exact legacy backup cannot be written", () => {
+  const raw = JSON.stringify(legacyFixture);
+  const storage = memoryStorage({ [LEGACY_KEY]: raw }, BACKUP_KEY);
+  assert.equal(migrateStorage(storage).status, "backup_failed");
+  assert.equal(storage.getItem(V2_KEY), null);
+  assert.equal(storage.getItem(LEGACY_KEY), raw);
+});
+
+test("keeps the backup if writing v2 fails and leaves legacy untouched", () => {
+  const raw = JSON.stringify(legacyFixture);
+  const storage = memoryStorage({ [LEGACY_KEY]: raw }, V2_KEY);
+  const result = migrateStorage(storage);
+  assert.equal(result.status, "v2_write_failed");
+  assert.equal(storage.getItem(BACKUP_KEY), raw);
+  assert.equal(storage.getItem(LEGACY_KEY), raw);
+  assert.equal(storage.getItem(V2_KEY), null);
+});
+
+test("does not overwrite malformed or incompatible existing v2", () => {
+  const storage = memoryStorage({
+    [LEGACY_KEY]: JSON.stringify(legacyFixture),
+    [V2_KEY]: "{bad"
+  });
+  assert.equal(migrateStorage(storage).status, "invalid_v2");
+  assert.equal(storage.getItem(LEGACY_KEY), JSON.stringify(legacyFixture));
+});
+
+test("does not invent a migration when no legacy key exists", () => {
+  const storage = memoryStorage();
+  assert.equal(migrateStorage(storage).status, "no_legacy_data");
+  assert.equal(storage.getItem(V2_KEY), null);
+});
