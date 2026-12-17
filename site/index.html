@@ -19,10 +19,19 @@ button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:va
 .tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-left:6px}
 .bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 .stem{white-space:pre-wrap;font-size:17px}h2{margin:.2em 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.metric{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:10px}
+.metric strong{display:block;font-size:22px}
+.chartrow{display:grid;grid-template-columns:78px 1fr 52px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.charttrack{height:10px;background:var(--bd);border-radius:8px;overflow:hidden}
+.charttrack i{display:block;height:100%;background:var(--ac)}
+.data-list{margin:8px 0;padding-left:20px}
+.smallbtn{font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);padding:5px 9px;cursor:pointer}
 </style></head><body>
 <header><b>國考題庫練習</b><nav id="nav"></nav></header>
 <main id="app">載入中…</main>
 <script src="storage-v2.js"></script>
+<script src="learning-analytics.js"></script>
 <script>
 "use strict";
 // ===== 設定區（之後要開功能、填網址都改這裡）=====
@@ -186,12 +195,11 @@ function pick(i){
     duration_ms:Math.max(0,Date.now()-sess.questionStartedAt)
   };
   ExamStorageV2.appendAttempt(DATA,event);
-  const s = STATE[q.id] || {box:0,due:0,w:0,r:0};
-  if(ok){ s.r++; sess.right++;
-    if(sess.sure){ s.box = Math.min(s.box+1, CONFIG.SRS_DAYS.length); s.due = today()+CONFIG.SRS_DAYS[s.box-1]; }
-    else s.due = today()+1;                              // 猜對：隔天再來
-  } else { s.w++; sess.wrong++; s.box = 0; s.due = today(); }
-  s.last = Date.now(); STATE[q.id] = s; save(); render();
+  const prior = STATE[q.id] || {box:0,due:0,w:0,r:0};
+  const scheduled = LearningAnalytics.nextReview(prior,ok,sess.sure?"sure":"guess",today(),CONFIG.SRS_DAYS);
+  const state = {...prior,...scheduled,last:Date.now()};
+  if(ok) sess.right++; else sess.wrong++;
+  STATE[q.id] = state; save(); render();
 }
 function next(){
   if(sess.i+1<sess.qs.length){
@@ -202,18 +210,68 @@ function next(){
   app.innerHTML = `<div class="card"><h2>完成</h2><p>答對 ${r.right} 題，答錯 ${r.wrong} 題。</p><button class="b p" onclick="go('home')">回首頁</button></div>`;
 }
 async function vWrong(){
-  const ids = Object.entries(STATE).filter(([,s])=>s.w>0).sort((a,b)=>b[1].last-a[1].last).map(([id])=>id);
+  const ids = LearningAnalytics.questionSummaries(DATA)
+    .filter(s=>s.wrong>0)
+    .sort((a,b)=>(b.last_at?Date.parse(b.last_at):(STATE[b.question_id]?.last||0))-(a.last_at?Date.parse(a.last_at):(STATE[a.question_id]?.last||0)))
+    .map(s=>s.question_id);
   if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
   app.innerHTML = '<div class="card">載入中…</div>';
   const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id) && isScoredQuestion(q));
   window._w = qs;
-  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
-    qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")}</div></div>`).join("");
+  const byId = new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
+  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p><button class="b p" onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
+    qs.map(q=>{const z=byId.get(q.id)||{}, st=STATE[q.id]||{}; return `<div class="card"><div class="mut">${esc(q.id)} · 歷史答錯 ${z.wrong||0} 次 · ${z.last_result===true?"最近一次答對":z.last_result===false?"最近一次答錯":"尚無新作答事件"}</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")} · 待複習：${Number.isFinite(st.due)&&st.due<=today()?"已到期":"未到期"}</div></div>`;}).join("");
 }
-function vStats(){
-  const v = Object.values(STATE), r = v.reduce((s,x)=>s+x.r,0), w = v.reduce((s,x)=>s+x.w,0);
-  app.innerHTML = `<div class="card"><h2>統計</h2><p>已練習題目：${v.length} 題<br>累計答對：${r} 次　答錯：${w} 次<br>正確率：${r+w?Math.round(r/(r+w)*100):0}%<br>今日待複習：${due().length} 題</p>
-  <button class="b" onclick="if(confirm('確定清除全部紀錄？')){STATE={};save();render()}">清除紀錄</button></div>`;
+async function startRecommended(){
+  const ids=(window._recommended||[]).map(x=>x.question_id);
+  if(!ids.length)return;
+  app.textContent="載入推薦題目中…";
+  const set=new Set(ids);
+  start((await papers([...new Set(ids.map(id=>id.split("#")[0]))])).filter(q=>set.has(q.id)),"recommended");
+}
+function exportLearningData(){
+  const payload={exported_at:new Date().toISOString(),schema_version:2,data:DATA};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="exam-learning-data-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+async function vStats(){
+  const summary=LearningAnalytics.summarize(DATA);
+  const attempts=LearningAnalytics.getAttempts(DATA);
+  const daily=LearningAnalytics.progressSeries(DATA,30);
+  const weekly=LearningAnalytics.weeklySeries(DATA,12);
+  const recent=attempts.slice(-20),recentCorrect=recent.filter(a=>a.is_correct).length;
+  const weak=LearningAnalytics.weakQuestionCandidates(DATA,5,10);
+  const topicAnalysis=LearningAnalytics.verifiedTopicAnalysis(attempts,{});
+  const candidateIds=INDEX.flatMap(p=>Array.from({length:p.n},(_,i)=>p.k+"#"+(i+1)));
+  const recommendations=LearningAnalytics.recommend(DATA,candidateIds,STATE,10);
+  window._recommended=recommendations;
+  const maxDaily=Math.max(1,...daily.map(x=>x.total));
+  const dailyHtml=daily.some(x=>x.total)?daily.filter(x=>x.total).map(x=>`<div class="chartrow"><span>${x.date.slice(5)}</span><div class="charttrack"><i style="width:${Math.max(2,x.total/maxDaily*100)}%"></i></div><span>${x.total}題</span></div>`).join(""):'<p class="mut">目前還沒有新版逐次作答紀錄，因此尚無進步曲線。舊版累計資料沒有日期，不會被補造成歷史曲線。</p>';
+  const weeklyHtml=weekly.some(x=>x.total)?weekly.filter(x=>x.total).map(x=>`<div class="chartrow"><span>${x.week.slice(5)}</span><div class="charttrack"><i style="width:${Math.max(2,x.accuracy*100)}%"></i></div><span>${Math.round(x.accuracy*100)}%</span></div>`).join(""):'<p class="mut">累積作答後，這裡會顯示每週正確率與樣本數。</p>';
+  const weakHtml=weak.length?weak.slice(0,10).map(x=>`<li>${esc(x.question_id)}：最近 ${x.recentAttempts} 次答對率 ${Math.round(x.recentAccuracy*100)}%（累計 ${x.total} 次）</li>`).join(""):'<p class="mut">目前沒有達到最低樣本條件的題目級弱點提示（至少 5 次新紀錄，且最近 10 次答對率低於 60%）。</p>';
+  const recHtml=recommendations.length?recommendations.map(x=>`<li>${esc(x.question_id)} — ${esc(x.reason)}</li>`).join(""):'<p class="mut">目前沒有可推薦的待複習或未作答題目。</p>';
+  const sessions=Array.isArray(DATA.sessions)?DATA.sessions:[];
+  app.innerHTML=`<div class="card"><h2>學習統計</h2>
+    <div class="metrics">
+      <div class="metric"><span class="mut">累計作答</span><strong>${summary.total}</strong></div>
+      <div class="metric"><span class="mut">累計答對</span><strong>${summary.correct}</strong></div>
+      <div class="metric"><span class="mut">累計答錯</span><strong>${summary.wrong}</strong></div>
+      <div class="metric"><span class="mut">累計正確率</span><strong>${summary.accuracy===null?"—":Math.round(summary.accuracy*100)+"%"}</strong></div>
+      <div class="metric"><span class="mut">不重複作答題數</span><strong>${summary.uniqueQuestions}</strong></div>
+      <div class="metric"><span class="mut">新版逐次紀錄</span><strong>${attempts.length}</strong></div>
+    </div>
+    <p class="mut">累計數＝舊版遷移摘要＋新版有效作答事件；不重複題數按題目 ID 計算。近期 20 次：${recent.length?Math.round(recentCorrect/recent.length*100)+"%（"+recent.length+" 次）":"尚無資料"}。今日待複習：${due().length} 題。</p>
+    <p class="mut">練習場次：${sessions.length} 場（完成 ${sessions.filter(x=>x.status==="completed").length}、中斷／離開 ${sessions.filter(x=>x.status!=="completed").length}）。</p>
+  </div>
+  <div class="card"><h2>近 30 日作答量</h2><p class="mut">以 UTC 日期分組；僅顯示實際有作答的日期，不回填舊版無日期紀錄。</p>${dailyHtml}</div>
+  <div class="card"><h2>近 12 週正確率</h2><p class="mut">每週只統計新逐次紀錄，圖表旁顯示正確率；各週樣本數：${weekly.filter(x=>x.total).map(x=>x.week.slice(5)+" "+x.total+"次").join("、")||"尚無資料"}。</p>${weeklyHtml}</div>
+  <div class="card"><h2>待加強題目</h2><p class="mut">這是單題層級提示，不代表整個科目或知識領域能力；需至少 5 次新作答，且最近 10 次（或可用樣本）答對率低於 60%。</p><ul class="data-list">${weakHtml}</ul></div>
+  <div class="card"><h2>知識點弱項分析</h2><p class="mut">${topicAnalysis.length?"已依人工確認的分類計算。":"目前題庫尚無已驗證的章節／知識點標籤，因此不推斷科目弱點。未分類題目仍可正常練習與計分。"}</p></div>
+  <div class="card"><h2>下一步練習建議</h2><p class="mut">依序安排到期複習、曾答錯且最近未答對的題目、尚未作答的題目；不使用未驗證知識點分類。</p><ul class="data-list">${recHtml}</ul><button class="b p" ${recommendations.length?"":"disabled"} onclick="startRecommended()">開始推薦練習</button></div>
+  <div class="card"><h2>資料備份</h2><p class="mut">學習紀錄目前只存在這個瀏覽器。建議定期匯出備份；匯出的檔案包含作答紀錄，請自行妥善保管。</p><button class="b" onclick="exportLearningData()">匯出學習紀錄 JSON</button></div>
+  <div class="card"><h2>清除紀錄</h2><p class="mut">清除前請先匯出備份。清除會移除本機 v2 學習紀錄，不會清除保留的 exam_v1 與 exam_v1_backup。</p><button class="b" onclick="if(confirm('確定清除新版學習紀錄？建議先匯出備份。')){DATA=ExamStorageV2.createV2();STATE=DATA.question_state;save();render()}">清除新版學習紀錄</button></div>`;
 }
 function vAbout(){
   app.innerHTML = `<div class="card"><h2>關於</h2><p>題目與答案來源為考選部公開之歷屆試題與答案，本站非官方網站，一切以考選部公告為準。進度只存在你的瀏覽器，不需登入。</p>
