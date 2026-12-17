@@ -164,7 +164,8 @@ function vHome(){
     <p><select id="fp" style="max-width:100%"></select></p>
     <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
     <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
-  const fill = async () => {
+  const fill = () => {
+    HOME_FILTER_PROMISE = (async () => {
     const seq=++homeSearchSeq;
     const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
     const metadataMatch=p=>!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q));
@@ -191,15 +192,18 @@ function vHome(){
       $("#fsearchresults").innerHTML=questionMatches.slice(0,12).map(item=>`<div class="card"><div class="mut">${esc(item.year)}年 ${esc(item.level)} · ${esc(item.k)}#${item.n}</div>${item.p?`<div class="pass">${esc(item.p.slice(0,180))}</div>`:""}<div class="stem">${esc(item.s||"")}</div><button class="b p" onclick="startSearchQuestion('${esc(item.k)}',${Number(item.n)})">練習這一題</button></div>`).join("")||'<div class="mut">沒有找到符合題幹關鍵字的題目。</div>';
     }
     HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
+    })();
+    return HOME_FILTER_PROMISE;
   };
   $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
   $("#fq").oninput = fill; fill();
 }
-let HOME_FILTERED_KEYS=[];
-async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
+let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve();
+async function startPaper(){ await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
 async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   app.textContent="載入題目中…";
+  await HOME_FILTER_PROMISE;
   const keys=HOME_FILTERED_KEYS.slice();
   if(!keys.length){app.innerHTML='<div class="card">沒有符合篩選條件的試卷。</div>';return;}
   start(shuffle(await papers(keys)).slice(0,CONFIG.SESSION_SIZE), "random", filters);
