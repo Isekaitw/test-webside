@@ -140,6 +140,9 @@ test("validates session source modes and unique planned question IDs", () => {
   assert.throws(() => createSession({
     sessionId:"s-mode",sourceMode:"unknown",questionIds:["p#1"]
   }), /supported source mode/);
+  assert.equal(createSession({
+    sessionId:"s-search",sourceMode:"search",questionIds:["p#1"]
+  }).source_mode, "search");
 });
 
 test("appends an attempt once and updates its active session count", () => {
@@ -160,6 +163,22 @@ test("appends an attempt once and updates its active session count", () => {
   assert.deepEqual(appendAttempt(data, event), { added: false, reason: "duplicate" });
   assert.equal(data.attempts.length, 1);
   assert.equal(data.sessions[0].completed_count, 1);
+});
+
+test("accepts attempts from a search-origin session", () => {
+  const data = createV2();
+  data.sessions.push(createSession({
+    sessionId:"s-search-attempt",sourceMode:"search",questionIds:["paper#7"],
+    filters:{query:"憲法"}
+  }));
+  const event = {
+    attempt_id:"a-search",session_id:"s-search-attempt",question_id:"paper#7",
+    selected_answer:"C",is_correct:true,confidence:"sure",
+    answered_at:"2026-12-17T01:01:00.000Z",scoring_status:"scored",
+    source_mode:"search",duration_ms:9000
+  };
+  assert.deepEqual(appendAttempt(data,event),{added:true});
+  assert.equal(data.sessions[0].completed_count,1);
 });
 
 test("rejects attempts outside the session plan and attempts beyond its question count", () => {
