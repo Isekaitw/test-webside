@@ -135,7 +135,7 @@ python scripts/split_topic_review_batches.py
 4. sidecar 先寫入同目錄暫存檔、flush/fsync 後以 os.replace 原子替換；驗證失敗不會進入輸出階段。
 5. reconcile_topic_annotations.py 已實作獨立 candidates／conflicts／unchanged sidecar；任何既有非預設 metadata 不會被自動覆寫，尤其保留既有 verified 標籤。
 
-上述程式防護已加入回歸測試；PR #2 最新 CI run 49986657898 已成功，包含 Node 測試、Python 語法編譯及四組 Python 測試腳本。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
+上述程式防護已加入回歸測試；PR #2 最新 CI run 49986657898 已成功，包含 Node 測試、Python 語法編譯及五組 Python 測試腳本。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
 
 
 ## 9. 標註 reconciliation 與衝突保護
