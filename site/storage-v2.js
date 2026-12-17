@@ -15,7 +15,7 @@ function createV2(legacyState = {}, migratedAt = new Date().toISOString()) {
     created_at: migratedAt,
     updated_at: migratedAt,
     user_key: null,
-    question_state: {},
+    question_state: { ...legacyState },
     attempts: [],
     sessions: [],
     legacy_summary: legacyState,
@@ -94,6 +94,70 @@ function migrateStorage(storage, migratedAt = new Date().toISOString()) {
   return { status: "migrated", data: next, backup_created: true };
 }
 
-const api = { LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage };
+function createSession({
+  sessionId, userKey = null, sourceMode, questionIds,
+  filters = {}, startedAt = new Date().toISOString()
+}) {
+  if (!sessionId || !sourceMode || !Array.isArray(questionIds)) {
+    throw new TypeError("Session requires an ID, source mode, and question IDs");
+  }
+  return {
+    session_id: sessionId,
+    user_key: userKey,
+    source_mode: sourceMode,
+    filters,
+    question_ids: [...questionIds],
+    question_count: questionIds.length,
+    completed_count: 0,
+    started_at: startedAt,
+    completed_at: null,
+    status: "active"
+  };
+}
+
+function appendAttempt(data, event) {
+  if (!validateV2(data)) throw new TypeError("Invalid exam_v2 data");
+  if (!isRecord(event) || !event.attempt_id || !event.question_id ||
+      typeof event.is_correct !== "boolean" || !event.answered_at) {
+    throw new TypeError("Attempt is missing required fields");
+  }
+  if (data.attempts.some(item => item.attempt_id === event.attempt_id)) {
+    return { added: false, reason: "duplicate" };
+  }
+  data.attempts.push(event);
+  const session = event.session_id &&
+    data.sessions.find(item => item.session_id === event.session_id);
+  if (session && session.status === "active") session.completed_count += 1;
+  data.updated_at = event.answered_at;
+  return { added: true };
+}
+
+function closeSession(data, sessionId, status, closedAt = new Date().toISOString()) {
+  if (!validateV2(data)) throw new TypeError("Invalid exam_v2 data");
+  if (!["completed", "abandoned", "interrupted"].includes(status)) {
+    throw new TypeError("Invalid session status");
+  }
+  const session = data.sessions.find(item => item.session_id === sessionId);
+  if (!session || session.status !== "active") return false;
+  session.status = status;
+  session.completed_at = closedAt;
+  data.updated_at = closedAt;
+  return true;
+}
+
+function saveV2(storage, data) {
+  if (!validateV2(data)) return { status: "invalid_v2" };
+  try {
+    storage.setItem(V2_KEY, JSON.stringify(data));
+    return { status: "saved" };
+  } catch (_) {
+    return { status: "write_failed" };
+  }
+}
+
+const api = {
+  LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage,
+  createSession, appendAttempt, closeSession, saveV2
+};
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.ExamStorageV2 = api;
