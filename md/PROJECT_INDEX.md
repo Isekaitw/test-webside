@@ -1,102 +1,82 @@
 # PROJECT_INDEX：國考練習站專案知識庫
 
-> 最新文件快照：2026-12-17。請先讀本檔及 09、08、07，再依工作讀相關文件。所有「PR 分支」狀態均不代表已合併或部署。
+> 文件快照：2026-12-17。新對話與開發工作先讀本檔、[20 專案架構](20_project_architecture.md)、[21 開發路線圖](21_development_roadmap.md) 及 [08 最新進度](08_status_and_todo.md)。
 
-## 1. 專案概述
+## 1. 專案目標與範圍
 
-建立台灣國家考試測驗題練習網站。現有題庫範圍是考選部來源中「法學知識與英文／測驗題」，民國 101–115 年，183 份試卷。網站採靜態前端與瀏覽器 localStorage；AI 詳解、帳號、雲端同步、付款及訂閱尚未實作。
+建立台灣國家考試測驗題練習網站。現有題庫涵蓋考選部來源中「法學知識與英文／測驗題」，民國 101–115 年、183 份試卷。網站採靜態前端，使用者學習資料目前存於瀏覽器 localStorage。AI 詳解、帳號、雲端同步、付款與訂閱尚未實作。
 
-## 2. 文件標記
+## 2. 唯一重要現況
 
-| 標記 | 意義 |
-|---|---|
-| [程式碼] | 可由目前程式直接驗證 |
-| [資料] | 可由來源 CSV／輸出檔驗證 |
-| [實測] | 曾以實際官方 PDF 或執行輸出驗證；仍須注意涵蓋範圍 |
-| [搜尋] | 外部查證；價格、條款及法規需重查 |
-| [使用者] | 使用者明確決定或提供 |
-| [建議]／[推測] | 尚未成為已確認決策或事實 |
-| [僅對話] | 目前檔案無法獨立驗證的歷史資訊 |
+- `main`：parser v0.2、183 份試卷、9,142 題一般題；8 題全選項給分題排除於一般計分。
+- PR #1：parser v0.3.1 與 41 題特殊給分題瀏覽專區（33 題多答案給分＋8 題 ALL）；draft、未合併、未部署。
+- PR #2：exam_v2、attempt/session、分析初版、taxonomy 與人工標註工具；draft、未合併、未部署。
+- PR #1／#2 都修改 `export_site.py` 與 `site/index.html`，而 PR #2 仍以 main parser v0.2 為基底；兩個 PR 尚未整合。
+- PR #2 CI run 50007002760 通過 Node 36 項、Python 32 項及 Python 語法編譯。這是 PR #2 分支的自動化測試，不等於瀏覽器驗收或正式網站部署。
 
 ## 3. 文件地圖
 
-| 文件 | 內容 |
+### 先讀與專案總覽
+| 文件 | 責任 |
 |---|---|
-| [01_overview.md](01_overview.md) | 產品目的、範圍與商業概念 |
-| [02_architecture.md](02_architecture.md) | 系統架構與分支差異 |
+| [20_project_architecture.md](20_project_architecture.md) | 跨分支系統架構、目錄樹、資料流、文件治理與目前功能邊界 |
+| [21_development_roadmap.md](21_development_roadmap.md) | 開發階段、依賴順序、交付物與驗收條件 |
+| [01_overview.md](01_overview.md) | 產品定位、範圍與商業構想 |
+| [02_architecture.md](02_architecture.md) | 系統模組架構 |
+| [08_status_and_todo.md](08_status_and_todo.md) | 唯一最新進度與下一步 |
+| [07_known_issues.md](07_known_issues.md) | 已知風險與限制 |
+| [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話合作規則與重要限制 |
+
+### 工程與資料
+| 文件 | 責任 |
+|---|---|
 | [03_code_files.md](03_code_files.md) | 程式檔案職責 |
-| [04_workflows.md](04_workflows.md) | 解析、匯出、作答及分析流程 |
-| [05_data_and_dependencies.md](05_data_and_dependencies.md) | 資料欄位、ID、儲存及依賴 |
-| [06_decisions.md](06_decisions.md) | 技術與產品決策 |
-| [07_known_issues.md](07_known_issues.md) | 已知問題、限制及最新分支狀態 |
-| [08_status_and_todo.md](08_status_and_todo.md) | 最新進度、待辦及禁止事項 |
-| [09_ai_onboarding.md](09_ai_onboarding.md) | 新對話 AI 必讀事項與合作方式 |
-| [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 對話實測紀錄及無法由檔案驗證的資訊 |
-| [11_external_facts.md](11_external_facts.md) | 法規、授權、平台及外部事實 |
-| [12_quality_audit.md](12_quality_audit.md) | 題庫品質稽核、答案模式及法律界線 |
-| [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 品質稽核資料包流程 |
-| [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與題庫涵蓋範圍比對 |
-| [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正官方 PDF 核對紀錄 |
-| [16_project_audit.md](16_project_audit.md) | 專案整體盤點與風險 |
-| [17_learning_data_architecture.md](17_learning_data_architecture.md) | exam_v2、attempt/session、分析演算法規格與實作狀態 |
-| [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md) | 試卷 metadata、題目分類及遷移盤點 |
-| [19_official_taxonomy.md](19_official_taxonomy.md) | 官方命題大綱 taxonomy 與人工標註工具鏈 |
+| [04_workflows.md](04_workflows.md) | PDF 解析、匯出、作答與分析流程 |
+| [05_data_and_dependencies.md](05_data_and_dependencies.md) | 資料欄位、ID、儲存與相依性 |
+| [17_learning_data_architecture.md](17_learning_data_architecture.md) | exam_v2、attempt/session、統計演算法與測試條件 |
+| [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md) | 題庫 metadata 缺口與遷移盤點 |
+| [19_official_taxonomy.md](19_official_taxonomy.md) | 官方命題大綱、分類治理與人工標註工具 |
+| [06_decisions.md](06_decisions.md) | 已確認決策與被否決方案 |
 
-建議閱讀順序：本檔 → 09 → 08 → 07 → 01 → 02 → 17／18／19；改程式時再讀 03／04／05。
+### 題庫品質、來源與歷史
+| 文件 | 責任 |
+|---|---|
+| [11_external_facts.md](11_external_facts.md) | 法規、授權及外部事實查證 |
+| [12_quality_audit.md](12_quality_audit.md) | 題庫品質、答案模式與核對證據 |
+| [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 品質審查資料包流程（不是網站 AI 詳解） |
+| [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與題庫涵蓋範圍 |
+| [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正與官方 PDF 核對 |
+| [16_project_audit.md](16_project_audit.md) | 有日期的階段性專案風險盤點 |
+| [10_conversation_only_knowledge.md](10_conversation_only_knowledge.md) | 僅存在對話中的歷史資訊 |
 
-## 4. 題庫與品質基準（main）
+## 4. 題庫與品質基準
 
-- 183 份試卷、9,150 題解析；網站一般題庫 9,142 題；8 題全選項給分題排除於一般計分。
+- 解析器處理 9,150 題；main 一般題庫 9,142 題；8 題 ALL 排除於一般計分。
 - 解析旗標：OK 8,777、CAUTION 338、REVIEW 題目 35，另有 1 筆試卷層級警示。
-- 人工修正 41 筆均對應網站題目；官方 PDF 已核對 37/41；102140_0220#44～47 維持 CANNOT_VERIFY。
-- 33 題多答案／組合答案備註已使用 27 份實際官方答案 PDF 進行 parser 端到端測試；8 題 ALL 已確認官方一律給分。
-- 183 份試卷涵蓋民國 101–115 年，僅代表目前來源 CSV 中符合指定科目與題型的範圍，不代表所有國考完整。
+- 人工修正 41 筆；官方 PDF 已核對 37 筆；`102140_0220#44–47` 仍為 CANNOT_VERIFY。
+- PR #1 將 33 題多答案給分及 8 題 ALL 分流至特殊瀏覽專區，總計 41 題；預覽資料為 9,109 題一般題＋41 題特殊題。
+- 此範圍只代表來源 CSV 中符合指定科目與題型的 183 份試卷，不代表所有國考完整。
 
-## 5. PR 分支狀態（2026-12-17）
+## 5. 開發現況與下一步
 
-### PR #1：特殊給分題瀏覽專區
+當前主要工作不是繼續擴充計分細節，而是先整合 PR #1／#2，再完成使用者可直接操作的搜尋、篩選、作答、結果、錯題與複習流程。詳細階段與驗收條件以 [21_development_roadmap.md](21_development_roadmap.md) 為準。
 
-- 分支 feature/parser-v03-multiselect；[PR #1](https://github.com/Isekaitw/test-webside/pull/1)。
-- Parser v0.3.1；33 題多答案給分與 8 題全選項給分，共 41 題特殊題瀏覽分類，並分開 ALL 子類。
-- 預覽 workflow 已成功；183 份、9,109 題一般題及 41 題特殊題。
-- draft、未合併、未部署；不提供官方 PDF 連結；特殊題不加入一般計分、SRS 或弱點分析。
+## 6. 不可自行執行
 
-### PR #2：學習資料 v2 與分析
-
-- 分支 feature/exam-v2-storage；[PR #2](https://github.com/Isekaitw/test-webside/pull/2)。
-- exam_v1 安全備份遷移至 exam_v2；新增 attempt/session、事件式統計、進步曲線、錯題本、題目級待加強提示、SRS、規則推薦及 JSON 匯出。
-- 新增 183 份試卷 subject／subject_id、官方 taxonomy、人工分類 queue、annotation importer、reconciliation 衝突報告與分批工具。
-- 最新 CI run 50007002760 已通過（Node 36 項、Python 32 項及 Python 語法編譯），涵蓋計分資格、場次邊界、importer 與 reconciliation 測試。
-- draft、未合併、未部署；沒有 AI API、帳號、雲端同步、付款或訂閱。
-
-兩個 PR 是不同分支；不得把 PR #1 特殊瀏覽專區寫成 PR #2 或 main 已有功能。
-
-## 6. 法律與資料使用提醒
-
-著作權法第 9 條第 1 項第 5 款的排除範圍是依法令舉行之考試試題及備用試題。不可延伸成同一 PDF 的其他文字、另行撰寫的解析、第三方素材或所有政府網站內容均不受保護。考試法源與 PDF 內素材仍須逐項確認。詳見 11、12。
-
-## 7. 最新待辦
-
-1. 已完成 annotation importer 邊界補強：時區 offset、空白檔、重複 queue ID、原子輸出，且最新 CI 已通過。
-2. reconciliation 工具已完成並通過 CI，會分開輸出 candidates／conflicts／unchanged，保留既有非預設標籤且不修改正式題庫；待逐題人工標註後再實際執行。
-3. 逐題知識點人工標註尚未開始；不得呈現正式知識點弱點排名。
-4. 完成可行的瀏覽器整合驗收與手機／桌面操作驗收。
-5. 保留 4 題 CANNOT_VERIFY，持續品質抽樣與法律依據確認。
-
-## 8. 不可自行執行
-
-- 不合併 PR #1／PR #2、不部署公開網站，除非使用者明確要求。
+- 不合併 PR、不部署正式網站，除非使用者明確要求。
 - 不支付費用、不呼叫付費 AI API、不啟用金流或收款。
-- 不刪除 PDF、manifest、cache、exam_v1 或備份。
-- 不將 AI 建議或未審核分類自動寫回正式題庫。
+- 不刪除 PDF、manifest、cache、exam_v1 或其備份。
+- 不將 AI 建議或未經人工核對的分類自動寫回正式題庫。
+- 不猜測 4 題 CANNOT_VERIFY 的答案。
 
-## 9. 維護規則
+## 7. 文件維護規則
 
-- 重要進展更新 08 與對應文件，並更新本檔快照。
-- 修改 parser 規則必須提高 PARSER_VERSION，並以實際官方 PDF 做回歸測試。
-- 外部事實、價格、法規及授權標明查證日期；使用前重新查證。
-- 明確區分 main、PR 分支、CI 通過、預覽與正式部署。
+1. 最新狀態只維護於 08；專案入口只維護文件地圖與基準。
+2. 架構／路線圖的長期內容分別維護於 20／21。
+3. 修改程式後更新對應的 03／04／05／17／18／19，再更新 08 與本檔。
+4. 保留有日期的歷史文件，但明確標示其快照日期，不把歷史狀態當作現在。
+5. 明確區分 main、PR 分支、CI 通過、預覽成功與正式部署。
 
 ## 變更紀錄
 
-- 2026-12-17：重新整理文件地圖與專案快照，納入 PR #1／PR #2 分支狀態、學習資料 v2、taxonomy、annotation 工具及最新待辦。
+- 2026-12-17：新增 20／21，統一文件地圖、分支狀態與開發優先順序。
