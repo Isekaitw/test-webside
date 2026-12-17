@@ -140,10 +140,13 @@ async function startDue(){
   start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), "review");
 }
 function isScoredQuestion(q){
-  // Only one valid A-E answer is scoreable. ALL and multi-credit questions are browse-only.
-  return q && q.scoring_status !== "special_credit_browse_only" &&
-    Array.isArray(q.a) && q.a.length === 1 &&
-    typeof q.a[0] === "string" && /^[A-E]$/.test(q.a[0]);
+  // Only one valid A-E answer with a matching option is scoreable.
+  // ALL, excluded, browse-only, multi-credit, and malformed questions never enter quizzes.
+  if(!q || (q.scoring_status && q.scoring_status !== "scored")) return false;
+  if(!Array.isArray(q.a) || q.a.length !== 1 ||
+     typeof q.a[0] !== "string" || !/^[A-E]$/.test(q.a[0])) return false;
+  const answerIndex = q.a[0].charCodeAt(0) - 65;
+  return Array.isArray(q.o) && answerIndex < q.o.length;
 }
 function start(qs,sourceMode,filters={}){
   qs = qs.filter(isScoredQuestion);
