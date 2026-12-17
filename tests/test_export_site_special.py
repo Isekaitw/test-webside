@@ -48,6 +48,7 @@ class ExportSpecialCreditTests(unittest.TestCase):
             normal = json.loads((data / "papers" / "demo.json").read_text(encoding="utf-8"))
             index = json.loads((data / "index.json").read_text(encoding="utf-8"))
             special = json.loads((data / "special_questions.json").read_text(encoding="utf-8"))
+            search_index = json.loads((data / "search_index.json").read_text(encoding="utf-8"))
 
             self.assertEqual([q["n"] for q in normal], [3])
             self.assertEqual(index[0]["n"], 1)
@@ -56,6 +57,10 @@ class ExportSpecialCreditTests(unittest.TestCase):
             self.assertEqual(normal[0]["scoring_status"], "scored")
             self.assertEqual(normal[0]["topic_status"], "unclassified")
             self.assertEqual(normal[0]["topic_ids"], [])
+            self.assertEqual(len(search_index), 1)
+            self.assertEqual(search_index[0]["k"], "demo")
+            self.assertEqual(search_index[0]["n"], 3)
+            self.assertEqual(search_index[0]["s"], "一般單選題")
             self.assertEqual(
                 [q["category"] for q in special],
                 ["multiple_accepted_answers", "all_answers_accepted"]
