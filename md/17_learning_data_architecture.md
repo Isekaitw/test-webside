@@ -205,7 +205,7 @@
 - 啟動練習時新增一筆 active session，保存來源模式、題目 ID 清單、題數及開始時間。
 - 來源模式分為 paper、random、review、wrong_retry、recommended；隨機練習另保存年度／考試等級篩選值，整份試卷保存試卷代碼。
 - 使用者首次提交答案時新增一筆 attempt：題目 ID、所選選項、正誤、信心程度、作答時間、來源模式、場次 ID、作答耗時及可用的答案版本欄位。
-- 同一題已提交後，重複觸發提交函式不會再次新增事件；attempt 必須連結有效的 active session、合法選項、信心程度及計分狀態；題目必須屬於該場次預定清單，且提交數不可超過場次題數。練習入口只允許單一合法 A–E 正解且非 browse-only 題目，ALL、多答案與無效答案均不會新增計分 attempt。
+- 同一題已提交後，重複觸發提交函式不會再次新增事件；attempt 必須連結有效的 active session、合法選項、信心程度及計分狀態；題目必須屬於該場次預定清單、來源模式須一致，且提交數不可超過場次題數。場次須所有預定題目均已提交才可標記 completed。練習入口只允許單一合法 A–E 正解且選項存在、scoring_status 未排除的題目；ALL、多答案、browse-only、excluded 與無效題目均不會新增計分 attempt。
 - session 結束時標記 completed；使用者離開練習頁面標記 abandoned；頁面卸載時若仍在作答則標記 interrupted。未提交的題目不會產生 attempt，也不計為答錯。
 - 每次作答仍更新 question_state 的既有累計欄位，讓錯題本與 SRS 舊流程維持相容；逐次事件另存於 attempts。
 - 舊 v1 狀態遷移時，question_state 複製舊逐題狀態，legacy_summary 保留舊摘要；不把舊累計數拆成假事件。
@@ -243,7 +243,7 @@
 - SRS：排程移至純函式，保留確定答對、猜對、答錯三種不同處理；每種情況有單元測試。
 - 資料備份：統計頁提供 JSON 匯出；本機資料仍只存在目前瀏覽器，匯出檔案應由使用者妥善保管。
 
-自動化驗收：PR #2 CI run 49986657898 曾通過 Node 20 的儲存、分析、網站及 taxonomy 測試 32 項，以及 Python taxonomy、review queue、annotation importer、reconciliation、batch splitter 測試 31 項。其後新增計分資格與場次邊界防護，正在重新執行 CI。
+自動化驗收：PR #2 CI run 50007002760 通過 Node 20 儲存、分析、網站及 taxonomy 測試 36 項，以及 Python taxonomy、review queue、annotation importer、reconciliation、batch splitter 測試 32 項；涵蓋計分資格、attempt 場次歸屬、題數上限及完整場次才能標記 completed。
 
 統計口徑與限制：
 1. 舊版遷移累計值和新版事件分開保存；統計以「舊版基線＋新版事件」計算，避免把新版事件在逐題狀態與事件陣列中重複加總。
