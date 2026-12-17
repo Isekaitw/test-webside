@@ -28,14 +28,14 @@
 - 新增逐次 attempts、sessions、錯題本、日／週進步曲線、題目級待加強提示、規則式推薦、SRS 純函式與 JSON 匯出。
 - 新增官方 taxonomy、183 份試卷科目 metadata、逐題人工審核 queue、標註 CSV 驗證匯入器及分批工具。
 - 特殊給分題不進入一般計分 attempt；只有單一正解題可作答計分。
-- CI 曾通過 Node 20 的儲存、分析、網站及 taxonomy 測試 32 項，以及 Python taxonomy、review queue、annotation importer、batch splitter 測試 16 項，合計 48 項。最近成功 CI 在程式／測試提交 a55fb37；其後只有文件更新，未另跑 CI。
+- 最新 CI run 49985834585 已通過，執行於 PR head 25ecc2d；Node 20 測試 32 項，Python 測試 21 項（含本輪 importer 邊界測試），並通過 Python 語法編譯。
 - PR #2 仍是 draft、未合併、未部署；不包含 AI API、帳號、雲端同步、金流或訂閱。
 
 ## 4. 目前明確未完成
 
 1. 人工修正最後 4 題官方 PDF 核對；保持 CANNOT_VERIFY，不猜答案。
 2. 逐題知識點人工標註尚未開始；目前題目預設 unclassified，不能做正式知識點弱點排名。
-3. 標註匯入器已補強邊界：verified 時間戳必須含時區 offset、空白標註檔拒絕、待審清單重複 ID 拒絕、暫存檔加原子替換；新增回歸測試，等待最新 CI。下一步再做獨立 reconciliation sidecar，不直接覆寫題庫。
+3. 標註匯入器已補強邊界：verified 時間戳必須含時區 offset、空白標註檔拒絕、待審清單重複 ID 拒絕、暫存檔加原子替換；新增回歸測試，最新 CI 49985834585 已通過。下一步再做獨立 reconciliation sidecar，不直接覆寫題庫。
 4. 瀏覽器端實際操作及手機／桌面驗收尚未完成；不要求使用者逐階段下載預覽 artifact。
 5. 全站品質分層抽樣及法律依據逐一確認尚未完成。
 6. AI 詳解、選項分析、帳號、雲端同步、付費試用、付款／金流、正式部署均未實作。
@@ -43,7 +43,7 @@
 ## 5. 下一步工作順序
 
 1. 完成 md 文件與 PR #1／PR #2 分支一致性修正。
-2. 稽核 annotation importer 的時間戳、空檔、重複 queue ID 及原子輸出，補測試與 CI。
+2. 規劃 annotation reconciliation／衝突報告 sidecar，先明確處理已 verified 標籤的衝突優先序與稽核紀錄。
 3. 產生 annotation reconciliation／衝突報告 sidecar；規則與測試明確前不將標籤寫入正式題庫。
 4. 再做整合測試與可行的瀏覽器驗收；保持 PR draft。
 
@@ -56,7 +56,7 @@
 
 ## 7. 最近 CI 與版本說明
 
-- PR #2 最新分支 head（本快照前）：3d203f21a5898301bc26ac992c4e8598893da3ee；文件修訂後 head 會改變。
-- 成功 CI：run 49971657539（Node 32 項、Python 16 項）；文件修訂不影響程式測試，但最新文件 commit 尚未另跑 CI。
+- PR #2 最新分支 head（本快照前）：25ecc2dffdf75e9b7de7c5bbb50a5587c5761217；文件修訂後 head 會改變。
+- 成功 CI：run 49985834585（Node 32 項、Python 21 項，含本輪 importer 邊界測試）；job 所有步驟均成功。
 - PR #1 預覽成功 run：49779626679。
 - 本快照只代表 GitHub 分支，不保證使用者 Windows 本機資料夾已同步。
