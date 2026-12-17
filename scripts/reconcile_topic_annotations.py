@@ -59,6 +59,8 @@ def _state(row, label):
         raise ValueError(f"{label} 的 difficulty 無效：{difficulty}")
     if status == "unclassified" and topic_ids:
         raise ValueError(f"{label} 為 unclassified 卻帶有 topic_ids")
+    if status == "verified" and not topic_ids:
+        raise ValueError(f"{label} 為 verified 卻沒有 topic_ids")
     return (tuple(sorted(topic_ids)), status, difficulty)
 
 
