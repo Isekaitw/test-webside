@@ -13,6 +13,7 @@ on:
       - "taxonomy_metadata.py"
       - "scripts/build_topic_review_queue.py"
       - "scripts/import_topic_annotations.py"
+      - "scripts/reconcile_topic_annotations.py"
       - "scripts/split_topic_review_batches.py"
       - "tests/test_storage_v2.js"
       - "tests/test_learning_analytics.js"
@@ -20,6 +21,7 @@ on:
       - "tests/test_taxonomy.js"
       - "tests/test_topic_review_queue.py"
       - "tests/test_topic_annotation_import.py"
+      - "tests/test_topic_annotation_reconciliation.py"
       - "tests/test_topic_review_batches.py"
       - "tests/test_taxonomy_metadata.py"
       - ".github/workflows/test-storage-v2.yml"
@@ -33,6 +35,7 @@ on:
       - "export_site.py"
       - "scripts/build_topic_review_queue.py"
       - "scripts/import_topic_annotations.py"
+      - "scripts/reconcile_topic_annotations.py"
       - "taxonomy_metadata.py"
       - "tests/test_storage_v2.js"
       - "tests/test_learning_analytics.js"
@@ -40,6 +43,7 @@ on:
       - "tests/test_taxonomy.js"
       - "tests/test_topic_review_queue.py"
       - "tests/test_topic_annotation_import.py"
+      - "tests/test_topic_annotation_reconciliation.py"
       - "tests/test_taxonomy_metadata.py"
       - ".github/workflows/test-storage-v2.yml"
   workflow_dispatch:
@@ -56,8 +60,9 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js
-      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/split_topic_review_batches.py
+      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/reconcile_topic_annotations.py scripts/split_topic_review_batches.py
       - run: python tests/test_topic_review_queue.py
       - run: python tests/test_topic_annotation_import.py
+      - run: python tests/test_topic_annotation_reconciliation.py
       - run: python tests/test_topic_review_batches.py
       - run: python tests/test_taxonomy_metadata.py
