@@ -28,7 +28,7 @@
 - 新增逐次 attempts、sessions、錯題本、日／週進步曲線、題目級待加強提示、規則式推薦、SRS 純函式與 JSON 匯出。
 - 新增官方 taxonomy、183 份試卷科目 metadata、逐題人工審核 queue、標註 CSV 驗證匯入器、reconciliation 衝突報告工具及分批工具。
 - 特殊給分題不進入一般計分 attempt；只有單一正解題可作答計分。
-- 最新 CI run 49986657898 已通過；Node 20 測試 32 項、Python 測試 30 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
+- 最新 CI run 49986657898 已通過；Node 20 測試 32 項、Python 測試 31 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
 - PR #2 仍是 draft、未合併、未部署；不包含 AI API、帳號、雲端同步、金流或訂閱。
 
 ## 4. 目前明確未完成
