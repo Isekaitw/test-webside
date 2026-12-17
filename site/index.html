@@ -102,6 +102,10 @@ async function papers(keys){
     try{ (await paper(k)).forEach(q=>out.push({...q,k,id:k+"#"+q.n})); }catch(e){} } }));
   return out;
 }
+async function papersStrict(keys){
+  const groups=await Promise.all(keys.map(async k=>(await paper(k)).map(q=>({...q,k,id:k+"#"+q.n}))));
+  return groups.flat();
+}
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const today = () => Math.floor(Date.now()/DAY);
 const due = () => Object.entries(STATE).filter(([,s])=>s.due<=today()).map(([id])=>id);
@@ -206,7 +210,12 @@ function vHome(){
 }
 let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
 function showMoreSearchResults(){ if(typeof HOME_SEARCH_RENDER!=="function") return; HOME_SEARCH_LIMIT+=12; HOME_SEARCH_RENDER(); }
-async function startPaper(){ await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
+async function startPaper(){
+  await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return;
+  app.textContent="載入整份試卷中…";
+  try{ start(await papersStrict([k]),"paper",{paper_id:k}); }
+  catch(e){ app.innerHTML='<div class="card">試卷載入不完整，為避免漏題而影響作答，本次沒有開始。請確認網路後重試。<button class="b" onclick="render()">返回首頁</button></div>'; }
+}
 async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   app.textContent="載入題目中…";
@@ -218,7 +227,7 @@ async function startRandom(){
     const keySet=new Set(keys), index=await loadSearchIndex();
     const selected=shuffle(index.filter(item=>keySet.has(item.k))).slice(0,CONFIG.SESSION_SIZE);
     if(!selected.length){app.innerHTML='<div class="card">目前篩選條件下沒有可練習的題目。</div>';return;}
-    const loaded=await papers([...new Set(selected.map(item=>item.k))]);
+    const loaded=await papersStrict([...new Set(selected.map(item=>item.k))]);
     const byId=new Map(loaded.map(q=>[q.id,q]));
     const questions=selected.map(item=>byId.get(item.k+"#"+item.n)).filter(Boolean);
     start(shuffle(questions),"random",filters);
