@@ -244,7 +244,14 @@ async function vStats(){
   const recent=attempts.slice(-20),recentCorrect=recent.filter(a=>a.is_correct).length;
   const weak=LearningAnalytics.weakQuestionCandidates(DATA,5,10);
   const topicAnalysis=LearningAnalytics.verifiedTopicAnalysis(attempts,{});
-  const candidateIds=INDEX.flatMap(p=>Array.from({length:p.n},(_,i)=>p.k+"#"+(i+1)));
+  // Build unseen candidates from actual question files, not assumed sequential question numbers.
+  const sampledPapers=shuffle(INDEX.map(p=>p.k)).slice(0,4);
+  const sampledQuestions=(await papers(sampledPapers)).filter(isScoredQuestion);
+  const candidateIds=[...new Set([
+    ...Object.keys(STATE),
+    ...attempts.map(a=>a.question_id),
+    ...sampledQuestions.map(q=>q.id)
+  ])];
   const recommendations=LearningAnalytics.recommend(DATA,candidateIds,STATE,10);
   window._recommended=recommendations;
   const maxDaily=Math.max(1,...daily.map(x=>x.total));
