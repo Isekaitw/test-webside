@@ -8,7 +8,7 @@ SUBJECT_ALIASES = {
 
 def subject_id_for(value):
     normalized = (value or "").replace("（", "(").replace("）", ")")
-    normalized = normalized.replace("，", ",").replace(" ", "")
+    normalized = normalized.replace("，", ",").replace("、", ",").replace(" ", "")
     return SUBJECT_ALIASES.get(normalized, "unmapped")
 
 
