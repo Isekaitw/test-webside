@@ -140,8 +140,10 @@ async function startDue(){
   start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), "review");
 }
 function isScoredQuestion(q){
-  // Multiple accepted answer alternatives are browse-only, never scored attempts.
-  return Array.isArray(q.a) && q.a.length === 1;
+  // Only one valid A-E answer is scoreable. ALL and multi-credit questions are browse-only.
+  return q && q.scoring_status !== "special_credit_browse_only" &&
+    Array.isArray(q.a) && q.a.length === 1 &&
+    typeof q.a[0] === "string" && /^[A-E]$/.test(q.a[0]);
 }
 function start(qs,sourceMode,filters={}){
   qs = qs.filter(isScoredQuestion);
