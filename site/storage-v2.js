@@ -10,15 +10,18 @@ function isRecord(value) {
 
 function createV2(legacyState = {}, migratedAt = new Date().toISOString()) {
   if (!isRecord(legacyState)) throw new TypeError("Legacy state must be an object");
+  // Keep the archived aggregate immutable when active question state changes.
+  const activeState = JSON.parse(JSON.stringify(legacyState));
+  const archivedSummary = JSON.parse(JSON.stringify(legacyState));
   return {
     schema_version: 2,
     created_at: migratedAt,
     updated_at: migratedAt,
     user_key: null,
-    question_state: { ...legacyState },
+    question_state: activeState,
     attempts: [],
     sessions: [],
-    legacy_summary: legacyState,
+    legacy_summary: archivedSummary,
     migration: {
       source_key: LEGACY_KEY,
       source_version: 1,
