@@ -29,6 +29,8 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /closeActiveSession\("interrupted"\)/);
   assert.match(html, /wrong_retry/);
   assert.match(html, /function isScoredQuestion\(q\)[^{]*\{[^}]*q\.a\.length === 1/);
+  assert.match(html, /q\.scoring_status !== "special_credit_browse_only"/);
+  assert.match(html, /\/\^\[A-E\]\$\//);
   assert.match(html, /qs = qs\.filter\(isScoredQuestion\)/);
   assert.match(html, /紀錄儲存提醒/);
   assert.doesNotMatch(html, /localStorage\.setItem\(["']exam_v1["']/);
