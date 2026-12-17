@@ -66,7 +66,7 @@
 - 分支 feature/exam-v2-storage；[PR #2](https://github.com/Isekaitw/test-webside/pull/2)。
 - exam_v1 安全備份遷移至 exam_v2；新增 attempt/session、事件式統計、進步曲線、錯題本、題目級待加強提示、SRS、規則推薦及 JSON 匯出。
 - 新增 183 份試卷 subject／subject_id、官方 taxonomy、人工分類 queue、annotation importer、reconciliation 衝突報告與分批工具。
-- 最新 CI run 49986326014 已通過（Node 32 項、Python 30 項及 Python 語法編譯），涵蓋 importer 與 reconciliation 邊界測試。
+- 最新 CI run 49986507047 已通過（Node 32 項、Python 30 項及 Python 語法編譯），涵蓋 importer 與 reconciliation 邊界測試。
 - draft、未合併、未部署；沒有 AI API、帳號、雲端同步、付款或訂閱。
 
 兩個 PR 是不同分支；不得把 PR #1 特殊瀏覽專區寫成 PR #2 或 main 已有功能。
