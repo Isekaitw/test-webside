@@ -166,4 +166,4 @@ python scripts/reconcile_topic_annotations.py --annotations work/output/topic_an
 - 若指定 output-dir 已存在，直接拒絕執行，避免覆蓋先前報告；請另指定新的輸出目錄。
 - 目前尚未有逐題人工標註資料，因此工具已由測試驗證，但尚未對實際人工標註批次執行。
 
-最新自動化驗收：PR #2 CI run 49986657898 通過，Node 32 項、Python 31 項，且 reconciliation script 語法編譯成功。PR #2 仍為 draft、未合併、未部署。
+最新自動化驗收：PR #2 CI run 49986657898 通過，Node 36 項、Python 32 項，且 reconciliation script 語法編譯成功。PR #2 仍為 draft、未合併、未部署。
