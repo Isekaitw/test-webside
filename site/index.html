@@ -246,12 +246,10 @@ async function vStats(){
   const topicAnalysis=LearningAnalytics.verifiedTopicAnalysis(attempts,{});
   // Build unseen candidates from actual question files, not assumed sequential question numbers.
   const sampledPapers=shuffle(INDEX.map(p=>p.k)).slice(0,4);
-  const sampledQuestions=(await papers(sampledPapers)).filter(isScoredQuestion);
-  const candidateIds=[...new Set([
-    ...Object.keys(STATE),
-    ...attempts.map(a=>a.question_id),
-    ...sampledQuestions.map(q=>q.id)
-  ])];
+  const priorityIds=LearningAnalytics.priorityCandidates(DATA,STATE,today());
+  const candidatePapers=[...new Set([...sampledPapers,...priorityIds.map(id=>id.split("#")[0])])];
+  const candidateQuestions=(await papers(candidatePapers)).filter(isScoredQuestion);
+  const candidateIds=[...new Set(candidateQuestions.map(q=>q.id))];
   const recommendations=LearningAnalytics.recommend(DATA,candidateIds,STATE,10);
   window._recommended=recommendations;
   const maxDaily=Math.max(1,...daily.map(x=>x.total));
