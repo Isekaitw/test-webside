@@ -55,6 +55,11 @@ class TopicAnnotationReconciliationTests(unittest.TestCase):
             "reviewed_at":None, "source_version":None, "review_notes":None,
         }
         row.update(overrides)
+        if row["topic_status"] == "verified":
+            if not row["reviewed_at"]:
+                row["reviewed_at"] = "2026-12-17T10:00:00+08:00"
+            if not row["source_version"]:
+                row["source_version"] = "official-2026"
         return row
 
     def reconcile(self):
