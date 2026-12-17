@@ -76,7 +76,7 @@ ExamQandA_Csv.csv ──(欄名寫死)──▶ read_csv ─▶ group_rows ─�
                                                  ├▶ build_paper ─▶ cache / papers/*.json / review_list.csv
                        parse_answers ───────────┘
                                                                    ▼
-                                   export_site.py ─▶ site/data ─▶ site/index.html ─▶ localStorage（exam_v1，以題目 ID 為鍵）
+                                   export_site.py ─▶ site/data ─▶ site/index.html ─▶ main：localStorage exam_v1；PR #2：storage-v2.js → exam_v2（question_state／attempts／sessions／legacy_summary）
 ```
 **版本耦合：**
 - `PARSER_VERSION` ↔ 快取檔名：改規則不升版＝沿用舊結果（最容易犯的錯）。
