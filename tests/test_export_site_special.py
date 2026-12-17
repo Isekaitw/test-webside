@@ -17,7 +17,7 @@ class ExportSpecialCreditTests(unittest.TestCase):
             paper = {
                 "meta": {
                     "key": "demo", "exam": "測試考試", "level": "測試級別",
-                    "year": "2026", "subject": "法學知識與英文"
+                    "year": "2026", "subject": "法學知識與英文(包括中華民國憲法,法學緒論,英文)"
                 },
                 "paper_flags": [],
                 "questions": [
@@ -51,7 +51,7 @@ class ExportSpecialCreditTests(unittest.TestCase):
 
             self.assertEqual([q["n"] for q in normal], [3])
             self.assertEqual(index[0]["n"], 1)
-            self.assertEqual(index[0]["subject"], "法學知識與英文")
+            self.assertEqual(index[0]["subject"], "法學知識與英文(包括中華民國憲法,法學緒論,英文)")
             self.assertEqual(index[0]["subject_id"], "law_knowledge_english")
             self.assertEqual(normal[0]["scoring_status"], "scored")
             self.assertEqual(normal[0]["topic_status"], "unclassified")
