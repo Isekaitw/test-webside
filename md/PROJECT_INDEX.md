@@ -80,3 +80,8 @@
 ## 變更紀錄
 
 - 2026-12-17：新增 20／21，統一文件地圖、分支狀態與開發優先順序。
+
+
+## 整合開發分支（2026-12-17）
+
+目前正在 `integration/exam-v2-parser-v03` 整合 PR #1 的 parser v0.3.1／特殊給分題與 PR #2 的 exam_v2／taxonomy。已移植 parser、特殊題答案契約與測試、特殊題匯出及瀏覽入口；尚待 CI、真實 PDF 預覽與端到端驗收。最新細節見 [08_status_and_todo.md](08_status_and_todo.md)。
