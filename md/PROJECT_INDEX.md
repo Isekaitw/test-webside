@@ -37,7 +37,7 @@
 | [13_ai_review_pipeline.md](13_ai_review_pipeline.md) | AI 審查資料包的分類、輸出與完整性驗證 | 交付 AI 審查前 |
 | [14_coverage_audit.md](14_coverage_audit.md) | 來源 CSV 與已下載／解析／網站匯出題庫的涵蓋範圍比對 | 查詢年度與類科涵蓋範圍 |
 | [15_manual_fix_verification.md](15_manual_fix_verification.md) | 人工修正逐題對照官方 PDF 的進度與結果 | 人工核對題目內容 |
-| [16_project_audit.md](16_project_audit.md) | 2026-12-15 專案整體盤點、資料夾用途、風險與下一步 | 全專案盤點／交接 |
+| [16_project_audit.md](16_project_audit.md) | 2026-12-16 專案整體盤點、資料夾用途、風險與下一步 | 全專案盤點／交接 |\n| [17_learning_data_architecture.md](17_learning_data_architecture.md) | 學習資料架構、作答事件、弱點分析／進步曲線／複習演算法規格（規劃中） | 開始學習分析系統前 |
 
 **建議閱讀順序：** 本檔 → 09 → 01 → 02 → 08 → 07 → 其餘依需要。
 
@@ -98,3 +98,4 @@
 - 2026-12-15：完成 8 題排除項目官方答案核對；`102190_0204#39` 官方答案更正 PDF 第 1 頁明確記載「一律給分」。已將 exporter 與 CSV 原因標籤改為 `all_answers_accepted`，不改排除邏輯。詳見 [12_quality_audit.md](12_quality_audit.md) 第 5D 節。
 
 - 2026-12-15：收到 `102190_301_0204_M.pdf` 官方答案更正 PDF，確認第 39 題一律給分；8/8 排除題官方答案核對完成。`export_site.py` 與 `site/excluded.csv` 已修正原因標籤為 `all_answers_accepted`，排除數量及題庫題數不變。
+\n- 2026-12-17：新增 [17_learning_data_architecture.md](17_learning_data_architecture.md)，記錄目前 localStorage 作答狀態的限制、逐次作答事件與場次資料模型、題目分類治理、分析指標、弱點分析／進步曲線／SRS／推薦規格及測試驗收條件。此文件是規劃規格，尚未實作；不含 AI API、帳號、付款或部署變更。\n
