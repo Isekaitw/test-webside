@@ -48,6 +48,11 @@ assert.match(html, /compact index first/);
 assert.match(html, /async function papersStrict\(keys\)/);
 assert.match(html, /試卷載入不完整，為避免漏題而影響作答/);
 assert.match(html, /papersStrict\(\[k\]\)/);
+assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(i=>i\.split\("#"\)\[0\]\)\)\]\)/);
+assert.match(html, /錯題本暫時無法完整載入/);
+assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(id=>id\.split\("#"\)\[0\]\)\)\]\)/);
+assert.match(html, /推薦題目載入不完整，為避免漏題/);
+
 assert.match(html, /new Set\(selected\.map\(item=>item\.k\)\)/);
 assert.match(html, /selected\.map\(item=>byId\.get\(item\.k\+"#"\+item\.n\)\)/);
 assert.match(html, /目前原始題庫沒有提供逐題解析/);
