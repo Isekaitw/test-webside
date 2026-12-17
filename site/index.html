@@ -364,10 +364,18 @@ async function vWrong(){
     .map(s=>s.question_id);
   if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
   app.innerHTML = '<div class="card">載入中…</div>';
-  const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id) && isScoredQuestion(q));
+  let qs;
+  try {
+    const loaded = await papersStrict([...new Set(ids.map(i=>i.split("#")[0]))]);
+    const set = new Set(ids);
+    qs = loaded.filter(q=>set.has(q.id) && isScoredQuestion(q));
+  } catch (e) {
+    app.innerHTML = '<div class="card"><h2>錯題本暫時無法完整載入</h2><p>部分試卷資料讀取失敗，因此沒有顯示不完整的錯題清單。請確認網路後重新進入。</p></div>';
+    return;
+  }
   window._w = qs;
   const byId = new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
-  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p><button class="b p" onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
+  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p><button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
     qs.map(q=>{const z=byId.get(q.id)||{}, st=STATE[q.id]||{}; return `<div class="card"><div class="mut">${esc(q.id)} · 歷史答錯 ${z.wrong||0} 次 · ${z.last_result===true?"最近一次答對":z.last_result===false?"最近一次答錯":"尚無新作答事件"}</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")} · 待複習：${Number.isFinite(st.due)&&st.due<=today()?"已到期":"未到期"}</div></div>`;}).join("");
 }
 async function startRecommended(){
@@ -375,7 +383,14 @@ async function startRecommended(){
   if(!ids.length)return;
   app.textContent="載入推薦題目中…";
   const set=new Set(ids);
-  start((await papers([...new Set(ids.map(id=>id.split("#")[0]))])).filter(q=>set.has(q.id)),"recommended");
+  try {
+    const loaded=await papersStrict([...new Set(ids.map(id=>id.split("#")[0]))]);
+    const qs=loaded.filter(q=>set.has(q.id) && isScoredQuestion(q));
+    if(!qs.length){app.textContent="推薦題目目前無法使用，請稍後再試。";return;}
+    start(qs,"recommended");
+  } catch(e) {
+    app.textContent="推薦題目載入不完整，為避免漏題，本次沒有開始。請確認網路後重試。";
+  }
 }
 function exportLearningData(){
   const payload={exported_at:new Date().toISOString(),schema_version:2,data:DATA};
