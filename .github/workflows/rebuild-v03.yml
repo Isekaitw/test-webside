@@ -75,7 +75,11 @@ jobs:
             echo "No generated data changes."
           else
             git commit -m "Rebuild question bank with parser v0.3.1"
-            git fetch origin main
-            git rebase origin/main
-            git push
+            # Push only to the selected integration branch. Do not rebase
+            # feature commits onto main from this generated-data workflow.
+            if [ "$GITHUB_REF_NAME" != "integration/exam-v2-parser-v03" ]; then
+              echo "Refusing to push generated data outside the integration branch."
+              exit 1
+            fi
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
