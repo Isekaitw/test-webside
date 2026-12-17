@@ -100,3 +100,6 @@
 - 2026-12-15：收到 `102190_301_0204_M.pdf` 官方答案更正 PDF，確認第 39 題一律給分；8/8 排除題官方答案核對完成。`export_site.py` 與 `site/excluded.csv` 已修正原因標籤為 `all_answers_accepted`，排除數量及題庫題數不變。
 \n- 2026-12-17：新增 [17_learning_data_architecture.md](17_learning_data_architecture.md)，記錄目前 localStorage 作答狀態的限制、逐次作答事件與場次資料模型、題目分類治理、分析指標、弱點分析／進步曲線／SRS／推薦規格及測試驗收條件。此文件是規劃規格，尚未實作；不含 AI API、帳號、付款或部署變更。\n
 - 2026-12-17：完成階段 A 題目中繼資料盤點。確認 183/183 份來源試卷有科目欄位，但網站索引尚未匯出；題目層級尚無知識點／難度標籤；exam_v1 只有每題累計狀態，無法還原逐次作答。新增 [18_learning_metadata_inventory.md](18_learning_metadata_inventory.md)，建議下一步先實作 exam_v2 schema、備份與遷移測試。未修改網站程式或題庫輸出。
+
+
+- 2026-12-17：新增 [19_official_taxonomy.md](19_official_taxonomy.md) 與 `site/data/taxonomy.json`，依考選部官方命題大綱建立憲法、法學緒論、原住民族行政及法規分類；英文因考選部尚未建置命題大綱，未自創官方考點。183 份試卷索引補上原始科目與正規化 subject_id（159 份一般法學知識與英文、24 份含原住民族行政及法規）。新增逐題人工核對清單產生器，未核對題目一律維持 unclassified，不進入知識點弱點分析。
