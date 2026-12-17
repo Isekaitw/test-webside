@@ -73,9 +73,9 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html`。PR #1 另改 
 
 ## 8. 最近驗證
 
-- 整合 PR #3 CI run 50013311370：Python 回歸測試 61 項通過，網站答案邏輯測試通過。
-- 整合 PR #3 CI run 50013311575：Node storage／analytics／syntax／taxonomy 測試及所有 Python metadata 工具測試通過。
-- 整合 preview run 50016148170：Parser v0.3.1 全量解析、網站匯出及 artifact 上傳成功。
+- 整合 PR #3 最新 CI run 50017111550：Python regression suite 與網站答案邏輯測試通過。
+- 整合 PR #3 最新 CI run 50017111535：Node storage／analytics／site syntax／taxonomy／search-index 測試及所有 Python metadata 工具測試通過。
+- 整合 preview run 50017111563：Parser v0.3.1 全量解析、網站匯出及 artifact 上傳成功。
 - 整合 rebuild run 50014344265：v0.3.1 生成資料已提交至 integration 分支，包含一般題庫與 special_questions.json；未寫入 main。
 - Preview 輸出：183 份試卷、9,109 題一般題、41 題特殊給分（33 題多答案＋8 題 ALL）；缺官方修正原因 0、格式異常 0、特殊題含答案控制 0。
 - PR #3 仍為 draft、未合併、未部署；PR #1／#2 亦保持 draft。
@@ -100,6 +100,8 @@ PR #1 與 PR #2 都修改 `export_site.py` 及 `site/index.html`。PR #1 另改 
 - PR #3 的 parser／特殊題 CI 與 exam_v2／taxonomy CI 均通過。
 - 真實 PDF artifact preview 成功，數量與特殊題品質檢查均符合預期。
 - exporter 測試同時確認 subject_id、topic metadata 預設值與特殊題分流。
+- 搜尋索引資料測試確認 9,109 筆索引恰好對應一般題庫、題目 ID 唯一、不包含答案／選項，且排除全部 41 題特殊題。
+- 作答結果 renderer runtime test 已驗證正確率、用時與答錯題目呈現。
 - 首頁已加入科目篩選與關鍵字搜尋初版。
 
 尚待：
