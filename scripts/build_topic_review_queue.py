@@ -36,6 +36,9 @@ def build_rows(index, papers_dir):
                 question.get("topic_status", "unclassified"),
                 question.get("difficulty", "unknown"),
                 "",
+                "",
+                "",
+                "",
             ])
     return sorted(rows, key=lambda row: row[0])
 
