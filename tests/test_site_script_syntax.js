@@ -42,7 +42,7 @@ test("homepage supports searchable question text and direct single-question prac
   assert.match(html, /data\/search_index\.json/);
   assert.match(html, /function loadSearchIndex/);
   assert.match(html, /async function startSearchQuestion/);
-  assert.match(html, /sourceMode:"search"/);
+  assert.match(inlineScript, /"search",\{paper_id:/);
   assert.match(html, /題幹搜尋找到/);
 });
 
