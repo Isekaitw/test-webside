@@ -27,5 +27,7 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /closeActiveSession\("abandoned"\)/);
   assert.match(html, /closeActiveSession\("interrupted"\)/);
   assert.match(html, /wrong_retry/);
+  assert.match(html, /function isScoredQuestion\(q\)[\\s\\S]*?q\.a\.length === 1/);
+  assert.match(html, /qs = qs\.filter\(isScoredQuestion\)/);
   assert.doesNotMatch(html, /localStorage\.setItem\(["']exam_v1["']/);
 });
