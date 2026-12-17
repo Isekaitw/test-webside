@@ -82,7 +82,7 @@ python scripts/build_topic_review_queue.py
 - exporter 新輸出的題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`。
 - 網站統計頁顯示官方大綱分類架構，並明確提示逐題分類尚未開始。
 - taxonomy 檔案載入失敗時，不阻斷題庫索引與一般練習。
-- 自動化驗收：PR #2 最新 CI run 49985834585 成功；Node 20 測試 32 項、Python 測試 21 項（含本輪 importer 邊界回歸測試）。
+- 自動化驗收：PR #2 最新 CI run 49986326014 成功；Node 20 測試 32 項、Python 測試 30 項（含 importer 與 reconciliation 回歸測試）。
 - 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
 - 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
 
@@ -125,13 +125,44 @@ python scripts/split_topic_review_batches.py
 目前工具鏈：
 - build_topic_review_queue.py 產生待審清單，僅列一般計分題，未分類題預設 unclassified。
 - split_topic_review_batches.py 依科目分組、題號穩定排序，預設每批 100 題；拒絕重複題號及必要欄位缺漏。
-- import_topic_annotations.py 驗證人工標註 CSV，成功時以原子替換輸出 JSONL sidecar，不直接改寫正式題庫。
+- import_topic_annotations.py 驗證人工標註 CSV，成功時以原子替換輸出 JSONL sidecar，不直接改寫正式題庫。\n- reconcile_topic_annotations.py 對照題庫現況，輸出候選標註、衝突與已一致清單，不修改正式題庫。
 
 已完成的 importer 邊界防護：
 1. verified 的 reviewed_at 必須是含時區 offset 的 ISO 8601 日期時間，拒絕 naive datetime 與只有日期的字串。
 2. 空白標註檔、缺少 question_id 標頭的檔案會明確拒絕。
 3. 待審清單缺少必要欄位、空白題號或重複 question_id 時會在建立索引前拒絕，不會被 dict 覆蓋。
 4. sidecar 先寫入同目錄暫存檔、flush/fsync 後以 os.replace 原子替換；驗證失敗不會進入輸出階段。
-5. reconciliation 仍須先輸出獨立衝突報告與候選 sidecar；未有完整測試前不得自動覆寫正式題庫或較可信的 verified 標籤。
+5. reconcile_topic_annotations.py 已實作獨立 candidates／conflicts／unchanged sidecar；任何既有非預設 metadata 不會被自動覆寫，尤其保留既有 verified 標籤。
 
 上述程式防護已加入回歸測試；PR #2 最新 CI run 49985834585 已成功，包含 Node 測試、Python 語法編譯及四組 Python 測試腳本。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
+
+
+## 9. 標註 reconciliation 與衝突保護
+
+新增 `scripts/reconcile_topic_annotations.py`，供 CSV 匯入器產生 JSONL sidecar 後使用：
+
+```powershell
+python scripts/reconcile_topic_annotations.py --annotations work/output/topic_annotations.jsonl --output-dir work/output/topic_reconciliation
+```
+
+它會先核對題號、paper_id、subject_id、網站索引及正式題庫 JSON；並再次確認題目存在且屬於一般單一正解計分題。特殊給分／瀏覽題不允許進入知識點標註。
+
+比對策略：
+- 正式題庫仍是預設狀態（空 topic_ids、unclassified、unknown）時，將已驗證的人工標註列入 candidates.jsonl。
+- 若正式題庫已有相同 metadata，列入 unchanged.jsonl。
+- 若正式題庫已有任何非預設 metadata，且與候選標註不同，列入 conflicts.jsonl；不論現有狀態是 draft 或 verified，都不自動覆蓋。衝突報告保留現有值與候選值，標示需要人工審查。
+- 特別是既有 verified 標籤，絕不因新 sidecar 而自動降級或改寫。
+
+輸出目錄包含：
+- candidates.jsonl：可供後續人工確認／整合的候選標註。
+- conflicts.jsonl：需要人工判斷的衝突及雙方資料。
+- unchanged.jsonl：正式題庫與候選 metadata 已一致的紀錄。
+- summary.json：三類筆數及 official_question_bank_modified=false。
+
+安全措施：
+- 正式題庫 JSON 僅讀取，程式不會寫入或改名。
+- 輸出先在同一父目錄的暫存目錄完整建立，再以目錄原子重新命名。
+- 若指定 output-dir 已存在，直接拒絕執行，避免覆蓋先前報告；請另指定新的輸出目錄。
+- 目前尚未有逐題人工標註資料，因此工具已由測試驗證，但尚未對實際人工標註批次執行。
+
+最新自動化驗收：PR #2 CI run 49986326014 通過，Node 32 項、Python 30 項，且 reconciliation script 語法編譯成功。PR #2 仍為 draft、未合併、未部署。
