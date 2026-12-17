@@ -44,6 +44,7 @@ test("homepage supports searchable question text and direct single-question prac
   assert.match(html, /async function startSearchQuestion/);
   assert.match(inlineScript, /"search",\{paper_id:/);
   assert.match(html, /題幹搜尋找到/);
+  assert.match(inlineScript, /questionMatches=index\.filter\(item=>\(!y\|\|item\.year==y\)&&\(!l\|\|item\.level==l\)&&\(!s\|\|item\.subject===s\)/);
 });
 
 test("completed practice renders a result summary and supports wrong-answer retry", () => {
