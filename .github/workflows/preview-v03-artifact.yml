@@ -1,12 +1,20 @@
 name: Build v0.3 website preview artifact
 
-# Manual, artifact-only preview. Run this workflow on
-# feature/parser-v03-multiselect from the Actions branch selector.
+# Artifact-only preview for the integrated parser and site. It runs on the
+# integration PR and can also be triggered manually from the Actions tab.
 # It re-parses PDFs already present in the repository checkout, exports site
 # data, and uploads a ZIP artifact. It never commits, pushes, deploys, or
 # downloads additional exam PDFs.
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "exam_pipeline.py"
+      - "export_site.py"
+      - "site/index.html"
+      - "site_answer_contract.py"
+      - ".github/workflows/preview-v03-artifact.yml"
 
 permissions:
   contents: read
