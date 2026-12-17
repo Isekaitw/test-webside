@@ -128,6 +128,17 @@ function verifiedTopicAnalysis(attempts, questionMetadata) {
   return [...groups.values()].map(g=>({...g,accuracy:g.correct/g.attempts}));
 }
 
+function priorityCandidates(data, questionState={}, nowDay=Math.floor(Date.now()/DAY_MS)) {
+  const ids=new Set();
+  for(const [id,state] of Object.entries(questionState||{})){
+    if(state && Number.isFinite(state.due) && state.due<=nowDay) ids.add(id);
+  }
+  for(const item of questionSummaries(data)){
+    if(item.wrong>0 && (!item.last_at || item.last_result===false)) ids.add(item.question_id);
+  }
+  return [...ids];
+}
+
 function recommend(data, questionIds, questionState={}, limit=10, nowDay=Math.floor(Date.now()/DAY_MS)) {
   const attempts=getAttempts(data), summaries=questionSummaries(data);
   const summaryById=new Map(summaries.map(s=>[s.question_id,s]));
@@ -159,6 +170,6 @@ function nextReview(state, isCorrect, confidence, nowDay, intervals=[1,3,7,14,21
 }
 
 const api={getAttempts,legacyTotals,summarize,questionSummaries,progressSeries,weeklySeries,
-  weakQuestionCandidates,verifiedTopicAnalysis,recommend,nextReview};
+  weakQuestionCandidates,verifiedTopicAnalysis,priorityCandidates,recommend,nextReview};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(typeof globalThis!=="undefined")globalThis.LearningAnalytics=api;
