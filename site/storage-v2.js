@@ -8,11 +8,15 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function createV2(legacyState = {}, migratedAt = new Date().toISOString()) {
-  if (!isRecord(legacyState)) throw new TypeError("Legacy state must be an object");
+function createV2(legacyState = null, migratedAt = new Date().toISOString()) {
+  if (legacyState !== null && !isRecord(legacyState)) {
+    throw new TypeError("Legacy state must be an object");
+  }
+  const hasLegacy = legacyState !== null;
+  const source = hasLegacy ? legacyState : {};
   // Keep the archived aggregate immutable when active question state changes.
-  const activeState = JSON.parse(JSON.stringify(legacyState));
-  const archivedSummary = JSON.parse(JSON.stringify(legacyState));
+  const activeState = JSON.parse(JSON.stringify(source));
+  const archivedSummary = JSON.parse(JSON.stringify(source));
   return {
     schema_version: 2,
     created_at: migratedAt,
@@ -23,9 +27,9 @@ function createV2(legacyState = {}, migratedAt = new Date().toISOString()) {
     sessions: [],
     legacy_summary: archivedSummary,
     migration: {
-      source_key: LEGACY_KEY,
-      source_version: 1,
-      migrated_at: migratedAt,
+      source_key: hasLegacy ? LEGACY_KEY : null,
+      source_version: hasLegacy ? 1 : null,
+      migrated_at: hasLegacy ? migratedAt : null,
       legacy_backup_key: BACKUP_KEY
     }
   };
@@ -41,8 +45,8 @@ function validateV2(value) {
     Array.isArray(value.sessions) &&
     isRecord(value.legacy_summary) &&
     isRecord(value.migration) &&
-    value.migration.source_key === LEGACY_KEY &&
-    value.migration.source_version === 1;
+    ((value.migration.source_key === LEGACY_KEY && value.migration.source_version === 1) ||
+     (value.migration.source_key === null && value.migration.source_version === null));
 }
 
 /**
