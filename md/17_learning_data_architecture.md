@@ -78,7 +78,7 @@
 | answered_at | ISO-8601 datetime | 作答時間，保留時區 |
 | answer_version | string | 當時使用的答案版本 |
 | scoring_status | enum | 當時是否為一般計分題 |
-| source_mode | enum | `paper`／`random`／`review`／`wrong_retry` |
+| source_mode | enum | `paper`／`random`／`review`／`wrong_retry`／`recommended` |
 | duration_ms | integer/null | 題目停留時間；只作輔助，不單獨推斷能力 |
 
 資料規則：
@@ -203,9 +203,9 @@
 網站已在 PR #2 分支接入 exam_v2：
 
 - 啟動練習時新增一筆 active session，保存來源模式、題目 ID 清單、題數及開始時間。
-- 來源模式分為 paper、random、review、wrong_retry；隨機練習另保存年度／考試等級篩選值，整份試卷保存試卷代碼。
+- 來源模式分為 paper、random、review、wrong_retry、recommended；隨機練習另保存年度／考試等級篩選值，整份試卷保存試卷代碼。
 - 使用者首次提交答案時新增一筆 attempt：題目 ID、所選選項、正誤、信心程度、作答時間、來源模式、場次 ID、作答耗時及可用的答案版本欄位。
-- 同一題已提交後，重複觸發提交函式不會再次新增事件；答案陣列含多個可接受答案的特殊給分題會在練習入口被排除，不會新增計分 attempt。
+- 同一題已提交後，重複觸發提交函式不會再次新增事件；attempt 必須連結有效的 active session、合法選項、信心程度及計分狀態；答案陣列含多個可接受答案的特殊給分題會在練習入口被排除，不會新增計分 attempt。
 - session 結束時標記 completed；使用者離開練習頁面標記 abandoned；頁面卸載時若仍在作答則標記 interrupted。未提交的題目不會產生 attempt，也不計為答錯。
 - 每次作答仍更新 question_state 的既有累計欄位，讓錯題本與 SRS 舊流程維持相容；逐次事件另存於 attempts。
 - 舊 v1 狀態遷移時，question_state 複製舊逐題狀態，legacy_summary 保留舊摘要；不把舊累計數拆成假事件。
