@@ -22,9 +22,15 @@ on:
       - "site/storage-v2.js"
       - "site/learning-analytics.js"
       - "site/index.html"
+      - "site/data/index.json"
+      - "site/data/taxonomy.json"
+      - "export_site.py"
+      - "scripts/build_topic_review_queue.py"
       - "tests/test_storage_v2.js"
       - "tests/test_learning_analytics.js"
       - "tests/test_site_script_syntax.js"
+      - "tests/test_taxonomy.js"
+      - "tests/test_topic_review_queue.py"
       - ".github/workflows/test-storage-v2.yml"
   workflow_dispatch:
 
@@ -40,4 +46,4 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js
-      - run: python -m unittest tests/test_topic_review_queue.py
+      - run: python tests/test_topic_review_queue.py
