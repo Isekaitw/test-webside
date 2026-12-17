@@ -141,24 +141,28 @@ async function vSpecial(){
 function vHome(){
   const years = [...new Set(INDEX.map(p=>p.year))].sort((a,b)=>b-a);
   const levels = [...new Set(INDEX.map(p=>p.level))].filter(Boolean);
+  const subjects = [...new Set(INDEX.map(p=>p.subject).filter(Boolean))].sort();
   const nDue = due().length, total = INDEX.reduce((s,p)=>s+p.n,0);
   app.innerHTML = `<div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
     <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div>
   <div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題</p>
     <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
-    <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select></div>
+    <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
+    <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select></div>
+    <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目或試卷代碼" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
     <p><select id="fp" style="max-width:100%"></select></p>
     <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
     <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
-  const fill = () => { const y=$("#fy").value,l=$("#fl").value;
-    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).sort((a,b)=>b.k.localeCompare(a.k))
+  const fill = () => { const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
+    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).sort((a,b)=>b.k.localeCompare(a.k))
       .map(p=>`<option value="${esc(p.k)}">${esc(p.year)}年 ${esc(p.level)}（${p.n} 題）${esc(p.k)}</option>`).join(""); };
-  $("#fy").onchange = $("#fl").onchange = fill; fill();
+  $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
+  $("#fq").oninput = fill; fill();
 }
-function filtered(){ const y=$("#fy").value,l=$("#fl").value; return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).map(p=>p.k); }
+function filtered(){ const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase(); return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).map(p=>p.k); }
 async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
 async function startRandom(){
-  const filters = {year:$("#fy").value, level:$("#fl").value};
+  const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   app.textContent="載入題目中…";
   start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), "random", filters);
 }
