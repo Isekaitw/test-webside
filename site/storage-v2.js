@@ -105,7 +105,7 @@ function createSession({
   sessionId, userKey = null, sourceMode, questionIds,
   filters = {}, startedAt = new Date().toISOString()
 }) {
-  const modes = ["paper","random","review","wrong_retry","recommended"];
+  const modes = ["paper","random","review","wrong_retry","recommended","search"];
   if (typeof sessionId !== "string" || !sessionId ||
       !modes.includes(sourceMode) || !Array.isArray(questionIds) ||
       questionIds.some(id => typeof id !== "string" || !id) ||
@@ -129,7 +129,7 @@ function createSession({
 
 function appendAttempt(data, event) {
   if (!validateV2(data)) throw new TypeError("Invalid exam_v2 data");
-  const modes = ["paper","random","review","wrong_retry","recommended"];
+  const modes = ["paper","random","review","wrong_retry","recommended","search"];
   if (!isRecord(event) ||
       typeof event.attempt_id !== "string" || !event.attempt_id ||
       typeof event.question_id !== "string" || !event.question_id ||
