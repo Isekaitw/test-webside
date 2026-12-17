@@ -25,7 +25,7 @@ test("ignores non-scored, malformed and duplicate events",()=>{
     event("a1","p#1",true,"2026-12-16T12:00:00Z"),
     event("a1","p#2",false,"2026-12-16T12:01:00Z"),
     {...event("a2","p#3",false,"2026-12-16T12:02:00Z"),scoring_status:"excluded"},
-    {...event("a3","p#4",false,"bad-date")
+    event("a3","p#4",false,"bad-date")
   ]);
   assert.equal(A.getAttempts(d).length,1);
 });
