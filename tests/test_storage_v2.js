@@ -3,7 +3,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage
+  LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage,
+  createSession, appendAttempt, closeSession, saveV2
 } = require("../site/storage-v2.js");
 
 function memoryStorage(seed = {}, failOn = null) {
@@ -43,6 +44,7 @@ test("migrates legacy aggregate state without fabricating attempts", () => {
   assert.equal(saved[LEGACY_KEY], raw);
   const v2 = JSON.parse(saved[V2_KEY]);
   assert.deepEqual(v2.legacy_summary, legacyFixture);
+  assert.deepEqual(v2.question_state, legacyFixture);
   assert.deepEqual(v2.attempts, []);
   assert.deepEqual(v2.sessions, []);
   assert.equal(validateV2(v2), true);
@@ -108,4 +110,60 @@ test("does not invent a migration when no legacy key exists", () => {
   const storage = memoryStorage();
   assert.equal(migrateStorage(storage).status, "no_legacy_data");
   assert.equal(storage.getItem(V2_KEY), null);
+});
+
+
+test("creates a session with a planned question list and active status", () => {
+  const session = createSession({
+    sessionId: "s-1", sourceMode: "random",
+    questionIds: ["paper#1", "paper#2"],
+    filters: { year: "114" },
+    startedAt: "2026-12-17T01:00:00.000Z"
+  });
+  assert.equal(session.session_id, "s-1");
+  assert.equal(session.status, "active");
+  assert.equal(session.question_count, 2);
+  assert.equal(session.completed_count, 0);
+  assert.equal(session.completed_at, null);
+  assert.deepEqual(session.question_ids, ["paper#1", "paper#2"]);
+});
+
+test("appends an attempt once and updates its active session count", () => {
+  const data = createV2({}, "2026-12-17T00:00:00.000Z");
+  data.sessions.push(createSession({
+    sessionId: "s-2", sourceMode: "paper",
+    questionIds: ["paper#1"]
+  }));
+  const event = {
+    attempt_id: "a-1", user_key: null, session_id: "s-2",
+    question_id: "paper#1", selected_answer: "B",
+    is_correct: true, confidence: "sure",
+    answered_at: "2026-12-17T01:01:00.000Z",
+    answer_version: null, scoring_status: "scored",
+    source_mode: "paper", duration_ms: 12000
+  };
+  assert.deepEqual(appendAttempt(data, event), { added: true });
+  assert.deepEqual(appendAttempt(data, event), { added: false, reason: "duplicate" });
+  assert.equal(data.attempts.length, 1);
+  assert.equal(data.sessions[0].completed_count, 1);
+});
+
+test("closes sessions once with a supported terminal status", () => {
+  const data = createV2();
+  data.sessions.push(createSession({
+    sessionId: "s-3", sourceMode: "review", questionIds: ["paper#1"]
+  }));
+  assert.equal(closeSession(data, "s-3", "abandoned", "2026-12-17T02:00:00.000Z"), true);
+  assert.equal(data.sessions[0].status, "abandoned");
+  assert.equal(data.sessions[0].completed_at, "2026-12-17T02:00:00.000Z");
+  assert.equal(closeSession(data, "s-3", "completed"), false);
+  assert.throws(() => closeSession(data, "s-3", "active"), /Invalid session status/);
+});
+
+test("refuses malformed attempts and persists a valid v2 document", () => {
+  const data = createV2();
+  assert.throws(() => appendAttempt(data, { attempt_id: "missing-fields" }), /missing required fields/);
+  const storage = memoryStorage();
+  assert.deepEqual(saveV2(storage, data), { status: "saved" });
+  assert.equal(validateV2(JSON.parse(storage.getItem(V2_KEY))), true);
 });
