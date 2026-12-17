@@ -107,3 +107,16 @@ python scripts/import_topic_annotations.py --annotations work/output/topic_annot
 - draft 可供後續人工檢查，但不會進入分析；匯入器不會替人工補上審查者或來源版本。
 
 JSONL sidecar 每列保留 question_id、paper_id、subject_id、topic_ids、狀態、難度、審查者、審查時間、來源版本與備註。只有後續經過明確整合及測試，且狀態為 verified 的標籤才可進入知識點分析。現階段仍未宣稱任何實際題目已完成逐題核對。
+
+
+## 7. 科目分批審核
+
+題目量大時，不需要一次處理整份待審 CSV。新增 `scripts/split_topic_review_batches.py`，依 `subject_id` 分組、以 `question_id` 穩定排序，再切成預設每批 100 題的 CSV：
+
+```powershell
+python scripts/split_topic_review_batches.py
+```
+
+預設輸出至 `work/output/topic_review_batches/<subject_id>/batch_001.csv` 等路徑。可用 `--batch-size 50` 調整每批大小，或用 `--input`、`--output-dir` 指定檔案位置。分批器會拒絕重複題號、缺少必要欄位或空白題號／科目，不會遺失原 CSV 的欄位。
+
+建議流程：先產生完整待審清單，再按科目分批；逐批由人工核對官方大綱與題目內容；填寫 reviewer、reviewed_at、source_version；最後使用匯入器驗證並輸出 sidecar。批次檔只是工作分配單，不代表已完成分類，也不會自動把任何題目標成 verified。
