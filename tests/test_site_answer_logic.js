@@ -44,6 +44,9 @@ assert.match(html, /id="fq"/);
 assert.match(html, /HOME_SEARCH_LIMIT/);
 assert.match(html, /showMoreSearchResults/);
 assert.match(html, /顯示更多/);
+assert.match(html, /compact index first/);
+assert.match(html, /new Set\(selected\.map\(item=>item\.k\)\)/);
+assert.match(html, /selected\.map\(item=>byId\.get\(item\.k\+"#"\+item\.n\)\)/);
 assert.match(html, /目前原始題庫沒有提供逐題解析/);
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
