@@ -189,6 +189,8 @@ test("closes sessions once with a supported terminal status", () => {
   data.sessions.push(createSession({
     sessionId: "s-3", sourceMode: "review", questionIds: ["paper#1"]
   }));
+  assert.equal(closeSession(data, "s-3", "completed"), false,
+    "a session with unanswered planned questions cannot be marked completed");
   assert.equal(closeSession(data, "s-3", "abandoned", "2026-12-17T02:00:00.000Z"), true);
   assert.equal(data.sessions[0].status, "abandoned");
   assert.equal(data.sessions[0].completed_at, "2026-12-17T02:00:00.000Z");
