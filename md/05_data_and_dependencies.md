@@ -43,16 +43,28 @@
 欄位：`paper, 類科A, 類科B, 試題檔相同, 答案檔相同`。
 
 ## 3. 網站資料與前端狀態
-### 目前網站資料 `site/data/`
-- `index.json`：每份試卷的 `k`（試卷鍵）、`exam`、`level`、`year`、`n`（輸出題數）。
-- `papers/{試卷鍵}.json`：題目欄位 `n)（題號）、`s`（題幹）、`o`（選項）、`a`（可接受答案陣列）、可選 `p`（短文）、可選 `c=1`（SOFT 旗標提醒）。
-- `export_site.py` 是正式匯出程式：先套用 `manual_fixes.json`，再排除含 HARD 旗標或缺少可用答案／選項的題目；CAUTION 題仍輸出並標記。
-- 最新資料：183 份、9,142 題；8 題排除，見 `site/excluded.csv`。
 
-### 題目 ID 與使用者進度
-- 前端題目識別碼使用 `{試卷鍵}#{題號}`。
-- 使用者進度存在 localStorage，鍵名為 `exam_v1`；資料結構以 `site/index.html` 實際程式為準。
+### 3.1 網站索引與題目 JSON
 
+PR #2 分支的 site/data/index.json 每筆試卷包含 k、exam、level、year、n、subject、subject_id。183 份試卷正規化為一般「法學知識與英文」159 份，以及含原住民族行政及法規 24 份；原始科目文字仍保留。
+
+題目 JSON 保留 n/s/o/a，可選 p/c，並預留／輸出分類欄位 topic_ids=[]、topic_status=unclassified、difficulty=unknown 及 scoring_status。只有單一正解的一般題可計分；特殊給分題不進一般練習統計。逐題 topic 標籤目前尚未人工驗證。
+
+### 3.2 作答資料：main 與 PR #2
+
+- main：localStorage 鍵 exam_v1，以 question ID 保存 box/due/w/r/last 等累計摘要；沒有逐次 attempt 或完整持久化 session。
+- PR #2：新增 site/storage-v2.js，使用 exam_v2，包含 schema_version、question_state、attempts、sessions、legacy_summary、migration。首次遷移先備份原始 v1 字串至 exam_v1_backup，保留 v1 不刪除；舊累計不轉造為逐次事件。
+- PR #2 的統計模組 site/learning-analytics.js 以 legacy baseline 加新 attempts 計算；進步曲線只呈現新事件期間。統計頁提供 JSON 匯出，但沒有雲端同步。
+
+### 3.3 題目分類 sidecar
+
+- site/data/taxonomy.json 保存官方命題大綱節點與 subject 適用範圍；英文無直接適用官方大綱時明確標記未找到，不自行創造官方考點。
+- scripts/build_topic_review_queue.py 產生人工審核清單；scripts/split_topic_review_batches.py 按科目與題號分批；scripts/import_topic_annotations.py 驗證人工填寫 CSV 並輸出 JSONL sidecar。
+- 匯入器不直接改寫正式題庫。只有後續明確整合並驗證的 verified 標籤才可用於知識點分析；目前未宣稱已有逐題 verified 標註。
+
+### 3.4 特殊給分題分支邊界
+
+PR #1 的 33 題多答案給分與 8 題全選項給分瀏覽專區仍是獨立未合併分支；PR #2 的一般計分保護會排除多個可接受答案的題目。不能把 PR #1 的瀏覽專區寫成 main 或 PR #2 已上線功能。
 
 ## 4. 依賴關係
 ```
