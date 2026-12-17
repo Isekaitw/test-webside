@@ -18,7 +18,7 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
 
-index, excluded, longstem, special, total = [], [], [], [], 0
+index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
 for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     key = os.path.basename(path)[:-5]
     p = json.load(open(path, encoding="utf-8"))
@@ -67,6 +67,12 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         if any(f.startswith("SOFT") for f in flags):
             item["c"] = 1
         qs.append(item)
+        search_index.append({
+            "k": key, "n": q["n"], "exam": m.get("exam", ""),
+            "level": m.get("level", ""), "year": m.get("year", ""),
+            "subject": m.get("subject", ""), "s": q.get("stem", ""),
+            "p": q.get("passage", "")
+        })
     if not qs:
         continue
     total += len(qs)
@@ -81,6 +87,8 @@ json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 json.dump(special, open(os.path.join(OUT, "special_questions.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
+json.dump(search_index, open(os.path.join(OUT, "search_index.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
 with open(os.path.join("site", "excluded.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f); w.writerow(["paper", "question", "reason"]); w.writerows(excluded)
 with open(os.path.join("site", "check_long_stems.csv"), "w", encoding="utf-8-sig", newline="") as f:
@@ -91,4 +99,4 @@ unused = sorted(set(FIXES) - used)
 if unused:
     print("注意：這些修正沒有套用（找不到對應題目）：", ", ".join(unused))
 print(f"套用人工修正 {len(used)} 題")
-print(f"輸出一般試卷 {len(index)} 份、一般題目 {total} 題；特殊給分題 {len(special)} 題；排除 {len(excluded)} 題（見 site/excluded.csv）")
+print(f"輸出一般試卷 {len(index)} 份、一般題目 {total} 題；特殊給分題 {len(special)} 題；搜尋索引 {len(search_index)} 題；排除 {len(excluded)} 題（見 site/excluded.csv）")
