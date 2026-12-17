@@ -25,7 +25,7 @@ const legacyFixture = {
 };
 
 test("creates the documented empty v2 schema", () => {
-  const value = createV2({}, "2026-12-17T00:00:00.000Z");
+  const value = createV2(null, "2026-12-17T00:00:00.000Z");
   assert.equal(value.schema_version, 2);
   assert.deepEqual(value.attempts, []);
   assert.deepEqual(value.sessions, []);
