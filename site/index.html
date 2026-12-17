@@ -63,6 +63,7 @@ function save(){
   DATA.updated_at = new Date().toISOString();
   const result = ExamStorageV2.saveV2(localStorage, DATA);
   if(result.status !== "saved") STORAGE_WARNING = "瀏覽器儲存失敗；請先備份網站資料，避免紀錄遺失。";
+  else STORAGE_WARNING = "";
 }
 function makeId(prefix){
   const random = typeof crypto !== "undefined" && crypto.randomUUID
@@ -89,7 +90,7 @@ const due = () => Object.entries(STATE).filter(([,s])=>s.due<=today()).map(([id]
 
 function nav(){
   const t = {home:"首頁",wrong:"錯題本",stats:"統計",about:"關於"};
-  $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("");
+  $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("") + (STORAGE_WARNING ? '<span class="mut" title="' + esc(STORAGE_WARNING) + '">紀錄儲存提醒</span>' : "");
 }
 function go(v){
   if(sess) closeActiveSession("abandoned");
