@@ -36,6 +36,16 @@ test("only valid single-answer scored questions enter practice", () => {
   assert.equal(isScoredQuestion({a:["A"]}), false);
 });
 
+test("homepage supports searchable question text and direct single-question practice", () => {
+  assert.match(html, /id="fsearchresults"/);
+  assert.match(html, /搜尋考試名稱、科目、試卷代碼或題目內容/);
+  assert.match(html, /data\/search_index\.json/);
+  assert.match(html, /function loadSearchIndex/);
+  assert.match(html, /async function startSearchQuestion/);
+  assert.match(html, /sourceMode:"search"/);
+  assert.match(html, /題幹搜尋找到/);
+});
+
 test("site records answer events and session lifecycle through storage v2", () => {
   assert.match(html, /ExamStorageV2\.appendAttempt\(DATA,event\)/);
   assert.match(html, /ExamStorageV2\.createSession/);
