@@ -125,7 +125,8 @@ python scripts/split_topic_review_batches.py
 目前工具鏈：
 - build_topic_review_queue.py 產生待審清單，僅列一般計分題，未分類題預設 unclassified。
 - split_topic_review_batches.py 依科目分組、題號穩定排序，預設每批 100 題；拒絕重複題號及必要欄位缺漏。
-- import_topic_annotations.py 驗證人工標註 CSV，成功時以原子替換輸出 JSONL sidecar，不直接改寫正式題庫。\n- reconcile_topic_annotations.py 對照題庫現況，輸出候選標註、衝突與已一致清單，不修改正式題庫。
+- import_topic_annotations.py 驗證人工標註 CSV，成功時以原子替換輸出 JSONL sidecar，不直接改寫正式題庫。
+- reconcile_topic_annotations.py 對照題庫現況，輸出候選標註、衝突與已一致清單，不修改正式題庫。
 
 已完成的 importer 邊界防護：
 1. verified 的 reviewed_at 必須是含時區 offset 的 ISO 8601 日期時間，拒絕 naive datetime 與只有日期的字串。
