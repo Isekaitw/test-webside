@@ -18,7 +18,8 @@ test("question search index covers exactly the ordinary practice bank", () => {
   for (const item of search) {
     const paper = byPaper.get(item.k);
     assert.ok(paper, "search entry must reference an indexed paper");
-    assert.ok(Number.isInteger(item.n) && item.n >= 1 && item.n <= paper.n);
+    // Original question numbers can have gaps because special-credit items are removed from the scored bank.
+    assert.ok(Number.isInteger(item.n) && item.n >= 1);
     assert.equal(item.year, paper.year);
     assert.equal(item.level, paper.level);
     assert.equal(item.subject, paper.subject);
