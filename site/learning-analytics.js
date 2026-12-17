@@ -104,9 +104,15 @@ function weeklySeries(data, weeks=12, now=Date.now()) {
 }
 
 function weakQuestionCandidates(data, minAttempts=5, recentWindow=10) {
+  const attemptsByQuestion = new Map();
+  for (const attempt of getAttempts(data)) {
+    const rows = attemptsByQuestion.get(attempt.question_id) || [];
+    rows.push(attempt);
+    attemptsByQuestion.set(attempt.question_id, rows);
+  }
   return questionSummaries(data).filter(s=>s.attempts>=minAttempts && s.last_at)
     .map(s=>{
-      const recent=getAttempts(data).filter(a=>a.question_id===s.question_id).slice(-recentWindow);
+      const recent=(attemptsByQuestion.get(s.question_id)||[]).slice(-recentWindow);
       const recentCorrect=recent.filter(a=>a.is_correct).length;
       return {...s,recentAttempts:recent.length,recentAccuracy:recent.length?recentCorrect/recent.length:null};
     })
@@ -117,9 +123,10 @@ function weakQuestionCandidates(data, minAttempts=5, recentWindow=10) {
 function verifiedTopicAnalysis(attempts, questionMetadata) {
   const groups=new Map();
   for(const a of attempts){
+    if(!validAttempt(a)) continue;
     const meta=questionMetadata?.[a.question_id];
     if(!meta || meta.topic_status!=="verified" || !Array.isArray(meta.topic_ids)) continue;
-    for(const topicId of new Set(meta.topic_ids)){
+    for(const topicId of new Set(meta.topic_ids.filter(id=>typeof id==="string" && id.length>0))){
       const g=groups.get(topicId)||{topic_id:topicId,attempts:0,correct:0};
       g.attempts++; if(a.is_correct)g.correct++;
       groups.set(topicId,g);
