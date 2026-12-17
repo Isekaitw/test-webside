@@ -47,7 +47,7 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0;
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0, LAST_RESULT = null;
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
@@ -117,7 +117,7 @@ function go(v){
 
 function render(){
   nav();
-  ({home:vHome,special:vSpecial,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz})[view]();
+  ({home:vHome,special:vSpecial,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz,result:vResult})[view]();
 }
 let SPECIAL = null, SPECIAL_ERROR = "";
 async function vSpecial(){
@@ -242,8 +242,9 @@ function start(qs,sourceMode,filters={}){
     sessionId, userKey:DATA.user_key, sourceMode,
     questionIds:qs.map(q=>q.id), filters, startedAt
   }));
-  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0,
-    sessionId, sourceMode, questionStartedAt:Date.now()};
+  LAST_RESULT = null;
+  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0, wrongQuestionIds:[],
+    sessionId, sourceMode, sessionStartedAt:Date.now(), questionStartedAt:Date.now()};
   save(); view = "quiz"; render();
 }
 function vQuiz(){
@@ -288,7 +289,8 @@ function pick(i){
   const prior = STATE[q.id] || {box:0,due:0,w:0,r:0};
   const scheduled = LearningAnalytics.nextReview(prior,ok,sess.sure?"sure":"guess",today(),CONFIG.SRS_DAYS);
   const state = {...prior,...scheduled,last:Date.now()};
-  if(ok) sess.right++; else sess.wrong++;
+  if(ok) sess.right++;
+  else { sess.wrong++; sess.wrongQuestionIds.push(q.id); }
   STATE[q.id] = state; save(); render();
 }
 function next(){
@@ -296,8 +298,37 @@ function next(){
     sess.i++; sess.sure = null; sess.picked = null;
     sess.questionStartedAt = Date.now(); render(); return;
   }
-  const r = sess; closeActiveSession("completed"); sess = null; view = "home"; nav();
-  app.innerHTML = `<div class="card"><h2>完成</h2><p>答對 ${r.right} 題，答錯 ${r.wrong} 題。</p><button class="b p" onclick="go('home')">回首頁</button></div>`;
+  const r = sess;
+  closeActiveSession("completed");
+  LAST_RESULT = {
+    sessionId:r.sessionId, sourceMode:r.sourceMode,
+    total:r.qs.length, right:r.right, wrong:r.wrong,
+    durationMs:Math.max(0,Date.now()-r.sessionStartedAt),
+    wrongQuestions:r.qs.filter(q=>r.wrongQuestionIds.includes(q.id))
+  };
+  sess = null; view = "result"; render();
+}
+function vResult(){
+  if(!LAST_RESULT){app.innerHTML='<div class="card">目前沒有可顯示的作答結果。</div>';return;}
+  const r=LAST_RESULT, accuracy=r.total?Math.round(r.right/r.total*100):0;
+  const sourceLabels={paper:"整份試卷",random:"隨機練習",review:"到期複習",wrong_retry:"錯題重做",recommended:"推薦練習",search:"題目搜尋"};
+  const minutes=Math.floor(r.durationMs/60000),seconds=Math.floor(r.durationMs/1000)%60;
+  const wrongHtml=r.wrongQuestions.length?r.wrongQuestions.map(q=>`<div class="card"><div class="mut">${esc(q.id)}</div><div class="stem">${esc(q.s||q.p||"")}</div><p><b>正確答案：</b>${esc((q.a||[]).join("／"))}</p></div>`).join(""):'<div class="card">本次沒有答錯題目，做得很好。</div>';
+  app.innerHTML=`<div class="card"><h2>本次練習完成</h2><p class="mut">${sourceLabels[r.sourceMode]||"練習"} · 共 ${r.total} 題 · 用時 ${minutes} 分 ${seconds} 秒</p>
+    <div class="metrics">
+      <div class="metric"><span class="mut">答對</span><strong>${r.right}</strong></div>
+      <div class="metric"><span class="mut">答錯</span><strong>${r.wrong}</strong></div>
+      <div class="metric"><span class="mut">正確率</span><strong>${accuracy}%</strong></div>
+      <div class="metric"><span class="mut">完成題數</span><strong>${r.total}</strong></div>
+    </div>
+    <div class="bar"><i style="width:${accuracy}%"></i></div>
+    <div class="row"><button class="b p" ${r.wrongQuestions.length?"":"disabled"} onclick="startResultWrongRetry()">重做本次錯題</button><button class="b" onclick="go('wrong')">查看錯題本</button><button class="b" onclick="go('home')">回首頁</button></div>
+  </div>
+  <h2>本次答錯題目 <span class="mut">${r.wrongQuestions.length} 題</span></h2>${wrongHtml}`;
+}
+function startResultWrongRetry(){
+  if(!LAST_RESULT?.wrongQuestions?.length)return;
+  start(shuffle(LAST_RESULT.wrongQuestions.slice()),"wrong_retry",{origin_session_id:LAST_RESULT.sessionId});
 }
 async function vWrong(){
   const ids = LearningAnalytics.questionSummaries(DATA)
