@@ -247,15 +247,21 @@ async function vStats(){
   // Build unseen candidates from actual question files, not assumed sequential question numbers.
   const sampledPapers=shuffle(INDEX.map(p=>p.k)).slice(0,4);
   const priorityIds=LearningAnalytics.priorityCandidates(DATA,STATE,today());
-  const candidatePapers=[...new Set([...sampledPapers,...priorityIds.map(id=>id.split("#")[0])])];
+  const weakIds=weak.map(x=>x.question_id);
+  const candidatePapers=[...new Set([
+    ...sampledPapers,...priorityIds.map(id=>id.split("#")[0]),
+    ...weakIds.map(id=>id.split("#")[0])
+  ])];
   const candidateQuestions=(await papers(candidatePapers)).filter(isScoredQuestion);
   const candidateIds=[...new Set(candidateQuestions.map(q=>q.id))];
+  const questionById=new Map(candidateQuestions.map(q=>[q.id,q]));
   const recommendations=LearningAnalytics.recommend(DATA,candidateIds,STATE,10);
   window._recommended=recommendations;
   const maxDaily=Math.max(1,...daily.map(x=>x.total));
   const dailyHtml=daily.some(x=>x.total)?daily.filter(x=>x.total).map(x=>`<div class="chartrow"><span>${x.date.slice(5)}</span><div class="charttrack"><i style="width:${Math.max(2,x.total/maxDaily*100)}%"></i></div><span>${x.total}題</span></div>`).join(""):'<p class="mut">目前還沒有新版逐次作答紀錄，因此尚無進步曲線。舊版累計資料沒有日期，不會被補造成歷史曲線。</p>';
   const weeklyHtml=weekly.some(x=>x.total)?weekly.filter(x=>x.total).map(x=>`<div class="chartrow"><span>${x.week.slice(5)}</span><div class="charttrack"><i style="width:${Math.max(2,x.accuracy*100)}%"></i></div><span>${Math.round(x.accuracy*100)}%</span></div>`).join(""):'<p class="mut">累積作答後，這裡會顯示每週正確率與樣本數。</p>';
-  const weakHtml=weak.length?weak.slice(0,10).map(x=>`<li>${esc(x.question_id)}：最近 ${x.recentAttempts} 次答對率 ${Math.round(x.recentAccuracy*100)}%（累計 ${x.total} 次）</li>`).join(""):'<p class="mut">目前沒有達到最低樣本條件的題目級弱點提示（至少 5 次新紀錄，且最近 10 次答對率低於 60%）。</p>';
+  const visibleWeak=weak.filter(x=>questionById.has(x.question_id)).slice(0,10);
+  const weakHtml=visibleWeak.length?visibleWeak.map(x=>{const q=questionById.get(x.question_id);return `<li><b>${esc(x.question_id)}</b>：最近 ${x.recentAttempts} 次答對率 ${Math.round(x.recentAccuracy*100)}%（累計 ${x.total} 次）<div class="mut">${esc((q.s||q.p||"").slice(0,110))}</div></li>`;}).join(""):'<p class="mut">目前沒有達到最低樣本條件的可計分題目級弱點提示（至少 5 次新紀錄，且最近 10 次答對率低於 60%）。</p>';
   const recHtml=recommendations.length?recommendations.map(x=>`<li>${esc(x.question_id)} — ${esc(x.reason)}</li>`).join(""):'<p class="mut">目前沒有可推薦的待複習或未作答題目。</p>';
   const sessions=Array.isArray(DATA.sessions)?DATA.sessions:[];
   app.innerHTML=`<div class="card"><h2>學習統計</h2>
