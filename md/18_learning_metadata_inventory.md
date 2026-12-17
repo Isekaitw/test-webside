@@ -49,16 +49,17 @@ PR #2 新增 site/storage-v2.js，並在 site/index.html 接線：
 - scripts/build_topic_review_queue.py：產生一般計分題的人工審核清單；不猜測 topic。
 - scripts/split_topic_review_batches.py：依 subject_id 分組、question_id 穩定排序後分批，預設每批 100 題。
 - scripts/import_topic_annotations.py：驗證人工填寫 CSV，輸出獨立 JSONL sidecar；檢查題號、topic 適用性、狀態、難度及 verified 必要審查 metadata。
-- 匯入器不直接改寫 site/data 正式題庫；後續要先有 reconciliation／衝突報告及明確測試，再考慮整合。
+- 匯入器不直接改寫 site/data 正式題庫；reconciliation 工具已完成並通過測試，會分開輸出 candidates／conflicts／unchanged，保留既有非預設標籤。
 
 ## 7. 已知缺口與下一步
 
-1. importer 邊界稽核：ISO 8601 時區要求、空白 annotation 檔案、review queue 重複 question_id、輸出原子性。
-2. 設計獨立 reconciliation sidecar，保留現有 verified 標籤並對衝突提出報告；不得靜默覆寫較可信資料。
-3. taxonomy 逐題人工標註尚未開始；未驗證前不輸出知識點弱點排名。
-4. 瀏覽器端整合及 localStorage 容量／寫入失敗情境仍需實際驗收。
+1. taxonomy 逐題人工標註尚未開始；未驗證前不輸出知識點弱點排名。
+2. reconciliation 工具已實作並通過 CI，但尚無真實人工標註資料可供執行；每批完成後才產生候選／衝突報告。
+3. 瀏覽器端整合及 localStorage 容量／寫入失敗情境仍需實際驗收。
+4. 手機／桌面主要任務流程尚未完成驗收。
 5. localStorage 仍是單一瀏覽器本機資料；沒有帳號、跨裝置同步或雲端備份。
+6. PR #1 與 PR #2 尚未整合；兩者同時修改 exporter 與前端入口，需先完成分支整合再進行完整端到端驗收。
 
 ## 8. 狀態聲明
 
-PR #2 分支的程式與自動化測試曾通過 Node 32 項及 Python 16 項測試。PR #2 尚未合併或部署；main 仍是 exam_v1 基準。
+PR #2 CI run 50007002760 通過 Node 36 項、Python 32 項及 Python 語法編譯。PR #2 尚未合併或部署；main 仍是 exam_v1 基準。
