@@ -306,9 +306,10 @@ function vAbout(){
 }
 window.addEventListener("pagehide",()=>{ if(sess) closeActiveSession("interrupted"); });
 (async()=>{ load(); try{
-  const [indexResponse,taxonomyResponse]=await Promise.all([fetch("data/index.json"),fetch("data/taxonomy.json")]);
+  const indexResponse=await fetch("data/index.json");
   if(!indexResponse.ok) throw new Error("index");
   INDEX=await indexResponse.json();
-  TAXONOMY=taxonomyResponse.ok?await taxonomyResponse.json():null;
+  const taxonomyResponse=await fetch("data/taxonomy.json").catch(()=>null);
+  TAXONOMY=taxonomyResponse?.ok?await taxonomyResponse.json():null;
 }catch(e){app.textContent="題庫資料載入失敗，請確認 data 資料夾存在。";return;} render(); })();
 </script></body></html>
