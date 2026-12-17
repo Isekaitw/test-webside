@@ -173,7 +173,7 @@ function vHome(){
     if(q.length>=2){
       try{
         const index=await loadSearchIndex();
-        questionMatches=index.filter(item=>(String(item.s||"")+" "+String(item.p||"")).toLowerCase().includes(q));
+        questionMatches=index.filter(item=>(!y||item.year==y)&&(!l||item.level==l)&&(!s||item.subject===s)&&(String(item.s||"")+" "+String(item.p||"")).toLowerCase().includes(q));
       }catch(e){searchError=String(e.message||e);}
     }
     if(seq!==homeSearchSeq)return;
