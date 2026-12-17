@@ -43,7 +43,7 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /closeActiveSession\("abandoned"\)/);
   assert.match(html, /closeActiveSession\("interrupted"\)/);
   assert.match(html, /wrong_retry/);
-  assert.match(html, /function isScoredQuestion\(q\)[^{]*\{[^}]*q\.a\.length === 1/);
+  assert.match(html, /function isScoredQuestion\(q\)[^{]*\{[^}]*q\.a\.length !== 1/);
   assert.match(html, /q\.scoring_status && q\.scoring_status !== "scored"/);
   assert.match(html, /return Array\.isArray\(q\.o\) && answerIndex < q\.o\.length/);
   assert.match(html, /\/\^\[A-E\]\$\//);
