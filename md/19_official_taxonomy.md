@@ -82,6 +82,6 @@ python scripts/build_topic_review_queue.py
 - exporter 新輸出的題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`。
 - 網站統計頁顯示官方大綱分類架構，並明確提示逐題分類尚未開始。
 - taxonomy 檔案載入失敗時，不阻斷題庫索引與一般練習。
-- 新增 taxonomy 結構、科目覆蓋、英文無官方大綱及審核清單產生器測試。
+- 自動化驗收：Node 20 測試 32 項通過，Python 審核清單產生器測試 3 項通過，合計 35 項；另以 py_compile 檢查匯出器與清單產生器語法。
 - 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
 - 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
