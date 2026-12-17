@@ -1,99 +1,64 @@
-# 18 題目中繼資料盤點與作答資料遷移準備
+# 18 題目中繼資料盤點與作答資料遷移狀態
 
-> 盤點日期：2026-12-17。依 GitHub `main` 實際檔案與來源涵蓋報表檢查。
-> 本文件是資料盤點，不代表網站已新增欄位或開始記錄逐次作答。
+> 更新日期：2026-12-17。本文同時記錄 main 原始盤點及 PR #2 分支目前狀態；不可把未合併分支當成正式網站。
 
-## 1. 盤點範圍與基準
+## 1. main 原始基準
 
-檢查檔案：
-- `site/data/index.json`
-- `site/data/papers/*.json`
-- `work/output/papers/*.json`
-- `work/output/coverage/coverage_by_paper.csv`
-- `export_site.py`
-- `site/index.html`
+- 183 份試卷；9,142 題一般可計分題；8 題全選項給分題在排除清單。
+- main 的 site/data/index.json 原先有 k、exam、level、year、n，沒有 subject／subject_id。
+- main 題目 JSON 主要欄位為 n、s、o、a，可選 p、c；沒有逐題 topic、difficulty、topic_status、scoring_status metadata。
+- main 使用 localStorage exam_v1，以 question ID 保存 box/due/w/r/last 等累計狀態，沒有逐次 attempts 或完整 session。
 
-目前 main 的網站資料基準：
-- 183 份試卷。
-- 9,142 題一般可計分題目。
-- 8 題全選項給分題仍列於排除清單。
-- 這是 main 現況；PR #1 的特殊給分題瀏覽專區屬另一個尚未合併的預覽分支，不能混稱為 main 已上線資料。
+## 2. PR #2 分支已補上的試卷 metadata
 
-## 2. 已有欄位覆蓋情況
+- site/data/index.json 目前在 PR #2 分支為 183 筆，包含原始 subject 及正規化 subject_id。
+- 正規化後：159 份一般「法學知識與英文」、24 份含「原住民族行政及法規」，合計 183。
+- 原始 subject 保留，避免正規化時丟失來源文字；subject_id 用於篩選及 taxonomy 適用性。
+- export_site.py 與 taxonomy_metadata.py 共同提供 subject 正規化及新題目 metadata 預設值。
 
-### 2.1 試卷層級
+## 3. PR #2 分支題目層級 metadata
 
-`site/data/index.json` 共 183 筆，每筆都有：
-- `k`：穩定試卷鍵。
-- `exam`：考試名稱。
-- `level`：考試等級。
-- `year`：民國年度。
-- `n`：該試卷匯出題數。
+新匯出題目預設：
+- topic_ids：空陣列。
+- topic_status：unclassified。
+- difficulty：unknown。
+- scoring_status：依計分資格設定；只有單一正解的一般題可進一般計分，特殊給分題為瀏覽／非計分狀態。
 
-年度涵蓋 101–115 年；等級共有 9 種。這些欄位在網站索引中都有值。
+這些預設值是資料治理欄位，不表示題目已完成分類。逐題人工標註尚未開始；不可依試卷 subject、題幹關鍵字或 AI 猜測自動建立 verified topic。
 
-### 2.2 科目與來源分類
+## 4. PR #2 分支作答資料模型
 
-`work/output/coverage/coverage_by_paper.csv` 共 183 筆，全部有 `subject`。目前來源科目名稱有 3 種文字形式，主要差異是括號內容及全形／半形標點，例如原住民族考試的科目範圍會列出原住民族行政及法規。
+PR #2 新增 site/storage-v2.js，並在 site/index.html 接線：
+- localStorage exam_v2，包含 schema_version、created_at、updated_at、user_key、question_state、attempts、sessions、legacy_summary、migration。
+- 遷移前將 exam_v1 原始字串備份到 exam_v1_backup；原始 exam_v1 保留不刪除。
+- 舊版逐題狀態複製至 question_state；舊累計摘要保存在 legacy_summary，不拆成虛構 attempts，也不補造日期。
+- 新提交才新增 attempts；練習入口建立 sessions；重複提交以 attempt ID／提交狀態避免重複計數。
+- 損壞資料、備份失敗、無效 v2 或儲存失敗時採安全失敗，不以空資料覆蓋舊紀錄。
+- 新版分析以 legacy_summary 作為舊資料基線，再加上新 attempts；進步曲線只呈現開始記錄事件後的時間序列。
 
-解析器輸出的 `work/output/papers/*.json` 的 `meta` 有 `subject`；但目前 `export_site.py` 建立 `site/data/index.json` 時只輸出 `k/exam/level/year/n`，沒有把 `subject` 帶到網站索引。因此：
-- 來源與解析輸出層：183/183 份試卷有科目欄位。
-- 目前網站索引層：0/183 份試卷有 `subject` 欄位。
-- 這是匯出欄位缺口，不代表來源科目資料不存在。
+## 5. 分析資料邊界
 
-來源報表另有考試代碼、類科代碼、類科名稱、節次等欄位；同一份共用試卷可能對應多個類科，不能把類科數量誤當成不同題目數。
+- 錯題本保留歷史錯誤；最近結果可更新，但不抹除曾經答錯的紀錄。
+- 日／週進步曲線只聚合有時間戳的有效新事件，不把 legacy aggregate 當作每日歷史。
+- 題目級待加強提示是題目層級的保守提示，不等於科目或知識點弱點診斷。
+- 知識點分析只允許 topic_status=verified；目前沒有已完成人工核對的逐題標籤。
+- 特殊給分題及多個可接受答案題不建立一般計分 attempt；PR #1 的瀏覽專區仍是獨立未合併分支。
 
-## 3. 題目層級分類缺口
+## 6. 分類審核工具鏈
 
-目前網站題目 JSON 主要欄位為：
-- `n`、`s`、`o`、`a`。
-- 可選 `p`（共用短文）及 `c`（品質提醒）。
+- scripts/build_topic_review_queue.py：產生一般計分題的人工審核清單；不猜測 topic。
+- scripts/split_topic_review_batches.py：依 subject_id 分組、question_id 穩定排序後分批，預設每批 100 題。
+- scripts/import_topic_annotations.py：驗證人工填寫 CSV，輸出獨立 JSONL sidecar；檢查題號、topic 適用性、狀態、難度及 verified 必要審查 metadata。
+- 匯入器不直接改寫 site/data 正式題庫；後續要先有 reconciliation／衝突報告及明確測試，再考慮整合。
 
-目前沒有題目層級的：
-- `topic_ids`／章節／知識點。
-- `difficulty`／難度。
-- `topic_status`／分類審核狀態。
-- 明確的 `scoring_status` 分析欄位。
+## 7. 已知缺口與下一步
 
-解析器輸出題目也沒有可靠的知識點或難度標籤。試卷的 `subject` 是整份試卷的科目名稱；它不能直接當成每一道題的知識點。尤其「法學知識與英文」本身包含不同領域，不可只憑題幹關鍵字自動把分類當成已驗證資料。
+1. importer 邊界稽核：ISO 8601 時區要求、空白 annotation 檔案、review queue 重複 question_id、輸出原子性。
+2. 設計獨立 reconciliation sidecar，保留現有 verified 標籤並對衝突提出報告；不得靜默覆寫較可信資料。
+3. taxonomy 逐題人工標註尚未開始；未驗證前不輸出知識點弱點排名。
+4. 瀏覽器端整合及 localStorage 容量／寫入失敗情境仍需實際驗收。
+5. localStorage 仍是單一瀏覽器本機資料；沒有帳號、跨裝置同步或雲端備份。
 
-## 4. 可採用的第一階段分類策略
+## 8. 狀態聲明
 
-1. 先將現有試卷欄位整理成正規化的 paper metadata：`paper_id`、`year`、`exam`、`level`、`subject_id` 或原始 `subject`、來源及更新時間。
-2. 匯出網站索引時補上原始 `subject`，先解決 183 份試卷的科目篩選缺口；保留原始科目文字，不要未經確認就把不同名稱合併。
-3. 題目 metadata 以 `paper_key#question_number` 為鍵，逐題增加 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown` 等欄位。
-4. 先建立人工可審核的知識點清單，再逐批標註；標註完成並抽查前維持 `draft`，通過檢查才改為 `verified`。
-5. 不從 AI 推測或題幹關鍵字直接產生已驗證標籤；沒有分類的題目仍可正常作答及計分，只是不參與知識點弱點分析。
-6. 一題可以有多個知識點；統計總題數時按 question_id 去重，避免重複計數。
-
-## 5. 特殊給分題的統計邊界
-
-特殊給分題專區是瀏覽用途，不納入一般作答事件、一般計分、錯題本、SRS 或弱點分析。題庫資料需保留明確的 `scoring_status`，不能只靠畫面是否顯示在某頁來判斷是否可計分。
-
-目前 main 的 8 題全選項給分題仍在排除清單；PR #1 的 33 題多答案給分及 8 題全選項給分瀏覽分類尚未合併。資料模型應能表達這些狀態，但不得把預覽分支的狀態寫成 main 已實作。
-
-## 6. 作答資料與遷移可行性
-
-目前 `site/index.html`：
-- 使用 `localStorage` 的 `exam_v1`。
-- 以 question_id 為鍵保存 `box/due/w/r/last` 等累計狀態。
-- 沒有逐次 attempt event，也沒有持久化完整 session。
-- 因此無法重建每次作答的日期、所選答案、信心程度或當時答案版本。
-
-建議遷移方式：
-1. 新增版本化的 `exam_v2`，包含 schema version、question state、attempts、sessions 與遷移資訊。
-2. 首次讀取時先備份原始 `exam_v1` 字串，再將每題 `box/due/w/r/last` 複製到 `legacy_summary` 或等效欄位。
-3. 舊累計數字只能標示為「舊版累計摘要」，不可拆成假造的逐次作答事件，也不可補造日期。
-4. 新版開始記錄後，每次有效提交才新增 attempt；場次統計由 attempt 計算。
-5. 新舊資料轉換需可重複執行而不重複建立事件；損壞 JSON、容量不足及舊版備份失敗都要有明確處理。
-6. 第一版繼續使用本機儲存，不宣稱跨裝置同步。提供資料匯出／備份方式後再逐步增加歷史分析。
-
-## 7. 階段 A 結論與下一個實作範圍
-
-階段 A 的盤點已完成，主要缺口明確：
-- 試卷年度、考試名稱、等級已存在網站索引。
-- 科目存在來源與解析 metadata，但尚未匯出到網站索引。
-- 題目層級知識點與難度尚未建立。
-- 舊版作答只有累計摘要，無逐次事件，無法回溯進步曲線。
-
-下一個合理實作範圍是階段 B 的最小安全切片：先定義並測試 `exam_v2` schema、備份與一次性遷移函式，再接入單題提交事件。第一輪不改題目分類、不產生 AI 詳解、不新增帳號或雲端同步，也不動付費功能。
+PR #2 分支的程式與自動化測試曾通過 Node 32 項及 Python 16 項測試。PR #2 尚未合併或部署；main 仍是 exam_v1 基準。
