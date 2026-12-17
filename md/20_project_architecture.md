@@ -92,6 +92,7 @@ PR #1 另外修改 `exam_pipeline.py`、`README.md`、答案邏輯與相關 work
 | `site/data/index.json` | 183 份試卷索引與中繼資料 |
 | `site/data/papers/*.json` | 每份試卷的題目、選項與答案 |
 | `site/data/taxonomy.json` | 官方命題大綱分類樹（PR #2） |
+| `site/data/search_index.json` | 一般可計分題的題幹／閱讀內容搜尋索引（整合分支） |
 | `site/storage-v2.js` | exam_v1 備份、遷移、exam_v2 schema、session／attempt 儲存（PR #2） |
 | `site/learning-analytics.js` | 統計、進步曲線、錯題、待加強提示與規則推薦（PR #2） |
 | `scripts/build_topic_review_queue.py` | 產生逐題人工分類待審清單（PR #2） |
@@ -114,11 +115,12 @@ PR #1 另外修改 `exam_pipeline.py`、`README.md`、答案邏輯與相關 work
 
 ### 5.1 main／PR #2 已有的基礎功能
 
-PR #2 分支的 `site/index.html` 已包含：
+整合分支的 `site/index.html` 已包含：
 - 年度、考試等級、試卷篩選與試卷選擇。
 - 整份依序作答、隨機抽題。
+- 題幹／閱讀內容關鍵字搜尋、搜尋結果單題練習入口。
 - 今日到期複習與錯題重做。
-- 作答、答案回饋、信心標記及題目狀態更新。
+- 作答、答案回饋、信心標記、完成結果頁及本次錯題重做。
 - 錯題本、基本學習統計、JSON 學習紀錄匯出。
 - 官方命題大綱樹與知識點分析的空資料狀態提示。
 - 關於頁、資料儲存提醒及本機資料說明。
