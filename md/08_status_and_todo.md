@@ -28,14 +28,14 @@
 - 新增逐次 attempts、sessions、錯題本、日／週進步曲線、題目級待加強提示、規則式推薦、SRS 純函式與 JSON 匯出。
 - 新增官方 taxonomy、183 份試卷科目 metadata、逐題人工審核 queue、標註 CSV 驗證匯入器、reconciliation 衝突報告工具及分批工具。
 - 特殊給分題不進入一般計分 attempt；只有單一正解題可作答計分。
-- 最新 CI run 49986507047 已通過；Node 20 測試 32 項、Python 測試 30 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
+- 最新 CI run 49986657898 已通過；Node 20 測試 32 項、Python 測試 30 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
 - PR #2 仍是 draft、未合併、未部署；不包含 AI API、帳號、雲端同步、金流或訂閱。
 
 ## 4. 目前明確未完成
 
 1. 人工修正最後 4 題官方 PDF 核對；保持 CANNOT_VERIFY，不猜答案。
 2. 逐題知識點人工標註尚未開始；目前題目預設 unclassified，不能做正式知識點弱點排名。
-3. 標註匯入器已補強時區、空白檔、重複 ID 與原子輸出；另新增 reconciliation 工具，將候選、衝突、已一致項目分開輸出，保留所有既有非預設標籤且不修改正式題庫。最新 CI 49986507047 已通過。因逐題人工標註尚未開始，reconciliation 尚未對實際標註資料執行。
+3. 標註匯入器已補強時區、空白檔、重複 ID 與原子輸出；另新增 reconciliation 工具，將候選、衝突、已一致項目分開輸出，保留所有既有非預設標籤且不修改正式題庫。最新 CI 49986657898 已通過。因逐題人工標註尚未開始，reconciliation 尚未對實際標註資料執行。
 4. 瀏覽器端實際操作及手機／桌面驗收尚未完成；不要求使用者逐階段下載預覽 artifact。
 5. 全站品質分層抽樣及法律依據逐一確認尚未完成。
 6. AI 詳解、選項分析、帳號、雲端同步、付費試用、付款／金流、正式部署均未實作。
@@ -56,7 +56,7 @@
 
 ## 7. 最近 CI 與版本說明
 
-- PR #2 最新分支 head（本快照前）：98f5a252537f4968a9636267b2cdc20fa914eb3b；其後僅文件更新。
-- 成功 CI：run 49986507047（Node 32 項、Python 30 項，含 importer 與 reconciliation 測試）；job 所有步驟均成功。
+- PR #2 最新分支 head（本快照前）：61dd650dbedba3412d6d7c8aa185ef8ac6f824d7；其後僅文件更新。
+- 成功 CI：run 49986657898（Node 32 項、Python 31 項，含 importer 與 reconciliation 測試）；job 所有步驟均成功。
 - PR #1 預覽成功 run：49779626679。
 - 本快照只代表 GitHub 分支，不保證使用者 Windows 本機資料夾已同步。
