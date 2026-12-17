@@ -21,6 +21,21 @@ test("site loads the versioned storage module before the application", () => {
   assert.ok(html.indexOf('<script src="learning-analytics.js"></script>') < html.indexOf("<script>"));
 });
 
+const eligibilitySource = inlineScript.match(/function isScoredQuestion\(q\)\s*\{[\s\S]*?\n\}/)?.[0];
+assert.ok(eligibilitySource, "scored-question eligibility guard should exist");
+const isScoredQuestion = vm.runInNewContext("(" + eligibilitySource + ")");
+
+test("only valid single-answer scored questions enter practice", () => {
+  assert.equal(isScoredQuestion({a:["A"],o:["a","b","c","d"],scoring_status:"scored"}), true);
+  assert.equal(isScoredQuestion({a:["A","B"],o:["a","b","c","d"]}), false);
+  assert.equal(isScoredQuestion({a:["ALL"],o:["a","b","c","d"]}), false);
+  assert.equal(isScoredQuestion({a:["A"],o:["a","b"],scoring_status:"special_credit_browse_only"}), false);
+  assert.equal(isScoredQuestion({a:["A"],o:["a","b"],scoring_status:"excluded"}), false);
+  assert.equal(isScoredQuestion({a:["Z"],o:["a","b","c","d"]}), false);
+  assert.equal(isScoredQuestion({a:["C"],o:["a","b"]}), false);
+  assert.equal(isScoredQuestion({a:["A"]}), false);
+});
+
 test("site records answer events and session lifecycle through storage v2", () => {
   assert.match(html, /ExamStorageV2\.appendAttempt\(DATA,event\)/);
   assert.match(html, /ExamStorageV2\.createSession/);
