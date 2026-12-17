@@ -120,3 +120,20 @@ python scripts/split_topic_review_batches.py
 預設輸出至 `work/output/topic_review_batches/<subject_id>/batch_001.csv` 等路徑。可用 `--batch-size 50` 調整每批大小，或用 `--input`、`--output-dir` 指定檔案位置。分批器會拒絕重複題號、缺少必要欄位或空白題號／科目，不會遺失原 CSV 的欄位。
 
 建議流程：先產生完整待審清單，再按科目分批；逐批由人工核對官方大綱與題目內容；填寫 reviewer、reviewed_at、source_version；最後使用匯入器驗證並輸出 sidecar。批次檔只是工作分配單，不代表已完成分類，也不會自動把任何題目標成 verified。
+
+
+## 8. 匯入器與審核批次工具的現況
+
+目前工具鏈：
+- build_topic_review_queue.py 產生待審清單，僅列一般計分題，未分類題預設 unclassified。
+- split_topic_review_batches.py 依科目分組、題號穩定排序，預設每批 100 題；拒絕重複題號及必要欄位缺漏。
+- import_topic_annotations.py 驗證人工標註 CSV，成功時輸出 JSONL sidecar，不直接改寫正式題庫。verified 標籤需有 reviewer、ISO 8601 reviewed_at、source_version 與適用 topic ID。
+
+待補強的邊界稽核（尚未宣稱完成）：
+1. reviewed_at 是否必須包含明確時區 offset，並拒絕 naive datetime。
+2. 空白標註檔案應明確拒絕或定義為合法空結果，不得產生含糊的成功狀態。
+3. 原始 review queue 若有重複 question_id，匯入前應先拒絕，避免 set/dict 覆蓋造成驗證盲點。
+4. 輸出應採暫存檔加原子替換；驗證失敗或寫入中斷時不得留下部分 JSONL。
+5. reconciliation 先輸出獨立衝突報告與候選 sidecar；未有完整測試前不得自動覆寫正式題庫或較可信的 verified 標籤。
+
+以上是下一輪工程檢查項目，不代表目前 importer 已有這些保證。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
