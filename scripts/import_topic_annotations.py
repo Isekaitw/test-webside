@@ -14,12 +14,6 @@ STATUSES = {"unclassified", "draft", "verified"}
 DIFFICULTIES = {"unknown", "easy", "medium", "hard"}
 
 
-def _collect_topics(node, subject_id, mapping):
-    for component in node.get("components", []):
-        for topic in component.get("topics", []):
-            _walk_topic(topic, subject_id, mapping)
-
-
 def _walk_topic(topic, subject_id, mapping):
     mapping.setdefault(topic["id"], set()).add(subject_id)
     for child in topic.get("children", []):
@@ -27,19 +21,25 @@ def _walk_topic(topic, subject_id, mapping):
 
 
 def topic_subject_map(taxonomy):
-    mapping = {}
+    mapping, components = {}, {}
     for subject in taxonomy.get("subjects", []):
-        _collect_topics(subject, subject["id"], mapping)
-        # Reused components share the same topic namespace.
         for component in subject.get("components", []):
-            reused = component.get("reuse_subject_component")
-            if reused:
-                source_subject = reused.split("/", 1)[0]
-                for topic_id, subject_ids in list(mapping.items()):
-                    if source_subject in subject_ids:
-                        subject_ids.add(subject["id"])
+            key = (subject["id"], component["id"])
+            if component.get("reuse_subject_component"):
+                source_subject, source_component = component["reuse_subject_component"].split("/", 1)
+                for topic_id in components.get((source_subject, source_component), []):
+                    mapping.setdefault(topic_id, set()).add(subject["id"])
+                continue
+            ids = set()
+            for topic in component.get("topics", []):
+                _walk_topic(topic, subject["id"], mapping)
+                def collect(node):
+                    ids.add(node["id"])
+                    for child in node.get("children", []):
+                        collect(child)
+                collect(topic)
+            components[key] = ids
     return mapping
-
 
 def validate_annotations(queue_path, annotation_path, taxonomy_path):
     with Path(queue_path).open(encoding="utf-8-sig", newline="") as handle:
