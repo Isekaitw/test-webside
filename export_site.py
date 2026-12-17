@@ -3,6 +3,7 @@
 規則：有 HARD 旗標的題目一律不輸出，另列在 site/excluded.csv；accepted_answers=["ALL"] 標記為 all_answers_accepted；CAUTION 題照常輸出並帶 c=1。
 """
 import csv, json, os, sys, glob
+from taxonomy_metadata import subject_id_for, question_taxonomy_defaults
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join("work", "output", "papers")
 OUT = os.path.join("site", "data")
@@ -14,13 +15,6 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
     if os.path.exists(cand):
         FIXES = json.load(open(cand, encoding="utf-8")); break
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
-SUBJECT_ALIASES = {
-    "法學知識與英文(包括中華民國憲法,法學緒論,英文)": "law_knowledge_english",
-    "法學知識與英文(包括中華民國憲法,原住民族行政及法規,英文)": "law_knowledge_english_indigenous",
-}
-def subject_id_for(value):
-    normalized = (value or "").replace("（", "(").replace("）", ")").replace("，", ",").replace(" ", "")
-    return SUBJECT_ALIASES.get(normalized, "unmapped")
 used = set()
 
 index, excluded, longstem, total = [], [], [], 0
@@ -56,8 +50,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         if len(q.get("stem", "")) > 350 and f"{key}#{q['n']}" not in FIXES:
             longstem.append([key, q["n"], len(q["stem"]), q["stem"][:80]])   # 題幹異常地長：可能混進了短文
         item = {"n": q["n"], "s": q.get("stem", ""), "o": q["options"], "a": acc,
-                "topic_ids": [], "topic_status": "unclassified", "difficulty": "unknown",
-                "scoring_status": "scored" if len(acc) == 1 and acc[0] != "ALL" else "special_credit_browse_only"}
+                **question_taxonomy_defaults(acc)}
         if q.get("passage"):
             item["p"] = q["passage"]
         if any(f.startswith("SOFT") for f in flags):
