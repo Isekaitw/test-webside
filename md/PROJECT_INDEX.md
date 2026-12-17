@@ -103,3 +103,5 @@
 
 
 - 2026-12-17：新增 [19_official_taxonomy.md](19_official_taxonomy.md) 與 `site/data/taxonomy.json`，依考選部官方命題大綱建立憲法、法學緒論、原住民族行政及法規分類；英文因考選部尚未建置命題大綱，未自創官方考點。183 份試卷索引補上原始科目與正規化 subject_id（159 份一般法學知識與英文、24 份含原住民族行政及法規）。新增逐題人工核對清單產生器，未核對題目一律維持 unclassified，不進入知識點弱點分析。
+
+- 2026-12-17：新增 `scripts/import_topic_annotations.py` 與匯入測試，提供 CSV 人工標註的全有或全無驗證及 JSONL sidecar；核對題號、科目適用的 topic ID、分類狀態、難度與 verified 所需的審查者／時間／來源版本。待審清單新增稽核欄位；不直接改寫正式題庫、不產生自動分類、不將 draft 納入分析。
