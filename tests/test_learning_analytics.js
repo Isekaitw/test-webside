@@ -86,6 +86,20 @@ test("topic analysis excludes draft and unclassified questions",()=>{
   assert.deepEqual(result,[{topic_id:"law",attempts:1,correct:1,accuracy:1}]);
 });
 
+test("topic analysis independently rejects non-scored and malformed attempts",()=>{
+  const attempts=[
+    event("a1","p#1",false,"2026-12-16T10:00:00Z"),
+    {...event("a2","p#2",false,"2026-12-16T11:00:00Z"),scoring_status:"special_credit_browse_only"},
+    {...event("a3","p#3",true,"bad-date")}
+  ];
+  const result=A.verifiedTopicAnalysis(attempts,{
+    "p#1":{topic_status:"verified",topic_ids:["law",""]},
+    "p#2":{topic_status:"verified",topic_ids:["law"]},
+    "p#3":{topic_status:"verified",topic_ids:["law"]}
+  });
+  assert.deepEqual(result,[{topic_id:"law",attempts:1,correct:0,accuracy:0}]);
+});
+
 test("priority candidates include due and unresolved wrong IDs",()=>{
   const d=data([
     event("a1","p#2",false,"2026-12-16T10:00:00Z"),
