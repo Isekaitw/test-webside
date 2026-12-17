@@ -167,7 +167,15 @@ test("closes sessions once with a supported terminal status", () => {
 
 test("refuses malformed attempts and persists a valid v2 document", () => {
   const data = createV2();
-  assert.throws(() => appendAttempt(data, { attempt_id: "missing-fields" }), /missing required fields/);
+  assert.throws(() => appendAttempt(data, { attempt_id: "missing-fields" }), /required or valid fields/);
+  const event = {
+    attempt_id:"a-invalid-session",session_id:"missing",question_id:"p#1",
+    selected_answer:"A",is_correct:true,confidence:"sure",
+    answered_at:"2026-12-17T01:01:00.000Z",scoring_status:"scored",
+    source_mode:"paper",duration_ms:1000
+  };
+  assert.deepEqual(appendAttempt(data,event),{added:false,reason:"invalid_session"});
+  assert.equal(data.attempts.length,0);
   const storage = memoryStorage();
   assert.deepEqual(saveV2(storage, data), { status: "saved" });
   assert.equal(validateV2(JSON.parse(storage.getItem(V2_KEY))), true);
