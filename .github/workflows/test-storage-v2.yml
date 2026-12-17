@@ -10,12 +10,14 @@ on:
       - "site/data/index.json"
       - "site/data/taxonomy.json"
       - "export_site.py"
+      - "taxonomy_metadata.py"
       - "scripts/build_topic_review_queue.py"
       - "tests/test_storage_v2.js"
       - "tests/test_learning_analytics.js"
       - "tests/test_site_script_syntax.js"
       - "tests/test_taxonomy.js"
       - "tests/test_topic_review_queue.py"
+      - "tests/test_taxonomy_metadata.py"
       - ".github/workflows/test-storage-v2.yml"
   pull_request:
     paths:
@@ -46,4 +48,5 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js
-      - run: python tests/test_topic_review_queue.py
+      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py
+      - run: python tests/test_topic_review_queue.py tests/test_taxonomy_metadata.py
