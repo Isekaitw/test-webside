@@ -1,0 +1,49 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const A = require("../site/answer_logic.js");
+
+const alternateSingles = { a:["B","D"], accepted_patterns:["B","D"] };
+assert.equal(A.isMultiSelect(alternateSingles), false);
+assert.equal(A.isCorrect(alternateSingles, ["B"]), true);
+assert.equal(A.isCorrect(alternateSingles, ["D"]), true);
+assert.equal(A.isCorrect(alternateSingles, ["B","D"]), false);
+
+const singleOrPair = { a:["A","D"], accepted_patterns:["A","D","AD"] };
+assert.equal(A.isMultiSelect(singleOrPair), false);
+assert.equal(A.isCorrect(singleOrPair, ["A"]), true);
+assert.equal(A.isCorrect(singleOrPair, ["D"]), true);
+assert.equal(A.isCorrect(singleOrPair, ["D","A"]), false);
+assert.equal(A.isCorrect(singleOrPair, ["A","B"]), false);
+
+const threeOptionPatterns = { a:["A","B","C"], accepted_patterns:["A","B","C","AB","AC","BC","ABC"] };
+assert.equal(A.isMultiSelect(threeOptionPatterns), false);
+for (const letter of ["A","B","C"]) assert.equal(A.isCorrect(threeOptionPatterns, [letter]), true);
+for (const combo of ["AB","AC","BC","ABC"]) assert.equal(A.isCorrect(threeOptionPatterns, [...combo]), false);
+assert.deepEqual([...A.acceptedLetters(threeOptionPatterns)].sort(), ["A","B","C"]);
+
+const legacy = { a:["A","C"] };
+assert.equal(A.isMultiSelect(legacy), false);
+assert.equal(A.isCorrect(legacy, ["C"]), true);
+assert.equal(A.isCorrect(legacy, ["A","C"]), false);
+
+const allAccepted = { a:[], accepted_patterns:["ALL"] };
+assert.equal(A.isMultiSelect(allAccepted), false);
+assert.equal(A.isCorrect(allAccepted, ["A"]), false);
+
+const html = fs.readFileSync(require("node:path").join(__dirname, "../site/index.html"), "utf8");
+assert.match(html, /特殊給分題/);
+assert.match(html, /special_questions\.json/);
+assert.doesNotMatch(html, /official_answer_url|official_question_url/);
+assert.match(html, /official_correction_reason/);
+assert.match(html, /特殊題目資料目前無法載入/);
+assert.match(html, /尚無可用的官方修正原因原文/);
+assert.match(html, /id="fs"/);
+assert.match(html, /id="fq"/);
+assert.match(html, /目前原始題庫沒有提供逐題解析/);
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map(match => match[1]).filter(source => source.trim());
+assert.ok(inlineScripts.length);
+assert.doesNotThrow(() => new vm.Script(inlineScripts[inlineScripts.length - 1]));
+console.log("Single-choice contract and special-credit archive tests: all tests passed.");
