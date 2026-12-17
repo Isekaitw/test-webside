@@ -38,24 +38,27 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, DATA = null, STORAGE_WARNING = "", sess = null, view = "home";
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home";
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
   if(result.status === "migrated" || result.status === "already_migrated"){
     DATA = result.data;
+    STORAGE_WRITABLE = true;
   } else if(result.status === "no_legacy_data"){
     DATA = ExamStorageV2.createV2();
     const saved = ExamStorageV2.saveV2(localStorage, DATA);
-    if(saved.status !== "saved") STORAGE_WARNING = "本機儲存空間無法寫入；本次作答紀錄可能無法保存。";
+    STORAGE_WRITABLE = saved.status === "saved";
+    if(!STORAGE_WRITABLE) STORAGE_WARNING = "本機儲存空間無法寫入；本次作答紀錄可能無法保存。";
   } else {
     DATA = ExamStorageV2.createV2();
+    STORAGE_WRITABLE = false;
     STORAGE_WARNING = "舊版紀錄無法安全遷移（"+result.status+"）。原始資料未刪除；目前新作答紀錄可能無法保存。";
   }
   STATE = DATA.question_state;
 }
 function save(){
-  if(!DATA) return;
+  if(!DATA || !STORAGE_WRITABLE) return;
   DATA.question_state = STATE;
   DATA.updated_at = new Date().toISOString();
   const result = ExamStorageV2.saveV2(localStorage, DATA);
@@ -198,7 +201,7 @@ async function vWrong(){
   app.innerHTML = '<div class="card">載入中…</div>';
   const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id));
   window._w = qs;
-  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),true)">重做全部錯題</button></div>` +
+  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
     qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")}</div></div>`).join("");
 }
 function vStats(){
