@@ -52,6 +52,10 @@ class ExportSpecialCreditTests(unittest.TestCase):
             self.assertEqual([q["n"] for q in normal], [3])
             self.assertEqual(index[0]["n"], 1)
             self.assertEqual(index[0]["subject"], "法學知識與英文")
+            self.assertEqual(index[0]["subject_id"], "law_knowledge_english")
+            self.assertEqual(normal[0]["scoring_status"], "scored")
+            self.assertEqual(normal[0]["topic_status"], "unclassified")
+            self.assertEqual(normal[0]["topic_ids"], [])
             self.assertEqual(
                 [q["category"] for q in special],
                 ["multiple_accepted_answers", "all_answers_accepted"]
