@@ -6,6 +6,8 @@ This tool never edits question JSON or marks guessed labels as verified.
 import argparse
 import csv
 import json
+import os
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -33,23 +35,50 @@ def topic_subject_map(taxonomy):
             ids = set()
             for topic in component.get("topics", []):
                 _walk_topic(topic, subject["id"], mapping)
+
                 def collect(node):
                     ids.add(node["id"])
                     for child in node.get("children", []):
                         collect(child)
+
                 collect(topic)
             components[key] = ids
     return mapping
 
-def validate_annotations(queue_path, annotation_path, taxonomy_path):
+
+def _read_queue(queue_path):
     with Path(queue_path).open(encoding="utf-8-sig", newline="") as handle:
-        queue = {row["question_id"]: row for row in csv.DictReader(handle)}
+        reader = csv.DictReader(handle)
+        required = {"question_id", "paper_id", "subject_id"}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError("待審清單缺少必要欄位 question_id、paper_id、subject_id")
+        queue = {}
+        errors = []
+        for line_no, row in enumerate(reader, start=2):
+            qid = (row.get("question_id") or "").strip()
+            if not qid:
+                errors.append(f"待審清單第 {line_no} 列：question_id 不可空白")
+            elif qid in queue:
+                errors.append(f"待審清單第 {line_no} 列：重複題號 {qid}")
+            else:
+                row["question_id"] = qid
+                queue[qid] = row
+        if errors:
+            raise ValueError("\n".join(errors))
+        return queue
+
+
+def validate_annotations(queue_path, annotation_path, taxonomy_path):
+    queue = _read_queue(queue_path)
     taxonomy = json.loads(Path(taxonomy_path).read_text(encoding="utf-8"))
     allowed_topics = topic_subject_map(taxonomy)
     records, errors, seen = [], [], set()
 
     with Path(annotation_path).open(encoding="utf-8-sig", newline="") as handle:
-        for line_no, row in enumerate(csv.DictReader(handle), start=2):
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames or "question_id" not in reader.fieldnames:
+            raise ValueError("標註 CSV 缺少必要欄位 question_id")
+        for line_no, row in enumerate(reader, start=2):
             qid = (row.get("question_id") or "").strip()
             if not qid:
                 errors.append(f"第 {line_no} 列：question_id 不可空白")
@@ -87,9 +116,11 @@ def validate_annotations(queue_path, annotation_path, taxonomy_path):
                     errors.append(f"第 {line_no} 列：verified 必須填 source_version")
                 reviewed_at = (row.get("reviewed_at") or "").strip()
                 try:
-                    datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+                    parsed = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+                    if parsed.tzinfo is None or parsed.utcoffset() is None:
+                        raise ValueError("timezone offset required")
                 except ValueError:
-                    errors.append(f"第 {line_no} 列：verified 的 reviewed_at 必須是 ISO 8601 日期時間")
+                    errors.append(f"第 {line_no} 列：verified 的 reviewed_at 必須是含時區 offset 的 ISO 8601 日期時間")
             records.append({
                 "question_id": qid,
                 "paper_id": queued["paper_id"],
@@ -102,9 +133,38 @@ def validate_annotations(queue_path, annotation_path, taxonomy_path):
                 "source_version": (row.get("source_version") or "").strip() or None,
                 "review_notes": (row.get("review_notes") or "").strip() or None,
             })
+
+    if not records:
+        raise ValueError("標註 CSV 沒有任何資料列；拒絕輸出空 sidecar")
     if errors:
         raise ValueError("\n".join(errors))
     return records
+
+
+def write_jsonl_atomic(output_path, records):
+    """Write a complete sidecar beside the destination, then atomically replace it."""
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="",
+            dir=output.parent, prefix=f".{output.name}.", suffix=".tmp",
+            delete=False,
+        ) as handle:
+            temp_path = Path(handle.name)
+            for item in records:
+                handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, output)
+        temp_path = None
+    finally:
+        if temp_path is not None:
+            try:
+                temp_path.unlink()
+            except FileNotFoundError:
+                pass
 
 
 def main():
@@ -116,13 +176,8 @@ def main():
     args = parser.parse_args()
 
     records = validate_annotations(args.queue, args.annotations, args.taxonomy)
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records),
-        encoding="utf-8",
-    )
-    print(f"驗證通過：{len(records)} 筆標註，輸出 {output}")
+    write_jsonl_atomic(args.output, records)
+    print(f"驗證通過：{len(records)} 筆標註，輸出 {args.output}")
     print("輸出為獨立 sidecar；不會直接改寫正式題庫 JSON。")
 
 
