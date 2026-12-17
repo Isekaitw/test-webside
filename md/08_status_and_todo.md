@@ -27,8 +27,8 @@
 - 安全遷移 exam_v1 至 exam_v2；保留原始 v1 及 exam_v1_backup，不製造舊作答事件。
 - 新增逐次 attempts、sessions、錯題本、日／週進步曲線、題目級待加強提示、規則式推薦、SRS 純函式與 JSON 匯出。
 - 新增官方 taxonomy、183 份試卷科目 metadata、逐題人工審核 queue、標註 CSV 驗證匯入器、reconciliation 衝突報告工具及分批工具。
-- 特殊給分題不進入一般計分 attempt；只有單一合法 A–E 正解、且未標記瀏覽專區的題目可作答計分；新增場次題目清單與題數上限驗證。
-- 最新 CI run 49986657898 已通過；Node 20 測試 32 項、Python 測試 31 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
+- 特殊給分題不進入一般計分 attempt；只有單一合法 A–E 正解、且未標記瀏覽專區的題目可作答計分；新增場次題目清單與題數上限驗證；只有單一合法 A–E 正解且選項存在的題目能進入計分。
+- 最新 CI run 50007002760 已通過；Node 20 測試 36 項、Python 測試 32 項（含 importer 與 reconciliation 測試），並通過 Python 語法編譯。
 - PR #2 仍是 draft、未合併、未部署；不包含 AI API、帳號、雲端同步、金流或訂閱。
 
 ## 4. 目前明確未完成
@@ -56,7 +56,7 @@
 
 ## 7. 最近 CI 與版本說明
 
-- PR #2 最新分支 head（本快照前）：61dd650dbedba3412d6d7c8aa185ef8ac6f824d7；其後僅文件更新。
-- 成功 CI：run 49986657898（Node 32 項、Python 31 項，含 importer 與 reconciliation 測試）；job 所有步驟均成功。
+- PR #2 最新分支 head（本快照前）：7a814286608d64c60f76e1a90e4dd6d650c2dae8；其後僅文件更新。
+- 成功 CI：run 50007002760（Node 36 項、Python 32 項，含計分資格、場次邊界、importer 與 reconciliation 測試）；job 所有步驟均成功。
 - PR #1 預覽成功 run：49779626679。
 - 本快照只代表 GitHub 分支，不保證使用者 Windows 本機資料夾已同步。
