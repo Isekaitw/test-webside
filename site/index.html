@@ -167,6 +167,7 @@ function vHome(){
   const fill = () => {
     HOME_FILTER_PROMISE = (async () => {
     const seq=++homeSearchSeq;
+    HOME_SEARCH_LIMIT=12; HOME_SEARCH_RENDER=null;
     const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
     const metadataMatch=p=>!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q));
     let questionMatches=[], searchError="";
@@ -188,8 +189,13 @@ function vHome(){
       $("#fsearchresults").innerHTML="";
     }else{
       const paperCount=matchingPaperIds.size;
-      $("#fsearchstatus").textContent=`題幹搜尋找到 ${questionMatches.length} 題，分布於 ${paperCount} 份試卷。${questionMatches.length>12?"以下顯示前 12 筆。":""}`;
-      $("#fsearchresults").innerHTML=questionMatches.slice(0,12).map(item=>`<div class="card"><div class="mut">${esc(item.year)}年 ${esc(item.level)} · ${esc(item.k)}#${item.n}</div>${item.p?`<div class="pass">${esc(item.p.slice(0,180))}</div>`:""}<div class="stem">${esc(item.s||"")}</div><button class="b p" onclick="startSearchQuestion('${esc(item.k)}',${Number(item.n)})">練習這一題</button></div>`).join("")||'<div class="mut">沒有找到符合題幹關鍵字的題目。</div>';
+      HOME_SEARCH_RENDER=()=>{
+        const shown=questionMatches.slice(0,HOME_SEARCH_LIMIT);
+        $("#fsearchstatus").textContent="題幹搜尋找到 "+questionMatches.length+" 題，分布於 "+paperCount+" 份試卷。"+(questionMatches.length>shown.length?"目前顯示 "+shown.length+" 題。":"");
+        const cards=shown.map(item=>`<div class="card"><div class="mut">${esc(item.year)}年 ${esc(item.level)} · ${esc(item.k)}#${item.n}</div>${item.p?`<div class="pass">${esc(item.p.slice(0,180))}</div>`:""}<div class="stem">${esc(item.s||"")}</div><button class="b p" onclick="startSearchQuestion('${esc(item.k)}',${Number(item.n)})">練習這一題</button></div>`).join("");
+        $("#fsearchresults").innerHTML=(cards||'<div class="mut">沒有找到符合題幹關鍵字的題目。</div>')+(questionMatches.length>shown.length?'<p><button class="b" onclick="showMoreSearchResults()">顯示更多（尚有 '+(questionMatches.length-shown.length)+' 題）</button></p>':"");
+      };
+      HOME_SEARCH_RENDER();
     }
     HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
     })();
@@ -198,7 +204,8 @@ function vHome(){
   $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
   $("#fq").oninput = fill; fill();
 }
-let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve();
+let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
+function showMoreSearchResults(){ if(typeof HOME_SEARCH_RENDER!=="function") return; HOME_SEARCH_LIMIT+=12; HOME_SEARCH_RENDER(); }
 async function startPaper(){ await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
 async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
