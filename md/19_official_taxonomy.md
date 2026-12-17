@@ -82,10 +82,9 @@ python scripts/build_topic_review_queue.py
 - exporter 新輸出的題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`。
 - 網站統計頁顯示官方大綱分類架構，並明確提示逐題分類尚未開始。
 - taxonomy 檔案載入失敗時，不阻斷題庫索引與一般練習。
-- 自動化驗收：PR #2 CI 曾通過 Node 20 測試 32 項及 Python 測試 16 項（taxonomy、review queue、annotation importer、batch splitter），合計 48 項；之後文件更新未另跑 CI。
+- 自動化驗收：PR #2 原有 CI 曾通過 Node 20 測試 32 項及 Python 測試 16 項；本輪 importer 邊界測試需以最新 CI 結果為準。
 - 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
 - 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
-
 
 ## 6. 標註匯入與稽核 sidecar
 
@@ -97,17 +96,17 @@ python scripts/build_topic_review_queue.py
 python scripts/import_topic_annotations.py --annotations work/output/topic_annotations_filled.csv
 ```
 
-預設讀取 `work/output/topic_review_queue.csv` 與 `site/data/taxonomy.json`，輸出 `work/output/topic_annotations.jsonl`。匯入器採全有或全無驗證：只要有一列錯誤就停止，不產生部分成功檔案。
+預設讀取 `work/output/topic_review_queue.csv` 與 `site/data/taxonomy.json`，輸出 `work/output/topic_annotations.jsonl`。匯入器採全有或全無驗證：只要有一列錯誤就停止，不產生部分成功檔案；完成驗證後先寫入同目錄暫存檔，再以原子替換更新 sidecar，避免中斷時留下半份輸出。
 
 驗證規則：
-- 題號必須存在於本次待審清單，且不得重複。
+- 題號必須存在於本次待審清單，且標註檔與待審清單均不得有重複題號；待審清單必要欄位不可缺漏。
 - topic ID 必須存在於 taxonomy，並適用該題的 subject；共用憲法節點依 taxonomy 的 component reuse 設定跨科目共用，不會把法學緒論節點錯誤套到原住民族科目。
 - `topic_status` 僅允許 `unclassified`、`draft`、`verified`；`difficulty` 僅允許 `unknown`、`easy`、`medium`、`hard`。
-- `unclassified` 不可帶 topic IDs；`verified` 至少要有一個 topic ID，且必填 reviewer、ISO 8601 reviewed_at 與 source_version。
+- `unclassified` 不可帶 topic IDs；`verified` 至少要有一個 topic ID，且必填 reviewer、含明確時區 offset 的 ISO 8601 reviewed_at 與 source_version。
+- 沒有資料列的空白標註 CSV 會被拒絕，不會產生空 sidecar；缺少 question_id 標頭也會拒絕。
 - draft 可供後續人工檢查，但不會進入分析；匯入器不會替人工補上審查者或來源版本。
 
 JSONL sidecar 每列保留 question_id、paper_id、subject_id、topic_ids、狀態、難度、審查者、審查時間、來源版本與備註。只有後續經過明確整合及測試，且狀態為 verified 的標籤才可進入知識點分析。現階段仍未宣稱任何實際題目已完成逐題核對。
-
 
 ## 7. 科目分批審核
 
@@ -121,19 +120,18 @@ python scripts/split_topic_review_batches.py
 
 建議流程：先產生完整待審清單，再按科目分批；逐批由人工核對官方大綱與題目內容；填寫 reviewer、reviewed_at、source_version；最後使用匯入器驗證並輸出 sidecar。批次檔只是工作分配單，不代表已完成分類，也不會自動把任何題目標成 verified。
 
-
 ## 8. 匯入器與審核批次工具的現況
 
 目前工具鏈：
 - build_topic_review_queue.py 產生待審清單，僅列一般計分題，未分類題預設 unclassified。
 - split_topic_review_batches.py 依科目分組、題號穩定排序，預設每批 100 題；拒絕重複題號及必要欄位缺漏。
-- import_topic_annotations.py 驗證人工標註 CSV，成功時輸出 JSONL sidecar，不直接改寫正式題庫。verified 標籤需有 reviewer、ISO 8601 reviewed_at、source_version 與適用 topic ID。
+- import_topic_annotations.py 驗證人工標註 CSV，成功時以原子替換輸出 JSONL sidecar，不直接改寫正式題庫。
 
-待補強的邊界稽核（尚未宣稱完成）：
-1. reviewed_at 是否必須包含明確時區 offset，並拒絕 naive datetime。
-2. 空白標註檔案應明確拒絕或定義為合法空結果，不得產生含糊的成功狀態。
-3. 原始 review queue 若有重複 question_id，匯入前應先拒絕，避免 set/dict 覆蓋造成驗證盲點。
-4. 輸出應採暫存檔加原子替換；驗證失敗或寫入中斷時不得留下部分 JSONL。
-5. reconciliation 先輸出獨立衝突報告與候選 sidecar；未有完整測試前不得自動覆寫正式題庫或較可信的 verified 標籤。
+已完成的 importer 邊界防護：
+1. verified 的 reviewed_at 必須是含時區 offset 的 ISO 8601 日期時間，拒絕 naive datetime 與只有日期的字串。
+2. 空白標註檔、缺少 question_id 標頭的檔案會明確拒絕。
+3. 待審清單缺少必要欄位、空白題號或重複 question_id 時會在建立索引前拒絕，不會被 dict 覆蓋。
+4. sidecar 先寫入同目錄暫存檔、flush/fsync 後以 os.replace 原子替換；驗證失敗不會進入輸出階段。
+5. reconciliation 仍須先輸出獨立衝突報告與候選 sidecar；未有完整測試前不得自動覆寫正式題庫或較可信的 verified 標籤。
 
-以上是下一輪工程檢查項目，不代表目前 importer 已有這些保證。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
+上述程式防護已加入回歸測試；最新 CI 結果以 PR #2 Actions 為準。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
