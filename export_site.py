@@ -18,6 +18,7 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
 
+# Search index contains only ordinary practice questions; special-credit browse-only items stay separate.
 index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
 for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     key = os.path.basename(path)[:-5]
