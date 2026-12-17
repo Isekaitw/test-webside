@@ -56,6 +56,7 @@ def main():
         writer.writerow([
             "question_id", "paper_id", "subject_id", "subject",
             "topic_ids", "topic_status", "difficulty", "review_notes",
+            "reviewer", "reviewed_at", "source_version",
         ])
         writer.writerows(rows)
     print(f"輸出 {len(rows)} 題待人工核對清單：{output}")
