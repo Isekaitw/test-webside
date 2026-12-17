@@ -96,8 +96,8 @@
 
 | 檔案 | 職責 | 狀態 |
 |---|---|---|
-| site/storage-v2.js | exam_v1 備份、schema 驗證、安全遷移、session／attempt 寫入及儲存保護 | 已接入 PR #2，Node 測試 |
-| site/learning-analytics.js | 從 legacy baseline 與新 attempts 計算統計、時間序列、錯題、待加強提示及推薦 | 已接入 PR #2，Node 測試 |
+| site/storage-v2.js | exam_v1 備份、schema 驗證、安全遷移、session／attempt 寫入及儲存保護；attempt 必須屬於場次題目清單且不超過場次題數 | 已接入 PR #2，Node 測試 |
+| site/learning-analytics.js | 從 legacy baseline 與新 attempts 計算統計、時間序列、錯題、待加強提示及推薦；弱點彙整採單次分組，topic 分析再次排除非計分事件 | 已接入 PR #2，Node 測試 |
 | site/data/taxonomy.json | 官方命題大綱分類樹及適用科目設定 | 已加入 PR #2；逐題標註尚未開始 |
 | taxonomy_metadata.py | 科目名稱正規化及新題目 metadata 預設值 | 已加入 PR #2，Python 測試 |
 | scripts/build_topic_review_queue.py | 產生可人工核對的計分題分類清單 | 已加入 PR #2 |
