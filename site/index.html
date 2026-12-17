@@ -47,7 +47,7 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home";
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0;
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
@@ -86,6 +86,15 @@ function closeActiveSession(status){
 async function paper(k){
   if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
   return CACHE[k];
+}
+async function loadSearchIndex(){
+  if(SEARCH_INDEX) return SEARCH_INDEX;
+  const response=await fetch("data/search_index.json");
+  if(!response.ok) throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data)) throw new Error("搜尋索引格式不正確");
+  SEARCH_INDEX=data;
+  return SEARCH_INDEX;
 }
 async function papers(keys){
   const out = []; let i = 0;
@@ -149,22 +158,62 @@ function vHome(){
     <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select></div>
-    <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目或試卷代碼" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
+    <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目、試卷代碼或題目內容（至少 2 字）" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
+    <p id="fsearchstatus" class="mut">輸入關鍵字可搜尋題幹及閱讀測驗內容。</p>
+    <div id="fsearchresults"></div>
     <p><select id="fp" style="max-width:100%"></select></p>
     <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
     <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
-  const fill = () => { const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
-    $("#fp").innerHTML = INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).sort((a,b)=>b.k.localeCompare(a.k))
-      .map(p=>`<option value="${esc(p.k)}">${esc(p.year)}年 ${esc(p.level)}（${p.n} 題）${esc(p.k)}</option>`).join(""); };
+  const fill = async () => {
+    const seq=++homeSearchSeq;
+    const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
+    const metadataMatch=p=>!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q));
+    let questionMatches=[], searchError="";
+    if(q.length>=2){
+      try{
+        const index=await loadSearchIndex();
+        questionMatches=index.filter(item=>(String(item.s||"")+" "+String(item.p||"")).toLowerCase().includes(q));
+      }catch(e){searchError=String(e.message||e);}
+    }
+    if(seq!==homeSearchSeq)return;
+    const matchingPaperIds=new Set(questionMatches.map(item=>item.k));
+    const filteredPapers=INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||metadataMatch(p)||matchingPaperIds.has(p.k))).sort((a,b)=>b.k.localeCompare(a.k));
+    $("#fp").innerHTML=filteredPapers.map(p=>`<option value="${esc(p.k)}">${esc(p.year)}年 ${esc(p.level)}（${p.n} 題）${esc(p.k)}</option>`).join("");
+    if(searchError){
+      $("#fsearchstatus").textContent="題幹搜尋索引載入失敗（"+searchError+"）；仍可依考試名稱、科目或試卷代碼搜尋。";
+      $("#fsearchresults").innerHTML="";
+    }else if(q.length<2){
+      $("#fsearchstatus").textContent=q?"再輸入至少 1 個字元即可搜尋題幹。":"輸入關鍵字可搜尋題幹及閱讀測驗內容。";
+      $("#fsearchresults").innerHTML="";
+    }else{
+      const paperCount=matchingPaperIds.size;
+      $("#fsearchstatus").textContent=`題幹搜尋找到 ${questionMatches.length} 題，分布於 ${paperCount} 份試卷。${questionMatches.length>12?"以下顯示前 12 筆。":""}`;
+      $("#fsearchresults").innerHTML=questionMatches.slice(0,12).map(item=>`<div class="card"><div class="mut">${esc(item.year)}年 ${esc(item.level)} · ${esc(item.k)}#${item.n}</div>${item.p?`<div class="pass">${esc(item.p.slice(0,180))}</div>`:""}<div class="stem">${esc(item.s||"")}</div><button class="b p" onclick="startSearchQuestion('${esc(item.k)}',${Number(item.n)})">練習這一題</button></div>`).join("")||'<div class="mut">沒有找到符合題幹關鍵字的題目。</div>';
+    }
+    HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
+  };
   $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
   $("#fq").oninput = fill; fill();
 }
-function filtered(){ const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase(); return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q)))).map(p=>p.k); }
+let HOME_FILTERED_KEYS=[];
 async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
 async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   app.textContent="載入題目中…";
-  start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), "random", filters);
+  const keys=HOME_FILTERED_KEYS.slice();
+  if(!keys.length){app.innerHTML='<div class="card">沒有符合篩選條件的試卷。</div>';return;}
+  start(shuffle(await papers(keys)).slice(0,CONFIG.SESSION_SIZE), "random", filters);
+}
+async function startSearchQuestion(k,n){
+  app.textContent="載入題目中…";
+  try{
+    const qs=await paper(k);
+    const q=qs.find(item=>item.n===n);
+    if(!q) throw new Error("找不到題目");
+    start([{...q,k,id:k+"#"+q.n}],"search",{paper_id:k,question_id:k+"#"+q.n,query:$("#fq")?.value.trim()||""});
+  }catch(e){
+    app.innerHTML='<div class="card">題目載入失敗，請返回首頁重新搜尋。</div>';
+  }
 }
 async function startDue(){
   const ids = due(), ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
