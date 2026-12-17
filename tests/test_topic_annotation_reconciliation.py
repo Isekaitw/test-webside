@@ -125,6 +125,12 @@ class TopicAnnotationReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "必須含時區 offset"):
             self.reconcile()
 
+    def test_verified_candidate_requires_at_least_one_topic(self):
+        row = self.row(topic_status="verified", topic_ids=[])
+        self.write_annotations([row])
+        with self.assertRaisesRegex(ValueError, "verified 卻沒有 topic_ids"):
+            self.reconcile()
+
     def test_report_directory_contains_separate_candidate_and_conflict_sidecars(self):
         self.write_annotations([
             self.row("paper1#1"),
