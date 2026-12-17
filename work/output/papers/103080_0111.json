@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.2",
+ "parser_version": "0.3.1",
  "paper_flags": [
   "HARD:layout_unsupported(21/50 questions failed)"
  ],
@@ -37,6 +37,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -58,6 +61,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -81,6 +87,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -102,6 +111,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -125,6 +137,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -146,6 +161,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -169,6 +187,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -190,6 +211,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -213,6 +237,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -234,6 +261,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -257,6 +287,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -278,6 +311,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -301,6 +337,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -322,6 +361,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -345,6 +387,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -366,6 +411,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -389,6 +437,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -410,6 +461,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -433,6 +487,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -454,6 +511,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -477,6 +537,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -498,6 +561,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -521,6 +587,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -542,6 +611,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -567,6 +639,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -588,6 +663,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -611,6 +689,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -632,6 +713,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -657,6 +741,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -679,6 +766,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -693,6 +783,9 @@
    "raw": "When presenting information, good presenters try to be as____as possible. They usually speak effectively and get their point across.",
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -709,6 +802,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -723,6 +819,9 @@
    "raw": "Steven was not able to finish his assignment on time, and, instead of being honest about it, he_____an excuse in order to gain more time to complete it.",
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -739,6 +838,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -753,6 +855,9 @@
    "raw": "When small businesses start to grow, they move into bigger______and take on extra staff. lies",
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -769,6 +874,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -783,6 +891,9 @@
    "raw": "Vertical gardens are cropping up all over cities these days, transforming drab urban______into vibrant jungles of color.",
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -806,6 +917,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -820,6 +934,9 @@
    "raw": "An addiction is anything that has more power over you than you do. ol it.",
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -836,6 +953,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -850,6 +970,9 @@
    "raw": "Which of the following statements about corn is NOT true? s of corn.",
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -866,6 +989,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -879,6 +1005,9 @@
    "raw": "According to the passage, what is the new trend in raising pigs? To raise pigs for a low yield of meat and a high yield of fat.",
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -895,6 +1024,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -910,6 +1042,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -923,6 +1058,9 @@
    "raw": "According to this passage, who tends to be the victims in a bad horror movie? ",
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -939,6 +1077,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -953,6 +1094,9 @@
    "raw": "productive use of one’s time depends on the skills that others can provide.",
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -969,6 +1113,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -983,6 +1130,9 @@
    "raw": "t the opposite is true.",
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   }

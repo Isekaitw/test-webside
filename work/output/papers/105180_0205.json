@@ -12,7 +12,7 @@
   "note": "更正答案"
  },
  "expected_count": 50,
- "parser_version": "0.2",
+ "parser_version": "0.3.1",
  "paper_flags": [],
  "questions": [
   {
@@ -34,6 +34,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -57,6 +60,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -78,6 +84,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -101,6 +110,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -122,6 +134,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -145,6 +160,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -166,6 +184,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -189,6 +210,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -210,6 +234,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -233,6 +260,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -254,6 +284,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -277,6 +310,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -298,6 +334,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -321,6 +360,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -342,6 +384,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -365,6 +410,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -386,6 +434,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -409,6 +460,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -431,6 +485,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -452,10 +509,17 @@
     "C",
     "D"
    ],
+   "official_correction_reason": "第20題答B或C或BC者均給分",
    "answer": null,
+   "accepted_patterns": [
+    "B",
+    "C",
+    "BC"
+   ],
    "accepted_answers": [
     "B",
-    "C"
+    "C",
+    "BC"
    ]
   },
   {
@@ -477,6 +541,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -500,6 +567,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -521,6 +591,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -544,6 +617,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -565,6 +641,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -588,6 +667,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -609,6 +691,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -632,6 +717,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -653,6 +741,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -676,6 +767,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -697,6 +791,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -720,6 +817,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -742,6 +842,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -763,6 +866,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -787,6 +893,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -813,6 +922,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -837,6 +949,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -863,6 +978,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -887,6 +1005,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -913,6 +1034,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -937,6 +1061,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -963,6 +1090,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -987,6 +1117,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -1013,6 +1146,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -1038,6 +1174,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -1059,6 +1198,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -1082,6 +1224,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -1103,6 +1248,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -1126,6 +1274,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -1147,6 +1298,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   }

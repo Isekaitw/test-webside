@@ -16,8 +16,8 @@
   "parsed_papers": 183,
   "website_papers": 183,
   "parsed_questions": 9150,
-  "website_questions": 9142,
-  "excluded_questions": 8,
+  "website_questions": 9109,
+  "excluded_questions": 0,
   "status_counts": {
     "website_exported": 183
   },
@@ -29,8 +29,8 @@
       "parsed_papers": 14,
       "website_papers": 14,
       "parsed_questions": 700,
-      "website_questions": 699,
-      "excluded_questions": 1
+      "website_questions": 698,
+      "excluded_questions": 0
     },
     {
       "year": "102",
@@ -39,8 +39,8 @@
       "parsed_papers": 15,
       "website_papers": 15,
       "parsed_questions": 750,
-      "website_questions": 749,
-      "excluded_questions": 1
+      "website_questions": 748,
+      "excluded_questions": 0
     },
     {
       "year": "103",
@@ -49,7 +49,7 @@
       "parsed_papers": 12,
       "website_papers": 12,
       "parsed_questions": 600,
-      "website_questions": 600,
+      "website_questions": 599,
       "excluded_questions": 0
     },
     {
@@ -59,8 +59,8 @@
       "parsed_papers": 14,
       "website_papers": 14,
       "parsed_questions": 700,
-      "website_questions": 699,
-      "excluded_questions": 1
+      "website_questions": 697,
+      "excluded_questions": 0
     },
     {
       "year": "105",
@@ -69,7 +69,7 @@
       "parsed_papers": 12,
       "website_papers": 12,
       "parsed_questions": 600,
-      "website_questions": 600,
+      "website_questions": 599,
       "excluded_questions": 0
     },
     {
@@ -79,7 +79,7 @@
       "parsed_papers": 15,
       "website_papers": 15,
       "parsed_questions": 750,
-      "website_questions": 750,
+      "website_questions": 745,
       "excluded_questions": 0
     },
     {
@@ -89,7 +89,7 @@
       "parsed_papers": 11,
       "website_papers": 11,
       "parsed_questions": 550,
-      "website_questions": 550,
+      "website_questions": 546,
       "excluded_questions": 0
     },
     {
@@ -99,8 +99,8 @@
       "parsed_papers": 14,
       "website_papers": 14,
       "parsed_questions": 700,
-      "website_questions": 698,
-      "excluded_questions": 2
+      "website_questions": 693,
+      "excluded_questions": 0
     },
     {
       "year": "109",
@@ -119,8 +119,8 @@
       "parsed_papers": 12,
       "website_papers": 12,
       "parsed_questions": 600,
-      "website_questions": 599,
-      "excluded_questions": 1
+      "website_questions": 597,
+      "excluded_questions": 0
     },
     {
       "year": "111",
@@ -129,8 +129,8 @@
       "parsed_papers": 12,
       "website_papers": 12,
       "parsed_questions": 600,
-      "website_questions": 598,
-      "excluded_questions": 2
+      "website_questions": 593,
+      "excluded_questions": 0
     },
     {
       "year": "112",
@@ -149,7 +149,7 @@
       "parsed_papers": 9,
       "website_papers": 9,
       "parsed_questions": 450,
-      "website_questions": 450,
+      "website_questions": 446,
       "excluded_questions": 0
     },
     {
@@ -159,7 +159,7 @@
       "parsed_papers": 10,
       "website_papers": 10,
       "parsed_questions": 500,
-      "website_questions": 500,
+      "website_questions": 499,
       "excluded_questions": 0
     },
     {
@@ -169,7 +169,7 @@
       "parsed_papers": 8,
       "website_papers": 8,
       "parsed_questions": 400,
-      "website_questions": 400,
+      "website_questions": 399,
       "excluded_questions": 0
     }
   ],
