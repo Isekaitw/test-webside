@@ -45,6 +45,9 @@ test("migrates legacy aggregate state without fabricating attempts", () => {
   const v2 = JSON.parse(saved[V2_KEY]);
   assert.deepEqual(v2.legacy_summary, legacyFixture);
   assert.deepEqual(v2.question_state, legacyFixture);
+  v2.question_state["113080_0112#14"].r += 1;
+  assert.equal(v2.legacy_summary["113080_0112#14"].r, 5,
+    "active state changes must not mutate the archived legacy summary");
   assert.deepEqual(v2.attempts, []);
   assert.deepEqual(v2.sessions, []);
   assert.equal(validateV2(v2), true);
