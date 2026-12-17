@@ -129,7 +129,12 @@ async function startDue(){
   app.textContent="載入題目中…"; const set = new Set(ids);
   start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), "review");
 }
+function isScoredQuestion(q){
+  // Multiple accepted answer alternatives are browse-only, never scored attempts.
+  return Array.isArray(q.a) && q.a.length === 1;
+}
 function start(qs,sourceMode,filters={}){
+  qs = qs.filter(isScoredQuestion);
   if(!qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
   const sessionId = makeId("session");
   const startedAt = new Date().toISOString();
@@ -199,7 +204,7 @@ async function vWrong(){
   const ids = Object.entries(STATE).filter(([,s])=>s.w>0).sort((a,b)=>b[1].last-a[1].last).map(([id])=>id);
   if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
   app.innerHTML = '<div class="card">載入中…</div>';
-  const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id));
+  const set = new Set(ids), qs = (await papers([...new Set(ids.map(i=>i.split("#")[0]))])).filter(q=>set.has(q.id) && isScoredQuestion(q));
   window._w = qs;
   app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><button class="b p" onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
     qs.map(q=>`<div class="card"><div class="mut">${esc(q.id)} · 錯 ${STATE[q.id].w} 次</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")}</div></div>`).join("");
