@@ -47,7 +47,7 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, DATA = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home";
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home";
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
@@ -236,6 +236,21 @@ function exportLearningData(){
   a.href=url;a.download="exam-learning-data-"+new Date().toISOString().slice(0,10)+".json";
   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
+function renderTaxonomyOutline(){
+  if(!TAXONOMY || !Array.isArray(TAXONOMY.subjects)) return '<p class="mut">官方命題大綱分類資料載入失敗；不影響一般練習。</p>';
+  const countTopics=items=>(items||[]).reduce((n,t)=>n+1+countTopics(t.children),0);
+  return TAXONOMY.subjects.map(subject=>{
+    const components=subject.components.map(component=>{
+      const topics=component.reuse_subject_component
+        ? '<p class="mut">沿用一般法學知識科目的憲法分類。</p>'
+        : (component.topics||[]).map(topic=>`<li>${esc(topic.name)}${topic.children?.length?`<ul>${topic.children.map(child=>`<li>${esc(child.name)}</li>`).join("")}</ul>`:""}</li>`).join("");
+      const topicCount=countTopics(component.topics);
+      const status=component.outline_status==="official_outline"?"官方大綱已建立":"官方尚未建置大綱";
+      return `<details class="topic-component"><summary>${esc(component.name)} <span class="mut">（${status}；${topicCount} 個分類節點）</span></summary>${topics? `<ul class="data-list">${topics}</ul>`: `<p class="mut">${esc(component.note||"尚無正式分類項目。")}</p>`}</details>`;
+    }).join("");
+    return `<section><b>${esc(subject.name)}</b> <span class="mut">（${subject.papers_in_inventory} 份試卷）</span>${components}</section>`;
+  }).join('<hr>');
+}
 async function vStats(){
   const summary=LearningAnalytics.summarize(DATA);
   const attempts=LearningAnalytics.getAttempts(DATA);
@@ -279,7 +294,8 @@ async function vStats(){
   <div class="card"><h2>近 30 日作答量</h2><p class="mut">以 UTC 日期分組；僅顯示實際有作答的日期，不回填舊版無日期紀錄。</p>${dailyHtml}</div>
   <div class="card"><h2>近 12 週正確率</h2><p class="mut">每週只統計新逐次紀錄，圖表旁顯示正確率；各週樣本數：${weekly.filter(x=>x.total).map(x=>x.week.slice(5)+" "+x.total+"次").join("、")||"尚無資料"}。</p>${weeklyHtml}</div>
   <div class="card"><h2>待加強題目</h2><p class="mut">這是單題層級提示，不代表整個科目或知識領域能力；需至少 5 次新作答，且最近 10 次（或可用樣本）答對率低於 60%。</p><ul class="data-list">${weakHtml}</ul></div>
-  <div class="card"><h2>知識點弱項分析</h2><p class="mut">${topicAnalysis.length?"已依人工確認的分類計算。":"目前題庫尚無已驗證的章節／知識點標籤，因此不推斷科目弱點。未分類題目仍可正常練習與計分。"}</p></div>
+  <div class="card"><h2>官方命題大綱知識點架構</h2><p class="mut">以下章節依考選部公開命題大綱整理，作為逐題標註的分類依據；目前題目標註尚未開始，不能直接當成個人弱點分析。只有人工核對後標為 verified 的題目才會納入分析。</p>${renderTaxonomyOutline()}</div>
+  <div class="card"><h2>知識點弱項分析</h2><p class="mut">${topicAnalysis.length?"已依人工確認的分類計算。":"目前尚無已驗證的逐題知識點標籤，因此不推斷科目弱點。未分類題目仍可正常練習與計分。"}</p></div>
   <div class="card"><h2>下一步練習建議</h2><p class="mut">依序安排到期複習、曾答錯且最近未答對的題目、尚未作答的題目；不使用未驗證知識點分類。</p><ul class="data-list">${recHtml}</ul><button class="b p" ${recommendations.length?"":"disabled"} onclick="startRecommended()">開始推薦練習</button></div>
   <div class="card"><h2>資料備份</h2><p class="mut">學習紀錄目前只存在這個瀏覽器。建議定期匯出備份；匯出的檔案包含作答紀錄，請自行妥善保管。</p><button class="b" onclick="exportLearningData()">匯出學習紀錄 JSON</button></div>
   <div class="card"><h2>清除紀錄</h2><p class="mut">清除前請先匯出備份。清除會移除本機 v2 學習紀錄，不會清除保留的 exam_v1 與 exam_v1_backup。</p><button class="b" onclick="if(confirm('確定清除新版學習紀錄？建議先匯出備份。')){DATA=ExamStorageV2.createV2();STATE=DATA.question_state;save();render()}">清除新版學習紀錄</button></div>`;
@@ -289,5 +305,10 @@ function vAbout(){
   <p class="mut">即將推出：詳解、相關法條、考點與命題熱度、雲端同步、進階方案。</p></div>`;
 }
 window.addEventListener("pagehide",()=>{ if(sess) closeActiveSession("interrupted"); });
-(async()=>{ load(); try{ INDEX = await (await fetch("data/index.json")).json(); }catch(e){ app.textContent = "題庫資料載入失敗，請確認 data 資料夾存在。"; return; } render(); })();
+(async()=>{ load(); try{
+  const [indexResponse,taxonomyResponse]=await Promise.all([fetch("data/index.json"),fetch("data/taxonomy.json")]);
+  if(!indexResponse.ok) throw new Error("index");
+  INDEX=await indexResponse.json();
+  TAXONOMY=taxonomyResponse.ok?await taxonomyResponse.json():null;
+}catch(e){app.textContent="題庫資料載入失敗，請確認 data 資料夾存在。";return;} render(); })();
 </script></body></html>
