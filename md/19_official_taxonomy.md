@@ -82,7 +82,7 @@ python scripts/build_topic_review_queue.py
 - exporter 新輸出的題目預設 `topic_ids=[]`、`topic_status=unclassified`、`difficulty=unknown`。
 - 網站統計頁顯示官方大綱分類架構，並明確提示逐題分類尚未開始。
 - taxonomy 檔案載入失敗時，不阻斷題庫索引與一般練習。
-- 自動化驗收：PR #2 原有 CI 曾通過 Node 20 測試 32 項及 Python 測試 16 項；本輪 importer 邊界測試需以最新 CI 結果為準。
+- 自動化驗收：PR #2 最新 CI run 49985834585 成功；Node 20 測試 32 項、Python 測試 21 項（含本輪 importer 邊界回歸測試）。
 - 目前尚未完成 9,142 題逐題人工標註；因此知識點弱點分析仍不會顯示推測結果。
 - 本階段不新增帳號、雲端同步、AI API、付款或訂閱。
 
@@ -134,4 +134,4 @@ python scripts/split_topic_review_batches.py
 4. sidecar 先寫入同目錄暫存檔、flush/fsync 後以 os.replace 原子替換；驗證失敗不會進入輸出階段。
 5. reconciliation 仍須先輸出獨立衝突報告與候選 sidecar；未有完整測試前不得自動覆寫正式題庫或較可信的 verified 標籤。
 
-上述程式防護已加入回歸測試；最新 CI 結果以 PR #2 Actions 為準。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
+上述程式防護已加入回歸測試；PR #2 最新 CI run 49985834585 已成功，包含 Node 測試、Python 語法編譯及四組 Python 測試腳本。逐題人工標註尚未開始，PR #2 仍未合併、未部署。
