@@ -101,8 +101,8 @@
 | site/data/taxonomy.json | 官方命題大綱分類樹及適用科目設定 | 已加入 PR #2；逐題標註尚未開始 |
 | taxonomy_metadata.py | 科目名稱正規化及新題目 metadata 預設值 | 已加入 PR #2，Python 測試 |
 | scripts/build_topic_review_queue.py | 產生可人工核對的計分題分類清單 | 已加入 PR #2 |
-| scripts/import_topic_annotations.py | 驗證人工標註 CSV 並輸出 JSONL sidecar，不直接覆寫題庫 | 已加入 PR #2 |
+| scripts/import_topic_annotations.py | 驗證人工標註 CSV，要求時區、唯一題號及必要審查欄位，原子輸出 JSONL sidecar | 已加入 PR #2，Python 測試 |\n| scripts/reconcile_topic_annotations.py | 比對已驗證 sidecar 與網站題庫，輸出 candidates／conflicts／unchanged 報告；保留既有非預設標籤，不改正式題庫 | 已加入 PR #2，Python 測試 |
 | scripts/split_topic_review_batches.py | 按科目及穩定題號分割審核批次 | 已加入 PR #2 |
-| tests/test_* | 儲存、分析、網站語法、taxonomy、匯入及分批測試 | Node 32 項、Python 16 項曾通過 CI |
+| tests/test_* | 儲存、分析、網站語法、taxonomy、匯入、reconciliation 及分批測試 | 最新 CI run 49986326014：Node 32 項、Python 30 項通過 |
 
 PR #2 仍是 draft PR，尚未合併或部署。特殊給分題瀏覽專區屬 PR #1，不能描述為 PR #2 或 main 已有功能。
