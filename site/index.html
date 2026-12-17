@@ -22,6 +22,7 @@ button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:va
 </style></head><body>
 <header><b>國考題庫練習</b><nav id="nav"></nav></header>
 <main id="app">載入中…</main>
+<script src="storage-v2.js"></script>
 <script>
 "use strict";
 // ===== 設定區（之後要開功能、填網址都改這裡）=====
@@ -37,10 +38,38 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, sess = null, view = "home";
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, STORAGE_WARNING = "", sess = null, view = "home";
 
-function load(){ try{ STATE = JSON.parse(localStorage.getItem("exam_v1")||"{}"); }catch(e){ STATE = {}; } }
-function save(){ try{ localStorage.setItem("exam_v1", JSON.stringify(STATE)); }catch(e){} }
+function load(){
+  const result = ExamStorageV2.migrateStorage(localStorage);
+  if(result.status === "migrated" || result.status === "already_migrated"){
+    DATA = result.data;
+  } else if(result.status === "no_legacy_data"){
+    DATA = ExamStorageV2.createV2();
+    const saved = ExamStorageV2.saveV2(localStorage, DATA);
+    if(saved.status !== "saved") STORAGE_WARNING = "本機儲存空間無法寫入；本次作答紀錄可能無法保存。";
+  } else {
+    DATA = ExamStorageV2.createV2();
+    STORAGE_WARNING = "舊版紀錄無法安全遷移（"+result.status+"）。原始資料未刪除；目前新作答紀錄可能無法保存。";
+  }
+  STATE = DATA.question_state;
+}
+function save(){
+  if(!DATA) return;
+  DATA.question_state = STATE;
+  DATA.updated_at = new Date().toISOString();
+  const result = ExamStorageV2.saveV2(localStorage, DATA);
+  if(result.status !== "saved") STORAGE_WARNING = "瀏覽器儲存失敗；請先備份網站資料，避免紀錄遺失。";
+}
+function makeId(prefix){
+  const random = typeof crypto !== "undefined" && crypto.randomUUID
+    ? crypto.randomUUID() : Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+  return prefix+"-"+random;
+}
+function closeActiveSession(status){
+  if(!sess || !DATA) return;
+  if(ExamStorageV2.closeSession(DATA, sess.sessionId, status)) save();
+}
 async function paper(k){
   if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
   return CACHE[k];
@@ -59,7 +88,10 @@ function nav(){
   const t = {home:"首頁",wrong:"錯題本",stats:"統計",about:"關於"};
   $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("");
 }
-function go(v){ view = v; sess = null; render(); }
+function go(v){
+  if(sess) closeActiveSession("abandoned");
+  view = v; sess = null; render();
+}
 
 function render(){
   nav();
@@ -83,16 +115,28 @@ function vHome(){
   $("#fy").onchange = $("#fl").onchange = fill; fill();
 }
 function filtered(){ const y=$("#fy").value,l=$("#fl").value; return INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)).map(p=>p.k); }
-async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), false); }
-async function startRandom(){ app.textContent="載入題目中…"; start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), false); }
+async function startPaper(){ const k=$("#fp").value; if(!k) return; start(await papers([k]), "paper", {paper_id:k}); }
+async function startRandom(){
+  const filters = {year:$("#fy").value, level:$("#fl").value};
+  app.textContent="載入題目中…";
+  start(shuffle(await papers(filtered())).slice(0,CONFIG.SESSION_SIZE), "random", filters);
+}
 async function startDue(){
   const ids = due(), ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
   app.textContent="載入題目中…"; const set = new Set(ids);
-  start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), true);
+  start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), "review");
 }
-function start(qs,rev){
+function start(qs,sourceMode,filters={}){
   if(!qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
-  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0}; view = "quiz"; render();
+  const sessionId = makeId("session");
+  const startedAt = new Date().toISOString();
+  DATA.sessions.push(ExamStorageV2.createSession({
+    sessionId, userKey:DATA.user_key, sourceMode,
+    questionIds:qs.map(q=>q.id), filters, startedAt
+  }));
+  sess = {qs, i:0, sure:null, picked:null, right:0, wrong:0,
+    sessionId, sourceMode, questionStartedAt:Date.now()};
+  save(); view = "quiz"; render();
 }
 function vQuiz(){
   const q = sess.qs[sess.i], done = sess.picked!==null;
@@ -119,7 +163,20 @@ function report(q){ const u = CONFIG.REPORT_URL ? CONFIG.REPORT_URL+(CONFIG.REPO
   return u ? `<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">回報錯誤</a>` : `<span class="mut">回報錯誤請告知題號：${esc(q.id)}</span>`; }
 function setSure(v){ sess.sure = v; render(); }
 function pick(i){
-  const q = sess.qs[sess.i]; sess.picked = i; const ok = q.a.includes(L[i]);
+  if(!sess || sess.picked!==null) return;
+  const q = sess.qs[sess.i], answeredAt = new Date().toISOString();
+  sess.picked = i; const ok = q.a.includes(L[i]);
+  const event = {
+    attempt_id:makeId("attempt"), user_key:DATA.user_key,
+    session_id:sess.sessionId, question_id:q.id,
+    selected_answer:L[i], is_correct:ok,
+    confidence:sess.sure===true?"sure":"guess",
+    answered_at:answeredAt,
+    answer_version:q.answer_version||null,
+    scoring_status:"scored", source_mode:sess.sourceMode,
+    duration_ms:Math.max(0,Date.now()-sess.questionStartedAt)
+  };
+  ExamStorageV2.appendAttempt(DATA,event);
   const s = STATE[q.id] || {box:0,due:0,w:0,r:0};
   if(ok){ s.r++; sess.right++;
     if(sess.sure){ s.box = Math.min(s.box+1, CONFIG.SRS_DAYS.length); s.due = today()+CONFIG.SRS_DAYS[s.box-1]; }
@@ -128,8 +185,11 @@ function pick(i){
   s.last = Date.now(); STATE[q.id] = s; save(); render();
 }
 function next(){
-  if(sess.i+1<sess.qs.length){ sess.i++; sess.sure = null; sess.picked = null; render(); return; }
-  const r = sess; sess = null; view = "home"; nav();
+  if(sess.i+1<sess.qs.length){
+    sess.i++; sess.sure = null; sess.picked = null;
+    sess.questionStartedAt = Date.now(); render(); return;
+  }
+  const r = sess; closeActiveSession("completed"); sess = null; view = "home"; nav();
   app.innerHTML = `<div class="card"><h2>完成</h2><p>答對 ${r.right} 題，答錯 ${r.wrong} 題。</p><button class="b p" onclick="go('home')">回首頁</button></div>`;
 }
 async function vWrong(){
@@ -150,5 +210,6 @@ function vAbout(){
   app.innerHTML = `<div class="card"><h2>關於</h2><p>題目與答案來源為考選部公開之歷屆試題與答案，本站非官方網站，一切以考選部公告為準。進度只存在你的瀏覽器，不需登入。</p>
   <p class="mut">即將推出：詳解、相關法條、考點與命題熱度、雲端同步、進階方案。</p></div>`;
 }
+window.addEventListener("pagehide",()=>{ if(sess) closeActiveSession("interrupted"); });
 (async()=>{ load(); try{ INDEX = await (await fetch("data/index.json")).json(); }catch(e){ app.textContent = "題庫資料載入失敗，請確認 data 資料夾存在。"; return; } render(); })();
 </script></body></html>
