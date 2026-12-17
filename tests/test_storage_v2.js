@@ -133,6 +133,15 @@ test("creates a session with a planned question list and active status", () => {
   assert.deepEqual(session.question_ids, ["paper#1", "paper#2"]);
 });
 
+test("validates session source modes and unique planned question IDs", () => {
+  assert.throws(() => createSession({
+    sessionId:"s-duplicate",sourceMode:"paper",questionIds:["p#1","p#1"]
+  }), /unique question IDs/);
+  assert.throws(() => createSession({
+    sessionId:"s-mode",sourceMode:"unknown",questionIds:["p#1"]
+  }), /supported source mode/);
+});
+
 test("appends an attempt once and updates its active session count", () => {
   const data = createV2({}, "2026-12-17T00:00:00.000Z");
   data.sessions.push(createSession({
