@@ -278,17 +278,18 @@ async function startDue(){
     app.innerHTML='<div class="card">目前沒有到期複習題目。<button class="b" onclick="render()">返回</button></div>';
     return;
   }
-  const ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
+  const knownPaperKeys=new Set(INDEX.map(p=>p.k));
+  const ks=[...new Set(ids.map(id=>id.split("#")[0]).filter(k=>knownPaperKeys.has(k)))];
   app.textContent="載入到期複習題目中…";
   try{
-    // Review sessions must be complete; never silently start with only the papers that loaded.
+    // Load every known source strictly; legacy IDs outside today's scored bank are excluded explicitly.
     const loaded=await papersStrict(ks);
-    const dueIds=new Set(ids);
-    const questions=loaded.filter(q=>dueIds.has(q.id) && isScoredQuestion(q));
-    if(questions.length!==ids.length){
-      throw new Error("到期清單與一般題庫資料不一致");
+    const matched=matchScoredQuestions(loaded,ids);
+    if(!matched.questions.length){
+      app.innerHTML='<div class="card"><h2>目前沒有可複習的計分題目</h2><p>到期紀錄中沒有仍屬於一般計分題庫的題目；舊版或特殊題紀錄不會加入一般複習。</p><button class="b" onclick="render()">返回</button></div>';
+      return;
     }
-    start(shuffle(questions), "review");
+    start(shuffle(matched.questions), "review", {excluded_due_count:matched.unavailableCount});
   }catch(e){
     app.innerHTML='<div class="card"><h2>到期複習暫時無法完整載入</h2><p>部分題目資料讀取失敗或已不在一般計分題庫中，因此沒有開始不完整的複習場次。請確認網路後重新進入。</p><button class="b" onclick="render()">返回</button></div>';
   }
@@ -301,6 +302,11 @@ function isScoredQuestion(q){
      typeof q.a[0] !== "string" || !/^[A-E]$/.test(q.a[0])) return false;
   const answerIndex = q.a[0].charCodeAt(0) - 65;
   return Array.isArray(q.o) && answerIndex < q.o.length;
+}
+function matchScoredQuestions(loaded, ids){
+  const wanted=new Set(ids);
+  const questions=loaded.filter(q=>wanted.has(q.id) && isScoredQuestion(q));
+  return {questions,unavailableCount:ids.length-questions.length};
 }
 function start(qs,sourceMode,filters={}){
   qs = qs.filter(isScoredQuestion);
@@ -406,30 +412,34 @@ async function vWrong(){
     .map(s=>s.question_id);
   if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
   app.innerHTML = '<div class="card">載入中…</div>';
-  let qs;
+  let qs, unavailableCount=0;
   try {
     const loaded = await papersStrict([...new Set(ids.map(i=>i.split("#")[0]))]);
-    const set = new Set(ids);
-    qs = loaded.filter(q=>set.has(q.id) && isScoredQuestion(q));
+    const matched=matchScoredQuestions(loaded,ids);
+    qs=matched.questions;
+    unavailableCount=matched.unavailableCount;
   } catch (e) {
     app.innerHTML = '<div class="card"><h2>錯題本暫時無法完整載入</h2><p>部分試卷資料讀取失敗，因此沒有顯示不完整的錯題清單。請確認網路後重新進入。</p></div>';
     return;
   }
   window._w = qs;
   const byId = new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
-  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p><button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
+  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p>${unavailableCount?`<p class="mut">另有 ${unavailableCount} 筆歷史錯題已不在目前一般計分題庫，因此不列入重做。</p>`:""}<button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
     qs.map(q=>{const z=byId.get(q.id)||{}, st=STATE[q.id]||{}; return `<div class="card"><div class="mut">${esc(q.id)} · 歷史答錯 ${z.wrong||0} 次 · ${z.last_result===true?"最近一次答對":z.last_result===false?"最近一次答錯":"尚無新作答事件"}</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")} · 待複習：${Number.isFinite(st.due)&&st.due<=today()?"已到期":"未到期"}</div></div>`;}).join("");
 }
 async function startRecommended(){
   const ids=(window._recommended||[]).map(x=>x.question_id);
   if(!ids.length)return;
   app.textContent="載入推薦題目中…";
-  const set=new Set(ids);
   try {
     const loaded=await papersStrict([...new Set(ids.map(id=>id.split("#")[0]))]);
-    const qs=loaded.filter(q=>set.has(q.id) && isScoredQuestion(q));
-    if(!qs.length){app.textContent="推薦題目目前無法使用，請稍後再試。";return;}
-    start(qs,"recommended");
+    const matched=matchScoredQuestions(loaded,ids);
+    if(matched.unavailableCount){
+      app.innerHTML='<div class="card"><h2>推薦題目清單已變動</h2><p>有 '+matched.unavailableCount+' 筆推薦題目已不在一般計分題庫。為避免與原推薦清單不一致，本次沒有開始；請重新整理統計頁取得最新推薦。</p><button class="b" onclick="go(\'stats\')">重新載入推薦</button></div>';
+      return;
+    }
+    if(!matched.questions.length){app.textContent="推薦題目目前無法使用，請稍後再試。";return;}
+    start(matched.questions,"recommended");
   } catch(e) {
     app.textContent="推薦題目載入不完整，為避免漏題，本次沒有開始。請確認網路後重試。";
   }
@@ -468,11 +478,18 @@ async function vStats(){
   const sampledPapers=shuffle(INDEX.map(p=>p.k)).slice(0,4);
   const priorityIds=LearningAnalytics.priorityCandidates(DATA,STATE,today());
   const weakIds=weak.map(x=>x.question_id);
+  const knownPaperKeys=new Set(INDEX.map(p=>p.k));
   const candidatePapers=[...new Set([
     ...sampledPapers,...priorityIds.map(id=>id.split("#")[0]),
     ...weakIds.map(id=>id.split("#")[0])
-  ])];
-  const candidateQuestions=(await papers(candidatePapers)).filter(isScoredQuestion);
+  ])].filter(k=>knownPaperKeys.has(k));
+  let candidateQuestions;
+  try{
+    candidateQuestions=(await papersStrict(candidatePapers)).filter(isScoredQuestion);
+  }catch(e){
+    app.innerHTML='<div class="card"><h2>統計與推薦暫時無法完整載入</h2><p>建立推薦清單時有試卷資料讀取失敗。為避免顯示不完整的推薦，請確認網路後重新進入統計頁。</p><button class="b" onclick="go(\'stats\')">重新載入</button></div>';
+    return;
+  }
   const candidateIds=[...new Set(candidateQuestions.map(q=>q.id))];
   const questionById=new Map(candidateQuestions.map(q=>[q.id,q]));
   const recommendations=LearningAnalytics.recommend(DATA,candidateIds,STATE,10);
