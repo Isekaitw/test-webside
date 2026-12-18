@@ -493,7 +493,7 @@ async function vStats(){
 }
 function vAbout(){
   app.innerHTML = `<div class="card"><h2>關於</h2><p>題目與答案來源為考選部公開之歷屆試題與答案，本站非官方網站，一切以考選部公告為準。進度只存在你的瀏覽器，不需登入。</p>
-  <p class="mut">即將推出：詳解、相關法條、考點與命題熱度、雲端同步、進階方案。</p></div>`;
+  <p class="mut">目前尚未提供逐題詳解、相關法條、考點與命題熱度、帳號或雲端同步。學習紀錄只保存在目前瀏覽器，請定期匯出備份；未來功能是否新增將另行評估。</p></div>`;
 }
 window.addEventListener("pagehide",()=>{ if(sess) closeActiveSession("interrupted"); });
 (async()=>{ load(); try{
