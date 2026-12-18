@@ -161,7 +161,8 @@ function vHome(){
   <div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題</p>
     <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
-    <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select></div>
+    <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select>
+    <button class="b" id="clearFilters" type="button">清除篩選</button></div>
     <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目、試卷代碼或題目內容（至少 2 字）" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
     <p id="fsearchstatus" class="mut">輸入關鍵字可搜尋題幹及閱讀測驗內容。</p>
     <div id="fsearchresults"></div>
@@ -188,6 +189,9 @@ function vHome(){
     if(searchError){
       $("#fsearchstatus").textContent="題幹搜尋索引載入失敗（"+searchError+"）；仍可依考試名稱、科目或試卷代碼搜尋。";
       $("#fsearchresults").innerHTML="";
+    }else if(!filteredPapers.length){
+      $("#fsearchstatus").textContent="沒有符合目前篩選條件的試卷或題目；可清除篩選後重試。";
+      $("#fsearchresults").innerHTML="";
     }else if(q.length<2){
       $("#fsearchstatus").textContent=q?"再輸入至少 1 個字元即可搜尋題幹。":"輸入關鍵字可搜尋題幹及閱讀測驗內容。";
       $("#fsearchresults").innerHTML="";
@@ -206,7 +210,15 @@ function vHome(){
     return HOME_FILTER_PROMISE;
   };
   $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
-  $("#fq").oninput = fill; fill();
+  $("#fq").oninput = fill;
+  $("#clearFilters").onclick = () => {
+    $("#fy").value = "";
+    $("#fl").value = "";
+    $("#fs").value = "";
+    $("#fq").value = "";
+    fill();
+  };
+  fill();
 }
 let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
 function showMoreSearchResults(){ if(typeof HOME_SEARCH_RENDER!=="function") return; HOME_SEARCH_LIMIT+=12; HOME_SEARCH_RENDER(); }
