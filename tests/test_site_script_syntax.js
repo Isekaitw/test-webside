@@ -38,11 +38,11 @@ test("only valid single-answer scored questions enter practice", () => {
 
 test("homepage can clear combined filters and reports an empty filter result", () => {
   assert.match(html, /id="clearFilters"/);
-  assert.match(inlineScript, /$("#clearFilters")\.onclick/);
-  assert.match(inlineScript, /$("#fy")\.value = ""/);
-  assert.match(inlineScript, /$("#fl")\.value = ""/);
-  assert.match(inlineScript, /$("#fs")\.value = ""/);
-  assert.match(inlineScript, /$("#fq")\.value = ""/);
+  assert.match(inlineScript, /\$\("#clearFilters"\)\.onclick/);
+  assert.match(inlineScript, /\$\("#fy"\)\.value = ""/);
+  assert.match(inlineScript, /\$\("#fl"\)\.value = ""/);
+  assert.match(inlineScript, /\$\("#fs"\)\.value = ""/);
+  assert.match(inlineScript, /\$\("#fq"\)\.value = ""/);
   assert.match(inlineScript, /沒有符合目前篩選條件的試卷或題目/);
 });
 
