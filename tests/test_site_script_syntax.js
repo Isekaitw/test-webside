@@ -36,6 +36,16 @@ test("only valid single-answer scored questions enter practice", () => {
   assert.equal(isScoredQuestion({a:["A"]}), false);
 });
 
+test("homepage can clear combined filters and reports an empty filter result", () => {
+  assert.match(html, /id="clearFilters"/);
+  assert.match(inlineScript, /$("#clearFilters")\.onclick/);
+  assert.match(inlineScript, /$("#fy")\.value = ""/);
+  assert.match(inlineScript, /$("#fl")\.value = ""/);
+  assert.match(inlineScript, /$("#fs")\.value = ""/);
+  assert.match(inlineScript, /$("#fq")\.value = ""/);
+  assert.match(inlineScript, /沒有符合目前篩選條件的試卷或題目/);
+});
+
 test("homepage supports searchable question text and direct single-question practice", () => {
   assert.match(html, /id="fsearchresults"/);
   assert.match(html, /搜尋考試名稱、科目、試卷代碼或題目內容/);
