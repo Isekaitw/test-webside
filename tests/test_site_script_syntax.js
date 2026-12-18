@@ -159,7 +159,6 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(inlineScript, /matched\.unavailableCount/);
   assert.match(inlineScript, /papersStrict\(candidatePapers\)/);
   assert.doesNotMatch(inlineScript, /candidateQuestions=\(await papers\(candidatePapers\)\)/);
-  assert.match(html, /candidateQuestions=\(await papers\(candidatePapers\)\)\.filter\(isScoredQuestion\)/);
   assert.match(html, /const weakIds=weak\.map/);
   assert.match(html, /data\/taxonomy\.json/);
   assert.match(html, /function renderTaxonomyOutline/);
