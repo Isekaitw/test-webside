@@ -247,9 +247,25 @@ async function startSearchQuestion(k,n){
   }
 }
 async function startDue(){
-  const ids = due(), ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
-  app.textContent="載入題目中…"; const set = new Set(ids);
-  start(shuffle((await papers(ks)).filter(q=>set.has(q.id))), "review");
+  const ids = due();
+  if(!ids.length){
+    app.innerHTML='<div class="card">目前沒有到期複習題目。<button class="b" onclick="render()">返回</button></div>';
+    return;
+  }
+  const ks = [...new Set(ids.map(i=>i.split("#")[0]))].filter(k=>INDEX.some(p=>p.k===k));
+  app.textContent="載入到期複習題目中…";
+  try{
+    // Review sessions must be complete; never silently start with only the papers that loaded.
+    const loaded=await papersStrict(ks);
+    const dueIds=new Set(ids);
+    const questions=loaded.filter(q=>dueIds.has(q.id) && isScoredQuestion(q));
+    if(questions.length!==ids.length){
+      throw new Error("到期清單與一般題庫資料不一致");
+    }
+    start(shuffle(questions), "review");
+  }catch(e){
+    app.innerHTML='<div class="card"><h2>到期複習暫時無法完整載入</h2><p>部分題目資料讀取失敗或已不在一般計分題庫中，因此沒有開始不完整的複習場次。請確認網路後重新進入。</p><button class="b" onclick="render()">返回</button></div>';
+  }
 }
 function isScoredQuestion(q){
   // Only one valid A-E answer with a matching option is scoreable.
