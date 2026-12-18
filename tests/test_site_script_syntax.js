@@ -57,6 +57,12 @@ test("homepage supports searchable question text and direct single-question prac
   assert.match(inlineScript, /questionMatches=index\.filter\(item=>\(!y\|\|item\.year==y\)&&\(!l\|\|item\.level==l\)&&\(!s\|\|item\.subject===s\)/);
 });
 
+test("about page does not promise unavailable cloud or premium features", () => {
+  assert.match(inlineScript, /目前尚未提供逐題詳解/);
+  assert.match(inlineScript, /學習紀錄只保存在目前瀏覽器/);
+  assert.doesNotMatch(inlineScript, /即將推出：.*雲端同步/);
+});
+
 test("completed practice renders a result summary and supports wrong-answer retry", () => {
   assert.match(inlineScript, /function vResult\(\)/);
   assert.match(inlineScript, /LAST_RESULT = \{/);
