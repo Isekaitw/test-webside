@@ -174,3 +174,12 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 
 - Run `50277610613`：Python regression tests與browser answer-logic tests通過；run `50277610579`：parser regression、PDF re-parse、網站匯出與preview artifact成功。
 - Run `50277610602`：Node測試發現另一條既有靜態斷言仍要求統計頁使用寬鬆的 `papers()`，與本次改成嚴格載入的設計相反。已移除該過時斷言，保留新嚴格載入斷言，提交 `7d565cec717372feb8185a7df4bda5db8f93012f`；等待下一輪storage／analytics CI確認。
+
+
+### 第 14 節最終驗證結果
+
+- Run `50277714720`：Python regression tests 與 browser answer-logic tests 全部成功。
+- Run `50277714896`：Node storage／analytics／site syntax／taxonomy／search-index 測試，以及全部 Python metadata 工具測試成功；新增 matcher 回歸測試已通過。
+- Run `50277405691`：與本次網站程式修改相同的程式碼版本已完成 parser regression、PDF re-parse、網站資料匯出與 preview artifact 上傳；artifact `website-preview-v03` 成功產生，未部署。
+- Run `50277715024` 因後續提交更新而取消，並非測試失敗；前一個 preview run `50277405691` 已成功。
+- PR #3 仍維持 draft、未合併、未部署；以上結果只代表自動化測試與預覽輸出，不代表真實瀏覽器端到端驗收。
