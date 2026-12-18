@@ -24,6 +24,20 @@ test("site loads the versioned storage module before the application", () => {
 const eligibilitySource = inlineScript.match(/function isScoredQuestion\(q\)\s*\{[\s\S]*?\n\}/)?.[0];
 assert.ok(eligibilitySource, "scored-question eligibility guard should exist");
 const isScoredQuestion = vm.runInNewContext("(" + eligibilitySource + ")");
+const matcherSource = inlineScript.match(/function matchScoredQuestions\(loaded,ids\)\s*\{[\s\S]*?\n\}/)?.[0];
+assert.ok(matcherSource, "strict scored-question matcher should exist");
+const matchScoredQuestions = vm.runInNewContext("(" + matcherSource.replace("isScoredQuestion(q)","eligible(q)") + ")",{eligible:isScoredQuestion});
+
+test("strict question matching reports unavailable and non-scored IDs",()=>{
+  const loaded=[
+    {id:"p#1",a:["A"],o:["x","y"]},
+    {id:"p#2",a:["ALL"],o:["x","y"]},
+    {id:"p#3",a:["B"],o:["x","y"]}
+  ];
+  const result=matchScoredQuestions(loaded,["p#1","p#2","p#4"]);
+  assert.deepEqual(Array.from(result.questions,q=>q.id),["p#1"]);
+  assert.equal(result.unavailableCount,2);
+});
 
 test("only valid single-answer scored questions enter practice", () => {
   assert.equal(isScoredQuestion({a:["A"],o:["a","b","c","d"],scoring_status:"scored"}), true);
@@ -141,6 +155,10 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /LearningAnalytics\.verifiedTopicAnalysis/);
   assert.match(html, /exportLearningData/);
   assert.match(html, /function startRecommended/);
+  assert.match(inlineScript, /matchScoredQuestions\(loaded,ids\)/);
+  assert.match(inlineScript, /matched\.unavailableCount/);
+  assert.match(inlineScript, /papersStrict\(candidatePapers\)/);
+  assert.doesNotMatch(inlineScript, /candidateQuestions=\(await papers\(candidatePapers\)\)/);
   assert.match(html, /candidateQuestions=\(await papers\(candidatePapers\)\)\.filter\(isScoredQuestion\)/);
   assert.match(html, /const weakIds=weak\.map/);
   assert.match(html, /data\/taxonomy\.json/);
