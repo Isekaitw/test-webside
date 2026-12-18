@@ -50,10 +50,28 @@ test("homepage can clear combined filters and reports an empty filter result", (
   assert.match(inlineScript, /沒有符合目前篩選條件的試卷或題目/);
 });
 
+const randomCandidateSource = inlineScript.match(/function randomQuestionCandidates\(index,paperIndex,filters=\{\}\)\s*\{[\s\S]*?\n\}/)?.[0];
+assert.ok(randomCandidateSource, "random candidate filtering helper should exist");
+const randomQuestionCandidates = vm.runInNewContext("(" + randomCandidateSource + ")");
+
+test("random practice candidates respect question text and paper metadata filters", () => {
+  const paperIndex = [{k:"paper-a",year:"110",level:"三等",subject:"法學"},{k:"paper-b",year:"110",level:"三等",subject:"英文"}];
+  const searchIndex = [
+    {k:"paper-a",n:1,year:"110",level:"三等",subject:"法學",exam:"司法考試",s:"行政法題目",p:""},
+    {k:"paper-a",n:2,year:"110",level:"三等",subject:"法學",exam:"司法考試",s:"民法題目",p:""},
+    {k:"paper-b",n:1,year:"110",level:"三等",subject:"英文",exam:"司法考試",s:"English question",p:""}
+  ];
+  assert.deepEqual(Array.from(randomQuestionCandidates(searchIndex,paperIndex,{query:"行政法"}),x=>x.k+"#"+x.n),["paper-a#1"]);
+  assert.deepEqual(Array.from(randomQuestionCandidates(searchIndex,paperIndex,{query:"司法考試"}),x=>x.k+"#"+x.n),["paper-a#1","paper-a#2","paper-b#1"]);
+  assert.deepEqual(Array.from(randomQuestionCandidates(searchIndex,paperIndex,{subject:"法學",query:""}),x=>x.k+"#"+x.n),["paper-a#1","paper-a#2"]);
+});
 test("homepage supports searchable question text and direct single-question practice", () => {
   assert.match(html, /id="fsearchresults"/);
   assert.match(html, /搜尋考試名稱、科目、試卷代碼或題目內容/);
   assert.match(html, /data\/search_index\.json/);
+  assert.match(inlineScript, /HOME_RANDOM_CANDIDATES=randomQuestionCandidates/);
+  assert.match(inlineScript, /const candidates=HOME_RANDOM_CANDIDATES\.slice\(\)/);
+  assert.match(inlineScript, /隨機題目索引與試卷內容不一致/);
   assert.match(html, /function loadSearchIndex/);
   assert.match(html, /async function startSearchQuestion/);
   assert.match(inlineScript, /"search",\{paper_id:/);
