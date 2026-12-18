@@ -38,6 +38,10 @@ test("only valid single-answer scored questions enter practice", () => {
 
 test("homepage can clear combined filters and reports an empty filter result", () => {
   assert.match(html, /id="clearFilters"/);
+  assert.match(html, /id="fy" aria-label="依年度篩選"/);
+  assert.match(html, /id="fl" aria-label="依考試等級篩選"/);
+  assert.match(html, /id="fs" aria-label="依科目篩選"/);
+  assert.match(html, /id="fq" type="search" aria-label="搜尋考試名稱、科目、試卷代碼或題目內容"/);
   assert.match(inlineScript, /\$\("#clearFilters"\)\.onclick/);
   assert.match(inlineScript, /\$\("#fy"\)\.value = ""/);
   assert.match(inlineScript, /\$\("#fl"\)\.value = ""/);
