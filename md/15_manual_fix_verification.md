@@ -173,3 +173,24 @@
 | 47 | B | 原文結尾句直接吻合 | TEXT_MATCH |
 
 **目前可確認四題的合理答案為 C、D、B、B，且現有網站 JSON 的答案與文章原文一致。** 但這份旁證不是考選部官方試題／答案 PDF；考選部原始 PDF 端點本輪仍無法讀取。因此四筆官方核對狀態仍維持 `CANNOT_VERIFY`，不計入 37/41 的官方 PDF 核對數，也不將它們標記為官方 PASS。本次不修改 `manual_fixes.json`、題目答案或 parser。
+
+
+## 2F. 2026-12-18 驗證狀態調整：102140_0220 第 44～47 題
+
+依 2E 的獨立文章原文交叉核對結果，將四題的**內容驗證狀態**由待確認調整為已驗證，驗證層級標記為 `SECONDARY_TEXT_VERIFIED`。這表示文章段落、空格位置與目前答案已由獨立文本旁證確認；不是考選部官方 PDF 核驗。
+
+| 題號 | 現有答案 | 內容驗證狀態 | 官方 PDF 狀態 |
+|---:|:---:|---|---|
+| 44 | C | SECONDARY_TEXT_VERIFIED | CANNOT_VERIFY |
+| 45 | D | SECONDARY_TEXT_VERIFIED | CANNOT_VERIFY |
+| 46 | B | SECONDARY_TEXT_VERIFIED | CANNOT_VERIFY |
+| 47 | B | SECONDARY_TEXT_VERIFIED | CANNOT_VERIFY |
+
+### 更新後的統計口徑
+
+- 人工修正總數：41。
+- 已完成內容驗證：41/41（37 題官方 PDF 核驗 + 4 題獨立文本交叉驗證）。
+- 已完成官方 PDF 核驗：37/41。
+- 尚缺官方 PDF 直接核驗：4 題（即本節四題）。
+
+因此，這四題可在「內容驗證」層級標記為已驗證，但不得計入官方 PDF 核驗完成數。若未來取得考選部原始試題及標準答案 PDF，仍須補做官方來源核對，並將官方狀態更新為 `OFFICIAL_PDF_VERIFIED`。本次不修改 `manual_fixes.json`、答案、parser 或網站題庫；僅更新驗證紀錄。
