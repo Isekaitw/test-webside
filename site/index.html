@@ -206,6 +206,7 @@ function vHome(){
       HOME_SEARCH_RENDER();
     }
     HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
+    HOME_RANDOM_CANDIDATES=randomQuestionCandidates(await loadSearchIndex(), INDEX, {year:y,level:l,subject:s,query:q});
     })();
     return HOME_FILTER_PROMISE;
   };
@@ -220,8 +221,22 @@ function vHome(){
   };
   fill();
 }
-let HOME_FILTERED_KEYS=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
+let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
 function showMoreSearchResults(){ if(typeof HOME_SEARCH_RENDER!=="function") return; HOME_SEARCH_LIMIT+=12; HOME_SEARCH_RENDER(); }
+function randomQuestionCandidates(index,paperIndex,filters={}){
+  const papersById=new Map(paperIndex.map(p=>[p.k,p]));
+  const query=String(filters.query||"").trim().toLowerCase();
+  return index.filter(item=>{
+    if(!papersById.has(item.k)) return false;
+    if(filters.year && item.year!=filters.year) return false;
+    if(filters.level && item.level!==filters.level) return false;
+    if(filters.subject && item.subject!==filters.subject) return false;
+    if(!query) return true;
+    const metadataMatch=[item.exam,item.subject,item.k].some(v=>String(v||"").toLowerCase().includes(query));
+    const questionTextMatch=query.length>=2 && [item.s,item.p].some(v=>String(v||"").toLowerCase().includes(query));
+    return metadataMatch || questionTextMatch;
+  });
+}
 async function startPaper(){
   await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return;
   app.textContent="載入整份試卷中…";
@@ -232,16 +247,15 @@ async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   app.textContent="載入題目中…";
   await HOME_FILTER_PROMISE;
-  const keys=HOME_FILTERED_KEYS.slice();
-  if(!keys.length){app.innerHTML='<div class="card">沒有符合篩選條件的試卷。</div>';return;}
+  const candidates=HOME_RANDOM_CANDIDATES.slice();
+  if(!candidates.length){app.innerHTML='<div class="card">沒有符合目前篩選條件的題目。</div>';return;}
   try{
-    // Sample question IDs from the compact index first; do not download every paper just to build a 20-question session.
-    const keySet=new Set(keys), index=await loadSearchIndex();
-    const selected=shuffle(index.filter(item=>keySet.has(item.k))).slice(0,CONFIG.SESSION_SIZE);
-    if(!selected.length){app.innerHTML='<div class="card">目前篩選條件下沒有可練習的題目。</div>';return;}
+    // Sample only questions matching the active filters and keyword, not every question in a matching paper.
+    const selected=shuffle(candidates).slice(0,CONFIG.SESSION_SIZE);
     const loaded=await papersStrict([...new Set(selected.map(item=>item.k))]);
     const byId=new Map(loaded.map(q=>[q.id,q]));
-    const questions=selected.map(item=>byId.get(item.k+"#"+item.n)).filter(Boolean);
+    const questions=selected.map(item=>byId.get(item.k+"#"+item.n));
+    if(questions.length!==selected.length || questions.some(q=>!q)) throw new Error("隨機題目索引與試卷內容不一致");
     start(shuffle(questions),"random",filters);
   }catch(e){
     app.innerHTML='<div class="card">隨機練習題目索引載入失敗，請稍後重試。<button class="b" onclick="render()">重新載入</button></div>';
