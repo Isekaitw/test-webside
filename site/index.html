@@ -162,7 +162,7 @@ function vHome(){
     <div class="row"><select id="fy"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fl"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fs"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select>
-    <button class="b" id="clearFilters" type="button">清除篩選</button></div>
+    <button class="b" id="clearFilters" type="button" aria-label="清除年度、考試等級、科目與關鍵字篩選">清除篩選</button></div>
     <p><input id="fq" type="search" placeholder="搜尋考試名稱、科目、試卷代碼或題目內容（至少 2 字）" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
     <p id="fsearchstatus" class="mut">輸入關鍵字可搜尋題幹及閱讀測驗內容。</p>
     <div id="fsearchresults"></div>
