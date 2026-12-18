@@ -24,7 +24,7 @@ test("site loads the versioned storage module before the application", () => {
 const eligibilitySource = inlineScript.match(/function isScoredQuestion\(q\)\s*\{[\s\S]*?\n\}/)?.[0];
 assert.ok(eligibilitySource, "scored-question eligibility guard should exist");
 const isScoredQuestion = vm.runInNewContext("(" + eligibilitySource + ")");
-const matcherSource = inlineScript.match(/function matchScoredQuestions\\(loaded,\\s*ids\\)\s*\{[\s\S]*?\n\}/)?.[0];
+const matcherSource = inlineScript.match(/function matchScoredQuestions\(loaded,\s*ids\)\s*\{[\s\S]*?\n\}/)?.[0];
 assert.ok(matcherSource, "strict scored-question matcher should exist");
 const matchScoredQuestions = vm.runInNewContext("(" + matcherSource.replace("isScoredQuestion(q)","eligible(q)") + ")",{eligible:isScoredQuestion});
 
@@ -155,7 +155,7 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /LearningAnalytics\.verifiedTopicAnalysis/);
   assert.match(html, /exportLearningData/);
   assert.match(html, /function startRecommended/);
-  assert.match(inlineScript, /matchScoredQuestions\\(loaded,\\s*ids\\)/);
+  assert.match(inlineScript, /matchScoredQuestions\(loaded,\s*ids\)/);
   assert.match(inlineScript, /matched\.unavailableCount/);
   assert.match(inlineScript, /papersStrict\(candidatePapers\)/);
   assert.doesNotMatch(inlineScript, /candidateQuestions=\(await papers\(candidatePapers\)\)/);
