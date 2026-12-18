@@ -171,3 +171,6 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 已修正測試正規表示式，允許逗號後空白；提交 `334938602046de74e61f7ad0886f869bc782ec8f`。此修正提交後尚待新的 storage／analytics CI 結果。
 
 - 進一步檢查發現第一版正規表示式修正仍多跳脫了一層，故尚未算完成修正；已再次修正為正確的 JavaScript regex，提交 `5ed976e6a0ea1657f4cfa6718e68096c23322c60`。需以此提交後的 CI 作為最終測試結果，目前尚無新 run。
+
+- Run `50277610613`：Python regression tests與browser answer-logic tests通過；run `50277610579`：parser regression、PDF re-parse、網站匯出與preview artifact成功。
+- Run `50277610602`：Node測試發現另一條既有靜態斷言仍要求統計頁使用寬鬆的 `papers()`，與本次改成嚴格載入的設計相反。已移除該過時斷言，保留新嚴格載入斷言，提交 `7d565cec717372feb8185a7df4bda5db8f93012f`；等待下一輪storage／analytics CI確認。
