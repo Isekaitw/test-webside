@@ -68,14 +68,8 @@ async function assertNoHorizontalOverflow(page, label) {
     assert.ok(["A","B","C","D","E"].includes(selectedCorrectLetter));
     const wrongLetter=selectedCorrectLetter==="A"?"B":"A";
     await clickAnswer(page, wrongLetter);
-    console.log("E2E answer debug", JSON.stringify({
-      expectedCorrect: selectedCorrectLetter,
-      selectedWrong: wrongLetter,
-      appText: await page.locator("#app").innerText(),
-      buttons: await page.locator("#app button").allTextContents(),
-      runtime: await page.evaluate(() => ({ picked:sess.picked, sure:sess.sure, sourceMode:sess.sourceMode, questionId:sess.qs[sess.i].id })),
-      browserErrors
-    }));
+    assert.equal(await page.evaluate(() => sess.picked), wrongLetter.charCodeAt(0)-65);
+    assert.deepEqual(browserErrors, [], "browser runtime should load without JavaScript errors");
     await page.getByText("答錯了", { exact: false }).waitFor();
     await finishOneQuestion(page);
     await page.getByRole("button", { name: "重做本次錯題", exact: true }).click();
@@ -131,12 +125,6 @@ async function assertNoHorizontalOverflow(page, label) {
       return !text.includes("選擇備份檔後會先檢查");
     });
     const importPreviewText=await page.locator("#learningImportPreview").innerText();
-    console.log("E2E import preview debug", JSON.stringify({
-      preview:importPreviewText,
-      file:await page.locator("#learningImportFile").evaluate(el=>({
-        name:el.files?.[0]?.name,size:el.files?.[0]?.size
-      }))
-    }));
     assert.match(importPreviewText,/檔案檢查通過/);
     const [beforeImportDownload] = await Promise.all([
       page.waitForEvent("download"),
