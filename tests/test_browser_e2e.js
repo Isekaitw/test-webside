@@ -59,8 +59,9 @@ async function assertNoHorizontalOverflow(page, label) {
 
     // Search -> single question -> wrong result -> retry correctly.
     await page.locator("#fq").fill(question.s.slice(0, 7));
-    await page.getByRole("button", { name: "練習這一題" }).first().waitFor();
-    await page.getByRole("button", { name: "練習這一題" }).first().click();
+    const desktopTarget=page.locator("#fsearchresults .card").filter({ hasText: question.s }).first();
+    await desktopTarget.getByRole("button", { name: "練習這一題" }).waitFor();
+    await desktopTarget.getByRole("button", { name: "練習這一題" }).click();
     await page.getByText(question.s, { exact: true }).waitFor();
     await clickAnswer(page, wrongLetter);
     await page.getByText("答錯了", { exact: false }).waitFor();
@@ -136,8 +137,9 @@ async function assertNoHorizontalOverflow(page, label) {
     await mobile.goto(BASE_URL, { waitUntil: "networkidle" });
     await assertNoHorizontalOverflow(mobile, "mobile home page");
     await mobile.locator("#fq").fill(question.s.slice(0, 7));
-    await mobile.getByRole("button", { name: "練習這一題" }).first().waitFor();
-    await mobile.getByRole("button", { name: "練習這一題" }).first().click();
+    const mobileTarget=mobile.locator("#fsearchresults .card").filter({ hasText: question.s }).first();
+    await mobileTarget.getByRole("button", { name: "練習這一題" }).waitFor();
+    await mobileTarget.getByRole("button", { name: "練習這一題" }).click();
     await mobile.getByText(question.s, { exact: true }).waitFor();
     await assertNoHorizontalOverflow(mobile, "mobile question page");
     await mobile.locator("#nav button").filter({ hasText: "統計" }).click();
