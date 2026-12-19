@@ -111,7 +111,7 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.selectOption("#fy", String(paperMeta.year));
     await page.selectOption("#fl", paperMeta.level);
     await page.locator("#fs").selectOption(paperMeta.subject);
-    await page.waitForFunction(count => HOME_RANDOM_CANDIDATES.length === count, boundaryCandidateCount);
+    assert.equal(await page.evaluate(async () => { await HOME_FILTER_PROMISE; return HOME_RANDOM_CANDIDATES.length; }), boundaryCandidateCount);
 
     await page.locator("#fn").fill(String(boundaryCandidateCount));
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
@@ -125,7 +125,7 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.selectOption("#fy", String(paperMeta.year));
     await page.selectOption("#fl", paperMeta.level);
     await page.locator("#fs").selectOption(paperMeta.subject);
-    await page.waitForFunction(count => HOME_RANDOM_CANDIDATES.length === count, boundaryCandidateCount);
+    assert.equal(await page.evaluate(async () => { await HOME_FILTER_PROMISE; return HOME_RANDOM_CANDIDATES.length; }), boundaryCandidateCount);
 
     await page.locator("#fn").fill(String(boundaryCandidateCount + 1));
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
