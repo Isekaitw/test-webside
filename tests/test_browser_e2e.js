@@ -53,6 +53,8 @@ async function openPractice(page) {
     await page.getByRole("heading",{name:"帳戶功能尚未開放",exact:true}).waitFor();
     assert.equal(await page.locator("input[type=password]").count(),0);
     await openPractice(page);
+    const tabAlignment=await page.evaluate(()=>{const tabs=document.querySelector(".practice-tabs").getBoundingClientRect();const filter=document.querySelector("#yearOptions").closest("fieldset").getBoundingClientRect();return Math.abs(tabs.left-filter.left);});
+    assert.ok(tabAlignment<2,"practice tabs should align with the year filter left edge, offset="+tabAlignment);
     await page.getByRole("button",{name:"會員方案",exact:true}).click();
     await page.getByRole("heading",{name:"會員方案尚未開放",exact:true}).waitFor();
     await openPractice(page);
