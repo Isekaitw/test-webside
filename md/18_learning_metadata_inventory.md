@@ -68,7 +68,8 @@ PR #2 CI run 50007002760 通過 Node 36 項、Python 32 項及 Python 語法編�
 
 為取代只依試卷 `subject` 欄位篩選的舊介面，新增正式考試類科對照資料：
 
-- 新檔：`site/data/exam_catalog.json`。
+- 新檔：`site/data/exam_catalog.json`；重建工具：`scripts/build_exam_catalog.py`。
+- 執行 `python scripts/build_exam_catalog.py` 可從來源 CSV 與目前試卷索引重建；`python scripts/build_exam_catalog.py --check` 可在 CI 中檢查是否過期。
 - 來源：專案內考選部試題清單 `ExamQandA_Csv.csv`。
 - 對應方式：以試題網址中的 `code`（考試代碼）及 `s`（節次／試題代碼）組合成網站 paper key，對應每份試卷的官方「考試及等別」與「類科代碼／類科組別」。
 - 對現有 `site/data/index.json` 的 183 份試卷逐一比對，183 份全部匹配，未匹配 0 份。
