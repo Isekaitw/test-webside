@@ -121,7 +121,11 @@ async function assertNoHorizontalOverflow(page, label) {
       DATA.question_state = STATE;
       if (!save()) throw new Error("could not persist restore sentinel");
     });
-    await page.locator("#learningImportFile").setInputFiles(exportPath);
+    await page.locator("#learningImportFile").setInputFiles({
+      name:"exam-learning-data-e2e.json",
+      mimeType:"application/json",
+      buffer:fs.readFileSync(exportPath)
+    });
     await page.waitForFunction(() => {
       const text=document.querySelector("#learningImportPreview")?.textContent||"";
       return !text.includes("選擇備份檔後會先檢查");
