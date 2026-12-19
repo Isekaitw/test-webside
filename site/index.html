@@ -173,7 +173,7 @@ async function vSpecial(){
     }catch(e){ SPECIAL_ERROR = String(e.message||e); }
   }
   if(SPECIAL_ERROR){
-    target.innerHTML = '<div class="card"><h2>特殊給分題</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
+    target.innerHTML = '<div class="card"><h2>勘誤題目</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
     return;
   }
   const multi = SPECIAL.filter(q=>q.category==="multiple_accepted_answers");
@@ -185,7 +185,7 @@ async function vSpecial(){
     <p><b>官方修正原因：</b>${esc(q.official_correction_reason||"尚無可用的官方修正原因原文。")}</p>
     <p><b>官方給分方式：</b>${q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／"))}</p>
     <p class="mut">此題僅供查看題目、解析與官方修正原因，不列入一般練習與答題統計。</p></article>`;
-  target.innerHTML = `<div class="card"><h2>特殊給分題</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
+  target.innerHTML = `<div class="card"><h2>勘誤題目</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
     <h2>多答案給分 <span class="mut">${multi.length} 題</span></h2>${multi.map(card).join("")||'<div class="card">目前沒有資料。</div>'}
     <h2>全選項給分 <span class="mut">${all.length} 題</span></h2>${all.map(card).join("")||'<div class="card">目前沒有資料。</div>'}`;
 }
@@ -486,7 +486,7 @@ async function vWrong(){
   }
   window._w = qs;
   const byId = new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
-  app.innerHTML = `<div class="card"><h2>錯題本 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p>${unavailableCount?`<p class="mut">另有 ${unavailableCount} 筆歷史錯題已不在目前一般計分題庫，因此不列入重做。</p>`:""}<button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
+  app.innerHTML = `<div class="card"><h2>錯題總覽 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p>${unavailableCount?`<p class="mut">另有 ${unavailableCount} 筆歷史錯題已不在目前一般計分題庫，因此不列入重做。</p>`:""}<button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
     qs.map(q=>{const z=byId.get(q.id)||{}, st=STATE[q.id]||{}; return `<div class="card"><div class="mut">${esc(q.id)} · 歷史答錯 ${z.wrong||0} 次 · ${z.last_result===true?"最近一次答對":z.last_result===false?"最近一次答錯":"尚無新作答事件"}</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")} · 待複習：${Number.isFinite(st.due)&&st.due<=today()?"已到期":"未到期"}</div></div>`;}).join("");
 }
 async function startRecommended(){
