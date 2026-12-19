@@ -1,0 +1,155 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8765";
+
+async function clickAnswer(page, letter) {
+  await page.getByRole("button", { name: "確定", exact: true }).click();
+  await page.getByRole("button", { name: new RegExp("^" + letter + "\\.") }).click();
+}
+
+async function finishOneQuestion(page) {
+  await page.getByRole("button", { name: "完成", exact: true }).click();
+  await page.getByText("本次練習完成", { exact: true }).waitFor();
+}
+
+async function assertNoHorizontalOverflow(page, label) {
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  assert.ok(
+    dimensions.document <= dimensions.viewport + 1,
+    label + " has horizontal overflow: " + JSON.stringify(dimensions)
+  );
+}
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const index = JSON.parse(fs.readFileSync(path.join(__dirname, "../site/data/index.json"), "utf8"));
+    const paperMeta = index[0];
+    const paperQuestions = JSON.parse(fs.readFileSync(
+      path.join(__dirname, "../site/data/papers/" + paperMeta.k + ".json"), "utf8"
+    ));
+    const question = paperQuestions.find(q =>
+      q.scoring_status === "scored" &&
+      Array.isArray(q.a) && q.a.length === 1 &&
+      /^[A-E]$/.test(q.a[0]) &&
+      Array.isArray(q.o) && q.o.length >= q.a[0].charCodeAt(0) - 64
+    );
+    assert.ok(question, "fixture paper should contain a valid scored question");
+    const correctLetter = question.a[0];
+    const wrongLetter = correctLetter === "A" ? "B" : "A";
+
+    const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, acceptDownloads: true });
+    const page = await context.newPage();
+    await page.goto(BASE_URL, { waitUntil: "networkidle" });
+    await page.locator("#fp option").first().waitFor();
+
+    // Whole-paper entry must use the exact question count from the index.
+    await page.selectOption("#fp", paperMeta.k);
+    await page.getByRole("button", { name: "整份依序作答", exact: true }).click();
+    await page.getByText("第 1 / " + paperMeta.n + " 題").waitFor();
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+
+    // Search -> single question -> wrong result -> retry correctly.
+    await page.locator("#fq").fill(question.s.slice(0, 7));
+    await page.getByRole("button", { name: "練習這一題" }).first().waitFor();
+    await page.getByRole("button", { name: "練習這一題" }).first().click();
+    await page.getByText(question.s, { exact: true }).waitFor();
+    await clickAnswer(page, wrongLetter);
+    await page.getByText("答錯了", { exact: false }).waitFor();
+    await finishOneQuestion(page);
+    await page.getByRole("button", { name: "重做本次錯題", exact: true }).click();
+    await clickAnswer(page, correctLetter);
+    await finishOneQuestion(page);
+
+    // Wrong-book retry and due-review flow.
+    await page.locator("#nav button").filter({ hasText: "錯題本" }).click();
+    await page.getByRole("button", { name: "重做全部錯題", exact: true }).click();
+    await clickAnswer(page, correctLetter);
+    await finishOneQuestion(page);
+
+    const questionId = paperMeta.k + "#" + question.n;
+    await page.evaluate(({ questionId }) => {
+      const data = JSON.parse(localStorage.getItem("exam_v2"));
+      if (!data || !data.question_state[questionId]) throw new Error("question state missing");
+      data.question_state[questionId].due = 0;
+      localStorage.setItem("exam_v2", JSON.stringify(data));
+    }, { questionId });
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+    await page.getByRole("button", { name: "開始複習", exact: true }).click();
+    await page.getByText(question.s, { exact: true }).waitFor();
+    await clickAnswer(page, correctLetter);
+    await finishOneQuestion(page);
+
+    // Statistics and backup export.
+    await page.locator("#nav button").filter({ hasText: "統計" }).click();
+    await page.getByRole("heading", { name: "資料備份", exact: true }).waitFor();
+    const [exportDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "匯出學習紀錄 JSON", exact: true }).click()
+    ]);
+    const exportPath = await exportDownload.path();
+    assert.ok(exportPath, "export should produce a downloadable JSON file");
+    const exported = JSON.parse(fs.readFileSync(exportPath, "utf8"));
+    assert.equal(exported.schema_version, 2);
+    assert.ok(exported.data.attempts.length >= 4);
+    const expectedAttempts = exported.data.attempts.length;
+
+    // Add a sentinel to current storage, then restore the exported backup.
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem("exam_v2"));
+      data.question_state["e2e-sentinel#999"] = { box: 0, due: 0, w: 0, r: 0 };
+      localStorage.setItem("exam_v2", JSON.stringify(data));
+    });
+    await page.locator("#learningImportFile").setInputFiles(exportPath);
+    await page.getByText("檔案檢查通過", { exact: false }).waitFor();
+    const [beforeImportDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "先下載目前紀錄備份", exact: true }).click()
+    ]);
+    assert.ok(await beforeImportDownload.path(), "pre-import backup should download");
+    page.once("dialog", dialog => dialog.accept());
+    await page.getByRole("button", { name: "我已保存備份，繼續匯入", exact: true }).click();
+    await page.getByText("匯入完成", { exact: true }).waitFor();
+    const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("exam_v2")));
+    assert.equal(restored.question_state["e2e-sentinel#999"], undefined);
+    assert.equal(restored.attempts.length, expectedAttempts);
+
+    await assertNoHorizontalOverflow(page, "desktop statistics page");
+    await context.close();
+
+    // Mobile viewport smoke test for home, question, and statistics.
+    const mobileContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true
+    });
+    const mobile = await mobileContext.newPage();
+    await mobile.goto(BASE_URL, { waitUntil: "networkidle" });
+    await assertNoHorizontalOverflow(mobile, "mobile home page");
+    await mobile.locator("#fq").fill(question.s.slice(0, 7));
+    await mobile.getByRole("button", { name: "練習這一題" }).first().waitFor();
+    await mobile.getByRole("button", { name: "練習這一題" }).first().click();
+    await mobile.getByText(question.s, { exact: true }).waitFor();
+    await assertNoHorizontalOverflow(mobile, "mobile question page");
+    await mobile.locator("#nav button").filter({ hasText: "統計" }).click();
+    await mobile.getByRole("heading", { name: "資料備份", exact: true }).waitFor();
+    await assertNoHorizontalOverflow(mobile, "mobile statistics page");
+    await mobileContext.close();
+
+    console.log("Browser E2E: whole-paper entry, search, answer/result, wrong retry, due review, stats, backup export/restore, desktop and mobile overflow checks passed.");
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
