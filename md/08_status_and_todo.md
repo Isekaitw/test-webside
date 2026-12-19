@@ -193,6 +193,6 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 新增 storage module 的備份驗證函式與回歸測試，並新增網站匯入流程靜態測試。
 - Run `50441377178`：storage／analytics／site syntax／taxonomy／search-index Node tests，以及 Python metadata 工具測試全部成功；其中包含新增的備份驗證測試與匯入介面靜態測試。
 - Run `50441377188`：Python regression tests 與 browser answer-logic tests 全部成功。
-- Run `50441377191`：網站 preview workflow 仍在執行；尚未確認 parser regression、PDF re-parse、資料匯出與 artifact 上傳結果。
+- Run `50441377191`：parser regression、PDF re-parse、網站資料匯出、preview counts 與 artifact 上傳全部成功；artifact `website-preview-v03` 已產生，未部署。
 - 尚未完成實際瀏覽器下載／檔案選取／匯入操作驗收。匯入前的備份下載仍需使用者確認檔案已保存。
 - 本輪修改只在 `integration/exam-v2-parser-v03`；未合併、未部署。
