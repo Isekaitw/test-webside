@@ -104,7 +104,11 @@ async function assertNoHorizontalOverflow(page, label) {
     // Exercise the requested-count boundaries without opening a potentially huge full-range session.
     await page.evaluate(() => {
       window.__realStartForRangeBoundary = window.start;
+      window.__realPapersStrictForRangeBoundary = window.papersStrict;
       window.__rangeStartCapture = null;
+      window.papersStrict = async keys => HOME_RANDOM_CANDIDATES
+        .filter(item => keys.includes(item.k))
+        .map(item => ({...item,id:item.k+"#"+item.n,a:["A"],o:["選項 A"]}));
       window.start = (questions, mode, filters) => {
         window.__rangeStartCapture = {ids: questions.map(item => item.id), mode, filters};
       };
@@ -128,7 +132,10 @@ async function assertNoHorizontalOverflow(page, label) {
     assert.equal(await page.evaluate(() => window.__rangeStartCapture), null,
       "requesting more than the candidate count must not start a session");
     await page.getByText(new RegExp("目前範圍只有 " + boundaryCandidateCount + " 題")).waitFor();
-    await page.evaluate(() => { window.start = window.__realStartForRangeBoundary; });
+    await page.evaluate(() => {
+      window.start = window.__realStartForRangeBoundary;
+      window.papersStrict = window.__realPapersStrictForRangeBoundary;
+    });
 
     // Changing level must clear a subject that is unavailable at the new level.
     const alternateLevel = await page.evaluate(({currentLevel, subject}) => {
