@@ -96,7 +96,7 @@
 | user_key | string | 本機匿名識別 |
 | started_at / completed_at | datetime | 開始與結束時間 |
 | source_mode | enum | 整份試卷／隨機／複習／錯題重做 |
-| filters | object | 年度、考試等級、科目等篩選條件 |
+| filters | object | 年度、考試等級、單一類科、複選科目等篩選條件 |
 | question_count | integer | 有效題數 |
 | completed_count | integer | 已提交題數 |
 
@@ -327,3 +327,8 @@
 ## 11. 文件狀態補充（2026-12-17）
 
 本文件中「已完成」均指 PR #2 分支的程式與測試狀態，不代表 main 已包含或網站已部署。PR #2 仍為 draft。自動化測試已通過 Node 36 項、Python 32 項；逐題 taxonomy 標註、瀏覽器實際驗收、帳號同步及付費功能仍未完成。
+
+## 2026-12-19 前端範圍條件補充
+
+- 隨機練習 session 的 filters 會記錄年度、考試等級、單一類科及所選科目 ID；類科與科目均由官方試卷中繼資料衍生。
+- 類科選擇為單選，科目為複選；科目複選以聯集方式限制候選試題，不改變題目、答案、作答紀錄或備份 schema。
