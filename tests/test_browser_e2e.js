@@ -80,7 +80,7 @@ async function openPractice(page) {
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,subject:document.querySelector("#fs").value}));
     assert.ok(composite.candidates.length>0);
-    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&x.level===composite.level&&normalizeSubjectName(x.subject)===composite.subject));
+    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&x.level===composite.level&&String(x.subject||"").replace(/（/g,"(").replace(/）/g,")").trim()===composite.subject));
     assert.equal(new Set(composite.candidates.map(x=>x.k+"#"+x.n)).size,composite.candidates.length);
 
     // No selected years is an explicit empty range; clearing restores all-years mode.
