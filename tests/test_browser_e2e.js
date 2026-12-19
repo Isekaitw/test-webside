@@ -57,6 +57,14 @@ async function assertNoHorizontalOverflow(page, label) {
     page.on("console", message => { if(message.type()==="error")browserErrors.push(message.text()); });
     await page.goto(BASE_URL, { waitUntil: "networkidle" });
     await page.waitForFunction(() => document.querySelector("#fn") && document.querySelector("#frangeinfo")?.textContent.includes("符合"));
+    // Reserved account and membership entry points must not collect credentials or payment details.
+    await page.getByRole("button", { name: "登入／註冊", exact: true }).click();
+    await page.getByRole("heading", { name: "帳戶功能尚未開放", exact: true }).waitFor();
+    assert.equal(await page.locator("input[type=password]").count(), 0, "placeholder must not collect credentials");
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+    await page.getByRole("button", { name: "會員方案", exact: true }).click();
+    await page.getByRole("heading", { name: "會員方案尚未開放", exact: true }).waitFor();
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
 
     // Subject options must react to the selected exam level, and range practice samples the requested count.
     await page.selectOption("#fl", paperMeta.level);
