@@ -172,9 +172,7 @@ function vHome(){
   const levels = [...new Set(INDEX.map(p=>p.level))].filter(Boolean);
   const subjects = [...new Set(INDEX.map(p=>p.subject).filter(Boolean))].sort();
   const nDue = due().length, total = INDEX.reduce((s,p)=>s+p.n,0);
-  app.innerHTML = `<div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
-    <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div>
-  <div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題</p>
+  app.innerHTML = `<div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題。依照下方條件設定範圍，再從符合條件的題目中隨機抽選。</p>
     <div class="row"><select id="fy" aria-label="依年度篩選"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fl" aria-label="依考試等級篩選"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
     <select id="fs" aria-label="依科目篩選"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select>
@@ -182,14 +180,21 @@ function vHome(){
     <p><input id="fq" type="search" aria-label="搜尋考試名稱、科目、試卷代碼或題目內容" placeholder="搜尋考試名稱、科目、試卷代碼或題目內容（至少 2 字）" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
     <p id="fsearchstatus" class="mut">輸入關鍵字可搜尋題幹及閱讀測驗內容。</p>
     <div id="fsearchresults"></div>
-    <p><select id="fp" style="max-width:100%"></select></p>
-    <div class="row"><button class="b p" onclick="startPaper()">整份依序作答</button>
-    <button class="b" onclick="startRandom()">隨機 ${CONFIG.SESSION_SIZE} 題</button></div></div>`;
+    <div class="row"><label for="fn">作答題數</label><input id="fn" type="number" min="1" step="1" value="${CONFIG.SESSION_SIZE}" aria-label="設定本次作答題數" style="width:110px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)"></div>
+    <p id="frangeinfo" class="mut" aria-live="polite">正在計算符合條件的題目數量…</p>
+    <button class="b p" id="startRangePractice" onclick="startRandom()">從範圍抽題作答</button></div>
+  <div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
+    <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div>`;
   const fill = () => {
     HOME_FILTER_PROMISE = (async () => {
     const seq=++homeSearchSeq;
     HOME_SEARCH_LIMIT=12; HOME_SEARCH_RENDER=null;
-    const y=$("#fy").value,l=$("#fl").value,s=$("#fs").value,q=$("#fq").value.trim().toLowerCase();
+    const y=$("#fy").value,l=$("#fl").value,q=$("#fq").value.trim().toLowerCase();
+    const previousSubject=$("#fs").value;
+    const availableSubjects=[...new Set(INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level===l)).map(p=>p.subject).filter(Boolean))].sort();
+    $("#fs").innerHTML='<option value="">全部科目</option>'+availableSubjects.map(subject=>`<option value="${esc(subject)}">${esc(subject)}</option>`).join("");
+    $("#fs").value=availableSubjects.includes(previousSubject)?previousSubject:"";
+    const s=$("#fs").value;
     const metadataMatch=p=>!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q));
     let questionMatches=[], searchError="";
     if(q.length>=2){
@@ -223,10 +228,15 @@ function vHome(){
     }
     HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
     HOME_RANDOM_CANDIDATES=randomQuestionCandidates(await loadSearchIndex(), INDEX, {year:y,level:l,subject:s,query:q});
+    const rangeInfo=$("#frangeinfo"), countInput=$("#fn"), startButton=$("#startRangePractice");
+    if(rangeInfo) rangeInfo.textContent="目前範圍符合 "+HOME_RANDOM_CANDIDATES.length+" 題；將從這些題目中隨機抽選。";
+    if(countInput) countInput.max=String(HOME_RANDOM_CANDIDATES.length);
+    if(startButton) startButton.disabled=HOME_RANDOM_CANDIDATES.length===0;
     })();
     return HOME_FILTER_PROMISE;
   };
-  $("#fy").onchange = $("#fl").onchange = $("#fs").onchange = fill;
+  $("#fy").onchange = $("#fl").onchange = fill;
+  $("#fs").onchange = fill;
   $("#fq").oninput = fill;
   $("#clearFilters").onclick = () => {
     $("#fy").value = "";
@@ -267,19 +277,22 @@ async function startPaper(){
   }
 }
 async function startRandom(){
-  const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
-  app.textContent="載入題目中…";
   await HOME_FILTER_PROMISE;
+  const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
   const candidates=HOME_RANDOM_CANDIDATES.slice();
-  if(!candidates.length){app.innerHTML='<div class="card">沒有符合目前篩選條件的題目。</div>';return;}
+  const requested=Number($("#fn").value);
+  if(!candidates.length){$("#frangeinfo").textContent="目前範圍沒有符合條件的題目，請調整篩選條件。";return;}
+  if(!Number.isInteger(requested)||requested<1){$("#frangeinfo").textContent="請輸入至少 1 題的有效題數。";$("#fn").focus();return;}
+  if(requested>candidates.length){$("#frangeinfo").textContent="目前範圍只有 "+candidates.length+" 題，請將作答題數調整至 "+candidates.length+" 題以內。";$("#fn").focus();return;}
+  app.textContent="載入題目中…";
   try{
-    // Sample only questions matching the active filters and keyword, not every question in a matching paper.
-    const selected=shuffle(candidates).slice(0,CONFIG.SESSION_SIZE);
+    // Sample the requested number of individual questions from the complete filtered range.
+    const selected=shuffle(candidates).slice(0,requested);
     const loaded=await papersStrict([...new Set(selected.map(item=>item.k))]);
     const byId=new Map(loaded.map(q=>[q.id,q]));
     const questions=selected.map(item=>byId.get(item.k+"#"+item.n));
     if(questions.length!==selected.length || questions.some(q=>!q)) throw new Error("隨機題目索引與試卷內容不一致");
-    start(shuffle(questions),"random",filters);
+    start(shuffle(questions),"random",{...filters,requested_count:requested,candidate_count:candidates.length});
   }catch(e){
     app.innerHTML='<div class="card">隨機練習題目索引載入失敗，請稍後重試。<button class="b" onclick="render()">重新載入</button></div>';
   }
