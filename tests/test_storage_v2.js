@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage,
-  createSession, appendAttempt, closeSession, saveV2
+  createSession, appendAttempt, closeSession, saveV2, validateImportPayload
 } = require("../site/storage-v2.js");
 
 function memoryStorage(seed = {}, failOn = null) {
@@ -231,4 +231,65 @@ test("refuses malformed attempts and persists a valid v2 document", () => {
   const storage = memoryStorage();
   assert.deepEqual(saveV2(storage, data), { status: "saved" });
   assert.equal(validateV2(JSON.parse(storage.getItem(V2_KEY))), true);
+});
+
+
+test("validates a complete versioned learning backup and reports its contents", () => {
+  const data = createV2({}, "2026-12-17T00:00:00.000Z");
+  data.sessions.push(createSession({
+    sessionId: "backup-session", sourceMode: "paper",
+    questionIds: ["paper#1"],
+    startedAt: "2026-12-17T01:00:00.000Z"
+  }));
+  appendAttempt(data, {
+    attempt_id: "backup-attempt", user_key: null,
+    session_id: "backup-session", question_id: "paper#1",
+    selected_answer: "B", is_correct: true, confidence: "sure",
+    answered_at: "2026-12-17T01:01:00.000Z",
+    answer_version: null, scoring_status: "scored",
+    source_mode: "paper", duration_ms: 12000
+  });
+  const result = validateImportPayload({
+    exported_at: "2026-12-17T02:00:00.000Z",
+    schema_version: 2, data
+  });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.counts, {
+    questionStates: 0, attempts: 1, sessions: 1
+  });
+});
+
+test("rejects unknown backup versions, duplicate session IDs, and inconsistent attempt history", () => {
+  const empty = createV2({}, "2026-12-17T00:00:00.000Z");
+  assert.equal(validateImportPayload({
+    exported_at: "2026-12-17T02:00:00.000Z", schema_version: 99, data: empty
+  }).valid, false);
+
+  const duplicate = createV2();
+  const session = createSession({
+    sessionId: "same-id", sourceMode: "paper", questionIds: ["paper#1"]
+  });
+  duplicate.sessions.push(session, {...session});
+  assert.equal(validateImportPayload({
+    exported_at: new Date().toISOString(), schema_version: 2, data: duplicate
+  }).reason, "invalid_sessions");
+
+  const inconsistent = createV2();
+  inconsistent.attempts.push({
+    attempt_id: "orphan", question_id: "paper#1", session_id: "missing",
+    selected_answer: "A", is_correct: true, confidence: "sure",
+    answered_at: "2026-12-17T01:00:00.000Z",
+    scoring_status: "scored", source_mode: "paper", duration_ms: 1000
+  });
+  assert.equal(validateImportPayload({
+    exported_at: "2026-12-17T02:00:00.000Z", schema_version: 2, data: inconsistent
+  }).reason, "invalid_attempt_session");
+});
+
+test("rejects invalid question-state records before restore", () => {
+  const data = createV2();
+  data.question_state["paper#1"] = "not-an-object";
+  assert.equal(validateImportPayload({
+    exported_at: new Date().toISOString(), schema_version: 2, data
+  }).reason, "invalid_question_state");
 });
