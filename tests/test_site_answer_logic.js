@@ -49,7 +49,7 @@ assert.match(html, /randomQuestionCandidates\(index,paperIndex,filters=\{\}\)/);
 assert.match(html, /HOME_RANDOM_CANDIDATES=randomQuestionCandidates/);
 assert.match(html, /隨機題目索引與試卷內容不一致/);
 assert.match(html, /async function papersStrict\(keys\)/);
-assert.match(html, /試卷載入不完整，為避免漏題而影響作答/);
+assert.match(html, /試卷載入不完整或題數與索引不一致，為避免漏題而影響作答/);
 assert.match(html, /papersStrict\(\[k\]\)/);
 assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(i=>i\.split\("#"\)\[0\]\)\)\]\)/);
 assert.match(html, /錯題本暫時無法完整載入/);
