@@ -478,7 +478,7 @@ async function vWrong(){
  const unavailableIds=allIds.filter(id=>!known.has(id.split("#")[0]));
  const meta=new Map(INDEX.map(p=>[p.k,p]));
  const summaries=new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
- app.innerHTML='<div class="card"><h2>錯題總覽</h2><p class="mut">依照實際答題日期篩選曾答錯的紀錄；同一題只顯示一次，最近答對不會抹除歷史錯誤。</p><div class="row wrong-date-filter"><label for="wrongDateFrom">答題日期（起）</label><input id="wrongDateFrom" type="date"><label for="wrongDateTo">答題日期（迄）</label><input id="wrongDateTo" type="date"><button class="b" id="wrongDateClear" type="button">清除日期</button></div><p class="mut" id="wrongDateInfo" aria-live="polite"></p></div><section id="wrongBrowser"></section>';
+ app.innerHTML='<div class="card"><h2>錯題總覽</h2><p class="mut">依照實際答題日期篩選曾答錯的紀錄；同一題只顯示一次，最近答對不會抹除歷史錯誤。舊版遷移的累計紀錄沒有逐次日期，因此無法納入日期篩選。</p><div class="row wrong-date-filter"><label for="wrongDateFrom">答題日期（起）</label><input id="wrongDateFrom" type="date"><label for="wrongDateTo">答題日期（迄）</label><input id="wrongDateTo" type="date"><button class="b" id="wrongDateClear" type="button">清除日期</button></div><p class="mut" id="wrongDateInfo" aria-live="polite"></p></div><section id="wrongBrowser"></section>';
  const fromInput=$("#wrongDateFrom"),toInput=$("#wrongDateTo"),info=$("#wrongDateInfo"),browser=$("#wrongBrowser");
  const dateKeys=wrongAttempts.map(a=>localDateKey(a.answered_at)).filter(Boolean).sort();
  if(dateKeys.length){fromInput.min=dateKeys[0];fromInput.max=dateKeys[dateKeys.length-1];toInput.min=dateKeys[0];toInput.max=dateKeys[dateKeys.length-1];}
