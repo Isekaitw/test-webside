@@ -72,7 +72,7 @@ async function openPractice(page) {
 
     // Subject choices follow actual paper subject metadata and level/year filters.
     await page.locator("#fl").selectOption(paperMeta.level);
-    const normalize=s=>s.replace(/[（）]/g,"()").replace(/\\s+/g," ").trim();
+    const normalize=s=>s.replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
     const expectedSubjects=[...new Set(index.filter(p=>selectedYears.includes(String(p.year))&&p.level===paperMeta.level).map(p=>normalize(p.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
     const visibleSubjects=await page.locator("#fs option").evaluateAll(xs=>xs.slice(1).map(x=>x.value).sort((a,b)=>a.localeCompare(b,"zh-Hant")));
     assert.deepEqual(visibleSubjects,expectedSubjects);
