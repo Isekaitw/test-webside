@@ -5,8 +5,8 @@
 <style>
 :root{--bg:#fafaf8;--fg:#1f2328;--mut:#6b7280;--card:#fff;--bd:#e5e7eb;--ac:#2f6f5e;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
 @media(prefers-color-scheme:dark){:root{--bg:#16181a;--fg:#e8e8e6;--mut:#9ca3af;--card:#1f2224;--bd:#34383c;--ac:#5fb59d;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
-header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:0}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--card);position:relative;flex:0 0 auto}
 header b{margin-right:auto}nav button{background:none;border:0;color:var(--mut);padding:6px 10px;border-radius:8px;font:inherit;cursor:pointer}
 nav button.on{background:var(--ac);color:#fff}
 header nav{display:flex;flex-wrap:wrap;gap:2px;min-width:0;max-width:100%}
@@ -18,7 +18,7 @@ select{max-width:100%;min-width:0}
   header nav{width:100%}
   header .account-entry{width:100%;justify-content:flex-end}
 }
-main{max-width:1120px;margin:0 auto;padding:12px clamp(12px,2vw,24px)}
+main{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:1120px;margin:0 auto;padding:12px clamp(12px,2vw,24px);overflow-y:auto;overscroll-behavior:contain}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 15px;margin:8px 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
@@ -39,6 +39,8 @@ button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:va
 .smallbtn{font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);padding:7px 11px;cursor:pointer}
 .account-entry{display:flex;gap:6px;align-items:center}.account-entry .smallbtn{white-space:nowrap;min-height:38px}
 .home-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:12px;align-items:start}.home-main,.home-side{min-width:0}.home-layout>.home-main>.card,.home-layout>.home-side>.card{margin:0}
+.practice-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.practice-tabs button{font:inherit;border:1px solid var(--bd);border-radius:8px;padding:7px 12px;background:var(--card);color:var(--fg);cursor:pointer}.practice-tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.year-filter{border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin:10px 0}.year-filter legend{padding:0 5px;font-weight:600}.year-options{display:flex;flex-wrap:wrap;gap:8px 14px}.year-options label{display:inline-flex;align-items:center;gap:6px;min-height:34px}.year-options label:has(input:disabled){opacity:.42;cursor:not-allowed}.year-options input{width:17px;height:17px;accent-color:var(--ac)}
 @media(max-width:820px){.home-layout{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><b>國考題庫練習</b><nav id="nav"></nav><div class="account-entry"><button class="smallbtn" type="button" onclick="showPlannedFeature(&quot;account&quot;)">登入／註冊</button><button class="smallbtn" type="button" onclick="showPlannedFeature(&quot;membership&quot;)">會員方案</button></div></header>
@@ -60,7 +62,7 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], CACHE = {}, STATE = {}, DATA = null, TAXONOMY = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0, LAST_RESULT = null;
+let INDEX = [], CACHE = {}, STATE = {}, DATA = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0, LAST_RESULT = null, PRACTICE_TAB = "start";
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
@@ -131,12 +133,17 @@ const today = () => Math.floor(Date.now()/DAY);
 const due = () => Object.entries(STATE).filter(([,s])=>s.due<=today()).map(([id])=>id);
 
 function nav(){
-  const t = {home:"首頁",special:"特殊給分題",wrong:"錯題本",stats:"統計",about:"關於"};
+  const t = {home:"練習",wrong:"錯題總覽",stats:"個人化",about:"關於"};
   $("#nav").innerHTML = Object.entries(t).map(([k,v])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${v}</button>`).join("") + (STORAGE_WARNING ? '<span class="mut" title="' + esc(STORAGE_WARNING) + '">紀錄儲存提醒</span>' : "");
 }
 function go(v){
   if(sess) closeActiveSession("abandoned");
+  if(v==="home") PRACTICE_TAB="start";
   view = v; sess = null; render();
+}
+function setPracticeTab(tab){
+  if(sess) closeActiveSession("abandoned");
+  sess=null; PRACTICE_TAB=tab; view="home"; render();
 }
 function showPlannedFeature(kind){
   if(sess) closeActiveSession("abandoned");
@@ -151,10 +158,11 @@ function showPlannedFeature(kind){
 
 function render(){
   nav();
-  ({home:vHome,special:vSpecial,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz,result:vResult})[view]();
+  ({home:vHome,wrong:vWrong,stats:vStats,about:vAbout,quiz:vQuiz,result:vResult})[view]();
 }
 let SPECIAL = null, SPECIAL_ERROR = "";
 async function vSpecial(){
+  const target=$("#practiceContent")||app;
   if(SPECIAL===null && !SPECIAL_ERROR){
     try{
       const r = await fetch("data/special_questions.json");
@@ -165,7 +173,7 @@ async function vSpecial(){
     }catch(e){ SPECIAL_ERROR = String(e.message||e); }
   }
   if(SPECIAL_ERROR){
-    app.innerHTML = '<div class="card"><h2>特殊給分題</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
+    target.innerHTML = '<div class="card"><h2>特殊給分題</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
     return;
   }
   const multi = SPECIAL.filter(q=>q.category==="multiple_accepted_answers");
@@ -177,110 +185,108 @@ async function vSpecial(){
     <p><b>官方修正原因：</b>${esc(q.official_correction_reason||"尚無可用的官方修正原因原文。")}</p>
     <p><b>官方給分方式：</b>${q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／"))}</p>
     <p class="mut">此題僅供查看題目、解析與官方修正原因，不列入一般練習與答題統計。</p></article>`;
-  app.innerHTML = `<div class="card"><h2>特殊給分題</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
+  target.innerHTML = `<div class="card"><h2>特殊給分題</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
     <h2>多答案給分 <span class="mut">${multi.length} 題</span></h2>${multi.map(card).join("")||'<div class="card">目前沒有資料。</div>'}
     <h2>全選項給分 <span class="mut">${all.length} 題</span></h2>${all.map(card).join("")||'<div class="card">目前沒有資料。</div>'}`;
 }
+function normalizeSubjectName(value){
+  return String(value||"").replace(/[（）]/g,"()").replace(/\\s+/g," ").trim();
+}
 function vHome(){
-  const years = [...new Set(INDEX.map(p=>p.year))].sort((a,b)=>b-a);
-  const levels = [...new Set(INDEX.map(p=>p.level))].filter(Boolean);
-  const subjects = [...new Set(INDEX.map(p=>p.subject).filter(Boolean))].sort();
-  const nDue = due().length, total = INDEX.reduce((s,p)=>s+p.n,0);
-  app.innerHTML = `<div class="home-layout"><section class="home-main"><div class="card"><h2>開始練習</h2><p class="mut">目前題庫：${INDEX.length} 份試卷、${total} 題。依照下方條件設定範圍，再從符合條件的題目中隨機抽選。</p>
-    <div class="row"><select id="fy" aria-label="依年度篩選"><option value="">全部年度</option>${years.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
-    <select id="fl" aria-label="依考試等級篩選"><option value="">全部考試等級</option>${levels.map(y=>`<option>${esc(y)}</option>`).join("")}</select>
-    <select id="fs" aria-label="依科目篩選"><option value="">全部科目</option>${subjects.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("")}</select>
-    <button class="b" id="clearFilters" type="button" aria-label="清除年度、考試等級、科目與關鍵字篩選">清除篩選</button></div>
-    <p><input id="fq" type="search" aria-label="搜尋考試名稱、科目、試卷代碼或題目內容" placeholder="搜尋考試名稱、科目、試卷代碼或題目內容（至少 2 字）" style="font:inherit;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--card);color:var(--fg)"></p>
-    <p id="fsearchstatus" class="mut">輸入關鍵字可搜尋題幹及閱讀測驗內容。</p>
-    <div id="fsearchresults"></div>
-    <div class="row"><label for="fn">作答題數</label><input id="fn" type="number" min="1" step="1" value="${CONFIG.SESSION_SIZE}" aria-label="設定本次作答題數" style="width:110px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)"></div>
-    <p id="frangeinfo" class="mut" aria-live="polite">正在計算符合條件的題目數量…</p>
-    <button class="b p" id="startRangePractice" onclick="startRandom()">從範圍抽題作答</button></div></section><aside class="home-side">
-  <div class="card"><h2>今日複習 <span class="mut">${nDue} 題</span></h2>
-    <button class="b p" ${nDue?"":"disabled"} onclick="startDue()">開始複習</button></div></aside></div>`;
-  const fill = () => {
-    HOME_FILTER_PROMISE = (async () => {
-    const seq=++homeSearchSeq;
-    HOME_SEARCH_LIMIT=12; HOME_SEARCH_RENDER=null;
-    const y=$("#fy").value,l=$("#fl").value,q=$("#fq").value.trim().toLowerCase();
-    const previousSubject=$("#fs").value;
-    const availableSubjects=[...new Set(INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level===l)).map(p=>p.subject).filter(Boolean))].sort();
-    $("#fs").innerHTML='<option value="">全部科目</option>'+availableSubjects.map(subject=>`<option value="${esc(subject)}">${esc(subject)}</option>`).join("");
-    $("#fs").value=availableSubjects.includes(previousSubject)?previousSubject:"";
-    const s=$("#fs").value;
-    const metadataMatch=p=>!q||[p.exam,p.subject,p.k].some(v=>String(v||"").toLowerCase().includes(q));
-    let questionMatches=[], searchError="";
-    if(q.length>=2){
-      try{
-        const index=await loadSearchIndex();
-        questionMatches=index.filter(item=>(!y||item.year==y)&&(!l||item.level==l)&&(!s||item.subject===s)&&(String(item.s||"")+" "+String(item.p||"")).toLowerCase().includes(q));
-      }catch(e){searchError=String(e.message||e);}
-    }
-    if(seq!==homeSearchSeq)return;
-    const matchingPaperIds=new Set(questionMatches.map(item=>item.k));
-    const filteredPapers=INDEX.filter(p=>(!y||p.year==y)&&(!l||p.level==l)&&(!s||p.subject===s)&&(!q||metadataMatch(p)||matchingPaperIds.has(p.k))).sort((a,b)=>b.k.localeCompare(a.k));
-      if(searchError){
-      $("#fsearchstatus").textContent="題幹搜尋索引載入失敗（"+searchError+"）；仍可依考試名稱、科目或試卷代碼搜尋。";
-      $("#fsearchresults").innerHTML="";
-    }else if(!filteredPapers.length){
-      $("#fsearchstatus").textContent="沒有符合目前篩選條件的試卷或題目；可清除篩選後重試。";
-      $("#fsearchresults").innerHTML="";
-    }else if(q.length<2){
-      $("#fsearchstatus").textContent=q?"再輸入至少 1 個字元即可搜尋題幹。":"輸入關鍵字可搜尋題幹及閱讀測驗內容。";
-      $("#fsearchresults").innerHTML="";
-    }else{
-      const paperCount=matchingPaperIds.size;
-      HOME_SEARCH_RENDER=()=>{
-        const shown=questionMatches.slice(0,HOME_SEARCH_LIMIT);
-        $("#fsearchstatus").textContent="題幹搜尋找到 "+questionMatches.length+" 題，分布於 "+paperCount+" 份試卷。"+(questionMatches.length>shown.length?"目前顯示 "+shown.length+" 題。":"");
-        const cards=shown.map(item=>`<div class="card"><div class="mut">${esc(item.year)}年 ${esc(item.level)} · ${esc(item.k)}#${item.n}</div>${item.p?`<div class="pass">${esc(item.p.slice(0,180))}</div>`:""}<div class="stem">${esc(item.s||"")}</div><button class="b p" onclick="startSearchQuestion('${esc(item.k)}',${Number(item.n)})">練習這一題</button></div>`).join("");
-        $("#fsearchresults").innerHTML=(cards||'<div class="mut">沒有找到符合題幹關鍵字的題目。</div>')+(questionMatches.length>shown.length?'<p><button class="b" onclick="showMoreSearchResults()">顯示更多（尚有 '+(questionMatches.length-shown.length)+' 題）</button></p>':"");
-      };
-      HOME_SEARCH_RENDER();
-    }
-    HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
-    const randomIndex=await loadSearchIndex();
-    if(seq!==homeSearchSeq)return;
-    HOME_RANDOM_CANDIDATES=randomQuestionCandidates(randomIndex, INDEX, {year:y,level:l,subject:s,query:q});
-    const rangeInfo=$("#frangeinfo"), countInput=$("#fn"), startButton=$("#startRangePractice");
-    if(rangeInfo) rangeInfo.textContent="目前範圍符合 "+HOME_RANDOM_CANDIDATES.length+" 題；將從這些題目中隨機抽選。";
-    if(countInput) countInput.max=String(HOME_RANDOM_CANDIDATES.length);
-    if(startButton) startButton.disabled=HOME_RANDOM_CANDIDATES.length===0;
+  const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
+  app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(\\''+key+'\\')">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
+  if(PRACTICE_TAB==="corrections"){vSpecial();return;}
+  if(PRACTICE_TAB==="statutes"){
+    $("#practiceContent").innerHTML='<div class="card"><h2>相關法條修正</h2><p>此區預留整理歷屆試題涉及的法條修正資訊。目前尚未建立經核對的法條修正資料，因此不會顯示未經確認的內容。</p></div>';
+    return;
+  }
+  if(PRACTICE_TAB==="review"){
+    const nDue=due().length;
+    $("#practiceContent").innerHTML='<div class="card"><h2>複習</h2><p class="mut">目前有 '+nDue+' 題到期複習。依照作答紀錄安排，不會將特殊給分題納入複習。</p><button class="b p" '+(nDue?"":"disabled")+' onclick="startDue()">開始複習</button></div>';
+    return;
+  }
+  const years=[...new Set(INDEX.map(p=>String(p.year)))].sort((a,b)=>Number(b)-Number(a));
+  const levels=[...new Set(INDEX.map(p=>p.level).filter(Boolean))];
+  const total=INDEX.reduce((sum,p)=>sum+p.n,0);
+  const content=$("#practiceContent");
+  content.innerHTML='<div class="card"><h2>開始練習</h2><p class="mut">目前題庫：'+INDEX.length+' 份試卷、'+total+' 題。先設定範圍與題數，再從符合條件的題目中隨機抽選。</p>'+
+    '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="yearOptions"></div></fieldset>'+
+    '<div class="row"><label for="fl">考試等級</label><select id="fl" aria-label="依考試等級篩選"><option value="">全部考試等級</option>'+levels.map(level=>'<option value="'+esc(level)+'">'+esc(level)+'</option>').join("")+'</select>'+
+    '<label for="fs">考試科目</label><select id="fs" aria-label="依考試科目篩選"><option value="">全部科目</option></select>'+
+    '<button class="b" id="clearFilters" type="button">清除篩選</button></div>'+
+    '<div class="row"><label for="fn">作答題數</label><input id="fn" type="number" min="1" step="1" value="'+CONFIG.SESSION_SIZE+'" aria-label="設定本次作答題數" style="width:110px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)"></div>'+
+    '<p id="frangeinfo" class="mut" aria-live="polite">正在計算符合條件的題目數量…</p><button class="b p" id="startRangePractice" onclick="startRandom()">從範圍抽題作答</button></div>';
+  let allYears=true, selectedYears=[];
+  HOME_ALL_YEARS=true;HOME_SELECTED_YEARS=[];
+  const yearOptions=$("#yearOptions");
+  const renderYearOptions=()=>{
+    yearOptions.innerHTML='<label><input type="checkbox" id="fyAll" '+(allYears?'checked':'')+'>全部年度</label>'+years.map(year=>'<label><input type="checkbox" class="fyYear" value="'+esc(year)+'" '+(selectedYears.includes(year)?'checked':'')+(allYears?' disabled':'')+'>'+esc(year)+' 年</label>').join("");
+    $("#fyAll").disabled=selectedYears.length>0;
+    yearOptions.querySelectorAll(".fyYear").forEach(input=>{input.disabled=allYears;});
+    $("#fyAll").onchange=()=>{
+      allYears=$("#fyAll").checked;
+      if(allYears)selectedYears=[];
+      renderYearOptions();fill();
+    };
+    yearOptions.querySelectorAll(".fyYear").forEach(input=>input.onchange=()=>{
+      selectedYears=[...yearOptions.querySelectorAll(".fyYear:checked")].map(item=>item.value);
+      allYears=false;
+      renderYearOptions();fill();
+    });
+  };
+  const fill=()=>{
+    HOME_FILTER_PROMISE=(async()=>{
+      const seq=++homeSearchSeq;
+      const level=$("#fl").value, previousSubject=$("#fs").value;
+      HOME_ALL_YEARS=allYears;HOME_SELECTED_YEARS=selectedYears.slice();
+      const yearSet=new Set(selectedYears);
+      const paperMatches=paper=> (allYears || yearSet.has(String(paper.year))) && (!level || paper.level===level);
+      const availableSubjects=[...new Set(INDEX.filter(paperMatches).map(p=>normalizeSubjectName(p.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+      $("#fs").innerHTML='<option value="">全部科目</option>'+availableSubjects.map(subject=>'<option value="'+esc(subject)+'">'+esc(subject)+'</option>').join("");
+      $("#fs").value=availableSubjects.includes(previousSubject)?previousSubject:"";
+      const subject=$("#fs").value;
+      const rangeInfo=$("#frangeinfo"),countInput=$("#fn"),startButton=$("#startRangePractice");
+      if(!allYears&&!selectedYears.length){
+        HOME_RANDOM_CANDIDATES=[];
+        if(rangeInfo)rangeInfo.textContent="請至少勾選一個年度，或選擇「全部年度」。";
+        if(startButton)startButton.disabled=true;
+        if(countInput)countInput.max="1";
+        return;
+      }
+      const index=await loadSearchIndex();
+      if(seq!==homeSearchSeq)return;
+      HOME_RANDOM_CANDIDATES=randomQuestionCandidates(index,INDEX,{allYears,years:selectedYears,level,subject});
+      if(rangeInfo)rangeInfo.textContent="目前範圍符合 "+HOME_RANDOM_CANDIDATES.length+" 題；將從這些題目中隨機抽選。";
+      if(countInput)countInput.max=String(Math.max(1,HOME_RANDOM_CANDIDATES.length));
+      if(startButton)startButton.disabled=HOME_RANDOM_CANDIDATES.length===0;
     })();
     return HOME_FILTER_PROMISE;
   };
-  $("#fy").onchange = $("#fl").onchange = fill;
-  $("#fs").onchange = fill;
-  $("#fq").oninput = fill;
-  $("#clearFilters").onclick = () => {
-    $("#fy").value = "";
-    $("#fl").value = "";
-    $("#fs").value = "";
-    $("#fq").value = "";
-    fill();
+  renderYearOptions();
+  $("#fl").onchange=fill;
+  $("#fs").onchange=fill;
+  $("#clearFilters").onclick=()=>{
+    allYears=true;selectedYears=[];
+    $("#fl").value="";$("#fs").value="";
+    renderYearOptions();fill();
   };
   fill();
 }
-let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_SEARCH_LIMIT=12, HOME_SEARCH_RENDER=null;
-function showMoreSearchResults(){ if(typeof HOME_SEARCH_RENDER!=="function") return; HOME_SEARCH_LIMIT+=12; HOME_SEARCH_RENDER(); }
+let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_ALL_YEARS=true, HOME_SELECTED_YEARS=[];
 function randomQuestionCandidates(index,paperIndex,filters={}){
   const papersById=new Map(paperIndex.map(p=>[p.k,p]));
-  const query=String(filters.query||"").trim().toLowerCase();
+  const years=new Set((filters.years||[]).map(String));
   return index.filter(item=>{
-    if(!papersById.has(item.k)) return false;
-    if(filters.year && item.year!=filters.year) return false;
-    if(filters.level && item.level!==filters.level) return false;
-    if(filters.subject && item.subject!==filters.subject) return false;
-    if(!query) return true;
-    const metadataMatch=[item.exam,item.subject,item.k].some(v=>String(v||"").toLowerCase().includes(query));
-    const questionTextMatch=query.length>=2 && [item.s,item.p].some(v=>String(v||"").toLowerCase().includes(query));
-    return metadataMatch || questionTextMatch;
+    if(!papersById.has(item.k))return false;
+    if(!filters.allYears && (!years.size || !years.has(String(item.year))))return false;
+    if(filters.level && item.level!==filters.level)return false;
+    if(filters.subject && normalizeSubjectName(item.subject)!==filters.subject)return false;
+    return true;
   });
 }
 async function startRandom(){
   await HOME_FILTER_PROMISE;
-  const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
+  const filters = {allYears:HOME_ALL_YEARS,years:HOME_SELECTED_YEARS.slice(),level:$("#fl").value,subject:$("#fs").value};
   const candidates=HOME_RANDOM_CANDIDATES.slice();
   const requested=Number($("#fn").value);
   if(!candidates.length){$("#frangeinfo").textContent="目前範圍沒有符合條件的題目，請調整篩選條件。";return;}
@@ -592,21 +598,7 @@ async function confirmLearningImport(){
   await vStats();
   app.innerHTML='<div class="card"><h2>匯入完成</h2><p>備份資料已寫入並通過讀回驗證。匯入前紀錄的備份檔已啟動下載，請確認檔案已保存。</p></div>'+app.innerHTML;
 }
-function renderTaxonomyOutline(){
-  if(!TAXONOMY || !Array.isArray(TAXONOMY.subjects)) return '<p class="mut">官方命題大綱分類資料載入失敗；不影響一般練習。</p>';
-  const countTopics=items=>(items||[]).reduce((n,t)=>n+1+countTopics(t.children),0);
-  return TAXONOMY.subjects.map(subject=>{
-    const components=subject.components.map(component=>{
-      const topics=component.reuse_subject_component
-        ? '<p class="mut">沿用一般法學知識科目的憲法分類。</p>'
-        : (component.topics||[]).map(topic=>`<li>${esc(topic.name)}${topic.children?.length?`<ul>${topic.children.map(child=>`<li>${esc(child.name)}</li>`).join("")}</ul>`:""}</li>`).join("");
-      const topicCount=countTopics(component.topics);
-      const status=component.outline_status==="official_outline"?"官方大綱已建立":"官方尚未建置大綱";
-      return `<details class="topic-component"><summary>${esc(component.name)} <span class="mut">（${status}；${topicCount} 個分類節點）</span></summary>${topics? `<ul class="data-list">${topics}</ul>`: `<p class="mut">${esc(component.note||"尚無正式分類項目。")}</p>`}</details>`;
-    }).join("");
-    return `<section><b>${esc(subject.name)}</b> <span class="mut">（${subject.papers_in_inventory} 份試卷）</span>${components}</section>`;
-  }).join('<hr>');
-}
+
 async function vStats(){
   const summary=LearningAnalytics.summarize(DATA);
   const attempts=LearningAnalytics.getAttempts(DATA);
@@ -614,7 +606,6 @@ async function vStats(){
   const weekly=LearningAnalytics.weeklySeries(DATA,12);
   const recent=attempts.slice(-20),recentCorrect=recent.filter(a=>a.is_correct).length;
   const weak=LearningAnalytics.weakQuestionCandidates(DATA,5,10);
-  const topicAnalysis=LearningAnalytics.verifiedTopicAnalysis(attempts,{});
   // Build unseen candidates from actual question files, not assumed sequential question numbers.
   const sampledPapers=shuffle(INDEX.map(p=>p.k)).slice(0,4);
   const priorityIds=LearningAnalytics.priorityCandidates(DATA,STATE,today());
@@ -657,8 +648,6 @@ async function vStats(){
   <div class="card"><h2>近 30 日作答量</h2><p class="mut">以 UTC 日期分組；僅顯示實際有作答的日期，不回填舊版無日期紀錄。</p>${dailyHtml}</div>
   <div class="card"><h2>近 12 週正確率</h2><p class="mut">每週只統計新逐次紀錄，圖表旁顯示正確率；各週樣本數：${weekly.filter(x=>x.total).map(x=>x.week.slice(5)+" "+x.total+"次").join("、")||"尚無資料"}。</p>${weeklyHtml}</div>
   <div class="card"><h2>待加強題目</h2><p class="mut">這是單題層級提示，不代表整個科目或知識領域能力；需至少 5 次新作答，且最近 10 次（或可用樣本）答對率低於 60%。</p><ul class="data-list">${weakHtml}</ul></div>
-  <div class="card"><h2>官方命題大綱知識點架構</h2><p class="mut">以下章節依考選部公開命題大綱整理，作為逐題標註的分類依據；目前題目標註尚未開始，不能直接當成個人弱點分析。只有人工核對後標為 verified 的題目才會納入分析。</p>${renderTaxonomyOutline()}</div>
-  <div class="card"><h2>知識點弱項分析</h2><p class="mut">${topicAnalysis.length?"已依人工確認的分類計算。":"目前尚無已驗證的逐題知識點標籤，因此不推斷科目弱點。未分類題目仍可正常練習與計分。"}</p></div>
   <div class="card"><h2>下一步練習建議</h2><p class="mut">依序安排到期複習、曾答錯且最近未答對的題目、尚未作答的題目；不使用未驗證知識點分類。</p><ul class="data-list">${recHtml}</ul><button class="b p" ${recommendations.length?"":"disabled"} onclick="startRecommended()">開始推薦練習</button></div>
   <div class="card"><h2>資料備份</h2><p class="mut">學習紀錄目前只存在這個瀏覽器。建議定期匯出備份；匯出的檔案包含作答紀錄，請自行妥善保管。</p><button class="b" onclick="exportLearningData()">匯出學習紀錄 JSON</button>
     <p><label for="learningImportFile">從備份檔還原（JSON）</label></p>
@@ -675,7 +664,5 @@ window.addEventListener("pagehide",()=>{ if(sess) closeActiveSession("interrupte
   const indexResponse=await fetch("data/index.json");
   if(!indexResponse.ok) throw new Error("index");
   INDEX=await indexResponse.json();
-  const taxonomyResponse=await fetch("data/taxonomy.json").catch(()=>null);
-  TAXONOMY=taxonomyResponse?.ok?await taxonomyResponse.json():null;
 }catch(e){app.textContent="題庫資料載入失敗，請確認 data 資料夾存在。";return;} render(); })();
 </script></body></html>
