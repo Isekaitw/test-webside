@@ -38,11 +38,12 @@ async function openPractice(page) {
     page.on("pageerror",e=>browserErrors.push(String(e.stack||e)));
     page.on("console",m=>{if(m.type()==="error")browserErrors.push(m.text());});
     await page.goto(BASE_URL,{waitUntil:"networkidle"});
-    await page.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("符合"));
+    await page.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選"));
     const navLabels=await page.locator("#nav button").allTextContents();
     assert.deepEqual(navLabels,["練習","錯題總覽","個人化","關於"]);
-    assert.equal(await page.locator("#fyAll").isChecked(),true);
-    assert.equal(await page.locator(".fyYear:disabled").count(),await page.locator(".fyYear").count());
+    assert.equal(await page.locator("#fyAll").isChecked(),false);
+    assert.equal(await page.locator(".fyYear:checked").count(),0);
+    assert.equal(await page.getByRole("button",{name:"從範圍抽題作答",exact:true}).isDisabled(),true);
     assert.equal(await page.locator("input[type=search]").count(),0);
     assert.equal(await page.locator("#app").evaluate(el=>getComputedStyle(el).overflowY),"auto");
     assert.equal(await page.locator("header").evaluate(el=>getComputedStyle(el).position),"relative");
@@ -89,7 +90,8 @@ async function openPractice(page) {
     assert.equal(await page.getByRole("button",{name:"從範圍抽題作答",exact:true}).isDisabled(),true);
     await page.locator("#clearFilters").click();
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
-    assert.equal(await page.locator("#fyAll").isChecked(),true);
+    assert.equal(await page.locator("#fyAll").isChecked(),false);
+    assert.equal(await page.locator(".fyYear:checked").count(),0);
     assert.equal(await page.locator("#fl").inputValue(),"");
     assert.equal(await page.locator("#fs").inputValue(),"");
 
@@ -118,8 +120,9 @@ async function openPractice(page) {
 
     // Wrong overview retains historical misses and supports retry.
     await page.locator("#nav button").filter({hasText:"錯題總覽"}).click();
-    await page.getByRole("heading",{name:/錯題總覽/}).waitFor();
-    await page.getByRole("button",{name:"重做全部錯題",exact:true}).click();
+    await page.getByRole("heading",{name:"錯題總覽",exact:true}).waitFor();
+    await page.locator("#wrongBrowser #scopeAll").check();
+    await page.getByRole("button",{name:"重做範圍內錯題",exact:true}).click();
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
 
@@ -127,6 +130,7 @@ async function openPractice(page) {
     await page.evaluate(({id})=>{if(!STATE[id])throw new Error("question state missing");STATE[id].due=0;DATA.question_state=STATE;if(!save())throw new Error("could not persist due fixture");},{id:fixture.id});
     await openPractice(page);
     await page.getByRole("tab",{name:"複習"}).click();
+    await page.locator("#dueBrowser #scopeAll").check();
     await page.getByRole("button",{name:"開始複習",exact:true}).click();
     await page.getByText(fixture.q.s,{exact:true}).waitFor();
     const dueAnswer=await page.evaluate(()=>sess.qs[sess.i].a[0]);
@@ -137,8 +141,12 @@ async function openPractice(page) {
     await openPractice(page);
     await page.getByRole("tab",{name:"勘誤題目"}).click();
     await page.getByRole("heading",{name:"勘誤題目",exact:true}).waitFor();
+    assert.ok(await page.locator("#correctionBrowser #scopeYearOptions").count());
+    await page.locator("#correctionBrowser #scopeAll").check();
     await page.getByRole("tab",{name:"相關法條修正"}).click();
     await page.getByRole("heading",{name:"相關法條修正",exact:true}).waitFor();
+    assert.ok(await page.locator("#statuteBrowser #scopeYearOptions").count());
+    await page.locator("#statuteBrowser #scopeAll").check();
 
     // Personalization retains statistics and safe backup/restore.
     await page.locator("#nav button").filter({hasText:"個人化"}).click();
@@ -169,7 +177,7 @@ async function openPractice(page) {
     const mobileContext=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
     const mobile=await mobileContext.newPage();
     await mobile.goto(BASE_URL,{waitUntil:"networkidle"});
-    await mobile.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("符合"));
+    await mobile.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選"));
     await assertNoHorizontalOverflow(mobile,"mobile practice");
     assert.equal(await mobile.locator("#app").evaluate(el=>getComputedStyle(el).overflowY),"auto");
     await mobile.getByRole("tab",{name:"勘誤題目"}).click();
