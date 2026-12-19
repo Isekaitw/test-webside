@@ -191,5 +191,8 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 選取檔案後先解析 JSON、檢查匯出 envelope 與 schema version，再檢查題目進度、練習場次、作答事件的結構、重複 ID、場次與作答紀錄關聯及計數一致性；預覽題目進度、作答紀錄與場次筆數，不會在選檔時直接寫入。
 - 匯入採完整覆蓋，不做自動合併。使用者需再次確認；確認後先觸發下載目前資料的匯出備份，再寫入匯入資料。若 localStorage 寫入失敗，不替換頁面中的 DATA／STATE。
 - 新增 storage module 的備份驗證函式與回歸測試，並新增網站匯入流程靜態測試。
-- 尚未取得本次提交後的 CI 結果；尚未完成實際瀏覽器下載／檔案選取／匯入操作驗收。匯入前的備份下載仍需使用者確認檔案已保存。
+- Run `50441377178`：storage／analytics／site syntax／taxonomy／search-index Node tests，以及 Python metadata 工具測試全部成功；其中包含新增的備份驗證測試與匯入介面靜態測試。
+- Run `50441377188`：Python regression tests 與 browser answer-logic tests 全部成功。
+- Run `50441377191`：網站 preview workflow 仍在執行；尚未確認 parser regression、PDF re-parse、資料匯出與 artifact 上傳結果。
+- 尚未完成實際瀏覽器下載／檔案選取／匯入操作驗收。匯入前的備份下載仍需使用者確認檔案已保存。
 - 本輪修改只在 `integration/exam-v2-parser-v03`；未合併、未部署。
