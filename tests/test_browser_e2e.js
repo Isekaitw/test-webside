@@ -46,6 +46,9 @@ async function assertNoHorizontalOverflow(page, label) {
 
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, acceptDownloads: true });
     const page = await context.newPage();
+    const browserErrors=[];
+    page.on("pageerror", error => browserErrors.push(String(error.stack||error)));
+    page.on("console", message => { if(message.type()==="error")browserErrors.push(message.text()); });
     await page.goto(BASE_URL, { waitUntil: "networkidle" });
     await page.waitForFunction(() => document.querySelector("#fp")?.options.length > 0);
 
@@ -69,7 +72,9 @@ async function assertNoHorizontalOverflow(page, label) {
       expectedCorrect: selectedCorrectLetter,
       selectedWrong: wrongLetter,
       appText: await page.locator("#app").innerText(),
-      buttons: await page.locator("#app button").allTextContents()
+      buttons: await page.locator("#app button").allTextContents(),
+      runtime: await page.evaluate(() => ({ picked:sess.picked, sure:sess.sure, sourceMode:sess.sourceMode, questionId:sess.qs[sess.i].id })),
+      browserErrors
     }));
     await page.getByText("答錯了", { exact: false }).waitFor();
     await finishOneQuestion(page);
