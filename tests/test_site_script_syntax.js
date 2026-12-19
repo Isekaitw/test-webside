@@ -50,6 +50,16 @@ test("only valid single-answer scored questions enter practice", () => {
   assert.equal(isScoredQuestion({a:["A"]}), false);
 });
 
+test("homepage has no stale paper selector reference and exposes honest account placeholders", () => {
+  assert.doesNotMatch(inlineScript, /\$\("#fp"\)/, "removed paper selector must not be referenced");
+  assert.match(html, /登入／註冊/);
+  assert.match(html, /會員方案/);
+  assert.match(inlineScript, /function showPlannedFeature\(kind\)/);
+  assert.match(inlineScript, /帳戶功能尚未開放/);
+  assert.match(inlineScript, /會員方案尚未開放/);
+  assert.match(inlineScript, /不會要求你輸入 Google 密碼/);
+});
+
 test("homepage can clear combined filters and reports an empty filter result", () => {
   assert.match(html, /id="clearFilters"/);
   assert.match(html, /id="fy" aria-label="依年度篩選"/);
