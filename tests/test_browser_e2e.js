@@ -83,6 +83,7 @@ async function openPractice(page) {
     await page.locator("#fl").selectOption(examLevel);
     const visibleClasses=await page.locator("#classOptions .classChoice").evaluateAll(xs=>xs.map(x=>x.value));
     assert.ok(visibleClasses.includes(className));
+    for(const expected of ["教育行政","財稅行政","資訊處理"])assert.ok(visibleClasses.includes(expected));
     await page.locator('#classOptions .classChoice[value="'+className+'"]').check();
     assert.equal(await page.locator("#classOptions #classAll").isDisabled(),true);
     assert.ok(await page.locator("#classOptions .classChoice:checked").count()===1);
