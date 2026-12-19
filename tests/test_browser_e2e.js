@@ -20,8 +20,8 @@ async function finishOneQuestion(page) {
   await page.getByText("本次練習完成", { exact: true }).waitFor();
 }
 async function assertNoHorizontalOverflow(page, label) {
-  const d=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}));
-  assert.ok(d.document<=d.viewport+1,label+" horizontal overflow: "+JSON.stringify(d));
+  const d=await page.evaluate(()=>{const content=document.querySelector("#app");return {viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,contentViewport:content?.clientWidth??0,content:content?.scrollWidth??0};});
+  assert.ok(d.document<=d.viewport+1&&d.content<=d.contentViewport+1,label+" horizontal overflow: "+JSON.stringify(d));
 }
 async function openPractice(page) {
   await page.locator("#nav button").filter({hasText:"練習"}).click();
