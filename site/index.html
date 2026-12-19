@@ -444,12 +444,64 @@ async function startRecommended(){
     app.textContent="推薦題目載入不完整，為避免漏題，本次沒有開始。請確認網路後重試。";
   }
 }
-function exportLearningData(){
-  const payload={exported_at:new Date().toISOString(),schema_version:2,data:DATA};
+let pendingLearningImport = null;
+function downloadLearningData(data, suffix = ""){
+  const payload={exported_at:new Date().toISOString(),schema_version:2,data};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="exam-learning-data-"+new Date().toISOString().slice(0,10)+".json";
+  a.href=url;
+  a.download="exam-learning-data"+(suffix?"-"+suffix:"")+"-"+new Date().toISOString().slice(0,10)+".json";
   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function exportLearningData(){
+  downloadLearningData(DATA);
+}
+async function previewLearningImport(input){
+  const preview=$("#learningImportPreview");
+  pendingLearningImport=null;
+  if(!input.files || !input.files.length){preview.textContent="尚未選擇備份檔案。";return;}
+  const file=input.files[0];
+  if(!file.name.toLowerCase().endsWith(".json")){
+    preview.textContent="檔案格式不正確，請選擇 JSON 備份檔。";input.value="";return;
+  }
+  try{
+    const payload=JSON.parse(await file.text());
+    const result=ExamStorageV2.validateImportPayload(payload);
+    if(!result.valid){
+      preview.textContent="備份檔無法匯入（"+result.reason+"）。目前紀錄未變更。";
+      input.value="";return;
+    }
+    pendingLearningImport=result.data;
+    const counts=result.counts;
+    preview.innerHTML='<p>檔案檢查通過：'+counts.questionStates+' 筆題目進度、'+counts.attempts+' 筆作答紀錄、'+counts.sessions+' 場練習。</p>'+
+      '<p class="mut">匯入會完整覆蓋目前瀏覽器的新版學習紀錄，不會合併。確認前會先下載目前紀錄作為備份。</p>'+
+      '<button class="b p" type="button" onclick="confirmLearningImport()">確認匯入並覆蓋</button>';
+  }catch(e){
+    preview.textContent="無法讀取備份檔（"+String(e.message||e)+"）。目前紀錄未變更。";
+    input.value="";
+  }
+}
+async function confirmLearningImport(){
+  if(!pendingLearningImport)return;
+  if(!confirm("即將先下載目前的學習紀錄備份，再以選取的檔案完整覆蓋目前紀錄。請勿關閉頁面。確定繼續？"))return;
+  const imported=pendingLearningImport;
+  downloadLearningData(DATA,"before-import");
+  const result=ExamStorageV2.saveV2(localStorage,imported);
+  if(result.status!=="saved"){
+    pendingLearningImport=null;
+    $("#learningImportPreview").textContent="匯入失敗：瀏覽器儲存空間無法寫入。原有頁面資料未替換；請保留剛下載的備份並清理儲存空間後重試。";
+    return;
+  }
+  DATA=imported;
+  STATE=DATA.question_state;
+  STORAGE_WRITABLE=true;
+  STORAGE_WARNING="";
+  pendingLearningImport=null;
+  sess=null;
+  view="stats";
+  nav();
+  await vStats();
+  app.innerHTML='<div class="card"><h2>匯入完成</h2><p>備份資料已寫入目前瀏覽器。原有紀錄的備份檔已啟動下載，請確認檔案已保存。</p></div>'+app.innerHTML;
 }
 function renderTaxonomyOutline(){
   if(!TAXONOMY || !Array.isArray(TAXONOMY.subjects)) return '<p class="mut">官方命題大綱分類資料載入失敗；不影響一般練習。</p>';
@@ -519,7 +571,10 @@ async function vStats(){
   <div class="card"><h2>官方命題大綱知識點架構</h2><p class="mut">以下章節依考選部公開命題大綱整理，作為逐題標註的分類依據；目前題目標註尚未開始，不能直接當成個人弱點分析。只有人工核對後標為 verified 的題目才會納入分析。</p>${renderTaxonomyOutline()}</div>
   <div class="card"><h2>知識點弱項分析</h2><p class="mut">${topicAnalysis.length?"已依人工確認的分類計算。":"目前尚無已驗證的逐題知識點標籤，因此不推斷科目弱點。未分類題目仍可正常練習與計分。"}</p></div>
   <div class="card"><h2>下一步練習建議</h2><p class="mut">依序安排到期複習、曾答錯且最近未答對的題目、尚未作答的題目；不使用未驗證知識點分類。</p><ul class="data-list">${recHtml}</ul><button class="b p" ${recommendations.length?"":"disabled"} onclick="startRecommended()">開始推薦練習</button></div>
-  <div class="card"><h2>資料備份</h2><p class="mut">學習紀錄目前只存在這個瀏覽器。建議定期匯出備份；匯出的檔案包含作答紀錄，請自行妥善保管。</p><button class="b" onclick="exportLearningData()">匯出學習紀錄 JSON</button></div>
+  <div class="card"><h2>資料備份</h2><p class="mut">學習紀錄目前只存在這個瀏覽器。建議定期匯出備份；匯出的檔案包含作答紀錄，請自行妥善保管。</p><button class="b" onclick="exportLearningData()">匯出學習紀錄 JSON</button>
+    <p><label for="learningImportFile">從備份檔還原（JSON）</label></p>
+    <input id="learningImportFile" type="file" accept=".json,application/json" aria-label="選擇學習紀錄 JSON 備份檔" onchange="previewLearningImport(this)">
+    <div id="learningImportPreview" class="mut" aria-live="polite">選擇備份檔後會先檢查格式與資料筆數，不會立即修改目前紀錄。</div></div>
   <div class="card"><h2>清除紀錄</h2><p class="mut">清除前請先匯出備份。清除會移除本機 v2 學習紀錄，不會清除保留的 exam_v1 與 exam_v1_backup。</p><button class="b" onclick="if(confirm('確定清除新版學習紀錄？建議先匯出備份。')){DATA=ExamStorageV2.createV2();STATE=DATA.question_state;save();render()}">清除新版學習紀錄</button></div>`;
 }
 function vAbout(){
