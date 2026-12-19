@@ -133,19 +133,29 @@ async function assertNoHorizontalOverflow(page, label) {
     assert.equal(await page.evaluate(() => sess), null,
       "requesting more than the candidate count must not start a session");
 
-    // Changing level must clear a subject that is unavailable at the new level.
-    const alternateLevel = await page.evaluate(({currentLevel, subject}) => {
+    // Changing level must clear a subject that is genuinely unavailable at the new level.
+    const transition = await page.evaluate(currentLevel => {
       const levels=[...new Set(INDEX.map(item=>item.level).filter(Boolean))];
-      return levels.find(level=>level!==currentLevel &&
-        !INDEX.some(item=>item.level===level && item.subject===subject));
-    }, {currentLevel:paperMeta.level,subject:paperMeta.subject});
-    assert.ok(alternateLevel, "fixture data should contain a level without the selected subject");
-    await page.selectOption("#fl", alternateLevel);
-    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
+      for(const subject of [...new Set(INDEX.filter(item=>item.level===currentLevel).map(item=>item.subject).filter(Boolean))]){
+        const target=levels.find(level=>level!==currentLevel &&
+          !INDEX.some(item=>item.level===level && item.subject===subject));
+        if(target)return {currentLevel,target,subject};
+      }
+      return null;
+    }, paperMeta.level);
+    assert.ok(transition, "fixture data should contain a subject unavailable at another level");
+    await page.selectOption("#fy", "");
+    await page.selectOption("#fl", transition.currentLevel);
+    await page.evaluate(async () => { await HOME_FILTER_PROMISE; });
+    await page.locator("#fs").selectOption(transition.subject);
+    await page.evaluate(async () => { await HOME_FILTER_PROMISE; });
+    assert.equal(await page.locator("#fs").inputValue(), transition.subject);
+    await page.selectOption("#fl", transition.target);
+    await page.evaluate(async () => { await HOME_FILTER_PROMISE; });
     assert.equal(await page.locator("#fs").inputValue(), "",
       "a subject unavailable at the newly selected level must be cleared");
     const alternateSubjects=await page.locator("#fs option").evaluateAll(options=>options.slice(1).map(option=>option.value).sort());
-    const expectedAlternateSubjects=await page.evaluate(level=>[...new Set(INDEX.filter(item=>item.level===level).map(item=>item.subject).filter(Boolean))].sort(),alternateLevel);
+    const expectedAlternateSubjects=await page.evaluate(level=>[...new Set(INDEX.filter(item=>item.level===level).map(item=>item.subject).filter(Boolean))].sort(),transition.target);
     assert.deepEqual(alternateSubjects,expectedAlternateSubjects);
 
     // An impossible query must show an empty range and disable the start action.
