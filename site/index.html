@@ -185,9 +185,6 @@ async function vSpecial(){
     out.innerHTML='<h2>多答案給分 · '+multi.length+' 題</h2>'+multi.map(card).join("")+'<h2>全選項給分 · '+all.length+' 題</h2>'+all.map(card).join("")+(!xs.length?'<div class="card">目前範圍沒有符合的勘誤題目。</div>':'');
   });
 }
-function normalizeSubjectName(value){
-  return String(value||"").replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
-}
 function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試</label><select id="scopeExam"><option value="">全部考試</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="scopeClassOptions" class="year-options class-options"><span class="mut">選擇考試後可篩選類科。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
 function mountScopeFilters(target,records,onChange){
  const source=Array.isArray(records)?records:[],meta=source.length?source:INDEX,years=[...new Set(meta.map(x=>String(x.year)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
@@ -231,7 +228,6 @@ function mountScopeFilters(target,records,onChange){
  target.querySelector("#scopeClear").onclick=()=>{all=false;selected=[];examLevel="";selectedClasses=[];allClasses=true;refresh();apply();};
  refresh();apply();
 }
-function fitSubjectSelect(select,subjects){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),style=getComputedStyle(select);ctx.font=style.font;const labels=["全部科目",...subjects];const widest=Math.max(...labels.map(label=>ctx.measureText(label).width));select.style.width=Math.ceil(widest+48)+"px";}
 function vHome(){
   const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
   app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(&quot;'+key+'&quot;)">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
@@ -239,7 +235,6 @@ function vHome(){
   if(PRACTICE_TAB==="statutes"){const host=$("#practiceContent");host.innerHTML='<div class="card"><h2>相關法條修正</h2><p>此區預留整理歷屆試題涉及的法條修正資訊。目前尚未建立經核對的法條修正資料，因此不會顯示未經確認的內容。</p></div><section id="statuteBrowser"></section>';mountScopeFilters(host.querySelector("#statuteBrowser"),INDEX,(_f,_xs,results)=>{results.innerHTML='<div class="card">目前尚無經核實的法條修正資料。</div>';});return;}
   if(PRACTICE_TAB==="review"){renderDueBrowser($("#practiceContent"));return;}
   const years=[...new Set(INDEX.map(p=>String(p.year)))].sort((a,b)=>Number(b)-Number(a));
-  const levels=[...new Set(INDEX.map(p=>p.level).filter(Boolean))];
   const total=INDEX.reduce((sum,p)=>sum+p.n,0);
   const content=$("#practiceContent");
   content.innerHTML='<div class="card"><h2>開始練習</h2><p class="mut">目前題庫：'+INDEX.length+' 份試卷、'+total+' 題。先設定範圍與題數，再從符合條件的題目中隨機抽選。</p>'+
