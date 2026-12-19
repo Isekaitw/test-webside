@@ -181,7 +181,8 @@ test("site records answer events and session lifecycle through storage v2", () =
   assert.match(html, /q\.scoring_status && q\.scoring_status !== "scored"/);
   assert.match(html, /return Array\.isArray\(q\.o\) && answerIndex < q\.o\.length/);
   assert.match(html, /\/\^\[A-E\]\$\//);
-  assert.match(html, /qs = qs\.filter\(isScoredQuestion\)/);
+  assert.match(inlineScript, /const eligibleQuestions=qs\.filter\(isScoredQuestion\)/);
+  assert.match(inlineScript, /eligibleQuestions\.length!==qs\.length/);
   assert.match(html, /紀錄儲存提醒/);
   assert.doesNotMatch(html, /localStorage\.setItem\(["']exam_v1["']/);
   assert.match(html, /LearningAnalytics\.summarize\(DATA\)/);
