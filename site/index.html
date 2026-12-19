@@ -67,12 +67,16 @@ function load(){
   STATE = DATA.question_state;
 }
 function save(){
-  if(!DATA || !STORAGE_WRITABLE) return;
+  if(!DATA || !STORAGE_WRITABLE) return false;
   DATA.question_state = STATE;
   DATA.updated_at = new Date().toISOString();
   const result = ExamStorageV2.saveV2(localStorage, DATA);
-  if(result.status !== "saved") STORAGE_WARNING = "瀏覽器儲存失敗；請先備份網站資料，避免紀錄遺失。";
-  else STORAGE_WARNING = "";
+  if(result.status !== "saved"){
+    STORAGE_WARNING = "瀏覽器儲存失敗；請先備份網站資料，避免紀錄遺失。";
+    return false;
+  }
+  STORAGE_WARNING = "";
+  return true;
 }
 function makeId(prefix){
   const random = typeof crypto !== "undefined" && crypto.randomUUID
@@ -80,8 +84,16 @@ function makeId(prefix){
   return prefix+"-"+random;
 }
 function closeActiveSession(status){
-  if(!sess || !DATA) return;
-  if(ExamStorageV2.closeSession(DATA, sess.sessionId, status)) save();
+  if(!sess || !DATA) return false;
+  const session=DATA.sessions.find(item=>item.session_id===sess.sessionId);
+  if(!session)return false;
+  const previous={status:session.status,completed_at:session.completed_at,updated_at:DATA.updated_at};
+  if(!ExamStorageV2.closeSession(DATA,sess.sessionId,status))return false;
+  if(save())return true;
+  session.status=previous.status;
+  session.completed_at=previous.completed_at;
+  DATA.updated_at=previous.updated_at;
+  return false;
 }
 async function paper(k){
   if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
@@ -309,8 +321,13 @@ function matchScoredQuestions(loaded, ids){
   return {questions,unavailableCount:ids.length-questions.length};
 }
 function start(qs,sourceMode,filters={}){
-  qs = qs.filter(isScoredQuestion);
-  if(!qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
+  if(!Array.isArray(qs) || !qs.length){ app.innerHTML='<div class="card">沒有可作答的題目。</div>'; return; }
+  const eligibleQuestions=qs.filter(isScoredQuestion);
+  if(eligibleQuestions.length!==qs.length){
+    app.innerHTML='<div class="card"><h2>題目清單未通過計分資格檢查</h2><p>題目資料中有不符合一般計分資格的項目。為避免少題開始或錯誤計分，本次沒有建立練習場次；請重新載入題目資料。</p><button class="b" onclick="render()">返回</button></div>';
+    return;
+  }
+  qs=eligibleQuestions;
   const sessionId = makeId("session");
   const startedAt = new Date().toISOString();
   DATA.sessions.push(ExamStorageV2.createSession({
@@ -360,7 +377,13 @@ function pick(i){
     scoring_status:"scored", source_mode:sess.sourceMode,
     duration_ms:Math.max(0,Date.now()-sess.questionStartedAt)
   };
-  ExamStorageV2.appendAttempt(DATA,event);
+  const recorded=ExamStorageV2.appendAttempt(DATA,event);
+  if(!recorded.added){
+    sess.picked=null;
+    app.innerHTML='<div class="card"><h2>作答紀錄未能確認</h2><p>系統無法將本題作答加入目前場次（'+esc(recorded.reason||"unknown")+'）。本題尚未更新複習進度，請返回統計頁確認資料狀態。</p><button class="b" onclick="go(\'stats\')">查看紀錄狀態</button></div>';
+    nav();
+    return;
+  }
   const prior = STATE[q.id] || {box:0,due:0,w:0,r:0};
   const scheduled = LearningAnalytics.nextReview(prior,ok,sess.sure?"sure":"guess",today(),CONFIG.SRS_DAYS);
   const state = {...prior,...scheduled,last:Date.now()};
@@ -369,12 +392,17 @@ function pick(i){
   STATE[q.id] = state; save(); render();
 }
 function next(){
+  if(!sess || sess.picked===null)return;
   if(sess.i+1<sess.qs.length){
     sess.i++; sess.sure = null; sess.picked = null;
     sess.questionStartedAt = Date.now(); render(); return;
   }
   const r = sess;
-  closeActiveSession("completed");
+  if(!closeActiveSession("completed")){
+    app.innerHTML='<div class="card"><h2>場次紀錄尚未完成</h2><p>系統無法確認所有作答紀錄已完整保存，因此暫不顯示完成結果。請先備份目前紀錄，再重新整理檢查。</p></div>';
+    nav();
+    return;
+  }
   LAST_RESULT = {
     sessionId:r.sessionId, sourceMode:r.sourceMode,
     total:r.qs.length, right:r.right, wrong:r.wrong,
