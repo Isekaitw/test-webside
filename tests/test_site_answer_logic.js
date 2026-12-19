@@ -50,7 +50,6 @@ assert.match(html, /HOME_RANDOM_CANDIDATES=randomQuestionCandidates/);
 assert.match(html, /隨機題目索引與試卷內容不一致/);
 assert.match(html, /async function papersStrict\(keys\)/);
 assert.match(html, /試卷載入不完整或題數與索引不一致，為避免漏題而影響作答/);
-assert.match(html, /papersStrict\(\[k\]\)/);
 assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(i=>i\.split\("#"\)\[0\]\)\)\]\)/);
 assert.match(html, /錯題本暫時無法完整載入/);
 assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(id=>id\.split\("#"\)\[0\]\)\)\]\)/);
@@ -61,6 +60,13 @@ assert.match(html, /function setSure\(v\).*submitAnswer\(\)/);
 assert.match(html, /confidence:sess\.sure===true\?"sure":"guess"/);
 
 assert.match(html, /new Set\(selected\.map\(item=>item\.k\)\)/);
+assert.match(html, /id="fn"/);
+assert.match(html, /id="frangeinfo"/);
+assert.match(html, /從範圍抽題作答/);
+assert.match(html, /availableSubjects=\[\.\.\.new Set\(INDEX\.filter/);
+assert.match(html, /requested_count:requested,candidate_count:candidates\.length/);
+assert.doesNotMatch(html, /id="fp"/);
+assert.doesNotMatch(html, /function startPaper\(/);
 assert.match(html, /selected\.map\(item=>byId\.get\(item\.k\+"#"\+item\.n\)\)/);
 assert.match(html, /目前原始題庫沒有提供逐題解析/);
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
