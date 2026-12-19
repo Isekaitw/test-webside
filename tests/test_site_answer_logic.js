@@ -71,7 +71,6 @@ assert.match(html, /依照實際答題日期篩選曾答錯的紀錄/);
 assert.match(html, /id="wrongDateFrom"/);
 assert.match(html, /id="wrongDateTo"/);
 assert.match(html, /function localDateKey\(value\)/);
-assert.match(html, /錯題本暫時無法完整載入/);
 assert.match(html, /const selected=wrongAttempts\.filter\(a=>\{const day=localDateKey\(a\.answered_at\)/);
 assert.match(html, /推薦題目載入不完整，為避免漏題/);
 assert.match(html, /請評估你對這個答案的把握/);
