@@ -56,26 +56,30 @@ const randomQuestionCandidates = vm.runInNewContext("(" + randomSource + ")", {
   ])
 });
 
-test("random candidates use official exam class metadata and combine multiple years", () => {
-  const papers=[{k:"a",year:"110"},{k:"b",year:"111"},{k:"c",year:"112"}];
+test("random candidates require one official class and selected subjects across multiple years", () => {
+  const papers=[{k:"a",year:"110",subject_id:"sub1"},{k:"b",year:"111",subject_id:"sub1"},{k:"c",year:"112",subject_id:"sub1"}];
   const questions=[{k:"a",n:1,year:"110"},{k:"b",n:1,year:"111"},{k:"c",n:1,year:"112"}];
-  const selected=randomQuestionCandidates(questions,papers,{allYears:false,years:["110","111"],examLevel:"三等考試",classes:["一般行政"],allClasses:false});
+  const selected=randomQuestionCandidates(questions,papers,{allYears:false,years:["110","111"],examLevel:"三等考試",className:"一般行政",subjects:["sub1"]});
   assert.deepEqual(Array.from(selected,q=>q.k),["a","b"]);
-  const all=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",classes:[],allClasses:true});
-  assert.deepEqual(Array.from(all,q=>q.k),["a","b"]);
-  const otherClass=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",classes:["教育行政"],allClasses:false});
+  const otherClass=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",className:"教育行政",subjects:["sub1"]});
   assert.deepEqual(Array.from(otherClass,q=>q.k),["a"]);
-  assert.equal(randomQuestionCandidates(questions,papers,{allYears:false,years:[],examLevel:"三等考試",classes:["一般行政"],allClasses:false}).length,0);
+  const otherSubject=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",className:"一般行政",subjects:["sub2"]});
+  assert.deepEqual(Array.from(otherSubject,q=>q.k),[]);
+  assert.equal(randomQuestionCandidates(questions,papers,{allYears:false,years:[],examLevel:"三等考試",className:"一般行政",subjects:["sub1"]}).length,0);
 });
 
 
-test("keyword search and subject dropdown are replaced by official exam and class filters", () => {
-  assert.doesNotMatch(html,/type="search"/);
+test("class search, single-class selection, and multi-subject selection use official metadata", () => {
+  assert.match(html,/id="classSearch"/);
+  assert.match(html,/id="classSelect"/);
+  assert.match(html,/id="subjectOptions"/);
+  assert.match(html,/id="scopeClassSearch"/);
+  assert.match(html,/id="scopeClass"/);
+  assert.match(html,/id="scopeSubjectOptions"/);
+  assert.doesNotMatch(html,/全部類科/);
   assert.doesNotMatch(inlineScript,/renderTaxonomyOutline|TAXONOMY|data\/taxonomy\.json/);
-  assert.match(html,/id="classOptions"/);
-  assert.match(html,/id="scopeClassOptions"/);
   assert.match(inlineScript,/EXAM_CATALOG\.get\(item\.k\)/);
-  assert.doesNotMatch(html,/id="fs"|id="scopeSubject"/);
+  assert.match(inlineScript,/subject_id/);
 });
 
 test("page scrolling is confined to the content area below the header", () => {
