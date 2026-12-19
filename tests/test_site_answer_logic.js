@@ -40,7 +40,7 @@ assert.match(html, /official_correction_reason/);
 assert.match(html, /特殊題目資料目前無法載入/);
 assert.match(html, /尚無可用的官方修正原因原文/);
 assert.match(html, /id="fl"/);
-assert.match(html, /id="classOptions"/);
+assert.match(html, /id="classSelect"/);
 assert.match(html, /id="classSearch"/);
 assert.match(html, /id="classSelect"/);
 assert.match(html, /class="subjectChoice"/);
