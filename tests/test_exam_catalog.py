@@ -1,10 +1,11 @@
 import json
 import unittest
+import sys
 from pathlib import Path
 
-from scripts.build_exam_catalog import build_catalog, normalize_exam_level
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.build_exam_catalog import build_catalog, normalize_exam_level
 
 
 class ExamCatalogTests(unittest.TestCase):
