@@ -93,6 +93,19 @@ test("homepage supports searchable question text and direct single-question prac
   assert.match(inlineScript, /questionMatches=index\.filter\(item=>\(!y\|\|item\.year==y\)&&\(!l\|\|item\.level==l\)&&\(!s\|\|item\.subject===s\)/);
 });
 
+test("learning backup restore requires preview, validation, and explicit replacement confirmation", () => {
+  assert.match(html, /id="learningImportFile" type="file"/);
+  assert.match(html, /accept="\.json,application\/json"/);
+  assert.match(inlineScript, /async function previewLearningImport\(input\)/);
+  assert.match(inlineScript, /ExamStorageV2\.validateImportPayload\(payload\)/);
+  assert.match(inlineScript, /function confirmLearningImport\(\)/);
+  assert.match(inlineScript, /downloadLearningData\(DATA,"before-import"\)/);
+  assert.match(inlineScript, /ExamStorageV2\.saveV2\(localStorage,imported\)/);
+  assert.match(inlineScript, /完整覆蓋目前紀錄/);
+  assert.match(html, /aria-live="polite"/);
+  assert.match(inlineScript, /目前紀錄未變更/);
+});
+
 test("about page does not promise unavailable cloud or premium features", () => {
   assert.match(inlineScript, /目前尚未提供逐題詳解/);
   assert.match(inlineScript, /學習紀錄只保存在目前瀏覽器/);
