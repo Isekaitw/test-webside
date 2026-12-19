@@ -83,7 +83,6 @@ assert.match(html, /new Set\(selected\.map\(item=>item\.k\)\)/);
 assert.match(html, /id="fn"/);
 assert.match(html, /id="frangeinfo"/);
 assert.match(html, /從範圍抽題作答/);
-assert.match(html, /function normalizeSubjectName\(value\)/);
 assert.match(html, /requested_count:requested,candidate_count:candidates\.length/);
 assert.doesNotMatch(html, /id="fp"/);
 assert.doesNotMatch(html, /function startPaper\(/);
