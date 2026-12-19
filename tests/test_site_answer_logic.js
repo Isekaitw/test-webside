@@ -55,6 +55,10 @@ assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(i=>i\.split\("#"\)\
 assert.match(html, /錯題本暫時無法完整載入/);
 assert.match(html, /papersStrict\(\[\.\.\.new Set\(ids\.map\(id=>id\.split\("#"\)\[0\]\)\)\]\)/);
 assert.match(html, /推薦題目載入不完整，為避免漏題/);
+assert.match(html, /請評估你對這個答案的把握/);
+assert.match(html, /function pick\(i\)\{ if\(!sess \|\| sess\.picked!==null\)return; sess\.picked=i; render\(\); \}/);
+assert.match(html, /function setSure\(v\).*submitAnswer\(\)/);
+assert.match(html, /confidence:sess\.sure===true\?"sure":"guess"/);
 
 assert.match(html, /new Set\(selected\.map\(item=>item\.k\)\)/);
 assert.match(html, /selected\.map\(item=>byId\.get\(item\.k\+"#"\+item\.n\)\)/);
