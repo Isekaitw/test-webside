@@ -8,8 +8,14 @@ const { chromium } = require("playwright");
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8765";
 
 async function clickAnswer(page, letter) {
-  await page.getByRole("button", { name: "確定", exact: true }).click();
+  const confidenceButtonsBeforeAnswer = await page.getByRole("button", { name: "確定", exact: true }).count();
+  assert.equal(confidenceButtonsBeforeAnswer, 0, "confidence must not be requested before options are answered");
+  const attemptsBeforeAnswer = await page.evaluate(() => DATA.attempts.length);
   await page.getByRole("button", { name: new RegExp("^" + letter + "\\.") }).click();
+  await page.getByText(/請評估你對這個答案的把握/).waitFor();
+  assert.equal(await page.evaluate(() => sess.picked), letter.charCodeAt(0)-65);
+  assert.equal(await page.evaluate(() => DATA.attempts.length), attemptsBeforeAnswer, "answer selection alone must not submit the attempt");
+  await page.getByRole("button", { name: "確定", exact: true }).click();
 }
 
 async function finishOneQuestion(page) {
