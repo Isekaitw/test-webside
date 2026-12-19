@@ -162,7 +162,7 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.locator("#fq").fill("zzq_no_matching_question_938271");
     await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("符合 0 題"));
     assert.equal(await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).isDisabled(), true);
-    await page.getByRole("button", { name: "清除篩選", exact: true }).click();
+    await page.locator("#clearFilters").click();
     await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("符合"));
     assert.equal(await page.locator("#fy").inputValue(), "");
     assert.equal(await page.locator("#fl").inputValue(), "");
