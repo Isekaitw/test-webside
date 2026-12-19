@@ -118,10 +118,17 @@ async function openPractice(page) {
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
 
-    // Wrong overview retains historical misses and supports retry.
+    // Wrong overview filters by the actual answer date, not the source paper year.
     await page.locator("#nav button").filter({hasText:"錯題總覽"}).click();
     await page.getByRole("heading",{name:"錯題總覽",exact:true}).waitFor();
-    await page.locator("#wrongBrowser #scopeAll").check();
+    assert.equal(await page.locator("#wrongBrowser #scopeAll").count(),0);
+    const wrongDate=await page.evaluate(()=>{const a=LearningAnalytics.getAttempts(DATA).find(x=>!x.is_correct);if(!a)throw new Error("wrong attempt missing");const d=new Date(a.answered_at);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");});
+    await page.locator("#wrongDateFrom").fill(wrongDate);
+    await page.locator("#wrongDateTo").fill(wrongDate);
+    await page.getByText(/1 次答錯紀錄 · 1 道不重複錯題/).waitFor();
+    assert.equal(await page.locator("#wrongBrowser .stem").count(),1);
+    const centerCheck=await page.locator("#app > .card").first().evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-window.innerWidth/2);});
+    assert.ok(centerCheck<3,"wrong overview content should be centered, offset="+centerCheck);
     await page.getByRole("button",{name:"重做範圍內錯題",exact:true}).click();
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
