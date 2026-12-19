@@ -71,6 +71,68 @@ async function assertNoHorizontalOverflow(page, label) {
     const expectedSubjects=[...new Set(index.filter(item=>item.level===paperMeta.level).map(item=>item.subject).filter(Boolean))].sort();
     const visibleSubjects=await page.locator("#fs option").evaluateAll(options=>options.slice(1).map(option=>option.value).sort());
     assert.deepEqual(visibleSubjects,expectedSubjects,"subject selector should only show subjects available at the selected level");
+
+    // Composite filters must constrain individual question candidates, not just paper cards.
+    await page.selectOption("#fy", String(paperMeta.year));
+    await page.locator("#fs").selectOption(paperMeta.subject);
+    await page.locator("#fq").fill(question.s.slice(0, 7));
+    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
+    const composite = await page.evaluate(() => ({
+      candidates: HOME_RANDOM_CANDIDATES.map(item => ({...item})),
+      displayed: document.querySelector("#frangeinfo").textContent
+    }));
+    assert.ok(composite.candidates.length > 0, "composite filters should retain the known matching question");
+    assert.ok(composite.candidates.every(item =>
+      String(item.year) === String(document.querySelector("#fy").value) &&
+      item.level === document.querySelector("#fl").value &&
+      item.subject === document.querySelector("#fs").value &&
+      ([item.s, item.p, item.exam, item.subject, item.k].some(value => String(value || "").toLowerCase().includes(question.s.slice(0, 7).toLowerCase())))
+    ), "every random candidate should satisfy all active filters");
+    assert.equal(new Set(composite.candidates.map(item => item.k + "#" + item.n)).size, composite.candidates.length,
+      "candidate pool must not contain duplicate question IDs");
+    assert.match(composite.displayed, new RegExp("符合 " + composite.candidates.length + " 題"));
+
+    // Exercise the requested-count boundaries without opening a potentially huge full-range session.
+    await page.evaluate(() => {
+      window.__realStartForRangeBoundary = window.start;
+      window.__rangeStartCapture = null;
+      window.start = (questions, mode, filters) => {
+        window.__rangeStartCapture = {ids: questions.map(item => item.id), mode, filters};
+      };
+    });
+    await page.locator("#fn").fill("1");
+    await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
+    const oneQuestionCapture = await page.evaluate(() => window.__rangeStartCapture);
+    assert.equal(oneQuestionCapture.ids.length, 1, "requesting one question should start exactly one question");
+    assert.equal(oneQuestionCapture.mode, "random");
+    await page.locator("#fn").fill(String(composite.candidates.length));
+    await page.evaluate(() => { window.__rangeStartCapture = null; });
+    await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
+    const fullRangeCapture = await page.evaluate(() => window.__rangeStartCapture);
+    assert.equal(fullRangeCapture.ids.length, composite.candidates.length,
+      "requesting the complete candidate count should include the entire filtered range");
+    assert.equal(new Set(fullRangeCapture.ids).size, fullRangeCapture.ids.length,
+      "one session must not contain duplicate questions");
+    await page.locator("#fn").fill(String(composite.candidates.length + 1));
+    await page.evaluate(() => { window.__rangeStartCapture = null; });
+    await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
+    assert.equal(await page.evaluate(() => window.__rangeStartCapture), null,
+      "requesting more than the candidate count must not start a session");
+    await page.getByText(new RegExp("目前範圍只有 " + composite.candidates.length + " 題")).waitFor();
+    await page.evaluate(() => { window.start = window.__realStartForRangeBoundary; });
+
+    // An impossible query must show an empty range and disable the start action.
+    await page.locator("#fq").fill("zzq_no_matching_question_938271");
+    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("符合 0 題"));
+    assert.equal(await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).isDisabled(), true);
+    await page.getByRole("button", { name: "清除篩選", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("符合"));
+    assert.equal(await page.locator("#fy").inputValue(), "");
+    assert.equal(await page.locator("#fl").inputValue(), "");
+    assert.equal(await page.locator("#fs").inputValue(), "");
+    assert.equal(await page.locator("#fq").inputValue(), "");
+
+    await page.selectOption("#fl", paperMeta.level);
     await page.locator("#fn").fill("5");
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
     await page.getByText("第 1 / 5 題").waitFor();
