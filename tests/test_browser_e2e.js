@@ -49,7 +49,7 @@ async function assertNoHorizontalOverflow(page, label) {
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, acceptDownloads: true });
     const page = await context.newPage();
     await page.goto(BASE_URL, { waitUntil: "networkidle" });
-    await page.locator("#fp option").first().waitFor();
+    await page.waitForFunction(() => document.querySelector("#fp")?.options.length > 0);
 
     // Whole-paper entry must use the exact question count from the index.
     await page.selectOption("#fp", paperMeta.k);
