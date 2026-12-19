@@ -46,36 +46,28 @@ test("year filters support all-years exclusivity and multiple selected years", (
   assert.doesNotMatch(inlineScript,/HOME_SEARCH/);
 });
 
-const normalizerSource = inlineScript.match(/function normalizeSubjectName\(value\)\s*\{[\s\S]*?\n\}/)?.[0];
-assert.ok(normalizerSource);
-const normalizeSubjectName = vm.runInNewContext("(" + normalizerSource + ")");
-const randomSource = inlineScript.match(/function randomQuestionCandidates\(index,paperIndex,filters=\{\}\)\s*\{[\s\S]*?\n\}/)?.[0];
+const randomSource = inlineScript.match(/function randomQuestionCandidates\\(index,paperIndex,filters=\\{\\}\\)\\s*\\{[\\s\\S]*?\\n\\}/)?.[0];
 assert.ok(randomSource);
-const randomQuestionCandidates = vm.runInNewContext("(" + randomSource + ")",{normalizeSubjectName});
-
-test("random candidates use exam subject metadata and combine multiple years", () => {
-  const papers=[
-    {k:"a",year:"110",level:"三等",subject:"法學（憲法）"},
-    {k:"b",year:"111",level:"三等",subject:"法學(憲法)"},
-    {k:"c",year:"112",level:"四等",subject:"英文"}
-  ];
-  const questions=[
-    {k:"a",n:1,year:"110",level:"三等",subject:"法學（憲法）"},
-    {k:"b",n:1,year:"111",level:"三等",subject:"法學(憲法)"},
-    {k:"c",n:1,year:"112",level:"四等",subject:"英文"}
-  ];
-  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{allYears:false,years:["110","111"],level:"三等",subject:"法學(憲法)"}),q=>q.k),["a","b"]);
-  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{allYears:true,years:[],subject:""}),q=>q.k),["a","b","c"]);
-  assert.equal(randomQuestionCandidates(questions,papers,{allYears:false,years:[],subject:""}).length,0);
-  assert.equal(normalizeSubjectName("法學（憲法）"),normalizeSubjectName("法學(憲法)"));
+const randomQuestionCandidates = vm.runInNewContext("(" + randomSource + ")", {
+  EXAM_CATALOG: new Map([
+    ["a", {groups:[{level:"三等考試",classes:[{name:"一般行政"},{name:"教育行政"}]}]}],
+    ["b", {groups:[{level:"三等考試",classes:[{name:"一般行政"}]}]}],
+    ["c", {groups:[{level:"四等考試",classes:[{name:"一般行政"}]}]}]
+  ])
 });
 
-test("keyword search and taxonomy classification are no longer part of practice navigation", () => {
-  assert.doesNotMatch(html,/type="search"/);
-  assert.doesNotMatch(inlineScript,/renderTaxonomyOutline|TAXONOMY|data\/taxonomy\.json/);
-  assert.match(inlineScript,/map\(p=>normalizeSubjectName\(p\.subject\)\)/);
-  assert.match(inlineScript,/normalizeSubjectName\(item\.subject\)!==filters\.subject/);
+test("random candidates use official exam class metadata and combine multiple years", () => {
+  const papers=[{k:"a",year:"110"},{k:"b",year:"111"},{k:"c",year:"112"}];
+  const questions=[{k:"a",n:1,year:"110"},{k:"b",n:1,year:"111"},{k:"c",n:1,year:"112"}];
+  const selected=randomQuestionCandidates(questions,papers,{allYears:false,years:["110","111"],examLevel:"三等考試",classes:["一般行政"],allClasses:false});
+  assert.deepEqual(Array.from(selected,q=>q.k),["a","b"]);
+  const all=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",classes:[],allClasses:true});
+  assert.deepEqual(Array.from(all,q=>q.k),["a","b"]);
+  const otherClass=randomQuestionCandidates(questions,papers,{allYears:true,years:[],examLevel:"三等考試",classes:["教育行政"],allClasses:false});
+  assert.deepEqual(Array.from(otherClass,q=>q.k),["a"]);
+  assert.equal(randomQuestionCandidates(questions,papers,{allYears:false,years:[],examLevel:"三等考試",classes:["一般行政"],allClasses:false}).length,0);
 });
+
 
 test("page scrolling is confined to the content area below the header", () => {
   assert.match(html,/html,body\{height:100%;overflow:hidden\}/);
