@@ -44,7 +44,7 @@ assert.match(html, /id="fq"/);
 assert.match(html, /HOME_SEARCH_LIMIT/);
 assert.match(html, /showMoreSearchResults/);
 assert.match(html, /顯示更多/);
-assert.match(html, /Sample only questions matching the active filters and keyword/);
+assert.match(html, /Sample the requested number of individual questions from the complete filtered range/);
 assert.match(html, /randomQuestionCandidates\(index,paperIndex,filters=\{\}\)/);
 assert.match(html, /HOME_RANDOM_CANDIDATES=randomQuestionCandidates/);
 assert.match(html, /隨機題目索引與試卷內容不一致/);
