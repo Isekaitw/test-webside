@@ -103,6 +103,10 @@ test("learning backup restore requires preview, validation, and explicit replace
   assert.match(inlineScript, /if\(!pendingLearningImport \|\| !learningImportBackupReady\)return/);
   assert.match(inlineScript, /function confirmLearningImport\(\)/);
   assert.match(inlineScript, /ExamStorageV2\.saveV2\(localStorage,imported\)/);
+  assert.match(inlineScript, /file\.size > 5\*1024\*1024/);
+  assert.match(inlineScript, /ExamStorageV2\.validateV2\(persisted\)/);
+  assert.match(inlineScript, /JSON\.stringify\(persisted\)!==JSON\.stringify\(imported\)/);
+  assert.match(inlineScript, /寫入後讀回驗證失敗/);
   assert.doesNotMatch(inlineScript.slice(inlineScript.indexOf("async function confirmLearningImport"), inlineScript.indexOf("function renderTaxonomyOutline")), /downloadLearningData/);
   assert.match(inlineScript, /完整覆蓋目前紀錄/);
   assert.match(html, /aria-live="polite"/);
