@@ -205,6 +205,7 @@ function validateImportPayload(payload) {
   const sessions = new Map();
   const attemptIds = new Set();
   const attemptCounts = new Map();
+  const attemptedQuestions = new Map();
   const modes = ["paper","random","review","wrong_retry","recommended","search"];
   for (const session of data.sessions) {
     if (!isRecord(session) ||
@@ -228,6 +229,7 @@ function validateImportPayload(payload) {
     }
     sessions.set(session.session_id, session);
     attemptCounts.set(session.session_id, 0);
+    attemptedQuestions.set(session.session_id, new Set());
   }
 
   for (const attempt of data.attempts) {
@@ -247,11 +249,15 @@ function validateImportPayload(payload) {
       return { valid: false, reason: "invalid_attempts" };
     }
     const session = sessions.get(attempt.session_id);
-    if (!session || session.status === "active" && !session.question_ids.includes(attempt.question_id) ||
-        session.source_mode !== attempt.source_mode ||
+    if (!session || session.source_mode !== attempt.source_mode ||
         !session.question_ids.includes(attempt.question_id)) {
       return { valid: false, reason: "invalid_attempt_session" };
     }
+    const sessionQuestions = attemptedQuestions.get(attempt.session_id);
+    if (sessionQuestions.has(attempt.question_id)) {
+      return { valid: false, reason: "duplicate_session_question_attempt" };
+    }
+    sessionQuestions.add(attempt.question_id);
     attemptIds.add(attempt.attempt_id);
     attemptCounts.set(attempt.session_id, attemptCounts.get(attempt.session_id) + 1);
   }
