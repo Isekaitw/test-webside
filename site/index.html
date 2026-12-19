@@ -194,7 +194,7 @@ function normalizeSubjectName(value){
 }
 function vHome(){
   const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
-  app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(\\''+key+'\\')">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
+  app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(&quot;'+key+'&quot;)">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
   if(PRACTICE_TAB==="corrections"){vSpecial();return;}
   if(PRACTICE_TAB==="statutes"){
     $("#practiceContent").innerHTML='<div class="card"><h2>相關法條修正</h2><p>此區預留整理歷屆試題涉及的法條修正資訊。目前尚未建立經核對的法條修正資料，因此不會顯示未經確認的內容。</p></div>';
