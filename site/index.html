@@ -264,7 +264,7 @@ function vHome(){
     yearOptions.querySelectorAll(".fyYear").forEach(input=>input.onchange=()=>{
       selectedYears=[...yearOptions.querySelectorAll(".fyYear:checked")].map(item=>item.value);
       allYears=false;
-      renderYearOptions();fill();
+      renderYearOptions();refreshLevels();fill();
     });
   };
   const levelsForYears=()=>[...new Set(INDEX.filter(p=>allYears||selectedYears.includes(String(p.year))).flatMap(p=>(EXAM_CATALOG.get(p.k)?.groups||[]).map(g=>g.level)))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
