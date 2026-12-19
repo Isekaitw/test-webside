@@ -31,7 +31,7 @@ async function openPractice(page) {
   const browser=await chromium.launch({headless:true});
   try{
     const index=JSON.parse(fs.readFileSync(path.join(__dirname,"../site/data/index.json"),"utf8"));
-    const paperMeta=index[0];
+    const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,"../site/data/exam_catalog.json"),"utf8"));\n    const paperMeta=index.find(p=>p.k==="101090_0401");\n    assert.ok(paperMeta,"known high-exam paper fixture should exist");\n    const paperCatalog=catalog.papers.find(p=>p.k===paperMeta.k);\n    const examLevel="高考三級",className="一般行政";\n    assert.ok(paperCatalog.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className)));\n    const eligibleYears=catalog.papers.filter(p=>p.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className))).map(p=>index.find(x=>x.k===p.k)?.year).filter(Boolean).map(String);
     const context=await browser.newContext({viewport:{width:1365,height:900},acceptDownloads:true});
     const page=await context.newPage();
     const browserErrors=[];
@@ -63,7 +63,7 @@ async function openPractice(page) {
     await page.locator("#fyAll").uncheck();
     const yearValues=await page.locator(".fyYear").evaluateAll(xs=>xs.map(x=>x.value));
     assert.ok(yearValues.includes(String(paperMeta.year)));
-    const secondYear=yearValues.find(y=>y!==String(paperMeta.year));
+    const secondYear=eligibleYears.find(y=>y!==String(paperMeta.year)&&yearValues.includes(y));
     assert.ok(secondYear,"fixture needs at least two distinct years");
     await page.locator('.fyYear[value="'+paperMeta.year+'"]').check();
     assert.equal(await page.locator("#fyAll").isDisabled(),true);
@@ -73,21 +73,20 @@ async function openPractice(page) {
     assert.equal(await page.locator(".fyYear:disabled").count(),0);
     assert.equal(await page.locator("#fyAll").isDisabled(),true);
 
-    // Subject choices follow actual paper subject metadata and level/year filters.
-    await page.locator("#fl").selectOption(paperMeta.level);
-    const normalize=s=>s.replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
-    const expectedSubjects=[...new Set(index.filter(p=>selectedYears.includes(String(p.year))&&p.level===paperMeta.level).map(p=>normalize(p.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
-    const visibleSubjects=await page.locator("#fs option").evaluateAll(xs=>xs.slice(1).map(x=>x.value).sort((a,b)=>a.localeCompare(b,"zh-Hant")));
-    assert.deepEqual(visibleSubjects,expectedSubjects);
-    const subjectWidthCheck=await page.locator("#fs").evaluate(el=>{const c=document.createElement("canvas"),x=c.getContext("2d"),s=getComputedStyle(el);x.font=s.font;const widest=Math.max(...[...el.options].map(o=>x.measureText(o.textContent).width));return {width:el.getBoundingClientRect().width,required:widest+48};});
-    assert.ok(subjectWidthCheck.width+0.5>=subjectWidthCheck.required,"subject filter should fit its longest available option: "+JSON.stringify(subjectWidthCheck));
-    await page.locator("#fs").selectOption(normalize(paperMeta.subject));
-    const subjectFilterSelectedWidth=await page.locator("#fs").evaluate(el=>el.getBoundingClientRect().width);
-    assert.ok(Math.abs(subjectFilterSelectedWidth-subjectWidthCheck.width)<0.5,"selecting a subject should not shrink the filter width");
+    // Exam/grade options and class checkboxes come from the official CSV mapping.
+    await page.locator("#fl").selectOption(examLevel);
+    const visibleClasses=await page.locator("#classOptions .classChoice").evaluateAll(xs=>xs.map(x=>x.value));
+    assert.ok(visibleClasses.includes(className));
+    await page.locator('#classOptions .classChoice[value="'+className+'"]').check();
+    assert.equal(await page.locator("#classOptions #classAll").isDisabled(),true);
+    assert.ok(await page.locator("#classOptions .classChoice:checked").count()===1);
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
-    const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,subject:document.querySelector("#fs").value}));
+    const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,classes:HOME_SELECTED_CLASSES.slice()}));
     assert.ok(composite.candidates.length>0);
-    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&x.level===composite.level&&String(x.subject||"").replace(/（/g,"(").replace(/）/g,")").trim()===composite.subject));
+    assert.equal(composite.level,examLevel);
+    assert.deepEqual(composite.classes,[className]);
+    const catalogByKey=new Map(catalog.papers.map(p=>[p.k,p]));
+    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&(catalogByKey.get(x.k)?.groups||[]).some(g=>g.level===composite.level&&g.classes.some(c=>c.name===className))));
     assert.equal(new Set(composite.candidates.map(x=>x.k+"#"+x.n)).size,composite.candidates.length);
 
     // No selected years is an explicit empty range; clearing restores all-years mode.
@@ -99,7 +98,7 @@ async function openPractice(page) {
     assert.equal(await page.locator("#fyAll").isChecked(),false);
     assert.equal(await page.locator(".fyYear:checked").count(),0);
     assert.equal(await page.locator("#fl").inputValue(),"");
-    assert.equal(await page.locator("#fs").inputValue(),"");
+    assert.equal(await page.locator("#fl").inputValue(),"");\n    assert.equal(await page.locator("#classOptions .classChoice:checked").count(),0);
 
     // Re-select one known year/level/subject for the question-count boundary and answer lifecycle.
     await page.locator("#fyAll").uncheck();
