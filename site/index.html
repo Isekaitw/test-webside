@@ -185,7 +185,7 @@ async function vSpecial(){
     out.innerHTML='<h2>多答案給分 · '+multi.length+' 題</h2>'+multi.map(card).join("")+'<h2>全選項給分 · '+all.length+' 題</h2>'+all.map(card).join("")+(!xs.length?'<div class="card">目前範圍沒有符合的勘誤題目。</div>':'');
   });
 }
-function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試</label><select id="scopeExam"><option value="">全部考試</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><div class="row"><label for="scopeClassSearch">搜尋類科</label><input id="scopeClassSearch" class="filter-search" type="search" placeholder="輸入類科名稱"><label for="scopeClass">類科</label><select id="scopeClass"><option value="">不限制類科</option></select></div><fieldset class="year-filter"><legend>科目（可複選）</legend><div id="scopeSubjectOptions" class="subject-options"><span class="mut">選擇類科後可篩選科目。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
+function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試</label><select id="scopeExam"><option value="">全部考試</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><div class="row"><label for="scopeClassSearch">搜尋類科</label><input id="scopeClassSearch" class="filter-search" type="search" placeholder="輸入類科名稱"><label for="scopeClass">類科</label><select id="scopeClass"><option value="">請選擇類科</option></select></div><fieldset class="year-filter"><legend>科目（可複選）</legend><div id="scopeSubjectOptions" class="subject-options"><span class="mut">選擇類科後可篩選科目。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
 function mountScopeFilters(target,records,onChange){
  const source=Array.isArray(records)?records:[],meta=source.length?source:INDEX,years=[...new Set(meta.map(x=>String(x.year)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
  let all=false,selected=[],examLevel="",selectedClass="",selectedSubjects=[];
@@ -207,7 +207,7 @@ function mountScopeFilters(target,records,onChange){
   if(selectedClass&&!classes.some(c=>c.name===selectedClass)){selectedClass="";selectedSubjects=[];}
   const term=search.value.trim().toLocaleLowerCase();
   const visible=classes.filter(c=>!term||c.name.toLocaleLowerCase().includes(term)||c.code.includes(term));
-  cs.innerHTML='<option value="">不限制類科</option>'+visible.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join("");
+  cs.innerHTML='<option value="">請選擇類科</option>'+visible.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join("");
   if(selectedClass&&!visible.some(c=>c.name===selectedClass))cs.insertAdjacentHTML("beforeend",'<option value="'+esc(selectedClass)+'">'+esc(selectedClass)+'</option>');
   cs.value=selectedClass;
   renderSubjects();
