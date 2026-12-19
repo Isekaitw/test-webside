@@ -79,13 +79,16 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const composite = await page.evaluate(() => ({
       candidates: HOME_RANDOM_CANDIDATES.map(item => ({...item})),
-      displayed: document.querySelector("#frangeinfo").textContent
+      displayed: document.querySelector("#frangeinfo").textContent,
+      year: document.querySelector("#fy").value,
+      level: document.querySelector("#fl").value,
+      subject: document.querySelector("#fs").value
     }));
     assert.ok(composite.candidates.length > 0, "composite filters should retain the known matching question");
     assert.ok(composite.candidates.every(item =>
-      String(item.year) === String(document.querySelector("#fy").value) &&
-      item.level === document.querySelector("#fl").value &&
-      item.subject === document.querySelector("#fs").value &&
+      String(item.year) === String(composite.year) &&
+      item.level === composite.level &&
+      item.subject === composite.subject &&
       ([item.s, item.p, item.exam, item.subject, item.k].some(value => String(value || "").toLowerCase().includes(question.s.slice(0, 7).toLowerCase())))
     ), "every random candidate should satisfy all active filters");
     assert.equal(new Set(composite.candidates.map(item => item.k + "#" + item.n)).size, composite.candidates.length,
