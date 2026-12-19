@@ -85,15 +85,10 @@ function makeId(prefix){
 }
 function closeActiveSession(status){
   if(!sess || !DATA) return false;
-  const session=DATA.sessions.find(item=>item.session_id===sess.sessionId);
-  if(!session)return false;
-  const previous={status:session.status,completed_at:session.completed_at,updated_at:DATA.updated_at};
   if(!ExamStorageV2.closeSession(DATA,sess.sessionId,status))return false;
-  if(save())return true;
-  session.status=previous.status;
-  session.completed_at=previous.completed_at;
-  DATA.updated_at=previous.updated_at;
-  return false;
+  // Keep the in-memory result usable if browser storage is unavailable; save() exposes a warning.
+  save();
+  return true;
 }
 async function paper(k){
   if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
