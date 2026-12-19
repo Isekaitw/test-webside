@@ -46,7 +46,7 @@ test("year filters support all-years exclusivity and multiple selected years", (
   assert.doesNotMatch(inlineScript,/HOME_SEARCH/);
 });
 
-const randomSource = inlineScript.match(/function randomQuestionCandidates\\(index,paperIndex,filters=\\{\\}\\)\\s*\\{[\\s\\S]*?\\n\\}/)?.[0];
+const randomSource = inlineScript.match(/function randomQuestionCandidates\(index,paperIndex,filters=\{\}\)\s*\{[\s\S]*?\n\}/)?.[0];
 assert.ok(randomSource);
 const randomQuestionCandidates = vm.runInNewContext("(" + randomSource + ")", {
   EXAM_CATALOG: new Map([
@@ -68,6 +68,15 @@ test("random candidates use official exam class metadata and combine multiple ye
   assert.equal(randomQuestionCandidates(questions,papers,{allYears:false,years:[],examLevel:"三等考試",classes:["一般行政"],allClasses:false}).length,0);
 });
 
+
+test("keyword search and subject dropdown are replaced by official exam and class filters", () => {
+  assert.doesNotMatch(html,/type="search"/);
+  assert.doesNotMatch(inlineScript,/renderTaxonomyOutline|TAXONOMY|data\/taxonomy\.json/);
+  assert.match(html,/id="classOptions"/);
+  assert.match(html,/id="scopeClassOptions"/);
+  assert.match(inlineScript,/EXAM_CATALOG\.get\(item\.k\)/);
+  assert.doesNotMatch(html,/id="fs"|id="scopeSubject"/);
+});
 
 test("page scrolling is confined to the content area below the header", () => {
   assert.match(html,/html,body\{height:100%;overflow:hidden\}/);
