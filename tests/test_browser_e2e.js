@@ -92,6 +92,12 @@ async function assertNoHorizontalOverflow(page, label) {
       "candidate pool must not contain duplicate question IDs");
     assert.match(composite.displayed, new RegExp("符合 " + composite.candidates.length + " 題"));
 
+    // Broaden to the complete year/level/subject range so the exact-total case is tested above one.
+    await page.locator("#fq").fill("");
+    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
+    const boundaryCandidateCount=await page.evaluate(()=>HOME_RANDOM_CANDIDATES.length);
+    assert.ok(boundaryCandidateCount>1, "boundary fixture should contain multiple questions");
+
     // Exercise the requested-count boundaries without opening a potentially huge full-range session.
     await page.evaluate(() => {
       window.__realStartForRangeBoundary = window.start;
@@ -105,20 +111,20 @@ async function assertNoHorizontalOverflow(page, label) {
     const oneQuestionCapture = await page.evaluate(() => window.__rangeStartCapture);
     assert.equal(oneQuestionCapture.ids.length, 1, "requesting one question should start exactly one question");
     assert.equal(oneQuestionCapture.mode, "random");
-    await page.locator("#fn").fill(String(composite.candidates.length));
+    await page.locator("#fn").fill(String(boundaryCandidateCount));
     await page.evaluate(() => { window.__rangeStartCapture = null; });
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
     const fullRangeCapture = await page.evaluate(() => window.__rangeStartCapture);
-    assert.equal(fullRangeCapture.ids.length, composite.candidates.length,
+    assert.equal(fullRangeCapture.ids.length, boundaryCandidateCount,
       "requesting the complete candidate count should include the entire filtered range");
     assert.equal(new Set(fullRangeCapture.ids).size, fullRangeCapture.ids.length,
       "one session must not contain duplicate questions");
-    await page.locator("#fn").fill(String(composite.candidates.length + 1));
+    await page.locator("#fn").fill(String(boundaryCandidateCount + 1));
     await page.evaluate(() => { window.__rangeStartCapture = null; });
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
     assert.equal(await page.evaluate(() => window.__rangeStartCapture), null,
       "requesting more than the candidate count must not start a session");
-    await page.getByText(new RegExp("目前範圍只有 " + composite.candidates.length + " 題")).waitFor();
+    await page.getByText(new RegExp("目前範圍只有 " + boundaryCandidateCount + " 題")).waitFor();
     await page.evaluate(() => { window.start = window.__realStartForRangeBoundary; });
 
     // Changing level must clear a subject that is unavailable at the new level.
