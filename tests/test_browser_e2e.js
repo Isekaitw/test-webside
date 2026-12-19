@@ -44,13 +44,13 @@ async function openPractice(page) {
     page.on("pageerror",e=>browserErrors.push(String(e.stack||e)));
     page.on("console",m=>{if(m.type()==="error")browserErrors.push(m.text());});
     await page.goto(BASE_URL,{waitUntil:"networkidle"});
-    await page.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選"));
+    await page.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選一個年度"));
     const navLabels=await page.locator("#nav button").allTextContents();
     assert.deepEqual(navLabels,["練習","錯題總覽","個人化","關於"]);
     assert.equal(await page.locator("#fyAll").isChecked(),false);
     assert.equal(await page.locator(".fyYear:checked").count(),0);
     assert.equal(await page.getByRole("button",{name:"從範圍抽題作答",exact:true}).isDisabled(),true);
-    assert.equal(await page.locator("input[type=search]").count(),0);
+    assert.ok(await page.locator("input[type=search]").count()>=1);
     assert.equal(await page.locator("#app").evaluate(el=>getComputedStyle(el).overflowY),"auto");
     assert.equal(await page.locator("header").evaluate(el=>getComputedStyle(el).position),"relative");
 
@@ -81,19 +81,23 @@ async function openPractice(page) {
 
     // Exam/grade options and class checkboxes come from the official CSV mapping.
     await page.locator("#fl").selectOption(examLevel);
-    const visibleClasses=await page.locator("#classOptions .classChoice").evaluateAll(xs=>xs.map(x=>x.value));
+    await page.locator("#classSearch").fill("一般行");
+    const visibleClasses=await page.locator("#classSelect option").evaluateAll(xs=>xs.map(x=>x.value));
     assert.ok(visibleClasses.includes(className));
-    for(const expected of ["教育行政","財稅行政","資訊處理"])assert.ok(visibleClasses.includes(expected));
-    await page.locator('#classOptions .classChoice[value="'+className+'"]').check();
-    assert.equal(await page.locator("#classOptions #classAll").isDisabled(),true);
-    assert.ok(await page.locator("#classOptions .classChoice:checked").count()===1);
+    assert.ok(!visibleClasses.includes("教育行政"));
+    await page.locator("#classSelect").selectOption(className);
+    const selectedSubject=paperMeta.subject_id;
+    assert.ok(await page.locator('#subjectOptions .subjectChoice[value="'+selectedSubject+'"]').count());
+    await page.locator('#subjectOptions .subjectChoice[value="'+selectedSubject+'"]').check();
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
-    const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,classes:HOME_SELECTED_CLASSES.slice()}));
+    const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,className:HOME_SELECTED_CLASS,subjects:HOME_SELECTED_SUBJECTS.slice()}));
     assert.ok(composite.candidates.length>0);
     assert.equal(composite.level,examLevel);
-    assert.deepEqual(composite.classes,[className]);
+    assert.equal(composite.className,className);
+    assert.deepEqual(composite.subjects,[selectedSubject]);
     const catalogByKey=new Map(catalog.papers.map(p=>[p.k,p]));
-    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&(catalogByKey.get(x.k)?.groups||[]).some(g=>g.level===composite.level&&g.classes.some(c=>c.name===className))));
+    const paperByKey=new Map(index.map(p=>[p.k,p]));
+    assert.ok(composite.candidates.every(x=>composite.years.includes(String(x.year))&&(catalogByKey.get(x.k)?.groups||[]).some(g=>g.level===composite.level&&g.classes.some(c=>c.name===className))&&paperByKey.get(x.k)?.subject_id===selectedSubject));
     assert.equal(new Set(composite.candidates.map(x=>x.k+"#"+x.n)).size,composite.candidates.length);
 
     // No selected years is an explicit empty range; clearing restores all-years mode.
@@ -105,13 +109,16 @@ async function openPractice(page) {
     assert.equal(await page.locator("#fyAll").isChecked(),false);
     assert.equal(await page.locator(".fyYear:checked").count(),0);
     assert.equal(await page.locator("#fl").inputValue(),"");
-    assert.equal(await page.locator("#classOptions .classChoice:checked").count(),0);
+    assert.equal(await page.locator("#classSelect").inputValue(),"");
+    assert.equal(await page.locator("#subjectOptions .subjectChoice:checked").count(),0);
 
     // Re-select one known year/exam/class for the question-count boundary and answer lifecycle.
     await page.locator("#fyAll").uncheck();
     await page.locator('.fyYear[value="'+paperMeta.year+'"]').check();
     await page.locator("#fl").selectOption(examLevel);
-    await page.locator('#classOptions .classChoice[value="'+className+'"]').check();
+    await page.locator("#classSearch").fill(className);
+    await page.locator("#classSelect").selectOption(className);
+    await page.locator('#subjectOptions .subjectChoice[value="'+paperMeta.subject_id+'"]').check();
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const candidateCount=await page.evaluate(()=>HOME_RANDOM_CANDIDATES.length);
     assert.ok(candidateCount>1,"fixture range should contain multiple questions");
@@ -184,11 +191,11 @@ async function openPractice(page) {
     const scopeExamOptions=await page.locator("#statuteBrowser #scopeExam option").evaluateAll(xs=>xs.map(x=>x.value));
     assert.ok(scopeExamOptions.includes(examLevel));
     await page.locator("#statuteBrowser #scopeExam").selectOption(examLevel);
-    const scopeClasses=await page.locator("#statuteBrowser .scopeClassChoice").evaluateAll(xs=>xs.map(x=>x.value));
-    assert.ok(scopeClasses.includes(className));
-    await page.locator("#statuteBrowser #scopeClassAll").uncheck();
-    await page.locator('#statuteBrowser .scopeClassChoice[value="'+className+'"]').check();
-    assert.equal(await page.locator("#statuteBrowser .scopeClassChoice:checked").count(),1);
+    await page.locator("#statuteBrowser #scopeClassSearch").fill(className);
+    await page.locator("#statuteBrowser #scopeClass").selectOption(className);
+    assert.equal(await page.locator("#statuteBrowser .scopeSubjectChoice:checked").count(),0);
+    await page.locator('#statuteBrowser .scopeSubjectChoice[value="'+paperMeta.subject_id+'"]').check();
+    assert.equal(await page.locator("#statuteBrowser .scopeSubjectChoice:checked").count(),1);
 
     // Personalization retains statistics and safe backup/restore.
     await page.locator("#nav button").filter({hasText:"個人化"}).click();
@@ -219,7 +226,7 @@ async function openPractice(page) {
     const mobileContext=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
     const mobile=await mobileContext.newPage();
     await mobile.goto(BASE_URL,{waitUntil:"networkidle"});
-    await mobile.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選"));
+    await mobile.waitForFunction(()=>document.querySelector("#fn")&&document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選一個年度"));
     await assertNoHorizontalOverflow(mobile,"mobile practice");
     assert.equal(await mobile.locator("#app").evaluate(el=>getComputedStyle(el).overflowY),"auto");
     await mobile.getByRole("tab",{name:"勘誤題目"}).click();
@@ -228,6 +235,6 @@ async function openPractice(page) {
     await mobile.getByRole("heading",{name:"資料備份",exact:true}).waitFor();
     await assertNoHorizontalOverflow(mobile,"mobile personalization");
     await mobileContext.close();
-    console.log("Browser E2E: multi-year filters, mutually exclusive all-years checkbox, exam and class filters, practice tabs, answer/result, wrong overview, due review, personalization, backup/restore, desktop/mobile and header scroll boundary passed.");
+    console.log("Browser E2E: multi-year filters, searchable single-class selection, multi-subject selection, exam/class/subject filters, practice tabs, answer/result, wrong overview, due review, personalization, backup/restore, desktop/mobile and header scroll boundary passed.");
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
