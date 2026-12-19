@@ -462,6 +462,10 @@ async function previewLearningImport(input){
   learningImportBackupReady=false;
   if(!input.files || !input.files.length){preview.textContent="尚未選擇備份檔案。";return;}
   const file=input.files[0];
+  if(!Number.isFinite(file.size) || file.size > 5*1024*1024){
+    preview.textContent="備份檔超過 5 MB，為避免瀏覽器記憶體或儲存空間不足，請使用較小的備份檔。";
+    input.value="";return;
+  }
   if(!file.name.toLowerCase().endsWith(".json")){
     preview.textContent="檔案格式不正確，請選擇 JSON 備份檔。";input.value="";return;
   }
@@ -492,15 +496,35 @@ function downloadCurrentDataBeforeImport(){
 async function confirmLearningImport(){
   if(!pendingLearningImport || !learningImportBackupReady)return;
   if(!confirm("你已確認保存目前紀錄的備份。接下來會以選取的檔案完整覆蓋目前紀錄，且不會合併。確定繼續？"))return;
-  const imported=pendingLearningImport;
+  const imported=JSON.parse(JSON.stringify(pendingLearningImport));
+  if(!ExamStorageV2.validateV2(imported)){
+    pendingLearningImport=null;
+    learningImportBackupReady=false;
+    $("#learningImportPreview").textContent="匯入資料在確認期間未能通過再次驗證；目前紀錄未寫入。請重新選取備份檔。";
+    return;
+  }
   const result=ExamStorageV2.saveV2(localStorage,imported);
   if(result.status!=="saved"){
     pendingLearningImport=null;
     learningImportBackupReady=false;
-    $("#learningImportPreview").textContent="匯入失敗：瀏覽器儲存空間無法寫入。原有頁面資料未替換；請保留剛下載的備份並清理儲存空間後重試。";
+    $("#learningImportPreview").textContent="匯入失敗：瀏覽器儲存空間無法寫入。頁面中的原有紀錄未替換；請保留剛下載的備份並清理儲存空間後重試。";
     return;
   }
-  DATA=imported;
+  let persisted=null;
+  try{
+    const raw=localStorage.getItem(ExamStorageV2.V2_KEY);
+    if(raw!==null)persisted=JSON.parse(raw);
+  }catch(e){}
+  if(!ExamStorageV2.validateV2(persisted) || JSON.stringify(persisted)!==JSON.stringify(imported)){
+    pendingLearningImport=null;
+    learningImportBackupReady=false;
+    STORAGE_WRITABLE=false;
+    STORAGE_WARNING="匯入寫入後的讀回驗證失敗；請先保留匯入前備份，不要繼續作答。";
+    $("#learningImportPreview").textContent="寫入後讀回驗證失敗，尚未切換目前頁面資料。請保留匯入前備份並重新載入檢查；在確認資料前不要繼續作答。";
+    nav();
+    return;
+  }
+  DATA=persisted;
   STATE=DATA.question_state;
   STORAGE_WRITABLE=true;
   STORAGE_WARNING="";
@@ -510,7 +534,7 @@ async function confirmLearningImport(){
   view="stats";
   nav();
   await vStats();
-  app.innerHTML='<div class="card"><h2>匯入完成</h2><p>備份資料已寫入目前瀏覽器。原有紀錄的備份檔已啟動下載，請確認檔案已保存。</p></div>'+app.innerHTML;
+  app.innerHTML='<div class="card"><h2>匯入完成</h2><p>備份資料已寫入並通過讀回驗證。匯入前紀錄的備份檔已啟動下載，請確認檔案已保存。</p></div>'+app.innerHTML;
 }
 function renderTaxonomyOutline(){
   if(!TAXONOMY || !Array.isArray(TAXONOMY.subjects)) return '<p class="mut">官方命題大綱分類資料載入失敗；不影響一般練習。</p>';
