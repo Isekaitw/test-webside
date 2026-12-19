@@ -155,10 +155,15 @@ test("result page renders score, accuracy, duration, and missed questions", () =
   assert.ok(app.innerHTML.includes("正確答案：</b>B"));
 });
 
-test("whole-paper practice verifies the indexed question count and unique IDs", () => {
-  assert.ok(inlineScript.includes("if(questions.length!==metadata.n)throw new Error"));
-  assert.ok(inlineScript.includes("expected_question_count:metadata.n"));
+test("range practice samples the requested count from the active filters", () => {
+  assert.match(html, /id="fn"/);
+  assert.match(html, /id="frangeinfo"/);
+  assert.match(html, /從範圍抽題作答/);
+  assert.ok(inlineScript.includes("const requested=Number(\"#fn\""));
+  assert.ok(inlineScript.includes("slice(0,requested)"));
+  assert.ok(inlineScript.includes("requested_count:requested,candidate_count:candidates.length"));
   assert.ok(inlineScript.includes("new Set(qs.map(q=>q.id)).size!==qs.length"));
+  assert.match(inlineScript, /availableSubjects=\[\.\.\.new Set\(INDEX\.filter/);
 });
 
 test("practice flow refuses partial question sets and checks persisted attempt lifecycle", () => {
