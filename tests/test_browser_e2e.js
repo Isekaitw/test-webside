@@ -108,6 +108,10 @@ async function assertNoHorizontalOverflow(page, label) {
     const oneQuestionCount = await page.evaluate(() => sess.qs.length);
     assert.equal(oneQuestionCount, 1, "requesting one question should start exactly one question");
     await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+    await page.selectOption("#fy", String(paperMeta.year));
+    await page.selectOption("#fl", paperMeta.level);
+    await page.locator("#fs").selectOption(paperMeta.subject);
+    await page.waitForFunction(count => HOME_RANDOM_CANDIDATES.length === count, boundaryCandidateCount);
 
     await page.locator("#fn").fill(String(boundaryCandidateCount));
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
@@ -118,6 +122,10 @@ async function assertNoHorizontalOverflow(page, label) {
     assert.equal(new Set(fullRangeIds).size, fullRangeIds.length,
       "one session must not contain duplicate questions");
     await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+    await page.selectOption("#fy", String(paperMeta.year));
+    await page.selectOption("#fl", paperMeta.level);
+    await page.locator("#fs").selectOption(paperMeta.subject);
+    await page.waitForFunction(count => HOME_RANDOM_CANDIDATES.length === count, boundaryCandidateCount);
 
     await page.locator("#fn").fill(String(boundaryCandidateCount + 1));
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
