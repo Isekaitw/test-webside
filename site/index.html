@@ -247,8 +247,15 @@ function randomQuestionCandidates(index,paperIndex,filters={}){
 async function startPaper(){
   await HOME_FILTER_PROMISE; const k=$("#fp").value; if(!k) return;
   app.textContent="載入整份試卷中…";
-  try{ start(await papersStrict([k]),"paper",{paper_id:k}); }
-  catch(e){ app.innerHTML='<div class="card">試卷載入不完整，為避免漏題而影響作答，本次沒有開始。請確認網路後重試。<button class="b" onclick="render()">返回首頁</button></div>'; }
+  try{
+    const metadata=INDEX.find(item=>item.k===k);
+    if(!metadata || !Number.isInteger(metadata.n))throw new Error("試卷索引缺少預期題數");
+    const questions=await papersStrict([k]);
+    if(questions.length!==metadata.n)throw new Error("試卷實際題數與索引不一致");
+    start(questions,"paper",{paper_id:k,expected_question_count:metadata.n});
+  }catch(e){
+    app.innerHTML='<div class="card">試卷載入不完整或題數與索引不一致，為避免漏題而影響作答，本次沒有開始。請確認網路後重試。<button class="b" onclick="render()">返回首頁</button></div>';
+  }
 }
 async function startRandom(){
   const filters = {year:$("#fy").value, level:$("#fl").value, subject:$("#fs").value, query:$("#fq").value.trim()};
@@ -323,6 +330,10 @@ function start(qs,sourceMode,filters={}){
     return;
   }
   qs=eligibleQuestions;
+  if(new Set(qs.map(q=>q.id)).size!==qs.length){
+    app.innerHTML='<div class="card"><h2>題目清單含有重複題號</h2><p>為避免同一題在單一場次重複計分，本次沒有建立練習場次。</p><button class="b" onclick="render()">返回</button></div>';
+    return;
+  }
   const sessionId = makeId("session");
   const startedAt = new Date().toISOString();
   DATA.sessions.push(ExamStorageV2.createSession({
