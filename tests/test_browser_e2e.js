@@ -58,7 +58,6 @@ async function openPractice(page) {
     await page.getByRole("button",{name:"會員方案",exact:true}).click();
     await page.getByRole("heading",{name:"會員方案尚未開放",exact:true}).waitFor();
     await openPractice(page);
-    const subjectFilterInitialWidth=await page.locator("#fs").evaluate(el=>el.getBoundingClientRect().width);
 
     // All years and individual years are mutually exclusive; multiple individual years are allowed.
     await page.locator("#fyAll").uncheck();
@@ -80,9 +79,11 @@ async function openPractice(page) {
     const expectedSubjects=[...new Set(index.filter(p=>selectedYears.includes(String(p.year))&&p.level===paperMeta.level).map(p=>normalize(p.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
     const visibleSubjects=await page.locator("#fs option").evaluateAll(xs=>xs.slice(1).map(x=>x.value).sort((a,b)=>a.localeCompare(b,"zh-Hant")));
     assert.deepEqual(visibleSubjects,expectedSubjects);
+    const subjectWidthCheck=await page.locator("#fs").evaluate(el=>{const c=document.createElement("canvas"),x=c.getContext("2d"),s=getComputedStyle(el);x.font=s.font;const widest=Math.max(...[...el.options].map(o=>x.measureText(o.textContent).width));return {width:el.getBoundingClientRect().width,required:widest+48};});
+    assert.ok(subjectWidthCheck.width+0.5>=subjectWidthCheck.required,"subject filter should fit its longest available option: "+JSON.stringify(subjectWidthCheck));
     await page.locator("#fs").selectOption(normalize(paperMeta.subject));
     const subjectFilterSelectedWidth=await page.locator("#fs").evaluate(el=>el.getBoundingClientRect().width);
-    assert.ok(Math.abs(subjectFilterSelectedWidth-subjectFilterInitialWidth)<0.5,"subject filter width should not change when years/subjects are selected");
+    assert.ok(Math.abs(subjectFilterSelectedWidth-subjectWidthCheck.width)<0.5,"selecting a subject should not shrink the filter width");
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,subject:document.querySelector("#fs").value}));
     assert.ok(composite.candidates.length>0);
