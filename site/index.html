@@ -393,7 +393,7 @@ function submitAnswer(){
   const recorded=ExamStorageV2.appendAttempt(DATA,event);
   if(!recorded.added){
     sess.picked=null; sess.sure=null;
-    app.innerHTML='<div class="card"><h2>作答紀錄未能確認</h2><p>系統無法將本題作答加入目前場次（'+esc(recorded.reason||"unknown")+'）。本題尚未更新複習進度，請返回統計頁確認資料狀態。</p><button class="b" onclick="go(\\'stats\\')">查看紀錄狀態</button></div>';
+    app.innerHTML='<div class="card"><h2>作答紀錄未能確認</h2><p>系統無法將本題作答加入目前場次（'+esc(recorded.reason||"unknown")+'）。本題尚未更新複習進度，請返回統計頁確認資料狀態。</p><button class="b" onclick="go(\'stats\')">查看紀錄狀態</button></div>';
     nav();
     return;
   }
