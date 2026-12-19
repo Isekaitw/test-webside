@@ -1,5 +1,7 @@
 "use strict";
 
+(function(){
+
 const DAY_MS = 86400000;
 const LETTERS = "ABCDE";
 
@@ -180,3 +182,5 @@ const api={getAttempts,legacyTotals,summarize,questionSummaries,progressSeries,w
   weakQuestionCandidates,verifiedTopicAnalysis,priorityCandidates,recommend,nextReview};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 if(typeof globalThis!=="undefined")globalThis.LearningAnalytics=api;
+
+})();
