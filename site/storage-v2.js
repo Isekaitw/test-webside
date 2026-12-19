@@ -1,5 +1,7 @@
 "use strict";
 
+(function(){
+
 const LEGACY_KEY = "exam_v1";
 const BACKUP_KEY = "exam_v1_backup";
 const V2_KEY = "exam_v2";
@@ -284,3 +286,5 @@ const api = {
 };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.ExamStorageV2 = api;
+
+})();
