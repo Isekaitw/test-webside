@@ -56,12 +56,16 @@ async function assertNoHorizontalOverflow(page, label) {
     page.on("pageerror", error => browserErrors.push(String(error.stack||error)));
     page.on("console", message => { if(message.type()==="error")browserErrors.push(message.text()); });
     await page.goto(BASE_URL, { waitUntil: "networkidle" });
-    await page.waitForFunction(() => document.querySelector("#fp")?.options.length > 0);
+    await page.waitForFunction(() => document.querySelector("#fn") && document.querySelector("#frangeinfo")?.textContent.includes("符合"));
 
-    // Whole-paper entry must use the exact question count from the index.
-    await page.selectOption("#fp", paperMeta.k);
-    await page.getByRole("button", { name: "整份依序作答", exact: true }).click();
-    await page.getByText("第 1 / " + paperMeta.n + " 題").waitFor();
+    // Subject options must react to the selected exam level, and range practice samples the requested count.
+    await page.selectOption("#fl", paperMeta.level);
+    const expectedSubjects=[...new Set(index.filter(item=>item.level===paperMeta.level).map(item=>item.subject).filter(Boolean))].sort();
+    const visibleSubjects=await page.locator("#fs option").evaluateAll(options=>options.slice(1).map(option=>option.value).sort());
+    assert.deepEqual(visibleSubjects,expectedSubjects,"subject selector should only show subjects available at the selected level");
+    await page.locator("#fn").fill("5");
+    await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
+    await page.getByText("第 1 / 5 題").waitFor();
     await page.locator("#nav button").filter({ hasText: "首頁" }).click();
 
     // Search -> single question -> wrong result -> retry correctly.
@@ -168,7 +172,7 @@ async function assertNoHorizontalOverflow(page, label) {
     await assertNoHorizontalOverflow(mobile, "mobile statistics page");
     await mobileContext.close();
 
-    console.log("Browser E2E: whole-paper entry, search, answer/result, wrong retry, due review, stats, backup export/restore, desktop and mobile overflow checks passed.");
+    console.log("Browser E2E: dynamic subject filters, range-based random practice, search, answer/result, wrong retry, due review, stats, backup export/restore, desktop and mobile overflow checks passed.");
   } finally {
     await browser.close();
   }
