@@ -79,10 +79,10 @@ async function assertNoHorizontalOverflow(page, label) {
 
     const questionId = paperMeta.k + "#" + question.n;
     await page.evaluate(({ questionId }) => {
-      const data = JSON.parse(localStorage.getItem("exam_v2"));
-      if (!data || !data.question_state[questionId]) throw new Error("question state missing");
-      data.question_state[questionId].due = 0;
-      localStorage.setItem("exam_v2", JSON.stringify(data));
+      if (!STATE[questionId]) throw new Error("question state missing");
+      STATE[questionId].due = 0;
+      DATA.question_state = STATE;
+      if (!save()) throw new Error("could not persist due-review fixture");
     }, { questionId });
     await page.locator("#nav button").filter({ hasText: "首頁" }).click();
     await page.getByRole("button", { name: "開始複習", exact: true }).click();
@@ -106,9 +106,9 @@ async function assertNoHorizontalOverflow(page, label) {
 
     // Add a sentinel to current storage, then restore the exported backup.
     await page.evaluate(() => {
-      const data = JSON.parse(localStorage.getItem("exam_v2"));
-      data.question_state["e2e-sentinel#999"] = { box: 0, due: 0, w: 0, r: 0 };
-      localStorage.setItem("exam_v2", JSON.stringify(data));
+      STATE["e2e-sentinel#999"] = { box: 0, due: 0, w: 0, r: 0 };
+      DATA.question_state = STATE;
+      if (!save()) throw new Error("could not persist restore sentinel");
     });
     await page.locator("#learningImportFile").setInputFiles(exportPath);
     await page.getByText("檔案檢查通過", { exact: false }).waitFor();
