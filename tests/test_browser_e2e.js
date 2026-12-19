@@ -101,41 +101,29 @@ async function assertNoHorizontalOverflow(page, label) {
     const boundaryCandidateCount=await page.evaluate(()=>HOME_RANDOM_CANDIDATES.length);
     assert.ok(boundaryCandidateCount>1, "boundary fixture should contain multiple questions");
 
-    // Exercise the requested-count boundaries without opening a potentially huge full-range session.
-    await page.evaluate(() => {
-      window.__realStartForRangeBoundary = window.start;
-      window.__realPapersStrictForRangeBoundary = window.papersStrict;
-      window.__rangeStartCapture = null;
-      window.papersStrict = async keys => HOME_RANDOM_CANDIDATES
-        .filter(item => keys.includes(item.k))
-        .map(item => ({...item,id:item.k+"#"+item.n,a:["A"],o:["選項 A"]}));
-      window.start = (questions, mode, filters) => {
-        window.__rangeStartCapture = {ids: questions.map(item => item.id), mode, filters};
-      };
-    });
+    // Exercise the requested-count boundaries through real sessions and actual paper loading.
     await page.locator("#fn").fill("1");
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
-    const oneQuestionCapture = await page.evaluate(() => window.__rangeStartCapture);
-    assert.equal(oneQuestionCapture.ids.length, 1, "requesting one question should start exactly one question");
-    assert.equal(oneQuestionCapture.mode, "random");
+    await page.waitForFunction(() => sess && sess.qs.length === 1);
+    const oneQuestionCount = await page.evaluate(() => sess.qs.length);
+    assert.equal(oneQuestionCount, 1, "requesting one question should start exactly one question");
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+
     await page.locator("#fn").fill(String(boundaryCandidateCount));
-    await page.evaluate(() => { window.__rangeStartCapture = null; });
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
-    const fullRangeCapture = await page.evaluate(() => window.__rangeStartCapture);
-    assert.equal(fullRangeCapture.ids.length, boundaryCandidateCount,
+    await page.waitForFunction(count => sess && sess.qs.length === count, boundaryCandidateCount);
+    const fullRangeIds = await page.evaluate(() => sess.qs.map(item => item.id));
+    assert.equal(fullRangeIds.length, boundaryCandidateCount,
       "requesting the complete candidate count should include the entire filtered range");
-    assert.equal(new Set(fullRangeCapture.ids).size, fullRangeCapture.ids.length,
+    assert.equal(new Set(fullRangeIds).size, fullRangeIds.length,
       "one session must not contain duplicate questions");
+    await page.locator("#nav button").filter({ hasText: "首頁" }).click();
+
     await page.locator("#fn").fill(String(boundaryCandidateCount + 1));
-    await page.evaluate(() => { window.__rangeStartCapture = null; });
     await page.getByRole("button", { name: "從範圍抽題作答", exact: true }).click();
-    assert.equal(await page.evaluate(() => window.__rangeStartCapture), null,
-      "requesting more than the candidate count must not start a session");
     await page.getByText(new RegExp("目前範圍只有 " + boundaryCandidateCount + " 題")).waitFor();
-    await page.evaluate(() => {
-      window.start = window.__realStartForRangeBoundary;
-      window.papersStrict = window.__realPapersStrictForRangeBoundary;
-    });
+    assert.equal(await page.evaluate(() => sess), null,
+      "requesting more than the candidate count must not start a session");
 
     // Changing level must clear a subject that is unavailable at the new level.
     const alternateLevel = await page.evaluate(({currentLevel, subject}) => {
