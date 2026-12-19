@@ -324,7 +324,6 @@ function vHome(){
   $("#clearFilters").onclick=()=>{allYears=false;selectedYears=[];selectedClass="";selectedSubjects=[];classSearch.value="";levelSelect.value="";renderYearOptions();refreshLevels();fill();};
   fill();
 }
-}
 let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_ALL_YEARS=false, HOME_SELECTED_YEARS=[], HOME_EXAM_LEVEL="", HOME_SELECTED_CLASS="", HOME_SELECTED_SUBJECTS=[];
 function randomQuestionCandidates(index,paperIndex,filters={}){
   const papersById=new Map(paperIndex.map(p=>[p.k,p])),years=new Set((filters.years||[]).map(String)),subjects=new Set(filters.subjects||[]);
