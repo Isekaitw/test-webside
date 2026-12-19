@@ -286,6 +286,32 @@ test("rejects unknown backup versions, duplicate session IDs, and inconsistent a
   }).reason, "invalid_attempt_session");
 });
 
+test("rejects duplicate question attempts inside one restored session", () => {
+  const data=createV2({}, "2026-12-17T00:00:00.000Z");
+  data.sessions.push({
+    ...createSession({
+      sessionId:"duplicate-question-session",sourceMode:"paper",
+      questionIds:["paper#1","paper#2"],
+      startedAt:"2026-12-17T01:00:00.000Z"
+    }),
+    completed_count:2,status:"completed",
+    completed_at:"2026-12-17T01:03:00.000Z"
+  });
+  const base={
+    user_key:null,session_id:"duplicate-question-session",
+    question_id:"paper#1",selected_answer:"A",is_correct:true,
+    confidence:"sure",scoring_status:"scored",source_mode:"paper",
+    duration_ms:1000
+  };
+  data.attempts.push(
+    {...base,attempt_id:"duplicate-question-a",answered_at:"2026-12-17T01:01:00.000Z"},
+    {...base,attempt_id:"duplicate-question-b",answered_at:"2026-12-17T01:02:00.000Z"}
+  );
+  assert.equal(validateImportPayload({
+    exported_at:"2026-12-17T01:04:00.000Z",schema_version:2,data
+  }).reason,"duplicate_session_question_attempt");
+});
+
 test("rejects invalid question-state records before restore", () => {
   const data = createV2();
   data.question_state["paper#1"] = "not-an-object";
