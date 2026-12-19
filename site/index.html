@@ -190,7 +190,7 @@ async function vSpecial(){
     <h2>全選項給分 <span class="mut">${all.length} 題</span></h2>${all.map(card).join("")||'<div class="card">目前沒有資料。</div>'}`;
 }
 function normalizeSubjectName(value){
-  return String(value||"").replace(/[（）]/g,"()").replace(/\\s+/g," ").trim();
+  return String(value||"").replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
 }
 function vHome(){
   const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
