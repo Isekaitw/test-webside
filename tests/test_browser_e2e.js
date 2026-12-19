@@ -129,6 +129,18 @@ async function openPractice(page) {
     assert.equal(await page.locator("#wrongBrowser .stem").count(),1);
     const centerCheck=await page.locator("#app > .card").first().evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-window.innerWidth/2);});
     assert.ok(centerCheck<3,"wrong overview content should be centered, offset="+centerCheck);
+    const assertMainCentered=async(label)=>{
+      const box=await page.locator("#app").evaluate(el=>{const r=el.getBoundingClientRect();return {offset:Math.abs((r.left+r.right)/2-document.documentElement.clientWidth/2),width:r.width};});
+      assert.ok(box.offset<2,label+" main container should be centered, offset="+box.offset);
+      assert.ok(box.width<=1152,label+" main container should respect max width, width="+box.width);
+    };
+    await assertMainCentered("wrong overview");
+    await page.locator("#nav button").filter({hasText:"個人化"}).click();
+    await page.getByRole("heading",{name:"學習統計",exact:true}).waitFor();
+    await assertMainCentered("personalization");
+    await page.locator("#nav button").filter({hasText:"關於"}).click();
+    await page.getByRole("heading",{name:"關於",exact:true}).waitFor();
+    await assertMainCentered("about");
     await page.getByRole("button",{name:"重做範圍內錯題",exact:true}).click();
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
