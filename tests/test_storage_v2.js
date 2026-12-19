@@ -286,6 +286,31 @@ test("rejects unknown backup versions, duplicate session IDs, and inconsistent a
   }).reason, "invalid_attempt_session");
 });
 
+test("completed practice session round-trips with its full answer history", () => {
+  const data=createV2({}, "2026-12-17T00:00:00.000Z");
+  data.sessions.push(createSession({
+    sessionId:"roundtrip-session",sourceMode:"paper",
+    questionIds:["paper#1","paper#2"],
+    startedAt:"2026-12-17T01:00:00.000Z"
+  }));
+  for(const [index,questionId] of ["paper#1","paper#2"].entries()){
+    assert.deepEqual(appendAttempt(data,{
+      attempt_id:"roundtrip-attempt-"+index,user_key:null,
+      session_id:"roundtrip-session",question_id:questionId,
+      selected_answer:"A",is_correct:index===0,confidence:"sure",
+      answered_at:"2026-12-17T01:0"+(index+1)+":00.000Z",
+      answer_version:null,scoring_status:"scored",source_mode:"paper",
+      duration_ms:1200
+    }),{added:true});
+  }
+  assert.equal(closeSession(data,"roundtrip-session","completed","2026-12-17T01:03:00.000Z"),true);
+  const result=validateImportPayload({
+    exported_at:"2026-12-17T01:04:00.000Z",schema_version:2,data
+  });
+  assert.equal(result.valid,true);
+  assert.deepEqual(result.counts,{questionStates:0,attempts:2,sessions:1});
+});
+
 test("rejects duplicate question attempts inside one restored session", () => {
   const data=createV2({}, "2026-12-17T00:00:00.000Z");
   data.sessions.push({
