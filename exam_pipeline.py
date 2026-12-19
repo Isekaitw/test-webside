@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.2"
+PARSER_VERSION = "0.3.1"
 MK = "\ue18c\ue18d\ue18e\ue18f"          # 選項前的隱形標記字元（有些試卷用）
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -357,6 +357,24 @@ def parse_accepted_answer_notes(text):
         accepted.setdefault(int(m.group(1)), ["ALL"])
     return accepted
 
+def extract_official_correction_reasons(text):
+    """Extract the official per-question correction/disposition clause for display."""
+    t = text.translate(FW)
+    reasons = {}
+    pattern = re.compile(r"(第(\d+)題[^，。；\n]*?(?:均給分|一律給分|送分))")
+    for m in pattern.finditer(t):
+        reasons[int(m.group(2))] = clean(m.group(1))
+    return reasons
+
+
+def parse_official_correction_reasons(path):
+    """Read the answer PDF and return the official correction note text by question."""
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        text = "\n".join((page.extract_text() or "") for page in pdf.pages)
+    return extract_official_correction_reasons(text)
+
+
 def parse_answers(path):
     """兩種獨立讀法：(1) 依座標對回題號；(2) 依閱讀順序（由上到下、由左到右）依序編號。"""
     import pdfplumber
@@ -388,6 +406,7 @@ def parse_answers(path):
 def build_paper(q_path, a_path, meta):
     qs, expected, passages = parse_exam(q_path)
     ans, accepted, conflicts = parse_answers(a_path)
+    correction_reasons = parse_official_correction_reasons(a_path)
     paper_flags = []
     nfail = sum(1 for q in qs.values() if any(f.startswith("HARD") for f in q["flags"]))
     if qs and nfail / len(qs) > 0.2:
@@ -403,9 +422,14 @@ def build_paper(q_path, a_path, meta):
         if a is None:
             q["flags"].append("HARD:answer_missing")
             continue
+        # Preserve the official correction/disposition note for every affected
+        # question, including cases whose answer grid still contains A-E.
+        if n in correction_reasons:
+            q["official_correction_reason"] = correction_reasons[n]
         if a == "#":
             acc = accepted.get(n)
             q["answer"] = None
+            q["accepted_patterns"] = acc or []
             q["accepted_answers"] = acc or []
             if acc and acc != ["ALL"] and len(acc) == 1:      # 更正為單一答案
                 q["answer"] = acc[0]
@@ -415,6 +439,8 @@ def build_paper(q_path, a_path, meta):
         else:
             q["answer"] = a
             q["accepted_answers"] = [a]
+            if len(a) == 1:
+                q["accepted_patterns"] = [a]
             if q["options"] and any(ch > chr(64 + len(q["options"])) for ch in a):
                 q["flags"].append("HARD:answer_not_in_options")
             if len(a) > 1:                                    # 複選題（我還沒有實際樣本驗證）

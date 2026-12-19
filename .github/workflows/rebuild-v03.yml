@@ -1,0 +1,85 @@
+name: Rebuild question bank with parser v0.3.1
+
+# Rebuilds are automatic only on the isolated integration branch when parser
+# inputs change. They commit generated data to that branch only, never deploy.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/exam-v2-parser-v03
+    paths:
+      - '.github/workflows/rebuild-v03.yml'
+      - 'exam_pipeline.py'
+      - 'export_site.py'
+      - 'manual_fixes.json'
+      - 'ExamQandA_Csv.csv'
+      - 'work/pdf/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-question-bank-v03
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Confirm parser version and single rebuild workflow
+        run: |
+          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3.1'"
+          test ! -e .github/workflows/rebuild-v02.yml
+
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run browser answer-logic tests
+        run: node tests/test_site_answer_logic.js
+
+      - name: Re-parse downloaded PDFs with v0.3
+        run: python exam_pipeline.py parse --workers 2
+
+      - name: Export website data
+        run: python export_site.py
+
+      - name: Prepare AI quality-review package
+        run: python prepare_ai_review.py
+
+      - name: Audit source coverage
+        run: python coverage_audit.py
+
+      - name: Commit rebuilt data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work/cache work/output site/data site/excluded.csv site/check_long_stems.csv
+          if git diff --cached --quiet; then
+            echo "No generated data changes."
+          else
+            git commit -m "Rebuild question bank with parser v0.3.1"
+            # Push only to the selected integration branch. Do not rebase
+            # feature commits onto main from this generated-data workflow.
+            if [ "$GITHUB_REF_NAME" != "integration/exam-v2-parser-v03" ]; then
+              echo "Refusing to push generated data outside the integration branch."
+              exit 1
+            fi
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi

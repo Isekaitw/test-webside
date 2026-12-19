@@ -16,12 +16,16 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cases = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
         cls.parsed_papers = {}
+        cls.correction_reasons = {}
         for case in cls.cases:
             pdf_path = case["answer_pdf"]
             if pdf_path not in cls.parsed_papers:
                 # Exercise the same pdfplumber extraction path used by the production parser.
                 _, accepted, _ = PARSER.parse_answers(str(ROOT / pdf_path))
                 cls.parsed_papers[pdf_path] = accepted
+                cls.correction_reasons[pdf_path] = PARSER.parse_official_correction_reasons(
+                    str(ROOT / pdf_path)
+                )
 
     def test_all_33_patterns_from_actual_official_pdfs(self):
         for case in self.cases:
@@ -31,6 +35,58 @@ class ParseAcceptedAnswerNotesTests(unittest.TestCase):
                 case["accepted_patterns"],
                 msg=f'{case["paper"]}#{case["question"]}: {case["answer_pdf"]}',
             )
+
+
+    def test_all_33_official_multi_answer_notes_are_preserved_for_display(self):
+        for case in self.cases:
+            reasons = self.correction_reasons[case["answer_pdf"]]
+            self.assertTrue(
+                reasons.get(case["question"]),
+                msg=f'No official correction reason for {case["paper"]}#{case["question"]}',
+            )
+
+    def test_build_paper_carries_full_patterns_into_question_records(self):
+        examples = [
+            (
+                "work/pdf/102170_507_0106_Q.pdf",
+                "work/pdf/102170_507_0106_M.pdf",
+                25,
+                ["A", "D", "AD"],
+            ),
+            (
+                "work/pdf/114120_201_0204_Q.pdf",
+                "work/pdf/114120_201_0204_M.pdf",
+                18,
+                ["A", "B", "C", "AB", "AC", "BC", "ABC"],
+            ),
+            (
+                "work/pdf/108130_201_0223_Q.pdf",
+                "work/pdf/108130_201_0223_M.pdf",
+                25,
+                ["ALL"],
+            ),
+        ]
+        for question_pdf, answer_pdf, number, expected in examples:
+            paper = PARSER.build_paper(
+                str(ROOT / question_pdf),
+                str(ROOT / answer_pdf),
+                {"key": question_pdf},
+            )
+            question = next(q for q in paper["questions"] if q["n"] == number)
+            self.assertEqual(question.get("accepted_patterns"), expected, question_pdf)
+            if expected != ["ALL"]:
+                self.assertEqual(
+                    question.get("accepted_answers"),
+                    expected,
+                    question_pdf,
+                )
+
+    def test_extract_official_correction_reasons_keeps_original_reason_text(self):
+        text = "備註：第25題答Ａ或Ｄ或AD者均給分，第26題一律給分。"
+        reasons = PARSER.extract_official_correction_reasons(text)
+        self.assertEqual(reasons[25], "第25題答A或D或AD者均給分")
+        self.assertEqual(reasons[26], "第26題一律給分")
+        self.assertEqual(PARSER.extract_official_correction_reasons("備註：第27題答Ｂ或Ｃ者均給分。").get(27), "第27題答B或C者均給分")
 
     def test_transcribed_note_lines_match_expected_patterns(self):
         for case in self.cases:

@@ -1,12 +1,25 @@
 name: Build v0.3 website preview artifact
 
-# Manual, artifact-only preview. Run this workflow on
-# feature/parser-v03-multiselect from the Actions branch selector.
+# Artifact-only preview for the integrated parser and site. It runs on the
+# integration PR and can also be triggered manually from the Actions tab.
 # It re-parses PDFs already present in the repository checkout, exports site
 # data, and uploads a ZIP artifact. It never commits, pushes, deploys, or
 # downloads additional exam PDFs.
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "exam_pipeline.py"
+      - "export_site.py"
+      - "site/index.html"
+      - "site/data/index.json"
+      - "site/data/exam_catalog.json"
+      - "ExamQandA_Csv.csv"
+      - "scripts/build_exam_catalog.py"
+      - "tests/test_exam_catalog.py"
+      - "site_answer_contract.py"
+      - ".github/workflows/preview-v03-artifact.yml"
 
 permissions:
   contents: read
@@ -38,7 +51,7 @@ jobs:
 
       - name: Verify parser version
         run: |
-          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3'"
+          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3.1'"
 
       - name: Run regression tests
         run: |
@@ -51,6 +64,9 @@ jobs:
       - name: Export preview website data
         run: python export_site.py
 
+      - name: Rebuild official exam and class catalog
+        run: python scripts/build_exam_catalog.py
+
       - name: Report preview counts
         run: |
           python - <<'PY'
@@ -58,11 +74,24 @@ jobs:
           base = "site/data"
           index = json.load(open(os.path.join(base, "index.json"), encoding="utf-8"))
           special = json.load(open(os.path.join(base, "special_questions.json"), encoding="utf-8"))
+          ordinary_questions = sum(p.get("n", 0) for p in index)
+          multi_answer = sum(q.get("category") == "multiple_accepted_answers" for q in special)
+          all_accepted = sum(q.get("category") == "all_answers_accepted" for q in special)
+          missing_reasons = [q for q in special if not q.get("official_correction_reason")]
+          malformed = [q for q in special if not q.get("s") or len(q.get("o", [])) < 4]
+          answer_controls = [q for q in special if "answer" in q or "a" in q]
           print(f"Ordinary papers: {len(index)}")
-          print(f"Ordinary questions: {sum(p.get('n', 0) for p in index)}")
+          print(f"Ordinary questions: {ordinary_questions}")
           print(f"Special-credit questions: {len(special)}")
-          print(f"Special multi-answer: {sum(q.get('category') == 'multiple_accepted_answers' for q in special)}")
-          print(f"Special all-answers-accepted: {sum(q.get('category') == 'all_answers_accepted' for q in special)}")
+          print(f"Special multi-answer: {multi_answer}")
+          print(f"Special all-answers-accepted: {all_accepted}")
+          print(f"Special questions missing official reasons: {len(missing_reasons)}")
+          print(f"Malformed special questions: {len(malformed)}")
+          print(f"Special questions with answer controls: {len(answer_controls)}")
+          assert len(special) == multi_answer + all_accepted
+          assert not missing_reasons, [f'{q.get("k")}#{q.get("n")}' for q in missing_reasons]
+          assert not malformed, [f'{q.get("k")}#{q.get("n")}' for q in malformed]
+          assert not answer_controls, [f'{q.get("k")}#{q.get("n")}' for q in answer_controls]
           PY
 
       - name: Upload preview artifact (no deployment)
