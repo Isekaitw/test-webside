@@ -188,7 +188,7 @@ async function vSpecial(){
 function normalizeSubjectName(value){
   return String(value||"").replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
 }
-function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試／等別</label><select id="scopeExam"><option value="">全部考試／等別</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="scopeClassOptions" class="year-options class-options"><span class="mut">選擇考試／等別後可篩選類科。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
+function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試</label><select id="scopeExam"><option value="">全部考試</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="scopeClassOptions" class="year-options class-options"><span class="mut">選擇考試後可篩選類科。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
 function mountScopeFilters(target,records,onChange){
  const source=Array.isArray(records)?records:[],meta=source.length?source:INDEX,years=[...new Set(meta.map(x=>String(x.year)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
  let all=false,selected=[],examLevel="",selectedClasses=[],allClasses=true;
@@ -199,7 +199,7 @@ function mountScopeFilters(target,records,onChange){
  const renderClasses=()=>{
   const keys=availableKeys(),classes=[...new Map(keys.flatMap(k=>(EXAM_CATALOG.get(k)?.groups||[]).filter(g=>g.level===examLevel).flatMap(g=>g.classes)).map(c=>[c.name,c])).values()].sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
   selectedClasses=selectedClasses.filter(name=>classes.some(c=>c.name===name));
-  ch.innerHTML=examLevel?'<label><input type="checkbox" id="scopeClassAll" '+(allClasses?'checked':'')+'>全部類科</label>'+classes.map(c=>'<label><input type="checkbox" class="scopeClassChoice" value="'+esc(c.name)+'" '+(selectedClasses.includes(c.name)?'checked':'')+(allClasses?' disabled':'')+'>'+esc(c.name)+'</label>').join(""):'<span class="mut">選擇考試／等別後可篩選類科。</span>';
+  ch.innerHTML=examLevel?'<label><input type="checkbox" id="scopeClassAll" '+(allClasses?'checked':'')+'>全部類科</label>'+classes.map(c=>'<label><input type="checkbox" class="scopeClassChoice" value="'+esc(c.name)+'" '+(selectedClasses.includes(c.name)?'checked':'')+(allClasses?' disabled':'')+'>'+esc(c.name)+'</label>').join(""):'<span class="mut">選擇考試後可篩選類科。</span>';
   const allBox=ch.querySelector("#scopeClassAll");
   if(allBox){allBox.disabled=selectedClasses.length>0;allBox.onchange=()=>{allClasses=allBox.checked;if(allClasses)selectedClasses=[];renderClasses();apply();};}
   ch.querySelectorAll(".scopeClassChoice").forEach(box=>{box.disabled=allClasses;box.onchange=()=>{selectedClasses=[...ch.querySelectorAll(".scopeClassChoice:checked")].map(x=>x.value);allClasses=false;renderClasses();apply();};});
@@ -222,7 +222,7 @@ function mountScopeFilters(target,records,onChange){
   yh.querySelectorAll(".scopeYear").forEach(x=>x.disabled=all);
   const keys=availableKeys(),levels=[...new Set(keys.flatMap(k=>(EXAM_CATALOG.get(k)?.groups||[]).map(g=>g.level)))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
   if(!levels.includes(examLevel)){examLevel="";selectedClasses=[];allClasses=true;}
-  es.innerHTML='<option value="">全部考試／等別</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");es.value=examLevel;
+  es.innerHTML='<option value="">全部考試</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");es.value=examLevel;
   renderClasses();
   allBox.onchange=()=>{all=allBox.checked;if(all)selected=[];refresh();apply();};
   yh.querySelectorAll(".scopeYear").forEach(x=>x.onchange=()=>{selected=[...yh.querySelectorAll(".scopeYear:checked")].map(y=>y.value);all=false;refresh();apply();});
@@ -244,9 +244,9 @@ function vHome(){
   const content=$("#practiceContent");
   content.innerHTML='<div class="card"><h2>開始練習</h2><p class="mut">目前題庫：'+INDEX.length+' 份試卷、'+total+' 題。先設定範圍與題數，再從符合條件的題目中隨機抽選。</p>'+
     '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="yearOptions"></div></fieldset>'+
-    '<div class="row"><label for="fl">考試／等別</label><select id="fl" aria-label="選擇要參加的考試"><option value="">請選擇考試／等別</option></select>'+
+    '<div class="row"><label for="fl">考試</label><select id="fl" aria-label="選擇要參加的考試"><option value="">請選擇考試</option></select>'+
     '<button class="b" id="clearFilters" type="button">清除篩選</button></div>'+
-    '<fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="classOptions" class="year-options class-options"><span class="mut">請先選擇考試／等別。</span></div></fieldset>'+
+    '<fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="classOptions" class="year-options class-options"><span class="mut">請先選擇考試。</span></div></fieldset>'+
     '<div class="row"><label for="fn">作答題數</label><input id="fn" type="number" min="1" step="1" value="'+CONFIG.SESSION_SIZE+'" aria-label="設定本次作答題數" style="width:110px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)"></div>'+
     '<p id="frangeinfo" class="mut" aria-live="polite">正在計算符合條件的題目數量…</p><button class="b p" id="startRangePractice" onclick="startRandom()">從範圍抽題作答</button></div>';
   let allYears=false, selectedYears=[], selectedClasses=[], allClasses=false;
@@ -272,7 +272,7 @@ function vHome(){
     const level=levelSelect.value,keys=INDEX.filter(p=>allYears||selectedYears.includes(String(p.year))).map(p=>p.k);
     const classes=[...new Map(keys.flatMap(k=>(EXAM_CATALOG.get(k)?.groups||[]).filter(g=>g.level===level).flatMap(g=>g.classes)).map(c=>[c.name,c])).values()].sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
     selectedClasses=selectedClasses.filter(name=>classes.some(c=>c.name===name));
-    classOptions.innerHTML=level?'<label><input type="checkbox" id="classAll" '+(allClasses?'checked':'')+'>全部類科</label>'+classes.map(c=>'<label><input type="checkbox" class="classChoice" value="'+esc(c.name)+'" '+(selectedClasses.includes(c.name)?'checked':'')+(allClasses?' disabled':'')+'>'+esc(c.name)+'</label>').join(""):'<span class="mut">請先選擇考試／等別。</span>';
+    classOptions.innerHTML=level?'<label><input type="checkbox" id="classAll" '+(allClasses?'checked':'')+'>全部類科</label>'+classes.map(c=>'<label><input type="checkbox" class="classChoice" value="'+esc(c.name)+'" '+(selectedClasses.includes(c.name)?'checked':'')+(allClasses?' disabled':'')+'>'+esc(c.name)+'</label>').join(""):'<span class="mut">請先選擇考試。</span>';
     const allBox=classOptions.querySelector("#classAll");
     if(allBox){allBox.disabled=selectedClasses.length>0;allBox.onchange=()=>{allClasses=allBox.checked;if(allClasses)selectedClasses=[];renderClasses();fill();};}
     classOptions.querySelectorAll(".classChoice").forEach(box=>{box.disabled=allClasses;box.onchange=()=>{selectedClasses=[...classOptions.querySelectorAll(".classChoice:checked")].map(x=>x.value);allClasses=false;renderClasses();fill();};});
@@ -280,7 +280,7 @@ function vHome(){
   };
   const refreshLevels=()=>{
     const old=levelSelect.value,levels=levelsForYears();
-    levelSelect.innerHTML='<option value="">請選擇考試／等別</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    levelSelect.innerHTML='<option value="">請選擇考試</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
     levelSelect.value=levels.includes(old)?old:"";
     if(levelSelect.value!==old){selectedClasses=[];allClasses=false;}
     renderClasses();
@@ -294,7 +294,7 @@ function vHome(){
         HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請至少勾選一個年度，或選擇「全部年度」。";
         if(startButton)startButton.disabled=true;if(countInput)countInput.max="1";return;
       }
-      if(!level){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請選擇要參加的考試／等別。";if(startButton)startButton.disabled=true;return;}
+      if(!level){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請選擇要參加的考試。";if(startButton)startButton.disabled=true;return;}
       if(!allClasses&&!selectedClasses.length){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請勾選至少一個類科，或選擇「全部類科」。";if(startButton)startButton.disabled=true;return;}
       const index=await loadSearchIndex();if(seq!==homeSearchSeq)return;
       HOME_RANDOM_CANDIDATES=randomQuestionCandidates(index,INDEX,{allYears,years:selectedYears,examLevel:level,classes:selectedClasses,allClasses});
