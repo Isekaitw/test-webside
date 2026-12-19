@@ -121,6 +121,21 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.getByText(new RegExp("目前範圍只有 " + composite.candidates.length + " 題")).waitFor();
     await page.evaluate(() => { window.start = window.__realStartForRangeBoundary; });
 
+    // Changing level must clear a subject that is unavailable at the new level.
+    const alternateLevel = await page.evaluate(({currentLevel, subject}) => {
+      const levels=[...new Set(INDEX.map(item=>item.level).filter(Boolean))];
+      return levels.find(level=>level!==currentLevel &&
+        !INDEX.some(item=>item.level===level && item.subject===subject));
+    }, {currentLevel:paperMeta.level,subject:paperMeta.subject});
+    assert.ok(alternateLevel, "fixture data should contain a level without the selected subject");
+    await page.selectOption("#fl", alternateLevel);
+    await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
+    assert.equal(await page.locator("#fs").inputValue(), "",
+      "a subject unavailable at the newly selected level must be cleared");
+    const alternateSubjects=await page.locator("#fs option").evaluateAll(options=>options.slice(1).map(option=>option.value).sort());
+    const expectedAlternateSubjects=await page.evaluate(level=>[...new Set(INDEX.filter(item=>item.level===level).map(item=>item.subject).filter(Boolean))].sort(),alternateLevel);
+    assert.deepEqual(alternateSubjects,expectedAlternateSubjects);
+
     // An impossible query must show an empty range and disable the start action.
     await page.locator("#fq").fill("zzq_no_matching_question_938271");
     await page.waitForFunction(() => document.querySelector("#frangeinfo")?.textContent.includes("符合 0 題"));
