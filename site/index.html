@@ -444,14 +444,14 @@ async function startRecommended(){
     app.textContent="推薦題目載入不完整，為避免漏題，本次沒有開始。請確認網路後重試。";
   }
 }
-let pendingLearningImport = null;
+let pendingLearningImport = null, learningImportBackupReady = false;
 function downloadLearningData(data, suffix = ""){
   const payload={exported_at:new Date().toISOString(),schema_version:2,data};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;
   a.download="exam-learning-data"+(suffix?"-"+suffix:"")+"-"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function exportLearningData(){
   downloadLearningData(DATA);
@@ -459,6 +459,7 @@ function exportLearningData(){
 async function previewLearningImport(input){
   const preview=$("#learningImportPreview");
   pendingLearningImport=null;
+  learningImportBackupReady=false;
   if(!input.files || !input.files.length){preview.textContent="尚未選擇備份檔案。";return;}
   const file=input.files[0];
   if(!file.name.toLowerCase().endsWith(".json")){
@@ -474,21 +475,28 @@ async function previewLearningImport(input){
     pendingLearningImport=result.data;
     const counts=result.counts;
     preview.innerHTML='<p>檔案檢查通過：'+counts.questionStates+' 筆題目進度、'+counts.attempts+' 筆作答紀錄、'+counts.sessions+' 場練習。</p>'+
-      '<p class="mut">匯入會完整覆蓋目前瀏覽器的新版學習紀錄，不會合併。確認前會先下載目前紀錄作為備份。</p>'+
-      '<button class="b p" type="button" onclick="confirmLearningImport()">確認匯入並覆蓋</button>';
+      '<p class="mut">匯入會完整覆蓋目前瀏覽器的新版學習紀錄，不會合併。請先下載並保存目前紀錄的備份，之後才可繼續。</p>'+
+      '<button class="b" type="button" onclick="downloadCurrentDataBeforeImport()">先下載目前紀錄備份</button>';
   }catch(e){
     preview.textContent="無法讀取備份檔（"+String(e.message||e)+"）。目前紀錄未變更。";
     input.value="";
   }
 }
-async function confirmLearningImport(){
+function downloadCurrentDataBeforeImport(){
   if(!pendingLearningImport)return;
-  if(!confirm("即將先下載目前的學習紀錄備份，再以選取的檔案完整覆蓋目前紀錄。請勿關閉頁面。確定繼續？"))return;
-  const imported=pendingLearningImport;
   downloadLearningData(DATA,"before-import");
+  learningImportBackupReady=true;
+  $("#learningImportPreview").innerHTML='<p>已啟動目前紀錄備份下載。請確認檔案已保存，再繼續匯入。</p>'+
+    '<button class="b p" type="button" onclick="confirmLearningImport()">我已保存備份，繼續匯入</button>';
+}
+async function confirmLearningImport(){
+  if(!pendingLearningImport || !learningImportBackupReady)return;
+  if(!confirm("你已確認保存目前紀錄的備份。接下來會以選取的檔案完整覆蓋目前紀錄，且不會合併。確定繼續？"))return;
+  const imported=pendingLearningImport;
   const result=ExamStorageV2.saveV2(localStorage,imported);
   if(result.status!=="saved"){
     pendingLearningImport=null;
+    learningImportBackupReady=false;
     $("#learningImportPreview").textContent="匯入失敗：瀏覽器儲存空間無法寫入。原有頁面資料未替換；請保留剛下載的備份並清理儲存空間後重試。";
     return;
   }
@@ -497,6 +505,7 @@ async function confirmLearningImport(){
   STORAGE_WRITABLE=true;
   STORAGE_WARNING="";
   pendingLearningImport=null;
+  learningImportBackupReady=false;
   sess=null;
   view="stats";
   nav();
