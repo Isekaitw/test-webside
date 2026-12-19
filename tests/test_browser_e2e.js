@@ -43,8 +43,6 @@ async function assertNoHorizontalOverflow(page, label) {
       Array.isArray(q.o) && q.o.length >= q.a[0].charCodeAt(0) - 64
     );
     assert.ok(question, "fixture paper should contain a valid scored question");
-    const correctLetter = question.a[0];
-    const wrongLetter = correctLetter === "A" ? "B" : "A";
 
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, acceptDownloads: true });
     const page = await context.newPage();
@@ -63,17 +61,20 @@ async function assertNoHorizontalOverflow(page, label) {
     await desktopTarget.getByRole("button", { name: "練習這一題" }).waitFor();
     await desktopTarget.getByRole("button", { name: "練習這一題" }).click();
     await page.getByText(question.s, { exact: true }).waitFor();
+    const selectedCorrectLetter=await page.evaluate(()=>sess.qs[sess.i].a[0]);
+    assert.ok(["A","B","C","D","E"].includes(selectedCorrectLetter));
+    const wrongLetter=selectedCorrectLetter==="A"?"B":"A";
     await clickAnswer(page, wrongLetter);
     await page.getByText("答錯了", { exact: false }).waitFor();
     await finishOneQuestion(page);
     await page.getByRole("button", { name: "重做本次錯題", exact: true }).click();
-    await clickAnswer(page, correctLetter);
+    await clickAnswer(page, selectedCorrectLetter);
     await finishOneQuestion(page);
 
     // Wrong-book retry and due-review flow.
     await page.locator("#nav button").filter({ hasText: "錯題本" }).click();
     await page.getByRole("button", { name: "重做全部錯題", exact: true }).click();
-    await clickAnswer(page, correctLetter);
+    await clickAnswer(page, selectedCorrectLetter);
     await finishOneQuestion(page);
 
     const questionId = paperMeta.k + "#" + question.n;
@@ -86,7 +87,7 @@ async function assertNoHorizontalOverflow(page, label) {
     await page.locator("#nav button").filter({ hasText: "首頁" }).click();
     await page.getByRole("button", { name: "開始複習", exact: true }).click();
     await page.getByText(question.s, { exact: true }).waitFor();
-    await clickAnswer(page, correctLetter);
+    await clickAnswer(page, selectedCorrectLetter);
     await finishOneQuestion(page);
 
     // Statistics and backup export.
