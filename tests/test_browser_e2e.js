@@ -118,7 +118,7 @@ async function openPractice(page) {
 
     // Wrong overview retains historical misses and supports retry.
     await page.locator("#nav button").filter({hasText:"錯題總覽"}).click();
-    await page.getByRole("heading",{name:/錯題本/}).waitFor();
+    await page.getByRole("heading",{name:/錯題總覽/}).waitFor();
     await page.getByRole("button",{name:"重做全部錯題",exact:true}).click();
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
