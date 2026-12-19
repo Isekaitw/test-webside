@@ -176,35 +176,33 @@ async function vSpecial(){
     target.innerHTML = '<div class="card"><h2>勘誤題目</h2><p>特殊題目資料目前無法載入，請稍後再試或聯絡管理者。</p><p class="mut">載入狀態：'+esc(SPECIAL_ERROR)+'</p><button class="b" onclick="SPECIAL=null;SPECIAL_ERROR=\'\';render()">重新載入</button></div>';
     return;
   }
-  const multi = SPECIAL.filter(q=>q.category==="multiple_accepted_answers");
-  const all = SPECIAL.filter(q=>q.category==="all_answers_accepted");
-  const card = q => `<article class="card"><div class="mut">${esc(q.year)}年 ${esc(q.level)} · ${esc(q.k)}#${q.n}</div>
-    ${q.p?`<div class="pass">${esc(q.p)}</div>`:""}<div class="stem">${esc(q.s||"")}</div>
-    ${q.o.map((o,i)=>`<p><b>${L[i]}.</b> ${esc(o)}</p>`).join("")}
-    <p><b>解析：</b>${q.explanation?esc(q.explanation):"目前原始題庫沒有提供逐題解析。"}</p>
-    <p><b>官方修正原因：</b>${esc(q.official_correction_reason||"尚無可用的官方修正原因原文。")}</p>
-    <p><b>官方給分方式：</b>${q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／"))}</p>
-    <p class="mut">此題僅供查看題目、解析與官方修正原因，不列入一般練習與答題統計。</p></article>`;
-  target.innerHTML = `<div class="card"><h2>勘誤題目</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div>
-    <h2>多答案給分 <span class="mut">${multi.length} 題</span></h2>${multi.map(card).join("")||'<div class="card">目前沒有資料。</div>'}
-    <h2>全選項給分 <span class="mut">${all.length} 題</span></h2>${all.map(card).join("")||'<div class="card">目前沒有資料。</div>'}`;
+  const meta=new Map(INDEX.map(p=>[p.k,p]));
+  const records=SPECIAL.map(q=>({...q,subject:meta.get(q.k)?.subject||""}));
+  target.innerHTML='<div class="card"><h2>勘誤題目</h2><p class="mut">以下題目保留作為歷屆資料查閱，不會出現在一般作答、隨機練習、錯題本或複習計分中。</p></div><section id="correctionBrowser"></section>';
+  mountScopeFilters(target.querySelector("#correctionBrowser"),records,(_f,xs,out)=>{
+    const card=q=>'<article class="card"><div class="mut">'+esc(q.year)+'年 '+esc(q.level)+' · '+esc(q.k)+'#'+q.n+'</div>'+(q.p?'<div class="pass">'+esc(q.p)+'</div>':'')+'<div class="stem">'+esc(q.s||"")+'</div>'+q.o.map((o,i)=>'<p><b>'+L[i]+'.</b> '+esc(o)+'</p>').join("")+'<p><b>解析：</b>'+(q.explanation?esc(q.explanation):"目前原始題庫沒有提供逐題解析。")+'</p><p><b>官方修正原因：</b>'+esc(q.official_correction_reason||"尚無可用的官方修正原因原文。")+'</p><p><b>官方給分方式：</b>'+(q.category==="all_answers_accepted"?"全題一律給分":esc((q.accepted_patterns||[]).map(p=>p.split("").join("＋")).join("／")))+'</p><p class="mut">此題僅供查看，不列入一般作答與答題統計。</p></article>';
+    const multi=xs.filter(q=>q.category==="multiple_accepted_answers"),all=xs.filter(q=>q.category==="all_answers_accepted");
+    out.innerHTML='<h2>多答案給分 · '+multi.length+' 題</h2>'+multi.map(card).join("")+'<h2>全選項給分 · '+all.length+' 題</h2>'+all.map(card).join("")+(!xs.length?'<div class="card">目前範圍沒有符合的勘誤題目。</div>':'');
+  });
 }
 function normalizeSubjectName(value){
   return String(value||"").replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
+}
+function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeLevel">考試等級</label><select id="scopeLevel"><option value="">全部考試等級</option></select><label for="scopeSubject">考試科目</label><select id="scopeSubject"><option value="">全部科目</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
+function mountScopeFilters(target,records,onChange){
+ const source=Array.isArray(records)?records:[],meta=source.length?source:INDEX,years=[...new Set(meta.map(x=>String(x.year)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+ let all=false,selected=[],level="",subject="";target.innerHTML=scopeFilterMarkup();
+ const yh=target.querySelector("#scopeYearOptions"),ls=target.querySelector("#scopeLevel"),ss=target.querySelector("#scopeSubject"),count=target.querySelector("#scopeCount"),results=target.querySelector("#scopeResults");
+ const apply=()=>{const set=new Set(selected),filtered=source.filter(x=>(all||set.has(String(x.year)))&&(!level||x.level===level)&&(!subject||normalizeSubjectName(x.subject)===subject));count.textContent=all?"全部年度 · "+filtered.length+" 筆":selected.length?selected.join("、")+" 年 · "+filtered.length+" 筆":"請至少勾選一個年度，或選擇「全部年度」。";onChange({allYears:all,years:selected.slice(),level,subject},filtered,results);};
+ const refresh=()=>{yh.innerHTML='<label><input type="checkbox" id="scopeAll" '+(all?'checked':'')+'>全部年度</label>'+years.map(y=>'<label><input type="checkbox" class="scopeYear" value="'+esc(y)+'" '+(selected.includes(y)?'checked':'')+(all?' disabled':'')+'>'+esc(y)+' 年</label>').join("");const allBox=yh.querySelector("#scopeAll");allBox.disabled=selected.length>0;yh.querySelectorAll(".scopeYear").forEach(x=>x.disabled=all);const match=x=>(all||selected.includes(String(x.year)))&&(!level||x.level===level);const levels=[...new Set(meta.filter(match).map(x=>x.level).filter(Boolean))];if(!levels.includes(level))level="";ls.innerHTML='<option value="">全部考試等級</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ls.value=level;const subjects=[...new Set(meta.filter(match).map(x=>normalizeSubjectName(x.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));if(!subjects.includes(subject))subject="";ss.innerHTML='<option value="">全部科目</option>'+subjects.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ss.value=subject;allBox.onchange=()=>{all=allBox.checked;if(all)selected=[];refresh();apply();};yh.querySelectorAll(".scopeYear").forEach(x=>x.onchange=()=>{selected=[...yh.querySelectorAll(".scopeYear:checked")].map(y=>y.value);all=false;refresh();apply();});ls.onchange=()=>{level=ls.value;refresh();apply();};ss.onchange=()=>{subject=ss.value;apply();};};
+ target.querySelector("#scopeClear").onclick=()=>{all=false;selected=[];level="";subject="";refresh();apply();};refresh();apply();
 }
 function vHome(){
   const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
   app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(&quot;'+key+'&quot;)">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
   if(PRACTICE_TAB==="corrections"){vSpecial();return;}
-  if(PRACTICE_TAB==="statutes"){
-    $("#practiceContent").innerHTML='<div class="card"><h2>相關法條修正</h2><p>此區預留整理歷屆試題涉及的法條修正資訊。目前尚未建立經核對的法條修正資料，因此不會顯示未經確認的內容。</p></div>';
-    return;
-  }
-  if(PRACTICE_TAB==="review"){
-    const nDue=due().length;
-    $("#practiceContent").innerHTML='<div class="card"><h2>複習</h2><p class="mut">目前有 '+nDue+' 題到期複習。依照作答紀錄安排，不會將特殊給分題納入複習。</p><button class="b p" '+(nDue?"":"disabled")+' onclick="startDue()">開始複習</button></div>';
-    return;
-  }
+  if(PRACTICE_TAB==="statutes"){const host=$("#practiceContent");host.innerHTML='<div class="card"><h2>相關法條修正</h2><p>此區預留整理歷屆試題涉及的法條修正資訊。目前尚未建立經核對的法條修正資料，因此不會顯示未經確認的內容。</p></div><section id="statuteBrowser"></section>';mountScopeFilters(host.querySelector("#statuteBrowser"),INDEX,(_f,_xs,results)=>{results.innerHTML='<div class="card">目前尚無經核實的法條修正資料。</div>';});return;}
+  if(PRACTICE_TAB==="review"){renderDueBrowser($("#practiceContent"));return;}
   const years=[...new Set(INDEX.map(p=>String(p.year)))].sort((a,b)=>Number(b)-Number(a));
   const levels=[...new Set(INDEX.map(p=>p.level).filter(Boolean))];
   const total=INDEX.reduce((sum,p)=>sum+p.n,0);
@@ -216,8 +214,8 @@ function vHome(){
     '<button class="b" id="clearFilters" type="button">清除篩選</button></div>'+
     '<div class="row"><label for="fn">作答題數</label><input id="fn" type="number" min="1" step="1" value="'+CONFIG.SESSION_SIZE+'" aria-label="設定本次作答題數" style="width:110px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)"></div>'+
     '<p id="frangeinfo" class="mut" aria-live="polite">正在計算符合條件的題目數量…</p><button class="b p" id="startRangePractice" onclick="startRandom()">從範圍抽題作答</button></div>';
-  let allYears=true, selectedYears=[];
-  HOME_ALL_YEARS=true;HOME_SELECTED_YEARS=[];
+  let allYears=false, selectedYears=[];
+  HOME_ALL_YEARS=false;HOME_SELECTED_YEARS=[];
   const yearOptions=$("#yearOptions");
   const renderYearOptions=()=>{
     yearOptions.innerHTML='<label><input type="checkbox" id="fyAll" '+(allYears?'checked':'')+'>全部年度</label>'+years.map(year=>'<label><input type="checkbox" class="fyYear" value="'+esc(year)+'" '+(selectedYears.includes(year)?'checked':'')+(allYears?' disabled':'')+'>'+esc(year)+' 年</label>').join("");
@@ -266,13 +264,13 @@ function vHome(){
   $("#fl").onchange=fill;
   $("#fs").onchange=fill;
   $("#clearFilters").onclick=()=>{
-    allYears=true;selectedYears=[];
+    allYears=false;selectedYears=[];
     $("#fl").value="";$("#fs").value="";
     renderYearOptions();fill();
   };
   fill();
 }
-let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_ALL_YEARS=true, HOME_SELECTED_YEARS=[];
+let HOME_FILTERED_KEYS=[], HOME_RANDOM_CANDIDATES=[], HOME_FILTER_PROMISE=Promise.resolve(), HOME_ALL_YEARS=false, HOME_SELECTED_YEARS=[];
 function randomQuestionCandidates(index,paperIndex,filters={}){
   const papersById=new Map(paperIndex.map(p=>[p.k,p]));
   const years=new Set((filters.years||[]).map(String));
@@ -316,6 +314,7 @@ async function startSearchQuestion(k,n){
     app.innerHTML='<div class="card">題目載入失敗，請返回首頁重新搜尋。</div>';
   }
 }
+async function renderDueBrowser(target){const ids=due(),known=new Set(INDEX.map(p=>p.k)),keys=[...new Set(ids.map(id=>id.split("#")[0]).filter(k=>known.has(k)))];target.innerHTML='<div class="card">載入到期複習題目中…</div>';let qs=[];try{qs=matchScoredQuestions(await papersStrict(keys),ids).questions;}catch(e){target.innerHTML='<div class="card">複習資料暫時無法載入，請確認網路後重試。</div>';return;}const meta=new Map(INDEX.map(p=>[p.k,p])),records=qs.map(q=>({...q,...meta.get(q.k)}));target.innerHTML='<div class="card"><h2>複習</h2><p class="mut">只顯示到期的一般計分題。</p></div><section id="dueBrowser"></section>';mountScopeFilters(target.querySelector("#dueBrowser"),records,(_f,xs,out)=>{window._due=xs;out.innerHTML='<div class="card"><h2>符合範圍的到期題目 · '+xs.length+' 題</h2><button class="b p" '+(xs.length?'':'disabled')+' onclick="start(shuffle(_due.slice()),\'review\')">開始複習</button></div>'+xs.map(q=>'<div class="card"><div class="mut">'+esc(q.year)+'年 '+esc(q.level)+' · '+esc(q.subject||'未標示科目')+' · '+esc(q.id)+'</div><div class="stem">'+esc((q.s||q.p||'').slice(0,140))+'</div></div>').join('')+(!xs.length?'<div class="card">目前範圍沒有到期複習題目。</div>':'');});}
 async function startDue(){
   const ids = due();
   if(!ids.length){
@@ -468,26 +467,12 @@ function startResultWrongRetry(){
   start(shuffle(LAST_RESULT.wrongQuestions.slice()),"wrong_retry",{origin_session_id:LAST_RESULT.sessionId});
 }
 async function vWrong(){
-  const ids = LearningAnalytics.questionSummaries(DATA)
-    .filter(s=>s.wrong>0)
-    .sort((a,b)=>(b.last_at?Date.parse(b.last_at):(STATE[b.question_id]?.last||0))-(a.last_at?Date.parse(a.last_at):(STATE[a.question_id]?.last||0)))
-    .map(s=>s.question_id);
-  if(!ids.length){ app.innerHTML = '<div class="card">還沒有錯題。</div>'; return; }
-  app.innerHTML = '<div class="card">載入中…</div>';
-  let qs, unavailableCount=0;
-  try {
-    const loaded = await papersStrict([...new Set(ids.map(i=>i.split("#")[0]))]);
-    const matched=matchScoredQuestions(loaded,ids);
-    qs=matched.questions;
-    unavailableCount=matched.unavailableCount;
-  } catch (e) {
-    app.innerHTML = '<div class="card"><h2>錯題本暫時無法完整載入</h2><p>部分試卷資料讀取失敗，因此沒有顯示不完整的錯題清單。請確認網路後重新進入。</p></div>';
-    return;
-  }
-  window._w = qs;
-  const byId = new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
-  app.innerHTML = `<div class="card"><h2>錯題總覽 <span class="mut">${qs.length} 題</span></h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。</p>${unavailableCount?`<p class="mut">另有 ${unavailableCount} 筆歷史錯題已不在目前一般計分題庫，因此不列入重做。</p>`:""}<button class="b p" ${qs.length?"":"disabled"} onclick="start(shuffle(_w.slice()),'wrong_retry')">重做全部錯題</button></div>` +
-    qs.map(q=>{const z=byId.get(q.id)||{}, st=STATE[q.id]||{}; return `<div class="card"><div class="mut">${esc(q.id)} · 歷史答錯 ${z.wrong||0} 次 · ${z.last_result===true?"最近一次答對":z.last_result===false?"最近一次答錯":"尚無新作答事件"}</div><div class="stem">${esc((q.s||q.p||"").slice(0,120))}</div><div class="mut">官方答案：${q.a.join(" 或 ")} · 待複習：${Number.isFinite(st.due)&&st.due<=today()?"已到期":"未到期"}</div></div>`;}).join("");
+ const ids=LearningAnalytics.questionSummaries(DATA).filter(x=>x.wrong>0).sort((a,b)=>(b.last_at?Date.parse(b.last_at):(STATE[b.question_id]?.last||0))-(a.last_at?Date.parse(a.last_at):(STATE[a.question_id]?.last||0))).map(x=>x.question_id);
+ app.innerHTML='<div class="card">載入錯題資料中…</div>';let qs=[],unavailable=0;
+ try{if(ids.length){const m=matchScoredQuestions(await papersStrict([...new Set(ids.map(x=>x.split("#")[0]))]),ids);qs=m.questions;unavailable=m.unavailableCount;}}catch(e){app.innerHTML='<div class="card">錯題資料載入失敗，請確認網路後重試。</div>';return;}
+ const meta=new Map(INDEX.map(p=>[p.k,p])),records=qs.map(q=>({...q,...meta.get(q.k)})),byId=new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
+ app.innerHTML='<div class="card"><h2>錯題總覽</h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。'+(unavailable?'另有 '+unavailable+' 筆歷史錯題不在目前計分題庫。':'')+'</p></div><section id="wrongBrowser"></section>';
+ mountScopeFilters(app.querySelector("#wrongBrowser"),records,(_f,xs,out)=>{window._w=xs;out.innerHTML='<div class="card"><h2>符合範圍的錯題 · '+xs.length+' 題</h2><button class="b p" '+(xs.length?'':'disabled')+' onclick="start(shuffle(_w.slice()),\'wrong_retry\')">重做範圍內錯題</button></div>'+xs.map(q=>{const z=byId.get(q.id)||{},st=STATE[q.id]||{};return '<div class="card"><div class="mut">'+esc(q.id)+' · 歷史答錯 '+(z.wrong||0)+' 次 · '+(z.last_result===true?'最近一次答對':z.last_result===false?'最近一次答錯':'尚無新作答事件')+'</div><div class="stem">'+esc((q.s||q.p||'').slice(0,120))+'</div><div class="mut">官方答案：'+q.a.join(' 或 ')+' · 待複習：'+(Number.isFinite(st.due)&&st.due<=today()?'已到期':'未到期')+'</div></div>';}).join("")+(!xs.length?'<div class="card">目前範圍沒有錯題。</div>':'');});
 }
 async function startRecommended(){
   const ids=(window._recommended||[]).map(x=>x.question_id);
