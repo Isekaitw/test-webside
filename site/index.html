@@ -188,14 +188,48 @@ async function vSpecial(){
 function normalizeSubjectName(value){
   return String(value||"").replace(/（/g,"(").replace(/）/g,")").replace(/\\s+/g," ").trim();
 }
-function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeLevel">考試等級</label><select id="scopeLevel"><option value="">全部考試等級</option></select><label for="scopeSubject">考試科目</label><select id="scopeSubject"><option value="">全部科目</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
+function scopeFilterMarkup(){return '<fieldset class="year-filter"><legend>年度</legend><div class="year-options" id="scopeYearOptions"></div></fieldset><div class="row"><label for="scopeExam">考試／等別</label><select id="scopeExam"><option value="">全部考試／等別</option></select><button class="b" id="scopeClear" type="button">清除篩選</button></div><fieldset class="year-filter"><legend>類科（可複選）</legend><div class="year-options" id="scopeClassOptions"><span class="mut">選擇考試／等別後可篩選類科。</span></div></fieldset><p class="mut" id="scopeCount" aria-live="polite"></p><div id="scopeResults"></div>';}
 function mountScopeFilters(target,records,onChange){
  const source=Array.isArray(records)?records:[],meta=source.length?source:INDEX,years=[...new Set(meta.map(x=>String(x.year)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
- let all=false,selected=[],level="",subject="";target.innerHTML=scopeFilterMarkup();
- const yh=target.querySelector("#scopeYearOptions"),ls=target.querySelector("#scopeLevel"),ss=target.querySelector("#scopeSubject"),count=target.querySelector("#scopeCount"),results=target.querySelector("#scopeResults");
- const apply=()=>{const set=new Set(selected),filtered=source.filter(x=>(all||set.has(String(x.year)))&&(!level||x.level===level)&&(!subject||normalizeSubjectName(x.subject)===subject));count.textContent=all?"全部年度 · "+filtered.length+" 筆":selected.length?selected.join("、")+" 年 · "+filtered.length+" 筆":"請至少勾選一個年度，或選擇「全部年度」。";onChange({allYears:all,years:selected.slice(),level,subject},filtered,results);};
- const refresh=()=>{yh.innerHTML='<label><input type="checkbox" id="scopeAll" '+(all?'checked':'')+'>全部年度</label>'+years.map(y=>'<label><input type="checkbox" class="scopeYear" value="'+esc(y)+'" '+(selected.includes(y)?'checked':'')+(all?' disabled':'')+'>'+esc(y)+' 年</label>').join("");const allBox=yh.querySelector("#scopeAll");allBox.disabled=selected.length>0;yh.querySelectorAll(".scopeYear").forEach(x=>x.disabled=all);const match=x=>(all||selected.includes(String(x.year)))&&(!level||x.level===level);const levels=[...new Set(meta.filter(match).map(x=>x.level).filter(Boolean))];if(!levels.includes(level))level="";ls.innerHTML='<option value="">全部考試等級</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ls.value=level;const subjects=[...new Set(meta.filter(match).map(x=>normalizeSubjectName(x.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));if(!subjects.includes(subject))subject="";ss.innerHTML='<option value="">全部科目</option>'+subjects.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ss.value=subject;allBox.onchange=()=>{all=allBox.checked;if(all)selected=[];refresh();apply();};yh.querySelectorAll(".scopeYear").forEach(x=>x.onchange=()=>{selected=[...yh.querySelectorAll(".scopeYear:checked")].map(y=>y.value);all=false;refresh();apply();});ls.onchange=()=>{level=ls.value;refresh();apply();};ss.onchange=()=>{subject=ss.value;apply();};};
- target.querySelector("#scopeClear").onclick=()=>{all=false;selected=[];level="";subject="";refresh();apply();};refresh();apply();
+ let all=false,selected=[],examLevel="",selectedClasses=[],allClasses=true;
+ target.innerHTML=scopeFilterMarkup();
+ const yh=target.querySelector("#scopeYearOptions"),es=target.querySelector("#scopeExam"),ch=target.querySelector("#scopeClassOptions"),count=target.querySelector("#scopeCount"),results=target.querySelector("#scopeResults");
+ const matchesYear=x=>all||selected.includes(String(x.year));
+ const availableKeys=()=>meta.filter(matchesYear).map(x=>x.k).filter(Boolean);
+ const renderClasses=()=>{
+  const keys=availableKeys(),classes=[...new Map(keys.flatMap(k=>(EXAM_CATALOG.get(k)?.groups||[]).filter(g=>g.level===examLevel).flatMap(g=>g.classes)).map(c=>[c.name,c])).values()].sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
+  selectedClasses=selectedClasses.filter(name=>classes.some(c=>c.name===name));
+  ch.innerHTML=examLevel?'<label><input type="checkbox" id="scopeClassAll" '+(allClasses?'checked':'')+'>全部類科</label>'+classes.map(c=>'<label><input type="checkbox" class="scopeClassChoice" value="'+esc(c.name)+'" '+(selectedClasses.includes(c.name)?'checked':'')+(allClasses?' disabled':'')+'>'+esc(c.name)+'</label>').join(""):'<span class="mut">選擇考試／等別後可篩選類科。</span>';
+  const allBox=ch.querySelector("#scopeClassAll");
+  if(allBox){allBox.disabled=selectedClasses.length>0;allBox.onchange=()=>{allClasses=allBox.checked;if(allClasses)selectedClasses=[];renderClasses();apply();};}
+  ch.querySelectorAll(".scopeClassChoice").forEach(box=>{box.disabled=allClasses;box.onchange=()=>{selectedClasses=[...ch.querySelectorAll(".scopeClassChoice:checked")].map(x=>x.value);allClasses=false;renderClasses();apply();};});
+ };
+ const apply=()=>{
+  const classSet=new Set(selectedClasses),filtered=source.filter(x=>{
+   if(!matchesYear(x))return false;
+   if(!examLevel)return true;
+   const groups=(EXAM_CATALOG.get(x.k)?.groups||[]).filter(g=>g.level===examLevel);
+   if(!groups.length)return false;
+   return allClasses||groups.some(g=>g.classes.some(c=>classSet.has(c.name)));
+  });
+  count.textContent=all? "全部年度 · "+filtered.length+" 筆":selected.length?selected.join("、")+" 年 · "+filtered.length+" 筆":"請至少勾選一個年度，或選擇「全部年度」。";
+  if(examLevel&&!allClasses&&!selectedClasses.length)count.textContent+=" 請至少勾選一個類科，或選擇「全部類科」。";
+  onChange({allYears:all,years:selected.slice(),examLevel,classes:selectedClasses.slice(),allClasses},filtered,results);
+ };
+ const refresh=()=>{
+  yh.innerHTML='<label><input type="checkbox" id="scopeAll" '+(all?'checked':'')+'>全部年度</label>'+years.map(y=>'<label><input type="checkbox" class="scopeYear" value="'+esc(y)+'" '+(selected.includes(y)?'checked':'')+(all?' disabled':'')+'>'+esc(y)+' 年</label>').join("");
+  const allBox=yh.querySelector("#scopeAll");allBox.disabled=selected.length>0;
+  yh.querySelectorAll(".scopeYear").forEach(x=>x.disabled=all);
+  const keys=availableKeys(),levels=[...new Set(keys.flatMap(k=>(EXAM_CATALOG.get(k)?.groups||[]).map(g=>g.level)))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+  if(!levels.includes(examLevel)){examLevel="";selectedClasses=[];allClasses=true;}
+  es.innerHTML='<option value="">全部考試／等別</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");es.value=examLevel;
+  renderClasses();
+  allBox.onchange=()=>{all=allBox.checked;if(all)selected=[];refresh();apply();};
+  yh.querySelectorAll(".scopeYear").forEach(x=>x.onchange=()=>{selected=[...yh.querySelectorAll(".scopeYear:checked")].map(y=>y.value);all=false;refresh();apply();});
+  es.onchange=()=>{examLevel=es.value;selectedClasses=[];allClasses=true;renderClasses();apply();};
+ };
+ target.querySelector("#scopeClear").onclick=()=>{all=false;selected=[];examLevel="";selectedClasses=[];allClasses=true;refresh();apply();};
+ refresh();apply();
 }
 function fitSubjectSelect(select,subjects){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),style=getComputedStyle(select);ctx.font=style.font;const labels=["全部科目",...subjects];const widest=Math.max(...labels.map(label=>ctx.measureText(label).width));select.style.width=Math.ceil(widest+48)+"px";}
 function vHome(){
@@ -225,7 +259,7 @@ function vHome(){
     $("#fyAll").onchange=()=>{
       allYears=$("#fyAll").checked;
       if(allYears)selectedYears=[];
-      renderYearOptions();fill();
+      renderYearOptions();refreshLevels();fill();
     };
     yearOptions.querySelectorAll(".fyYear").forEach(input=>input.onchange=()=>{
       selectedYears=[...yearOptions.querySelectorAll(".fyYear:checked")].map(item=>item.value);
