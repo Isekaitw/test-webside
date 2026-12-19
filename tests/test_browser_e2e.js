@@ -177,6 +177,14 @@ async function openPractice(page) {
     await page.getByRole("heading",{name:"相關法條修正",exact:true}).waitFor();
     assert.ok(await page.locator("#statuteBrowser #scopeYearOptions").count());
     await page.locator("#statuteBrowser #scopeAll").check();
+    const scopeExamOptions=await page.locator("#statuteBrowser #scopeExam option").evaluateAll(xs=>xs.map(x=>x.value));
+    assert.ok(scopeExamOptions.includes(examLevel));
+    await page.locator("#statuteBrowser #scopeExam").selectOption(examLevel);
+    const scopeClasses=await page.locator("#statuteBrowser .scopeClassChoice").evaluateAll(xs=>xs.map(x=>x.value));
+    assert.ok(scopeClasses.includes(className));
+    await page.locator("#statuteBrowser #scopeClassAll").uncheck();
+    await page.locator('#statuteBrowser .scopeClassChoice[value="'+className+'"]').check();
+    assert.equal(await page.locator("#statuteBrowser .scopeClassChoice:checked").count(),1);
 
     // Personalization retains statistics and safe backup/restore.
     await page.locator("#nav button").filter({hasText:"個人化"}).click();
