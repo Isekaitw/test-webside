@@ -159,7 +159,7 @@ test("range practice samples the requested count from the active filters", () =>
   assert.match(html, /id="fn"/);
   assert.match(html, /id="frangeinfo"/);
   assert.match(html, /從範圍抽題作答/);
-  assert.ok(inlineScript.includes("const requested=Number(\"#fn\""));
+  assert.ok(inlineScript.includes('const requested=Number($("#fn").value)'));
   assert.ok(inlineScript.includes("slice(0,requested)"));
   assert.ok(inlineScript.includes("requested_count:requested,candidate_count:candidates.length"));
   assert.ok(inlineScript.includes("new Set(qs.map(q=>q.id)).size!==qs.length"));
