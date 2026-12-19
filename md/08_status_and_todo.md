@@ -208,7 +208,7 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 新增 storage regression test 與網站靜態測試，涵蓋重複題目作答、檔案大小限制、寫入後讀回驗證。
 - 本輪提交：`9dc91b8`（storage validator）、`1cd560f`（storage tests）、`c4d0d0d`（網站匯入讀回驗證）、`4713c3f`（網站靜態測試）。
 - 最新驗證（head `57c570d1d25f7990cb9e9e23e46d1cdcaf5d616e`）：Run `50442517481` storage／analytics／site syntax／taxonomy／search-index 與 Python metadata tests 成功；Run `50442517492` Python regression 與 browser answer-logic tests 成功；Run `50442517477` parser regression、PDF re-parse、網站資料匯出及 preview artifact 成功。Artifact `website-preview-v03` 已產生，未部署。
-- 尚未完成真實瀏覽器的下載、選檔、覆蓋與跨瀏覽器還原操作驗收。
+- 已由 Chromium browser E2E 實際完成匯出、選檔、預覽、匯入前備份、確認覆蓋與讀回驗證；其他瀏覽器引擎（Firefox／WebKit）及實體裝置尚未測試。
 
 
 ## 17. 2026-12-19 練習流程完整性檢查
@@ -220,4 +220,22 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 新增完整兩題練習場次的「作答事件→完成場次→備份驗證」round-trip 測試；新增網站端靜態回歸測試，檢查整卷題數、重複題號、作答事件寫入與場次關閉防護。
 - 本節提交：`89cf55d`、`cb6d861`、`6f171c5`、`ee88f28`、`ba9e042`、`675b46a`、`0a123ff`、`57c570d`。其中 `0a123ff` 前的 CI 曾因舊測試仍要求舊版篩選註解／舊錯誤文案而失敗；已更新斷言，最終以 `57c570d` 對應的三組 CI 作為驗證依據。
 - 最新 CI：Run `50442517481`、`50442517492`、`50442517477` 均成功；preview artifact `website-preview-v03` 成功產生，沒有部署。
-- 目前仍未完成實際瀏覽器端到端操作與手機／桌面 viewport 實測。自動化測試和 preview artifact 不等於真實瀏覽器驗收。
+- 已完成 Chromium 桌面 viewport（1365×900）與手機 viewport（390×844）的端到端操作及水平溢位檢查；尚未在實體手機或 Firefox／WebKit 等其他瀏覽器引擎驗收。
+
+
+## 18. 2026-12-19 Chromium 桌面／手機端到端驗收
+
+- 新增 `tests/test_browser_e2e.js` 與 `.github/workflows/test-browser-e2e.yml`，在 PR 自動啟動 Chromium，透過本機靜態伺服器實際操作網站。
+- 桌面流程已驗證：整卷入口與題數、題幹搜尋、單題作答與結果、錯題重做、錯題本重做、到期複習、統計頁、JSON 備份匯出、選檔預覽、匯入前備份下載、二次確認覆蓋、寫入後讀回與內容比對。
+- 手機 viewport 390×844 已驗證首頁、作答頁、統計頁無水平溢位；桌面 viewport 1365×900 亦通過。
+- 端到端測試發現並修正兩項真實網站問題：
+  1. `storage-v2.js` 與 `learning-analytics.js` 都在 classic script 全域宣告 `const api`，第二個模組載入時發生 SyntaxError，導致 `LearningAnalytics` 不存在、作答事件無法完成。兩個模組已各自包在 IIFE 中，仍透過 `globalThis.ExamStorageV2` 與 `globalThis.LearningAnalytics` 對外提供 API。
+  2. 手機首頁文件寬度達 540px（viewport 390px），已調整導覽列、篩選 select 與 flex row 的寬度限制及換行規則。
+- 最新 CI（head `4df9584f0a8e8e08c4cffba935d9b9754cdf84e6`）全部成功：
+  - Run `50444210439`：storage／analytics／site syntax／taxonomy／search-index 與 Python metadata tests。
+  - Run `50444210419`：Python regression 與 browser answer-logic tests。
+  - Run `50444210417`：Chromium 桌面／手機端到端流程。
+  - Run `50444210431`：parser regression、PDF re-parse、網站資料匯出與 preview artifact。
+- Preview artifact `website-preview-v03` 已產生，未部署。
+- 本節相關主要提交：`5d38a92`（E2E 測試與 workflow）、`2949400`／`3a08131`（模組作用域修正）、`4eb48e7`（手機版溢位修正）、`4df9584`（清理測試診斷輸出並保留執行期錯誤斷言）。
+- 驗收範圍限制：目前是 GitHub Actions 上 Chromium headless 的桌面／手機 viewport；未測 Firefox、WebKit、實體 Android／iOS 裝置及不同瀏覽器的下載權限差異。
