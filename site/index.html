@@ -18,7 +18,7 @@ select{max-width:100%;min-width:0}
   header nav{width:100%}
   header .account-entry{width:100%;justify-content:flex-end}
 }
-main{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:none;margin:0;padding:12px clamp(12px,2vw,24px);overflow-y:auto;overscroll-behavior:contain}main>*{max-width:1120px;margin-left:auto;margin-right:auto}
+main{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:none;margin:0;padding:12px clamp(12px,2vw,24px);overflow-y:auto;overscroll-behavior:contain}main>*{max-width:1120px;margin-left:auto;margin-right:auto}\n#app> *{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 15px;margin:8px 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
@@ -466,13 +466,41 @@ function startResultWrongRetry(){
   if(!LAST_RESULT?.wrongQuestions?.length)return;
   start(shuffle(LAST_RESULT.wrongQuestions.slice()),"wrong_retry",{origin_session_id:LAST_RESULT.sessionId});
 }
+function localDateKey(value){
+ const d=new Date(value);
+ if(!Number.isFinite(d.getTime()))return "";
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
 async function vWrong(){
- const ids=LearningAnalytics.questionSummaries(DATA).filter(x=>x.wrong>0).sort((a,b)=>(b.last_at?Date.parse(b.last_at):(STATE[b.question_id]?.last||0))-(a.last_at?Date.parse(a.last_at):(STATE[a.question_id]?.last||0))).map(x=>x.question_id);
- app.innerHTML='<div class="card">載入錯題資料中…</div>';let qs=[],unavailable=0;
- try{if(ids.length){const m=matchScoredQuestions(await papersStrict([...new Set(ids.map(x=>x.split("#")[0]))]),ids);qs=m.questions;unavailable=m.unavailableCount;}}catch(e){app.innerHTML='<div class="card">錯題資料載入失敗，請確認網路後重試。</div>';return;}
- const meta=new Map(INDEX.map(p=>[p.k,p])),records=qs.map(q=>({...q,...meta.get(q.k)})),byId=new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
- app.innerHTML='<div class="card"><h2>錯題總覽</h2><p class="mut">保留曾答錯紀錄；最近答對不會抹除歷史錯誤。'+(unavailable?'另有 '+unavailable+' 筆歷史錯題不在目前計分題庫。':'')+'</p></div><section id="wrongBrowser"></section>';
- mountScopeFilters(app.querySelector("#wrongBrowser"),records,(_f,xs,out)=>{window._w=xs;out.innerHTML='<div class="card"><h2>符合範圍的錯題 · '+xs.length+' 題</h2><button class="b p" '+(xs.length?'':'disabled')+' onclick="start(shuffle(_w.slice()),\'wrong_retry\')">重做範圍內錯題</button></div>'+xs.map(q=>{const z=byId.get(q.id)||{},st=STATE[q.id]||{};return '<div class="card"><div class="mut">'+esc(q.id)+' · 歷史答錯 '+(z.wrong||0)+' 次 · '+(z.last_result===true?'最近一次答對':z.last_result===false?'最近一次答錯':'尚無新作答事件')+'</div><div class="stem">'+esc((q.s||q.p||'').slice(0,120))+'</div><div class="mut">官方答案：'+q.a.join(' 或 ')+' · 待複習：'+(Number.isFinite(st.due)&&st.due<=today()?'已到期':'未到期')+'</div></div>';}).join("")+(!xs.length?'<div class="card">目前範圍沒有錯題。</div>':'');});
+ const attempts=LearningAnalytics.getAttempts(DATA),wrongAttempts=attempts.filter(a=>!a.is_correct);
+ const allIds=[...new Set(wrongAttempts.map(a=>a.question_id))];
+ const known=new Set(INDEX.map(p=>p.k));
+ const unavailableIds=allIds.filter(id=>!known.has(id.split("#")[0]));
+ const meta=new Map(INDEX.map(p=>[p.k,p]));
+ const summaries=new Map(LearningAnalytics.questionSummaries(DATA).map(x=>[x.question_id,x]));
+ app.innerHTML='<div class="card"><h2>錯題總覽</h2><p class="mut">依照實際答題日期篩選曾答錯的紀錄；同一題只顯示一次，最近答對不會抹除歷史錯誤。</p><div class="row wrong-date-filter"><label for="wrongDateFrom">答題日期（起）</label><input id="wrongDateFrom" type="date"><label for="wrongDateTo">答題日期（迄）</label><input id="wrongDateTo" type="date"><button class="b" id="wrongDateClear" type="button">清除日期</button></div><p class="mut" id="wrongDateInfo" aria-live="polite"></p></div><section id="wrongBrowser"></section>';
+ const fromInput=$("#wrongDateFrom"),toInput=$("#wrongDateTo"),info=$("#wrongDateInfo"),browser=$("#wrongBrowser");
+ const dateKeys=wrongAttempts.map(a=>localDateKey(a.answered_at)).filter(Boolean).sort();
+ if(dateKeys.length){fromInput.min=dateKeys[0];fromInput.max=dateKeys[dateKeys.length-1];toInput.min=dateKeys[0];toInput.max=dateKeys[dateKeys.length-1];}
+ let sequence=0;
+ async function update(){
+  const seq=++sequence,from=fromInput.value,to=toInput.value;
+  if(from&&to&&from>to){info.textContent="起始日期不能晚於結束日期。";browser.innerHTML="";return;}
+  const selected=wrongAttempts.filter(a=>{const day=localDateKey(a.answered_at);return (!from||day>=from)&&(!to||day<=to);});
+  const ids=[...new Set(selected.map(a=>a.question_id))];
+  info.textContent=(from||to?((from||"最早紀錄")+" 至 "+(to||"最新紀錄")):"全部答題日期")+" · "+selected.length+" 次答錯紀錄 · "+ids.length+" 道不重複錯題"+(unavailableIds.length?" · "+unavailableIds.length+" 道歷史題目不在目前題庫":"");
+  browser.innerHTML='<div class="card">正在整理符合日期的錯題…</div>';
+  let qs=[];
+  try{if(ids.length){const keys=[...new Set(ids.map(id=>id.split("#")[0]).filter(k=>known.has(k)))];qs=matchScoredQuestions(await papersStrict(keys),ids).questions;}}
+  catch(e){if(seq===sequence)browser.innerHTML='<div class="card">錯題資料載入失敗，請確認網路後重試。</div>';return;}
+  if(seq!==sequence)return;
+  const rows=qs.map(q=>({...q,...meta.get(q.k)}));
+  window._w=rows;
+  browser.innerHTML='<div class="card"><h2>符合日期的錯題 · '+rows.length+' 題</h2><button class="b p" '+(rows.length?'':'disabled')+' onclick="start(shuffle(_w.slice()),\'wrong_retry\')">重做範圍內錯題</button></div>'+rows.map(q=>{const z=summaries.get(q.id)||{},st=STATE[q.id]||{};return '<div class="card"><div class="mut">'+esc(q.id)+' · 歷史答錯 '+(z.wrong||0)+' 次 · '+(z.last_result===true?'最近一次答對':z.last_result===false?'最近一次答錯':'尚無新作答事件')+'</div><div class="stem">'+esc((q.s||q.p||'').slice(0,120))+'</div><div class="mut">官方答案：'+q.a.join(' 或 ')+' · 待複習：'+(Number.isFinite(st.due)&&st.due<=today()?'已到期':'未到期')+'</div></div>';}).join("")+(!rows.length?'<div class="card">這段答題日期沒有符合的錯題。</div>':'');
+ }
+ fromInput.onchange=update;toInput.onchange=update;
+ $("#wrongDateClear").onclick=()=>{fromInput.value="";toInput.value="";update();};
+ await update();
 }
 async function startRecommended(){
   const ids=(window._recommended||[]).map(x=>x.question_id);
