@@ -22,7 +22,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.selected{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .mut{color:var(--mut);font-size:14px}.pass{white-space:pre-wrap;background:var(--bg);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-size:15px}
 .slot{border:1px dashed var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0;color:var(--mut);font-size:14px}
 .tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-left:6px}
@@ -361,7 +361,7 @@ function vQuiz(){
   <div class="bar"><i style="width:\${sess.i/sess.qs.length*100}%"></i></div><div class="card">\`;
   if(q.p) h += \`<div class="pass">\${esc(q.p)}</div>\`;
   if(q.s) h += \`<div class="stem">\${esc(q.s)}</div>\`;
-  h += q.o.map((o,i)=>{ let c = "opt"; if(picked && i===sess.picked)c+=" right"; if(done){if(q.a.includes(L[i]))c+=" right";else if(i===sess.picked)c+=" wrong";}
+  h += q.o.map((o,i)=>{ let c = "opt"; if(picked && i===sess.picked)c+=" selected"; if(done){if(q.a.includes(L[i]))c+=" right";else if(i===sess.picked)c+=" wrong";}
     return \`<button class="\${c}" \${picked?"disabled":""} onclick="pick(\${i})"><b>\${L[i]}.</b> \${esc(o)}</button>\`; }).join("");
   if(picked && !done){
     h += \`<p class="mut">你選擇了 \${L[sess.picked]}。請評估你對這個答案的把握：</p><div class="row"><button class="b" onclick="setSure(true)">確定</button><button class="b" onclick="setSure(false)">用猜的</button></div>\`;
