@@ -74,7 +74,7 @@ test("keyword search and taxonomy classification are no longer part of practice 
   assert.doesNotMatch(html,/type="search"/);
   assert.doesNotMatch(inlineScript,/renderTaxonomyOutline|TAXONOMY|data\/taxonomy\.json/);
   assert.match(inlineScript,/map\(p=>normalizeSubjectName\(p\.subject\)\)/);
-  assert.match(inlineScript,/item\.subject\)!==filters\.subject/);
+  assert.match(inlineScript,/normalizeSubjectName\(item\.subject\)!==filters\.subject/);
 });
 
 test("page scrolling is confined to the content area below the header", () => {
