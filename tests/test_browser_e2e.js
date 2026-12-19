@@ -153,6 +153,9 @@ async function openPractice(page) {
     await page.locator("#nav button").filter({hasText:"關於"}).click();
     await page.getByRole("heading",{name:"關於",exact:true}).waitFor();
     await assertMainCentered("about");
+    await page.locator("#nav button").filter({hasText:"錯題總覽"}).click();
+    await page.getByRole("heading",{name:"錯題總覽",exact:true}).waitFor();
+    await page.getByRole("button",{name:"重做範圍內錯題",exact:true}).waitFor();
     await page.getByRole("button",{name:"重做範圍內錯題",exact:true}).click();
     await clickAnswer(page,fixture.answer);
     await finishOneQuestion(page);
