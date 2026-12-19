@@ -136,7 +136,7 @@ async function openPractice(page) {
     // Correction archive and statute-change placeholder are integrated under Practice.
     await openPractice(page);
     await page.getByRole("tab",{name:"勘誤題目"}).click();
-    await page.getByRole("heading",{name:"特殊給分題",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"勘誤題目",exact:true}).waitFor();
     await page.getByRole("tab",{name:"相關法條修正"}).click();
     await page.getByRole("heading",{name:"相關法條修正",exact:true}).waitFor();
 
@@ -173,7 +173,7 @@ async function openPractice(page) {
     await assertNoHorizontalOverflow(mobile,"mobile practice");
     assert.equal(await mobile.locator("#app").evaluate(el=>getComputedStyle(el).overflowY),"auto");
     await mobile.getByRole("tab",{name:"勘誤題目"}).click();
-    await mobile.getByRole("heading",{name:"特殊給分題",exact:true}).waitFor();
+    await mobile.getByRole("heading",{name:"勘誤題目",exact:true}).waitFor();
     await mobile.locator("#nav button").filter({hasText:"個人化"}).click();
     await mobile.getByRole("heading",{name:"資料備份",exact:true}).waitFor();
     await assertNoHorizontalOverflow(mobile,"mobile personalization");
