@@ -65,6 +65,12 @@ async function assertNoHorizontalOverflow(page, label) {
     assert.ok(["A","B","C","D","E"].includes(selectedCorrectLetter));
     const wrongLetter=selectedCorrectLetter==="A"?"B":"A";
     await clickAnswer(page, wrongLetter);
+    console.log("E2E answer debug", JSON.stringify({
+      expectedCorrect: selectedCorrectLetter,
+      selectedWrong: wrongLetter,
+      appText: await page.locator("#app").innerText(),
+      buttons: await page.locator("#app button").allTextContents()
+    }));
     await page.getByText("答錯了", { exact: false }).waitFor();
     await finishOneQuestion(page);
     await page.getByRole("button", { name: "重做本次錯題", exact: true }).click();
