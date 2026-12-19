@@ -8,6 +8,14 @@ on:
       - "site/learning-analytics.js"
       - "site/index.html"
       - "site/data/index.json"
+      - "site/data/exam_catalog.json"
+      - "ExamQandA_Csv.csv"
+      - "scripts/build_exam_catalog.py"
+      - "tests/test_exam_catalog.py"
+      - "site/data/exam_catalog.json"
+      - "ExamQandA_Csv.csv"
+      - "scripts/build_exam_catalog.py"
+      - "tests/test_exam_catalog.py"
       - "site/data/taxonomy.json"
       - "export_site.py"
       - "taxonomy_metadata.py"
@@ -60,7 +68,9 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/test_storage_v2.js tests/test_learning_analytics.js tests/test_site_script_syntax.js tests/test_taxonomy.js tests/test_search_index.js
-      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/reconcile_topic_annotations.py scripts/split_topic_review_batches.py
+      - run: python -m py_compile export_site.py taxonomy_metadata.py scripts/build_exam_catalog.py scripts/build_topic_review_queue.py scripts/import_topic_annotations.py scripts/reconcile_topic_annotations.py scripts/split_topic_review_batches.py
+      - run: python tests/test_exam_catalog.py
+      - run: python scripts/build_exam_catalog.py --check
       - run: python tests/test_topic_review_queue.py
       - run: python tests/test_topic_annotation_import.py
       - run: python tests/test_topic_annotation_reconciliation.py
