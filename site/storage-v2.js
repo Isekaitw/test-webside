@@ -190,9 +190,91 @@ function saveV2(storage, data) {
   }
 }
 
+function validateImportPayload(payload) {
+  if (!isRecord(payload) || payload.schema_version !== 2 ||
+      typeof payload.exported_at !== "string" ||
+      !Number.isFinite(Date.parse(payload.exported_at)) ||
+      !isRecord(payload.data) || !validateV2(payload.data)) {
+    return { valid: false, reason: "invalid_envelope" };
+  }
+  const data = payload.data;
+  if (Object.values(data.question_state).some(value => !isRecord(value))) {
+    return { valid: false, reason: "invalid_question_state" };
+  }
+
+  const sessions = new Map();
+  const attemptIds = new Set();
+  const attemptCounts = new Map();
+  const modes = ["paper","random","review","wrong_retry","recommended","search"];
+  for (const session of data.sessions) {
+    if (!isRecord(session) ||
+        typeof session.session_id !== "string" || !session.session_id ||
+        sessions.has(session.session_id) ||
+        !(session.user_key === null || typeof session.user_key === "string") ||
+        !modes.includes(session.source_mode) || !isRecord(session.filters) ||
+        !Array.isArray(session.question_ids) ||
+        session.question_ids.some(id => typeof id !== "string" || !id) ||
+        new Set(session.question_ids).size !== session.question_ids.length ||
+        !Number.isInteger(session.question_count) ||
+        session.question_count !== session.question_ids.length ||
+        !Number.isInteger(session.completed_count) ||
+        session.completed_count < 0 || session.completed_count > session.question_count ||
+        !Number.isFinite(Date.parse(session.started_at)) ||
+        !["active","completed","abandoned","interrupted"].includes(session.status) ||
+        (session.status === "active" ? session.completed_at !== null :
+          !Number.isFinite(Date.parse(session.completed_at))) ||
+        (session.status === "completed" && session.completed_count !== session.question_count)) {
+      return { valid: false, reason: "invalid_sessions" };
+    }
+    sessions.set(session.session_id, session);
+    attemptCounts.set(session.session_id, 0);
+  }
+
+  for (const attempt of data.attempts) {
+    if (!isRecord(attempt) ||
+        typeof attempt.attempt_id !== "string" || !attempt.attempt_id ||
+        attemptIds.has(attempt.attempt_id) ||
+        typeof attempt.question_id !== "string" || !attempt.question_id ||
+        typeof attempt.session_id !== "string" || !attempt.session_id ||
+        !["A","B","C","D","E"].includes(attempt.selected_answer) ||
+        typeof attempt.is_correct !== "boolean" ||
+        !["sure","guess"].includes(attempt.confidence) ||
+        attempt.scoring_status !== "scored" ||
+        !modes.includes(attempt.source_mode) ||
+        !Number.isFinite(Date.parse(attempt.answered_at)) ||
+        !(attempt.duration_ms === null ||
+          (Number.isFinite(attempt.duration_ms) && attempt.duration_ms >= 0))) {
+      return { valid: false, reason: "invalid_attempts" };
+    }
+    const session = sessions.get(attempt.session_id);
+    if (!session || session.status === "active" && !session.question_ids.includes(attempt.question_id) ||
+        session.source_mode !== attempt.source_mode ||
+        !session.question_ids.includes(attempt.question_id)) {
+      return { valid: false, reason: "invalid_attempt_session" };
+    }
+    attemptIds.add(attempt.attempt_id);
+    attemptCounts.set(attempt.session_id, attemptCounts.get(attempt.session_id) + 1);
+  }
+  for (const session of data.sessions) {
+    if (attemptCounts.get(session.session_id) !== session.completed_count) {
+      return { valid: false, reason: "session_count_mismatch" };
+    }
+  }
+  return {
+    valid: true,
+    data,
+    counts: {
+      questionStates: Object.keys(data.question_state).length,
+      attempts: data.attempts.length,
+      sessions: data.sessions.length
+    }
+  };
+}
+
+
 const api = {
   LEGACY_KEY, BACKUP_KEY, V2_KEY, createV2, validateV2, migrateStorage,
-  createSession, appendAttempt, closeSession, saveV2
+  createSession, appendAttempt, closeSession, saveV2, validateImportPayload
 };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.ExamStorageV2 = api;
