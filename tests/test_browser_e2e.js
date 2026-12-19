@@ -122,7 +122,18 @@ async function assertNoHorizontalOverflow(page, label) {
       if (!save()) throw new Error("could not persist restore sentinel");
     });
     await page.locator("#learningImportFile").setInputFiles(exportPath);
-    await page.getByText("檔案檢查通過", { exact: false }).waitFor();
+    await page.waitForFunction(() => {
+      const text=document.querySelector("#learningImportPreview")?.textContent||"";
+      return !text.includes("選擇備份檔後會先檢查");
+    });
+    const importPreviewText=await page.locator("#learningImportPreview").innerText();
+    console.log("E2E import preview debug", JSON.stringify({
+      preview:importPreviewText,
+      file:await page.locator("#learningImportFile").evaluate(el=>({
+        name:el.files?.[0]?.name,size:el.files?.[0]?.size
+      }))
+    }));
+    assert.match(importPreviewText,/檔案檢查通過/);
     const [beforeImportDownload] = await Promise.all([
       page.waitForEvent("download"),
       page.getByRole("button", { name: "先下載目前紀錄備份", exact: true }).click()
