@@ -31,7 +31,13 @@ async function openPractice(page) {
   const browser=await chromium.launch({headless:true});
   try{
     const index=JSON.parse(fs.readFileSync(path.join(__dirname,"../site/data/index.json"),"utf8"));
-    const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,"../site/data/exam_catalog.json"),"utf8"));\n    const paperMeta=index.find(p=>p.k==="101090_0401");\n    assert.ok(paperMeta,"known high-exam paper fixture should exist");\n    const paperCatalog=catalog.papers.find(p=>p.k===paperMeta.k);\n    const examLevel="高考三級",className="一般行政";\n    assert.ok(paperCatalog.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className)));\n    const eligibleYears=catalog.papers.filter(p=>p.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className))).map(p=>index.find(x=>x.k===p.k)?.year).filter(Boolean).map(String);
+    const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,"../site/data/exam_catalog.json"),"utf8"));
+    const paperMeta=index.find(p=>p.k==="101090_0401");
+    assert.ok(paperMeta,"known high-exam paper fixture should exist");
+    const paperCatalog=catalog.papers.find(p=>p.k===paperMeta.k);
+    const examLevel="高考三級",className="一般行政";
+    assert.ok(paperCatalog.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className)));
+    const eligibleYears=catalog.papers.filter(p=>p.groups.some(g=>g.level===examLevel&&g.classes.some(c=>c.name===className))).map(p=>index.find(x=>x.k===p.k)?.year).filter(Boolean).map(String);
     const context=await browser.newContext({viewport:{width:1365,height:900},acceptDownloads:true});
     const page=await context.newPage();
     const browserErrors=[];
@@ -94,17 +100,17 @@ async function openPractice(page) {
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選一個年度"));
     assert.equal(await page.getByRole("button",{name:"從範圍抽題作答",exact:true}).isDisabled(),true);
     await page.locator("#clearFilters").click();
-    await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
+    await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("請至少勾選一個年度"));
     assert.equal(await page.locator("#fyAll").isChecked(),false);
     assert.equal(await page.locator(".fyYear:checked").count(),0);
     assert.equal(await page.locator("#fl").inputValue(),"");
-    assert.equal(await page.locator("#fl").inputValue(),"");\n    assert.equal(await page.locator("#classOptions .classChoice:checked").count(),0);
+    assert.equal(await page.locator("#classOptions .classChoice:checked").count(),0);
 
-    // Re-select one known year/level/subject for the question-count boundary and answer lifecycle.
+    // Re-select one known year/exam/class for the question-count boundary and answer lifecycle.
     await page.locator("#fyAll").uncheck();
     await page.locator('.fyYear[value="'+paperMeta.year+'"]').check();
-    await page.locator("#fl").selectOption(paperMeta.level);
-    await page.locator("#fs").selectOption(normalize(paperMeta.subject));
+    await page.locator("#fl").selectOption(examLevel);
+    await page.locator('#classOptions .classChoice[value="'+className+'"]').check();
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const candidateCount=await page.evaluate(()=>HOME_RANDOM_CANDIDATES.length);
     assert.ok(candidateCount>1,"fixture range should contain multiple questions");
@@ -210,6 +216,6 @@ async function openPractice(page) {
     await mobile.getByRole("heading",{name:"資料備份",exact:true}).waitFor();
     await assertNoHorizontalOverflow(mobile,"mobile personalization");
     await mobileContext.close();
-    console.log("Browser E2E: multi-year filters, mutually exclusive all-years checkbox, subject metadata filters, practice tabs, answer/result, wrong overview, due review, personalization, backup/restore, desktop/mobile and header scroll boundary passed.");
+    console.log("Browser E2E: multi-year filters, mutually exclusive all-years checkbox, exam and class filters, practice tabs, answer/result, wrong overview, due review, personalization, backup/restore, desktop/mobile and header scroll boundary passed.");
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
