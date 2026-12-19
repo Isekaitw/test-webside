@@ -89,6 +89,38 @@ test("random practice candidates respect question text and paper metadata filter
   assert.deepEqual(Array.from(randomQuestionCandidates(searchIndex,paperIndex,{query:"司法考試"}),x=>x.k+"#"+x.n),["paper-a#1","paper-a#2","paper-b#1"]);
   assert.deepEqual(Array.from(randomQuestionCandidates(searchIndex,paperIndex,{subject:"法學",query:""}),x=>x.k+"#"+x.n),["paper-a#1","paper-a#2"]);
 });
+test("random candidate filtering handles compound filters, empty results, and metadata query fallback", () => {
+  const papers = [
+    {k:"a",year:"110",level:"三等",subject:"法學"},
+    {k:"b",year:"111",level:"四等",subject:"英文"},
+    {k:"c",year:"110",level:"三等",subject:"法學"}
+  ];
+  const questions = [
+    {k:"a",n:1,year:"110",level:"三等",subject:"法學",exam:"司法考試",s:"行政法原則",p:"閱讀材料甲"},
+    {k:"a",n:2,year:"110",level:"三等",subject:"法學",exam:"司法考試",s:"民法原則",p:""},
+    {k:"b",n:1,year:"111",level:"四等",subject:"英文",exam:"司法考試",s:"English",p:""},
+    {k:"c",n:1,year:"110",level:"三等",subject:"法學",exam:"地方考試",s:"行政程序",p:""}
+  ];
+  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{
+    year:"110",level:"三等",subject:"法學",query:"行政"
+  }),q=>q.k+"#"+q.n),["a#1","c#1"]);
+  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{
+    year:"110",level:"三等",subject:"法學",query:"司法"
+  }),q=>q.k+"#"+q.n),["a#1","a#2"]);
+  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{
+    year:"110",level:"三等",subject:"法學",query:""
+  }),q=>q.k+"#"+q.n),["a#1","a#2","c#1"]);
+  assert.equal(randomQuestionCandidates(questions,papers,{
+    year:"110",level:"三等",subject:"法學",query:"no-such-question"
+  }).length,0);
+  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{
+    query:"司"
+  }),q=>q.k+"#"+q.n),["a#1","a#2","b#1"]);
+  assert.deepEqual(Array.from(randomQuestionCandidates(questions,papers,{
+    subject:"法學"
+  }),q=>q.k+"#"+q.n),["a#1","a#2","c#1"]);
+});
+
 test("homepage supports searchable question text and direct single-question practice", () => {
   assert.match(html, /id="fsearchresults"/);
   assert.match(html, /搜尋考試名稱、科目、試卷代碼或題目內容/);
