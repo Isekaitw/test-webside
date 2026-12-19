@@ -20,7 +20,7 @@ select{max-width:100%;min-width:0}
 }
 main{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:1152px;margin:0 auto;padding:12px clamp(12px,2vw,24px);overflow-y:auto;overscroll-behavior:contain}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px 15px;margin:8px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}#fs{width:7em;max-width:100%;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.b:disabled{opacity:.5}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
 .opt.selected{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
@@ -197,6 +197,7 @@ function mountScopeFilters(target,records,onChange){
  const refresh=()=>{yh.innerHTML='<label><input type="checkbox" id="scopeAll" '+(all?'checked':'')+'>全部年度</label>'+years.map(y=>'<label><input type="checkbox" class="scopeYear" value="'+esc(y)+'" '+(selected.includes(y)?'checked':'')+(all?' disabled':'')+'>'+esc(y)+' 年</label>').join("");const allBox=yh.querySelector("#scopeAll");allBox.disabled=selected.length>0;yh.querySelectorAll(".scopeYear").forEach(x=>x.disabled=all);const match=x=>(all||selected.includes(String(x.year)))&&(!level||x.level===level);const levels=[...new Set(meta.filter(match).map(x=>x.level).filter(Boolean))];if(!levels.includes(level))level="";ls.innerHTML='<option value="">全部考試等級</option>'+levels.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ls.value=level;const subjects=[...new Set(meta.filter(match).map(x=>normalizeSubjectName(x.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));if(!subjects.includes(subject))subject="";ss.innerHTML='<option value="">全部科目</option>'+subjects.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");ss.value=subject;allBox.onchange=()=>{all=allBox.checked;if(all)selected=[];refresh();apply();};yh.querySelectorAll(".scopeYear").forEach(x=>x.onchange=()=>{selected=[...yh.querySelectorAll(".scopeYear:checked")].map(y=>y.value);all=false;refresh();apply();});ls.onchange=()=>{level=ls.value;refresh();apply();};ss.onchange=()=>{subject=ss.value;apply();};};
  target.querySelector("#scopeClear").onclick=()=>{all=false;selected=[];level="";subject="";refresh();apply();};refresh();apply();
 }
+function fitSubjectSelect(select,subjects){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),style=getComputedStyle(select);ctx.font=style.font;const labels=["全部科目",...subjects];const widest=Math.max(...labels.map(label=>ctx.measureText(label).width));select.style.width=Math.ceil(widest+48)+"px";}
 function vHome(){
   const tabs=[["start","開始練習"],["corrections","勘誤題目"],["statutes","相關法條修正"],["review","複習"]];
   app.innerHTML='<div class="practice-tabs" role="tablist" aria-label="練習功能">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(PRACTICE_TAB===key)+'" class="'+(PRACTICE_TAB===key?'on':'')+'" onclick="setPracticeTab(&quot;'+key+'&quot;)">'+label+'</button>').join("")+'</div><section id="practiceContent"></section>';
@@ -241,6 +242,7 @@ function vHome(){
       const paperMatches=paper=> (allYears || yearSet.has(String(paper.year))) && (!level || paper.level===level);
       const availableSubjects=[...new Set(INDEX.filter(paperMatches).map(p=>normalizeSubjectName(p.subject)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
       $("#fs").innerHTML='<option value="">全部科目</option>'+availableSubjects.map(subject=>'<option value="'+esc(subject)+'">'+esc(subject)+'</option>').join("");
+      fitSubjectSelect($("#fs"),availableSubjects);
       $("#fs").value=availableSubjects.includes(previousSubject)?previousSubject:"";
       const subject=$("#fs").value;
       const rangeInfo=$("#frangeinfo"),countInput=$("#fn"),startButton=$("#startRangePractice");
