@@ -13,6 +13,11 @@ on:
       - "exam_pipeline.py"
       - "export_site.py"
       - "site/index.html"
+      - "site/data/index.json"
+      - "site/data/exam_catalog.json"
+      - "ExamQandA_Csv.csv"
+      - "scripts/build_exam_catalog.py"
+      - "tests/test_exam_catalog.py"
       - "site_answer_contract.py"
       - ".github/workflows/preview-v03-artifact.yml"
 
@@ -58,6 +63,9 @@ jobs:
 
       - name: Export preview website data
         run: python export_site.py
+
+      - name: Rebuild official exam and class catalog
+        run: python scripts/build_exam_catalog.py
 
       - name: Report preview counts
         run: |
