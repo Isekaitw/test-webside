@@ -227,7 +227,9 @@ function vHome(){
       HOME_SEARCH_RENDER();
     }
     HOME_FILTERED_KEYS=filteredPapers.map(p=>p.k);
-    HOME_RANDOM_CANDIDATES=randomQuestionCandidates(await loadSearchIndex(), INDEX, {year:y,level:l,subject:s,query:q});
+    const randomIndex=await loadSearchIndex();
+    if(seq!==homeSearchSeq)return;
+    HOME_RANDOM_CANDIDATES=randomQuestionCandidates(randomIndex, INDEX, {year:y,level:l,subject:s,query:q});
     const rangeInfo=$("#frangeinfo"), countInput=$("#fn"), startButton=$("#startRangePractice");
     if(rangeInfo) rangeInfo.textContent="目前範圍符合 "+HOME_RANDOM_CANDIDATES.length+" 題；將從這些題目中隨機抽選。";
     if(countInput) countInput.max=String(HOME_RANDOM_CANDIDATES.length);
