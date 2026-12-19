@@ -355,37 +355,35 @@ function start(qs,sourceMode,filters={}){
   save(); view = "quiz"; render();
 }
 function vQuiz(){
-  const q = sess.qs[sess.i], done = sess.picked!==null;
+  const q = sess.qs[sess.i], picked = sess.picked!==null, done = picked && sess.sure!==null;
   const ok = done && q.a.includes(L[sess.picked]);
-  let h = `<div class="mut">第 ${sess.i+1} / ${sess.qs.length} 題 · ${esc(q.id)}${q.c?'<span class="tag">答案請以官方公告為準</span>':""}</div>
-  <div class="bar"><i style="width:${sess.i/sess.qs.length*100}%"></i></div><div class="card">`;
-  if(q.p) h += `<div class="pass">${esc(q.p)}</div>`;
-  if(q.s) h += `<div class="stem">${esc(q.s)}</div>`;
-  if(sess.sure===null){
-    h += `<p class="mut">先選信心程度，再選答案：</p><div class="row"><button class="b" onclick="setSure(true)">確定</button><button class="b" onclick="setSure(false)">用猜的</button></div></div>`;
-    app.innerHTML = h; return;
+  let h = \`<div class="mut">第 \${sess.i+1} / \${sess.qs.length} 題 · \${esc(q.id)}\${q.c?'<span class="tag">答案請以官方公告為準</span>':""}</div>
+  <div class="bar"><i style="width:\${sess.i/sess.qs.length*100}%"></i></div><div class="card">\`;
+  if(q.p) h += \`<div class="pass">\${esc(q.p)}</div>\`;
+  if(q.s) h += \`<div class="stem">\${esc(q.s)}</div>\`;
+  h += q.o.map((o,i)=>{ let c = "opt"; if(picked && i===sess.picked)c+=" right"; if(done){if(q.a.includes(L[i]))c+=" right";else if(i===sess.picked)c+=" wrong";}
+    return \`<button class="\${c}" \${picked?"disabled":""} onclick="pick(\${i})"><b>\${L[i]}.</b> \${esc(o)}</button>\`; }).join("");
+  if(picked && !done){
+    h += \`<p class="mut">你選擇了 \${L[sess.picked]}。請評估你對這個答案的把握：</p><div class="row"><button class="b" onclick="setSure(true)">確定</button><button class="b" onclick="setSure(false)">用猜的</button></div>\`;
   }
-  h += q.o.map((o,i)=>{ let c = "opt"; if(done){ if(q.a.includes(L[i])) c+=" right"; else if(i===sess.picked) c+=" wrong"; }
-    return `<button class="${c}" ${done?"disabled":""} onclick="pick(${i})"><b>${L[i]}.</b> ${esc(o)}</button>`; }).join("");
   if(done){
-    h += `<p><b style="color:var(--${ok?"ok":"bad"})">${ok?"答對了":"答錯了"}</b>　官方答案：${q.a.join(" 或 ")}${q.a.length>1?'<span class="mut">（選任一個皆給分）</span>':""}</p>`;
-    h += `<div class="slot" ${CONFIG.FEATURES.explanation?"hidden":""}>詳解：準備中</div><div class="slot" ${CONFIG.FEATURES.statutes?"hidden":""}>相關法條：準備中</div><div class="slot" ${CONFIG.FEATURES.hotness?"hidden":""}>考點與命題熱度：準備中</div>`;
+    h += \`<p><b style="color:var(--\${ok?"ok":"bad"})">\${ok?"答對了":"答錯了"}</b>　官方答案：\${q.a.join(" 或 ")}\${q.a.length>1?'<span class="mut">（選任一個皆給分）</span>':""}</p>\`;
+    h += \`<div class="slot" \${CONFIG.FEATURES.explanation?"hidden":""}>詳解：準備中</div><div class="slot" \${CONFIG.FEATURES.statutes?"hidden":""}>相關法條：準備中</div><div class="slot" \${CONFIG.FEATURES.hotness?"hidden":""}>考點與命題熱度：準備中</div>\`;
     for(const f of ["explanation","statutes","hotness"]) if(CONFIG.FEATURES[f] && PLUGINS[f]) h += PLUGINS[f](q.id,q);
-    h += `<div class="row"><button class="b p" onclick="next()">${sess.i+1<sess.qs.length?"下一題":"完成"}</button>${report(q)}</div>`;
+    h += \`<div class="row"><button class="b p" onclick="next()">\${sess.i+1<sess.qs.length?"下一題":"完成"}</button>\${report(q)}</div>\`;
   }
   app.innerHTML = h + "</div>";
 }
 function report(q){ const u = CONFIG.REPORT_URL ? CONFIG.REPORT_URL+(CONFIG.REPORT_URL.includes("?")?"&":"?")+"q="+encodeURIComponent(q.id) : "";
-  return u ? `<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">回報錯誤</a>` : `<span class="mut">回報錯誤請告知題號：${esc(q.id)}</span>`; }
-function setSure(v){ sess.sure = v; render(); }
-function pick(i){
-  if(!sess || sess.picked!==null) return;
-  const q = sess.qs[sess.i], answeredAt = new Date().toISOString();
-  sess.picked = i; const ok = q.a.includes(L[i]);
+  return u ? \`<a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="\${esc(u)}">回報錯誤</a>\` : \`<span class="mut">回報錯誤請告知題號：\${esc(q.id)}</span>\`; }
+function setSure(v){ if(!sess || sess.picked===null || sess.sure!==null)return; sess.sure=v; submitAnswer(); }
+function pick(i){ if(!sess || sess.picked!==null)return; sess.picked=i; render(); }
+function submitAnswer(){
+  const q = sess.qs[sess.i], answeredAt = new Date().toISOString(), ok = q.a.includes(L[sess.picked]);
   const event = {
     attempt_id:makeId("attempt"), user_key:DATA.user_key,
     session_id:sess.sessionId, question_id:q.id,
-    selected_answer:L[i], is_correct:ok,
+    selected_answer:L[sess.picked], is_correct:ok,
     confidence:sess.sure===true?"sure":"guess",
     answered_at:answeredAt,
     answer_version:q.answer_version||null,
@@ -394,8 +392,8 @@ function pick(i){
   };
   const recorded=ExamStorageV2.appendAttempt(DATA,event);
   if(!recorded.added){
-    sess.picked=null;
-    app.innerHTML='<div class="card"><h2>作答紀錄未能確認</h2><p>系統無法將本題作答加入目前場次（'+esc(recorded.reason||"unknown")+'）。本題尚未更新複習進度，請返回統計頁確認資料狀態。</p><button class="b" onclick="go(\'stats\')">查看紀錄狀態</button></div>';
+    sess.picked=null; sess.sure=null;
+    app.innerHTML='<div class="card"><h2>作答紀錄未能確認</h2><p>系統無法將本題作答加入目前場次（'+esc(recorded.reason||"unknown")+'）。本題尚未更新複習進度，請返回統計頁確認資料狀態。</p><button class="b" onclick="go(\\'stats\\')">查看紀錄狀態</button></div>';
     nav();
     return;
   }
