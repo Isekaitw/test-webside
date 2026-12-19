@@ -58,6 +58,7 @@ async function openPractice(page) {
     await page.getByRole("button",{name:"會員方案",exact:true}).click();
     await page.getByRole("heading",{name:"會員方案尚未開放",exact:true}).waitFor();
     await openPractice(page);
+    const subjectFilterInitialWidth=await page.locator("#fs").evaluate(el=>el.getBoundingClientRect().width);
 
     // All years and individual years are mutually exclusive; multiple individual years are allowed.
     await page.locator("#fyAll").uncheck();
@@ -80,6 +81,8 @@ async function openPractice(page) {
     const visibleSubjects=await page.locator("#fs option").evaluateAll(xs=>xs.slice(1).map(x=>x.value).sort((a,b)=>a.localeCompare(b,"zh-Hant")));
     assert.deepEqual(visibleSubjects,expectedSubjects);
     await page.locator("#fs").selectOption(normalize(paperMeta.subject));
+    const subjectFilterSelectedWidth=await page.locator("#fs").evaluate(el=>el.getBoundingClientRect().width);
+    assert.ok(Math.abs(subjectFilterSelectedWidth-subjectFilterInitialWidth)<0.5,"subject filter width should not change when years/subjects are selected");
     await page.waitForFunction(()=>document.querySelector("#frangeinfo")?.textContent.includes("目前範圍符合"));
     const composite=await page.evaluate(()=>({candidates:HOME_RANDOM_CANDIDATES.map(x=>({...x})),years:HOME_SELECTED_YEARS.slice(),level:document.querySelector("#fl").value,subject:document.querySelector("#fs").value}));
     assert.ok(composite.candidates.length>0);
