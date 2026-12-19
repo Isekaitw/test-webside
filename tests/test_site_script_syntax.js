@@ -155,6 +155,15 @@ test("result page renders score, accuracy, duration, and missed questions", () =
   assert.ok(app.innerHTML.includes("正確答案：</b>B"));
 });
 
+test("practice flow refuses partial question sets and checks persisted attempt lifecycle", () => {
+  assert.ok(inlineScript.includes("const eligibleQuestions=qs.filter(isScoredQuestion)"));
+  assert.ok(inlineScript.includes("eligibleQuestions.length!==qs.length"));
+  assert.ok(inlineScript.includes("const recorded=ExamStorageV2.appendAttempt(DATA,event)"));
+  assert.ok(inlineScript.includes("if(!recorded.added)"));
+  assert.ok(inlineScript.includes('if(!closeActiveSession("completed"))'));
+  assert.ok(inlineScript.includes("if(!sess || sess.picked===null)return"));
+});
+
 test("site records answer events and session lifecycle through storage v2", () => {
   assert.match(html, /ExamStorageV2\.appendAttempt\(DATA,event\)/);
   assert.match(html, /ExamStorageV2\.createSession/);
