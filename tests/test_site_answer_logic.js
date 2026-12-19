@@ -39,7 +39,7 @@ assert.doesNotMatch(html, /official_answer_url|official_question_url/);
 assert.match(html, /official_correction_reason/);
 assert.match(html, /特殊題目資料目前無法載入/);
 assert.match(html, /尚無可用的官方修正原因原文/);
-assert.match(html, /id="fs"/);
+assert.match(html, /id="fl"/);\nassert.match(html, /id="classOptions"/);\nassert.match(html, /class="classChoice"/);\nassert.match(html, /全部類科/);\nassert.match(html, /data\/exam_catalog\.json/);
 assert.match(html, /id="fyAll"/);
 assert.match(html, /class="fyYear"/);
 assert.match(html, /HOME_SELECTED_YEARS/);
