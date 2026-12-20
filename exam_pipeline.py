@@ -608,10 +608,13 @@ def parse_phase(work, ready, workers=0):
                             json.dump(paper, f, ensure_ascii=False)
                     print(f"  解析 [{done}/{len(todo)}] {key}  完成", flush=True)
                 except Exception as e:
-                    parse_errors.append((key, str(e)))\n                    print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
+                    parse_errors.append((key, str(e)))
+                    print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
     print(f"解析完成，共 {time.time() - t_all:.0f} 秒。")
     ordered = {it[1]: results[it[1]] for it in ready if it[1] in results}
     write_outputs(work, ordered)
+    if parse_errors:
+        raise RuntimeError(f"{len(parse_errors)} 份試卷解析失敗：{parse_errors[:10]}")
 
 def cmd_run(a):
     work = a.work
