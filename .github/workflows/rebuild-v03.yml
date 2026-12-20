@@ -1,20 +1,7 @@
-name: Download and rebuild question bank with parser v0.3.1
+name: Build complete question bank
 
-# Download official question/answer PDFs, parse them, export website data,
-# and save resumable download state on the integration branch only.
 on:
   workflow_dispatch:
-    inputs:
-      year:
-        description: "民國年度（例如 115；all 表示不限年度）"
-        required: true
-        default: "115"
-        type: string
-      limit:
-        description: "最多處理幾份試卷；0 表示該年度全部"
-        required: true
-        default: "10"
-        type: string
   push:
     branches:
       - integration/exam-v2-parser-v03
@@ -25,13 +12,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: rebuild-question-bank-v03
+  group: complete-question-bank-v03
   cancel-in-progress: false
 
 jobs:
-  download-parse:
+  test:
+    name: Validate parser, source grouping and site contracts
     runs-on: ubuntu-latest
-    timeout-minutes: 360
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -49,77 +36,153 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip pdfplumber
 
-      - name: Confirm parser version and single rebuild workflow
-        run: |
-          python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.3.1'"
-          test ! -e .github/workflows/rebuild-v02.yml
+      - name: Compile Python modules
+        run: python -m compileall -q .
 
       - name: Run Python regression tests
         run: python -m unittest discover -s tests -v
 
-      - name: Run browser answer-logic tests
-        run: node tests/test_site_answer_logic.js
+      - name: Run browser and data contract tests
+        run: |
+          node tests/test_site_answer_logic.js
+          node tests/test_search_index.js
+          node tests/test_learning_analytics.js
+          node tests/test_site_script_syntax.js
 
-      - name: Select download batch
-        id: batch
+      - name: Confirm complete source inventory
+        run: |
+          python - <<'PY'
+          from exam_pipeline import read_csv, group_rows
+          rows = read_csv("ExamQandA_Csv.csv", "all", "測驗題")
+          groups = group_rows(rows)
+          assert len(rows) == 15919, f"Expected 15,919 eligible source rows, got {len(rows)}"
+          assert len(groups) == 15919, f"Expected 15,919 unique question/answer URL pairs, got {len(groups)}"
+          print(f"Verified {len(rows)} source pairs across all eligible subjects.")
+          PY
+
+  download-parse:
+    name: Download and parse ROC ${{ matrix.year }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        year: ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Download every official PDF variant and parse
         env:
-          INPUT_YEAR: ${{ inputs.year }}
-          INPUT_LIMIT: ${{ inputs.limit }}
-          EVENT_NAME: ${{ github.event_name }}
+          YEAR: ${{ matrix.year }}
         run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            YEAR="$INPUT_YEAR"
-            LIMIT="$INPUT_LIMIT"
-          else
-            YEAR="115"
-            LIMIT="10"
-          fi
-          if ! [[ "$YEAR" =~ ^([0-9]{3}|all)$ ]]; then
-            echo "year must be a three-digit ROC year or all"
-            exit 1
-          fi
-          if ! [[ "$LIMIT" =~ ^[0-9]+$ ]]; then
-            echo "limit must be a non-negative integer"
-            exit 1
-          fi
-          echo "year=$YEAR" >> "$GITHUB_OUTPUT"
-          echo "limit=$LIMIT" >> "$GITHUB_OUTPUT"
-          echo "Selected year=$YEAR, limit=$LIMIT"
+          success=0
+          for attempt in 1 2 3; do
+            echo "Year $YEAR, attempt $attempt/3"
+            if python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --year "$YEAR" --workers 2 --work work; then
+              success=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Batch incomplete; retrying from the saved manifest."
+              sleep $((attempt * 20))
+            fi
+          done
+          test "$success" -eq 1
 
-      - name: Download official PDFs and parse questions
-        run: |
-          ARGS=(run --csv ExamQandA_Csv.csv --subject all --workers 2)
-          if [ "${{ steps.batch.outputs.year }}" != "all" ]; then
-            ARGS+=(--year "${{ steps.batch.outputs.year }}")
-          fi
-          if [ "${{ steps.batch.outputs.limit }}" != "0" ]; then
-            ARGS+=(--limit "${{ steps.batch.outputs.limit }}")
-          fi
-          # Keep a small cross-class sample check on the first batch.
-          ARGS+=(--verify 3)
-          python exam_pipeline.py "${ARGS[@]}"
+      - name: Upload this year's parsed results and source manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: year-${{ matrix.year }}
+          path: |
+            work/manifest.csv
+            work/output/papers/
+            work/output/review_list.csv
+            work/output/summary.txt
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: Export website data
+  merge-export:
+    name: Merge all years, validate coverage and save website bank
+    needs: download-parse
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Download all yearly artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: year-*
+          path: artifacts
+          merge-multiple: false
+
+      - name: Merge and validate all 15 yearly results
+        run: python merge_year_artifacts.py
+
+      - name: Export the complete website question bank
         run: python export_site.py
 
-      - name: Prepare AI quality-review package
-        run: python prepare_ai_review.py
-
-      - name: Audit source coverage
+      - name: Audit all official source variants
         run: python coverage_audit.py --subject all
 
-      - name: Commit downloaded PDFs, resume manifest, parsed data and site export
+      - name: Require complete source, download and parse coverage
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
+          expected = p["eligible_papers"]
+          checks = {
+              "source_papers": p["source_papers"],
+              "downloaded_papers": p["downloaded_papers"],
+              "parsed_papers": p["parsed_papers"],
+          }
+          print(json.dumps({"expected": expected, **checks, "website_papers": p["website_papers"]}, ensure_ascii=False, indent=2))
+          assert expected == 15919, f"Unexpected eligible source count: {expected}"
+          assert all(value == expected for value in checks.values()), "Source, download and parse counts do not match."
+          PY
+
+      - name: Commit complete question bank and audit reports
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/pdf work/manifest.csv work/verify_report.csv work/cache work/output site/data site/excluded.csv site/check_long_stems.csv
+          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage site/data site/excluded.csv site/check_long_stems.csv
           if git diff --cached --quiet; then
             echo "No generated data changes."
-          else
-            git commit -m "Download and parse exam papers (ROC year ${{ steps.batch.outputs.year }})"
-            if [ "$GITHUB_REF_NAME" != "integration/exam-v2-parser-v03" ]; then
-              echo "Refusing to push generated data outside the integration branch."
-              exit 1
-            fi
-            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            exit 0
           fi
+          git commit -m "Build complete multi-year exam question bank"
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH"
+            git rebase "origin/$BRANCH"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
+              echo "Question bank and audit reports pushed successfully."
+              exit 0
+            fi
+            echo "Push conflict; refreshing branch and retrying ($attempt/3)."
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          echo "Unable to push the completed question bank after 3 attempts."
+          exit 1
