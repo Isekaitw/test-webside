@@ -45,6 +45,23 @@ class ExamPipelineScopeTests(unittest.TestCase):
         self.assertEqual(len(read_csv(self.path, "ALL", "測驗題")), 3)
         self.assertEqual(len(read_csv(self.path, "*", "測驗題")), 3)
 
+    def test_year_filter_limits_selected_subjects(self):
+        rows = [
+            {"科目全名": "法學知識與英文", "試題型態": "測驗題",
+             "測驗式試題答案網址": "https://example.test/a", "試題網址": "https://example.test/q",
+             "考試年度": "114"},
+            {"科目全名": "行政法", "試題型態": "測驗題",
+             "測驗式試題答案網址": "https://example.test/b", "試題網址": "https://example.test/q2",
+             "考試年度": "115"},
+        ]
+        with open(self.path, "w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        selected = read_csv(self.path, "all", "測驗題", "115")
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["科目全名"], "行政法")
+
     def test_answer_url_requirement_remains_for_parser(self):
         rows = read_csv(self.path, "all", "測驗題")
         self.assertNotIn("缺答案科目", {r["科目全名"] for r in rows})
