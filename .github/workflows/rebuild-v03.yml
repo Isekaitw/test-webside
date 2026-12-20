@@ -22,9 +22,13 @@ jobs:
   test:
     name: Validate parser, source grouping and site contracts
     runs-on: ubuntu-latest
+    outputs:
+      complete: ${{ steps.complete.outputs.complete }}
     steps:
-      - name: Check out repository
+      - name: Check out current integration branch
         uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,6 +56,24 @@ jobs:
           node tests/test_learning_analytics.js
           node tests/test_site_script_syntax.js
 
+      - name: Check whether a complete bank is already committed
+        id: complete
+        run: |
+          if [ -f work/output/coverage/summary.json ]; then
+            python - <<'PY'
+            import json, os
+            p=json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
+            complete=(p.get("source_papers")==15919 and
+                      p.get("downloaded_papers")==15919 and
+                      p.get("parsed_papers")==15919)
+            print("Existing complete bank:", complete)
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("complete=" + str(complete).lower() + "\\n")
+            PY
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Confirm complete source inventory
         run: |
           python - <<'PY'
@@ -66,6 +88,7 @@ jobs:
   download-parse:
     name: Download and parse ROC ${{ matrix.year }}
     needs: test
+    if: needs.test.outputs.complete != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -74,8 +97,10 @@ jobs:
       matrix:
         year: ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115"]
     steps:
-      - name: Check out repository
+      - name: Check out current integration branch
         uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -118,6 +143,7 @@ jobs:
   merge-export:
     name: Merge all years, validate coverage and save website bank
     needs: download-parse
+    if: needs.test.outputs.complete != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
