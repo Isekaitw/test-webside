@@ -688,7 +688,7 @@ def cmd_parse(a):
     print(f"已下載、可解析的官方 PDF 組合：{len(ready)} 份（來源共 {len(groups)} 份；缺檔 {len(missing)} 份）。")
     parse_phase(work, ready, a.workers)
     if missing:
-        raise RuntimeError(f"仍有 {len(missing)} 組 PDF 缺檔，請先執行 run 下載。")
+        print(f"略過 {len(missing)} 組尚未下載的 PDF；parse 模式只重新解析本機已存在的來源，不會下載。")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
