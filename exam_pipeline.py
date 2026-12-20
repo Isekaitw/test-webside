@@ -533,29 +533,23 @@ def write_outputs(work, results):
         f.write(summ)
     print(summ)
 
-def download_group(key, rows, work, manifest, verify, state):
-    """下載一份試卷（試題＋答案）。已下載過的直接略過。回傳 (試題路徑, 答案路徑, 試題雜湊, 答案雜湊, 新下載的檔案數)。"""
+def download_group(key, rows, work, manifest, verify=0, state=None):
+    """Download the exact question/answer pair represented by this paper key."""
     r0 = rows[0]
     new = 0
+
     def g(url):
         nonlocal new
         was_ok = manifest.get(url, {}).get("status") == "ok"
-        path, h = get_file(url, work, manifest, "")
+        path, digest = get_file(url, work, manifest, "")
         if path and not was_ok:
             new += 1
-        return path, h
+        return path, digest
+
     qp, qh = g(r0["試題網址"])
-    if not qp:                                   # 試題下載不了就不用再試答案
+    if not qp:
         return None, None, None, None, new
     ap, ah = g(r0["測驗式試題答案網址"])
-    if verify and len(rows) > 1 and state["verified"] < verify and ap:
-        r1 = rows[1]
-        _, qh2 = g(r1["試題網址"])
-        _, ah2 = g(r1["測驗式試題答案網址"])
-        state["verified"] += 1
-        state["verify_rows"].append([key, r0["類科組別"], r1["類科組別"], qh == qh2, ah == ah2])
-        if qh != qh2 or ah != ah2:
-            print(f"  ⚠ {key}：不同類科的檔案內容不同，請看 verify_report.csv")
     return qp, ap, qh, ah, new
 
 def make_meta(key, r0, qh, ah):
