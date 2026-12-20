@@ -53,8 +53,8 @@ python -m pip install pdfplumber
 # 先盤點來源 CSV 中所有科目的測驗題範圍（不下載 PDF）
 python coverage_audit.py --subject all
 
-# 全科目小量測試：下載最新 10 份不同試卷，並抽查不同類科 PDF 是否一致
-python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10 --verify 3
+# 全科目小量測試：下載最新 10 組不同的官方試題／答案 PDF 來源組合
+python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10
 
 # 依年度分批下載（例如民國 115 年）；可改成 101～114
 python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --year 115 --workers 2
@@ -79,7 +79,13 @@ python coverage_audit.py --subject all
 
 ## GitHub Actions
 
-整合分支的 **Actions → Download and rebuild question bank with parser v0.3.1** 可直接下載官方試題／答案 PDF、解析並匯出網站題庫。手動執行時可輸入民國年度（例如 `115`；`all` 代表不限年度）及上限（`0` 代表該年度全部）。首次推送 workflow 變更時會先執行民國 115 年的 10 份試卷小批次，並抽查 3 組多類科來源。每次完成會保存 `work/pdf/`、`work/manifest.csv`、解析快取、解析結果及網站匯出資料到整合分支；重新執行時會略過 manifest 中已成功下載的檔案。此流程不部署網站。注意：目前 parser 的類科版本檢查仍是抽樣，不代表所有類科 URL 都已完成逐一比對；批次結果仍需查看 `work/verify_report.csv`、`work/output/review_list.csv` 及涵蓋率報表。
+整合分支的 **Actions → Build complete question bank** 會一次處理來源 CSV 中民國 101～115 年全部測驗題。工作流程先執行測試，再以年度為單位分批下載與解析，最多 5 個年度工作並行；每個年度工作遇到暫時性下載或解析失敗會在同一工作環境續跑重試。全部年度成功後才合併結果，並檢查來源組合數、PDF 下載數、解析試卷數是否完整。
+
+來源盤點目前有 **15,919 組不同的試題／答案 PDF 網址組合**，每組各下載試題與答案 PDF，共 **31,838 個 PDF 檔案**。不同類科即使屬於同一考試代碼與節次，只要官方網址不同，就會保留成獨立試卷，不會再互相覆蓋。題庫範圍仍以來源 CSV 中有標準答案網址的「測驗題」為準，不包含申論題。
+
+為避免把大量原始 PDF 塞進 Git repository，年度工作會在 GitHub Actions 暫存 PDF 與解析快取；整批完成後，分支會保存來源網址與 SHA-256 manifest、解析摘要、人工確認清單、涵蓋率報表及網站正式題庫。原始 PDF 不會提交到 Git。流程不會合併 PR，也不會部署網站。
+
+若某年度持續失敗，該年度工作會標示失敗，合併步驟不會執行，避免產生看似完整但其實缺漏的題庫。完整建置完成後，請以 `work/output/coverage/summary.json` 的 `source_papers`、`downloaded_papers`、`parsed_papers` 與 `website_papers` 作為涵蓋率依據；HARD 旗標題仍會列入人工確認清單，不會自動當成可計分題。
 
 ## 重要維護規則
 
