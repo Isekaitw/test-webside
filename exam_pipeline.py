@@ -4,8 +4,8 @@
 考選部測驗題：下載 -> 轉成題目 -> 檢查 -> 輸出「題庫 JSON」與「待人工確認清單」
 
 用法（先安裝一次：pip install pdfplumber）：
-  # 先小量測試：只處理 10 份不同試卷，並抽查「不同類科的檔案是否相同」
-  python exam_pipeline.py run --csv ExamQandA_Csv.csv --limit 10 --verify 3
+  # 先小量測試：處理 10 組不同的官方試題／答案 PDF 來源
+  python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10
 
   # 確認沒問題後，處理整個範圍（可隨時中斷，再執行同一行會接著做）
   python exam_pipeline.py run --csv ExamQandA_Csv.csv
@@ -699,7 +699,7 @@ def main():
     ap.add_argument("--year", default=None, help="只處理指定民國年度，例如 115；預設不限年度")
     ap.add_argument("--work", default="work")
     ap.add_argument("--limit", type=int, default=0, help="只處理前 N 份不同試卷（測試用）")
-    ap.add_argument("--verify", type=int, default=0, help="抽查前 N 份：不同類科的檔案內容是否相同")
+    ap.add_argument("--verify", type=int, default=0, help="舊版相容參數；新版會逐一保留所有不同的官方 PDF 來源")
     ap.add_argument("--workers", type=int, default=0, help="同時解析的處理程序數（預設自動，最多 4）")
     a = ap.parse_args()
     (cmd_run if a.cmd == "run" else cmd_parse)(a)
