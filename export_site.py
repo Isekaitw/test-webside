@@ -35,9 +35,12 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     qs = []
     for q in p["questions"]:
         flags = q.get("flags", [])
-        fx = FIXES.get(f"{key}#{q['n']}") or FIXES.get(f"{legacy_key_by_paper.get(key, '')}#{q['n']}")
+        new_fix_key = f"{key}#{q['n']}"
+        legacy_fix_key = f"{legacy_key_by_paper.get(key, '')}#{q['n']}"
+        fix_key = new_fix_key if new_fix_key in FIXES else legacy_fix_key if legacy_fix_key in FIXES else None
+        fx = FIXES.get(fix_key) if fix_key else None
         if fx:                                   # 套用人工修正：只保留跟答案有關的 HARD 旗標
-            used.add(f"{key}#{q['n']}")
+            used.add(fix_key)
             q = {**q, **fx}
             flags = [f for f in flags if not f.startswith("HARD") or f.startswith(ANSWER_HARD)]
         acc, patterns, answer_issue = build_site_answer_fields(q)
