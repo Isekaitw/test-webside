@@ -11,6 +11,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from exam_pipeline import read_csv as read_source_csv, paper_key_for_row, parse_url
+
 ROOT = Path(__file__).resolve().parent
 PAPERS_DIR = ROOT / "work" / "output" / "papers"
 OUT_DIR = ROOT / "work" / "output" / "ai_review"
@@ -38,6 +40,10 @@ def write_csv(path: Path, rows, fields):
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fixes = read_json(FIXES_PATH, {})
+    legacy_key_by_paper = {}
+    for source_row in read_source_csv(ROOT / "ExamQandA_Csv.csv", "all", "測驗題"):
+        code, _category, session, _kind = parse_url(source_row["試題網址"])
+        legacy_key_by_paper.setdefault(paper_key_for_row(source_row), f"{code}_{session}")
     excluded_rows = read_csv(EXCLUDED_PATH)
     long_rows = read_csv(LONG_STEMS_PATH)
     excluded_map = {(r["paper"], str(r["question"])): r for r in excluded_rows}
@@ -91,7 +97,7 @@ def main():
             soft = [x for x in flags if x.startswith("SOFT")]
             excluded = excluded_map.get((key, n))
             long_stem = long_map.get((key, n))
-            fix = fixes.get(qkey)
+            fix = fixes.get(qkey) or fixes.get(f"{legacy_key_by_paper.get(key, '')}#{n}")
             if not (flags or excluded or long_stem or fix):
                 continue
 
