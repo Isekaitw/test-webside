@@ -4,8 +4,8 @@
 考選部測驗題：下載 -> 轉成題目 -> 檢查 -> 輸出「題庫 JSON」與「待人工確認清單」
 
 用法（先安裝一次：pip install pdfplumber）：
-  # 先小量測試：只處理 10 份不同試卷，並抽查「不同類科的檔案是否相同」
-  python exam_pipeline.py run --csv ExamQandA_Csv.csv --limit 10 --verify 3
+  # 先小量測試：處理 10 組不同的官方試題／答案 PDF 來源
+  python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10
 
   # 確認沒問題後，處理整個範圍（可隨時中斷，再執行同一行會接著做）
   python exam_pipeline.py run --csv ExamQandA_Csv.csv
@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.2"
+PARSER_VERSION = "0.3.1"
 MK = "\ue18c\ue18d\ue18e\ue18f"          # 選項前的隱形標記字元（有些試卷用）
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -357,6 +357,24 @@ def parse_accepted_answer_notes(text):
         accepted.setdefault(int(m.group(1)), ["ALL"])
     return accepted
 
+def extract_official_correction_reasons(text):
+    """Extract the official per-question correction/disposition clause for display."""
+    t = text.translate(FW)
+    reasons = {}
+    pattern = re.compile(r"(第(\d+)題[^，。；\n]*?(?:均給分|一律給分|送分))")
+    for m in pattern.finditer(t):
+        reasons[int(m.group(2))] = clean(m.group(1))
+    return reasons
+
+
+def parse_official_correction_reasons(path):
+    """Read the answer PDF and return the official correction note text by question."""
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        text = "\n".join((page.extract_text() or "") for page in pdf.pages)
+    return extract_official_correction_reasons(text)
+
+
 def parse_answers(path):
     """兩種獨立讀法：(1) 依座標對回題號；(2) 依閱讀順序（由上到下、由左到右）依序編號。"""
     import pdfplumber
@@ -388,6 +406,7 @@ def parse_answers(path):
 def build_paper(q_path, a_path, meta):
     qs, expected, passages = parse_exam(q_path)
     ans, accepted, conflicts = parse_answers(a_path)
+    correction_reasons = parse_official_correction_reasons(a_path)
     paper_flags = []
     nfail = sum(1 for q in qs.values() if any(f.startswith("HARD") for f in q["flags"]))
     if qs and nfail / len(qs) > 0.2:
@@ -403,9 +422,14 @@ def build_paper(q_path, a_path, meta):
         if a is None:
             q["flags"].append("HARD:answer_missing")
             continue
+        # Preserve the official correction/disposition note for every affected
+        # question, including cases whose answer grid still contains A-E.
+        if n in correction_reasons:
+            q["official_correction_reason"] = correction_reasons[n]
         if a == "#":
             acc = accepted.get(n)
             q["answer"] = None
+            q["accepted_patterns"] = acc or []
             q["accepted_answers"] = acc or []
             if acc and acc != ["ALL"] and len(acc) == 1:      # 更正為單一答案
                 q["answer"] = acc[0]
@@ -415,6 +439,8 @@ def build_paper(q_path, a_path, meta):
         else:
             q["answer"] = a
             q["accepted_answers"] = [a]
+            if len(a) == 1:
+                q["accepted_patterns"] = [a]
             if q["options"] and any(ch > chr(64 + len(q["options"])) for ch in a):
                 q["flags"].append("HARD:answer_not_in_options")
             if len(a) > 1:                                    # 複選題（我還沒有實際樣本驗證）
@@ -433,21 +459,45 @@ def severity(flags):
     return "OK"
 
 # ---------------------------------------------------------------- 主流程
-def read_csv(path, subject, qtype):
+def normalize_subject_name(value):
+    """Return the official subject's base name, excluding its parenthetical scope note."""
+    return re.sub(r"[（(].*", "", value or "").strip()
+
+
+def read_csv(path, subject, qtype, year=None):
+    """Read eligible multiple-choice source rows.
+
+    subject='all' includes every subject while retaining the requested question type.
+    The default CLI subject remains 法學知識與英文 for backward compatibility.
+    """
     rows = []
+    all_subjects = str(subject).strip().lower() in ("all", "*")
     with open(path, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            subj = re.sub(r"[（(].*", "", r["科目全名"]).strip()
-            if subj == subject and r["試題型態"] == qtype and r["測驗式試題答案網址"]:
+            subj = normalize_subject_name(r.get("科目全名", ""))
+            subject_matches = all_subjects or subj == subject
+            year_matches = year is None or str(r.get("考試年度", "")).strip() == str(year).strip()
+            if subject_matches and year_matches and r.get("試題型態") == qtype and r.get("測驗式試題答案網址"):
                 rows.append(r)
     return rows
 
+def paper_key_for_row(row):
+    """Stable identity for one exact official question/answer PDF pair."""
+    question_url = row.get("試題網址", "")
+    answer_url = row.get("測驗式試題答案網址", "")
+    code, category, session, _ = parse_url(question_url)
+    digest = sha256((question_url + "\\n" + answer_url).encode("utf-8"))[:10]
+    parts = [part for part in (code, category, session) if part]
+    return "_".join(parts + [digest]) if parts else f"paper_{digest}"
+
+
 def group_rows(rows):
-    g = {}
-    for r in rows:
-        code, c, s, t = parse_url(r["試題網址"])
-        g.setdefault((code, s), []).append(r)
-    return g
+    """Keep each distinct official question/answer URL pair as its own paper."""
+    groups = {}
+    for row in rows:
+        key = paper_key_for_row(row)
+        groups.setdefault(key, []).append(row)
+    return groups
 
 def write_outputs(work, results):
     out = os.path.join(work, "output")
@@ -483,29 +533,23 @@ def write_outputs(work, results):
         f.write(summ)
     print(summ)
 
-def download_group(key, rows, work, manifest, verify, state):
-    """下載一份試卷（試題＋答案）。已下載過的直接略過。回傳 (試題路徑, 答案路徑, 試題雜湊, 答案雜湊, 新下載的檔案數)。"""
+def download_group(key, rows, work, manifest, verify=0, state=None):
+    """Download the exact question/answer pair represented by this paper key."""
     r0 = rows[0]
     new = 0
+
     def g(url):
         nonlocal new
         was_ok = manifest.get(url, {}).get("status") == "ok"
-        path, h = get_file(url, work, manifest, "")
+        path, digest = get_file(url, work, manifest, "")
         if path and not was_ok:
             new += 1
-        return path, h
+        return path, digest
+
     qp, qh = g(r0["試題網址"])
-    if not qp:                                   # 試題下載不了就不用再試答案
+    if not qp:
         return None, None, None, None, new
     ap, ah = g(r0["測驗式試題答案網址"])
-    if verify and len(rows) > 1 and state["verified"] < verify and ap:
-        r1 = rows[1]
-        _, qh2 = g(r1["試題網址"])
-        _, ah2 = g(r1["測驗式試題答案網址"])
-        state["verified"] += 1
-        state["verify_rows"].append([key, r0["類科組別"], r1["類科組別"], qh == qh2, ah == ah2])
-        if qh != qh2 or ah != ah2:
-            print(f"  ⚠ {key}：不同類科的檔案內容不同，請看 verify_report.csv")
     return qp, ap, qh, ah, new
 
 def make_meta(key, r0, qh, ah):
@@ -534,7 +578,7 @@ def parse_phase(work, ready, workers=0):
     """先讀快取；沒有快取的試卷用多個處理程序同時解析（預設最多 4 個，視電腦核心數）。"""
     from concurrent.futures import ProcessPoolExecutor, as_completed
     os.makedirs(os.path.join(work, "cache"), exist_ok=True)
-    results, todo = {}, []
+    results, todo, parse_errors = {}, [], []
     for item in ready:
         k, key, r0, qp, ap, qh, ah = item
         cp = cache_path(work, key, qh, ah)
@@ -564,89 +608,98 @@ def parse_phase(work, ready, workers=0):
                             json.dump(paper, f, ensure_ascii=False)
                     print(f"  解析 [{done}/{len(todo)}] {key}  完成", flush=True)
                 except Exception as e:
+                    parse_errors.append((key, str(e)))
                     print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
     print(f"解析完成，共 {time.time() - t_all:.0f} 秒。")
     ordered = {it[1]: results[it[1]] for it in ready if it[1] in results}
     write_outputs(work, ordered)
+    if parse_errors:
+        raise RuntimeError(f"{len(parse_errors)} 份試卷解析失敗：{parse_errors[:10]}")
 
 def cmd_run(a):
     work = a.work
     os.makedirs(os.path.join(work, "pdf"), exist_ok=True)
-    rows = read_csv(a.csv, a.subject, a.type)
+    rows = read_csv(a.csv, a.subject, a.type, a.year)
     groups = group_rows(rows)
-    keys = sorted(groups, key=lambda k: (groups[k][0]["考試年度"], k), reverse=True)
+    keys = sorted(groups, key=lambda key: (groups[key][0].get("考試年度", ""), key), reverse=True)
     if a.limit:
         keys = keys[:a.limit]
-    print(f"符合條件的列：{len(rows)}；去重後的不同試卷：{len(groups)}；本次處理：{len(keys)}")
+    print(f"符合條件的來源列：{len(rows)}；不同官方試題／答案 PDF 組合：{len(groups)}；本次處理：{len(keys)}")
     mpath = os.path.join(work, "manifest.csv")
     manifest = load_manifest(mpath)
-    state = {"verified": 0, "verify_rows": []}
-    ready, fails, aborted = [], 0, False
-    print("=== 第一階段：下載（已下載的會顯示「略過」，不會重抓）===")
+    ready, failed_keys, consecutive_fails, aborted = [], [], 0, False
+    print("=== 第一階段：下載（已下載的檔案會依 manifest 與本機檔案略過）===")
     try:
-        for i, k in enumerate(keys, 1):
-            key = f"{k[0]}_{k[1]}"
+        for i, key in enumerate(keys, 1):
             try:
-                qp, ap, qh, ah, new = download_group(key, groups[k], work, manifest, a.verify, state)
+                qp, ap, qh, ah, new = download_group(key, groups[key], work, manifest)
             except Exception as e:
                 print(f"  下載出錯：{e}")
-                qp = ap = None; new = 0
+                qp = ap = None
+                new = 0
             save_manifest(mpath, manifest)
             if qp and ap:
-                fails = 0
-                ready.append((k, key, groups[k][0], qp, ap, qh, ah))
-                print(f"下載 [{i}/{len(keys)}] {key}  " + (f"新下載 {new} 個檔案" if new else "已有檔案，略過"), flush=True)
+                consecutive_fails = 0
+                ready.append((key, key, groups[key][0], qp, ap, qh, ah))
+                print(f"下載 [{i}/{len(keys)}] {key}  " +
+                      (f"新下載 {new} 個檔案" if new else "已有檔案，略過"), flush=True)
             else:
-                fails += 1
+                failed_keys.append(key)
+                consecutive_fails += 1
                 print(f"下載 [{i}/{len(keys)}] {key}  失敗", flush=True)
-                if fails >= 3:
-                    print("連續 3 份下載失敗，可能是網路中斷。請檢查網路後，重新執行同一行指令（已下載的會自動略過）。")
+                if consecutive_fails >= 3:
+                    print("連續 3 組來源下載失敗，停止本年度批次；已完成的下載進度已保存。")
                     aborted = True
                     break
     except KeyboardInterrupt:
         save_manifest(mpath, manifest)
-        print("\n已中斷，下載進度已儲存。重新執行同一行指令即可接續（已下載的會略過）。")
-        return
-    if state["verify_rows"]:
-        with open(os.path.join(work, "verify_report.csv"), "w", encoding="utf-8-sig", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["paper", "類科A", "類科B", "試題檔相同", "答案檔相同"])
-            w.writerows(state["verify_rows"])
-    if aborted:
-        print("本次沒有進入解析，也沒有更動先前的輸出結果。")
-        return
-    print("=== 第二階段：解析（沒變動的試卷會直接用快取）===")
+        print("\\n已中斷，下載進度已儲存。重新執行同一指令即可續跑。")
+        raise SystemExit(130)
+
+    print("=== 第二階段：解析（使用版本與檔案雜湊相符的快取）===")
     parse_phase(work, ready, a.workers)
+    if failed_keys or aborted:
+        raise RuntimeError(
+            f"下載未完整：失敗 {len(failed_keys)} 組；"
+            f"已解析成功 {len(ready)} 組。重新執行相同年度即可續跑。"
+        )
 
 def cmd_parse(a):
     """只重跑解析：使用已下載的 PDF，不連網。"""
     work = a.work
-    rows = read_csv(a.csv, a.subject, a.type)
+    rows = read_csv(a.csv, a.subject, a.type, a.year)
     groups = group_rows(rows)
     manifest = load_manifest(os.path.join(work, "manifest.csv"))
     ready = []
-    for k, rs in groups.items():
+    missing = []
+    for key, rs in groups.items():
         r0 = rs[0]
-        qc, cq, sq, tq = parse_url(r0["試題網址"]); ac, ca, sa, ta = parse_url(r0["測驗式試題答案網址"])
+        qc, cq, sq, tq = parse_url(r0["試題網址"])
+        ac, ca, sa, ta = parse_url(r0["測驗式試題答案網址"])
         qp = os.path.join(work, "pdf", f"{qc}_{cq}_{sq}_{tq}.pdf")
         ap = os.path.join(work, "pdf", f"{ac}_{ca}_{sa}_{ta}.pdf")
         if os.path.exists(qp) and os.path.exists(ap):
-            ready.append((k, f"{k[0]}_{k[1]}", r0, qp, ap,
+            ready.append((key, key, r0, qp, ap,
                           manifest.get(r0["試題網址"], {}).get("sha256"),
                           manifest.get(r0["測驗式試題答案網址"], {}).get("sha256")))
-    ready.sort(key=lambda t: (t[2]["考試年度"], t[0]), reverse=True)
-    print(f"已下載、可解析的試卷：{len(ready)} 份（共 {len(groups)} 份）。")
+        else:
+            missing.append(key)
+    ready.sort(key=lambda t: (t[2].get("考試年度", ""), t[0]), reverse=True)
+    print(f"已下載、可解析的官方 PDF 組合：{len(ready)} 份（來源共 {len(groups)} 份；缺檔 {len(missing)} 份）。")
     parse_phase(work, ready, a.workers)
+    if missing:
+        print(f"略過 {len(missing)} 組尚未下載的 PDF；parse 模式只重新解析本機已存在的來源，不會下載。")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "parse"])
     ap.add_argument("--csv", default="ExamQandA_Csv.csv")
-    ap.add_argument("--subject", default="法學知識與英文")
+    ap.add_argument("--subject", default="法學知識與英文", help="科目名稱；指定 all 可一次處理所有科目（仍受 --type 限制）")
     ap.add_argument("--type", default="測驗題")
+    ap.add_argument("--year", default=None, help="只處理指定民國年度，例如 115；預設不限年度")
     ap.add_argument("--work", default="work")
     ap.add_argument("--limit", type=int, default=0, help="只處理前 N 份不同試卷（測試用）")
-    ap.add_argument("--verify", type=int, default=0, help="抽查前 N 份：不同類科的檔案內容是否相同")
+    ap.add_argument("--verify", type=int, default=0, help="舊版相容參數；新版會逐一保留所有不同的官方 PDF 來源")
     ap.add_argument("--workers", type=int, default=0, help="同時解析的處理程序數（預設自動，最多 4）")
     a = ap.parse_args()
     (cmd_run if a.cmd == "run" else cmd_parse)(a)

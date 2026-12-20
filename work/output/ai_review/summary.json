@@ -3,9 +3,9 @@
   "flagged_or_special_question_records": 379,
   "paper_level_issue_records": 1,
   "classification_counts": {
-    "ai_review": 330,
+    "ai_review": 338,
     "manual_fix_verification": 6,
-    "human_confirmation": 43
+    "human_confirmation": 35
   },
   "flag_occurrences": {
     "SOFT:english_blank_unverified": 93,
@@ -21,12 +21,12 @@
     "HARD:split_failed(marks=3)": 5,
     "SOFT:corrected_answer": 4
   },
-  "excluded_records": 8,
-  "excluded_records_in_review_package": 8,
+  "excluded_records": 0,
+  "excluded_records_in_review_package": 0,
   "manual_fix_records": 41,
   "manual_fix_records_in_human_confirmation": 41,
-  "human_confirmation_csv_records": 50,
-  "ai_only_csv_records": 330,
+  "human_confirmation_csv_records": 42,
+  "ai_only_csv_records": 338,
   "long_stem_records": 0,
   "validation": {
     "all_manual_fixes_in_review_package": true,

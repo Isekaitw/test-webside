@@ -1,0 +1,256 @@
+name: Build complete question bank
+
+# Every distinct question/answer URL pair is parsed; no class variants are collapsed.
+# The site exporter shards large search indexes by ROC year to keep files below GitHub limits.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/exam-v2-parser-v03
+    paths:
+      - '.github/workflows/rebuild-v03.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: complete-question-bank-v03
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Validate parser, source grouping and site contracts
+    runs-on: ubuntu-latest
+    outputs:
+      complete: ${{ steps.complete.outputs.complete }}
+    steps:
+      - name: Check out current integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Compile Python modules
+        run: python -m compileall -q .
+
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run browser and data contract tests
+        run: |
+          node tests/test_site_answer_logic.js
+          node tests/test_search_index.js
+          node tests/test_learning_analytics.js
+          node tests/test_site_script_syntax.js
+
+      - name: Check whether a complete bank is already committed
+        id: complete
+        run: |
+          if [ -f work/output/coverage/summary.json ]; then
+            python - <<'PY'
+            import json, os
+            p=json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
+            manifest=json.load(open("site/data/search_index_manifest.json", encoding="utf-8"))
+            index=json.load(open("site/data/index.json", encoding="utf-8"))
+            website_questions=sum(int(item.get("n", 0)) for item in index)
+            complete=(p.get("source_papers")==15919 and
+                      p.get("downloaded_papers")==15919 and
+                      p.get("parsed_papers")==15919 and
+                      manifest.get("count")==website_questions)
+            print("Existing complete bank and matching search index:", complete)
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("complete=" + str(complete).lower() + "\n")
+            PY
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Confirm complete source inventory
+        run: |
+          python - <<'PY'
+          from exam_pipeline import read_csv, group_rows
+          rows = read_csv("ExamQandA_Csv.csv", "all", "測驗題")
+          groups = group_rows(rows)
+          assert len(rows) == 15919, f"Expected 15,919 eligible source rows, got {len(rows)}"
+          assert len(groups) == 15919, f"Expected 15,919 unique question/answer URL pairs, got {len(groups)}"
+          print(f"Verified {len(rows)} source pairs across all eligible subjects.")
+          PY
+
+  reuse-artifacts:
+    name: Reuse successful yearly artifacts from the first build
+    needs: test
+    if: needs.test.outputs.complete != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      reusable: ${{ steps.check.outputs.reusable }}
+    steps:
+      - name: Check whether all 15 yearly artifacts exist
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: "50596519857"
+        run: |
+          if ! response=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?per_page=100"); then
+            echo "reusable=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          count=$(printf '%s' "$response" | python -c 'import json,sys; d=json.load(sys.stdin); names={a["name"] for a in d.get("artifacts",[]) if not a.get("expired")}; print(sum(f"year-{y}" in names for y in range(101,116)))')
+          if [ "$count" -eq 15 ]; then
+            echo "All yearly artifacts are available from run $SOURCE_RUN_ID."
+            echo "reusable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Found $count/15 yearly artifacts; a fresh download is required."
+            echo "reusable=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  download-parse:
+    name: Download and parse ROC ${{ matrix.year }}
+    needs: [test, reuse-artifacts]
+    if: needs.test.outputs.complete != 'true' && needs.reuse-artifacts.outputs.reusable != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        year: ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115"]
+    steps:
+      - name: Check out current integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Download every official PDF variant and parse
+        env:
+          YEAR: ${{ matrix.year }}
+        run: |
+          success=0
+          for attempt in 1 2 3; do
+            echo "Year $YEAR, attempt $attempt/3"
+            if python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --year "$YEAR" --workers 2 --work work; then
+              success=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Batch incomplete; retrying from the saved manifest."
+              sleep $((attempt * 20))
+            fi
+          done
+          test "$success" -eq 1
+
+      - name: Upload this year's parsed results and source manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: year-${{ matrix.year }}
+          path: |
+            work/manifest.csv
+            work/output/papers/
+            work/output/review_list.csv
+            work/output/summary.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  merge-export:
+    name: Merge all years, validate coverage and save website bank
+    needs: [test, reuse-artifacts, download-parse]
+    if: always() && needs.test.outputs.complete != 'true' && (needs.reuse-artifacts.outputs.reusable == 'true' || needs.download-parse.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out current integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Download all yearly artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: year-*
+          path: artifacts
+          merge-multiple: false
+          run-id: ${{ needs.reuse-artifacts.outputs.reusable == 'true' && '50596519857' || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge and validate all 15 yearly results
+        run: python merge_year_artifacts.py
+
+      - name: Export the complete website question bank
+        run: python export_site.py
+
+      - name: Rebuild official exam and class catalog
+        run: python scripts/build_exam_catalog.py
+
+      - name: Audit all official source variants
+        run: python coverage_audit.py --subject all
+
+      - name: Require complete source, download and parse coverage
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
+          expected = p["eligible_papers"]
+          checks = {
+              "source_papers": p["source_papers"],
+              "downloaded_papers": p["downloaded_papers"],
+              "parsed_papers": p["parsed_papers"],
+          }
+          print(json.dumps({"expected": expected, **checks, "website_papers": p["website_papers"]}, ensure_ascii=False, indent=2))
+          assert expected == 15919, f"Unexpected eligible source count: {expected}"
+          assert all(value == expected for value in checks.values()), "Source, download and parse counts do not match."
+          PY
+
+      - name: Commit complete question bank and audit reports
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage site/data site/excluded.csv site/check_long_stems.csv
+          if git diff --cached --quiet; then
+            echo "No generated data changes."
+            exit 0
+          fi
+          git commit -m "Build complete multi-year exam question bank"
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH"
+            git rebase "origin/$BRANCH"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
+              echo "Question bank and audit reports pushed successfully."
+              exit 0
+            fi
+            echo "Push conflict; refreshing branch and retrying ($attempt/3)."
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          echo "Unable to push the completed question bank after 3 attempts."
+          exit 1

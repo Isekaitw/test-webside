@@ -12,7 +12,7 @@
   "note": ""
  },
  "expected_count": 50,
- "parser_version": "0.2",
+ "parser_version": "0.3.1",
  "paper_flags": [],
  "questions": [
   {
@@ -35,6 +35,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -48,6 +51,9 @@
    "raw": "關於選舉權行使與公民投票之基本原則，下列敘述何者正確？依現行法律規定，經褫奪公權者，喪失行使選舉、罷免、創制、複決之資格政黨比例代表席次及政黨門檻規定，因扼殺小黨參政，大法官解釋認為已違反選舉平等原則預算、租稅、投資、薪俸及人事事項，得作為公民投票之提案",
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -71,6 +77,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -92,6 +101,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -115,6 +127,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -136,6 +151,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -159,6 +177,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -180,6 +201,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -203,6 +227,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -224,6 +251,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -247,6 +277,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -268,6 +301,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -291,6 +327,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -312,6 +351,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -335,6 +377,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -356,6 +401,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -379,6 +427,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -400,6 +451,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -423,6 +477,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -444,6 +501,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -467,6 +527,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -488,6 +551,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -511,6 +577,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -532,6 +601,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -555,6 +627,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -576,6 +651,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -599,6 +677,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -620,6 +701,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -643,6 +727,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -656,6 +743,9 @@
    "raw": "下列有關法源之敘述，何者錯誤？我國憲法明文規定條約之生效要件",
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -679,6 +769,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -700,6 +793,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -723,6 +819,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -744,6 +843,9 @@
    ],
    "answer": "C",
    "accepted_answers": [
+    "C"
+   ],
+   "accepted_patterns": [
     "C"
    ]
   },
@@ -767,6 +869,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -788,6 +893,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -812,6 +920,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -834,6 +945,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -858,6 +972,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -881,6 +998,9 @@
    "answer": "A",
    "accepted_answers": [
     "A"
+   ],
+   "accepted_patterns": [
+    "A"
    ]
   },
   {
@@ -903,6 +1023,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -924,6 +1047,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -948,6 +1074,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -970,6 +1099,9 @@
    ],
    "answer": "A",
    "accepted_answers": [
+    "A"
+   ],
+   "accepted_patterns": [
     "A"
    ]
   },
@@ -994,6 +1126,9 @@
    "answer": "C",
    "accepted_answers": [
     "C"
+   ],
+   "accepted_patterns": [
+    "C"
    ]
   },
   {
@@ -1016,6 +1151,9 @@
    ],
    "answer": "B",
    "accepted_answers": [
+    "B"
+   ],
+   "accepted_patterns": [
     "B"
    ]
   },
@@ -1040,6 +1178,9 @@
    "answer": "D",
    "accepted_answers": [
     "D"
+   ],
+   "accepted_patterns": [
+    "D"
    ]
   },
   {
@@ -1062,6 +1203,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   },
@@ -1086,6 +1230,9 @@
    "answer": "B",
    "accepted_answers": [
     "B"
+   ],
+   "accepted_patterns": [
+    "B"
    ]
   },
   {
@@ -1108,6 +1255,9 @@
    ],
    "answer": "D",
    "accepted_answers": [
+    "D"
+   ],
+   "accepted_patterns": [
     "D"
    ]
   }
