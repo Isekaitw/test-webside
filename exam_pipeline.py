@@ -464,7 +464,7 @@ def normalize_subject_name(value):
     return re.sub(r"[（(].*", "", value or "").strip()
 
 
-def read_csv(path, subject, qtype):
+def read_csv(path, subject, qtype, year=None)
     """Read eligible multiple-choice source rows.
 
     subject='all' includes every subject while retaining the requested question type.
@@ -476,7 +476,8 @@ def read_csv(path, subject, qtype):
         for r in csv.DictReader(f):
             subj = normalize_subject_name(r.get("科目全名", ""))
             subject_matches = all_subjects or subj == subject
-            if subject_matches and r.get("試題型態") == qtype and r.get("測驗式試題答案網址"):
+            year_matches = year is None or str(r.get("考試年度", "")).strip() == str(year).strip()
+            if subject_matches and year_matches and r.get("試題型態") == qtype and r.get("測驗式試題答案網址"):
                 rows.append(r)
     return rows
 
@@ -610,7 +611,7 @@ def parse_phase(work, ready, workers=0):
 def cmd_run(a):
     work = a.work
     os.makedirs(os.path.join(work, "pdf"), exist_ok=True)
-    rows = read_csv(a.csv, a.subject, a.type)
+    rows = read_csv(a.csv, a.subject, a.type, a.year)
     groups = group_rows(rows)
     keys = sorted(groups, key=lambda k: (groups[k][0]["考試年度"], k), reverse=True)
     if a.limit:
@@ -659,7 +660,7 @@ def cmd_run(a):
 def cmd_parse(a):
     """只重跑解析：使用已下載的 PDF，不連網。"""
     work = a.work
-    rows = read_csv(a.csv, a.subject, a.type)
+    rows = read_csv(a.csv, a.subject, a.type, a.year)
     groups = group_rows(rows)
     manifest = load_manifest(os.path.join(work, "manifest.csv"))
     ready = []
@@ -682,6 +683,7 @@ def main():
     ap.add_argument("--csv", default="ExamQandA_Csv.csv")
     ap.add_argument("--subject", default="法學知識與英文", help="科目名稱；指定 all 可一次處理所有科目（仍受 --type 限制）")
     ap.add_argument("--type", default="測驗題")
+    ap.add_argument("--year", default=None, help="只處理指定民國年度，例如 115；預設不限年度")
     ap.add_argument("--work", default="work")
     ap.add_argument("--limit", type=int, default=0, help="只處理前 N 份不同試卷（測試用）")
     ap.add_argument("--verify", type=int, default=0, help="抽查前 N 份：不同類科的檔案內容是否相同")
