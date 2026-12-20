@@ -142,13 +142,15 @@ jobs:
 
   merge-export:
     name: Merge all years, validate coverage and save website bank
-    needs: download-parse
+    needs: [test, download-parse]
     if: needs.test.outputs.complete != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Check out repository
+      - name: Check out current integration branch
         uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
 
       - name: Set up Python
         uses: actions/setup-python@v5
