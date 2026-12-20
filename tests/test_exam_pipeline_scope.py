@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from exam_pipeline import read_csv
+from exam_pipeline import read_csv, group_rows, paper_key_for_row
 
 
 class ExamPipelineScopeTests(unittest.TestCase):
@@ -61,6 +61,25 @@ class ExamPipelineScopeTests(unittest.TestCase):
         selected = read_csv(self.path, "all", "測驗題", "115")
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0]["科目全名"], "行政法")
+
+
+    def test_distinct_class_pdf_pairs_are_not_collapsed(self):
+        rows = [
+            {"考試年度": "115", "考試代碼": "115010", "類科代碼": "301", "節次": "11",
+             "試題網址": "https://example.test/file?code=115010&c=301&s=11&t=Q",
+             "測驗式試題答案網址": "https://example.test/file?code=115010&c=301&s=11&t=M"},
+            {"考試年度": "115", "考試代碼": "115010", "類科代碼": "302", "節次": "11",
+             "試題網址": "https://example.test/file?code=115010&c=302&s=11&t=Q",
+             "測驗式試題答案網址": "https://example.test/file?code=115010&c=302&s=11&t=M"},
+        ]
+        groups = group_rows(rows)
+        self.assertEqual(len(groups), 2)
+        self.assertNotEqual(paper_key_for_row(rows[0]), paper_key_for_row(rows[1]))
+
+    def test_identical_url_pair_uses_one_stable_key(self):
+        row = {"試題網址": "https://example.test/file?code=115010&c=301&s=11&t=Q",
+               "測驗式試題答案網址": "https://example.test/file?code=115010&c=301&s=11&t=M"}
+        self.assertEqual(paper_key_for_row(row), paper_key_for_row(dict(row)))
 
     def test_answer_url_requirement_remains_for_parser(self):
         rows = read_csv(self.path, "all", "測驗題")
