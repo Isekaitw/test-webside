@@ -1,6 +1,6 @@
 # 國考測驗題練習站
 
-本專案將考選部公開的「法學知識與英文」測驗題與標準答案整理成網站題庫，並提供可重現的 PDF 下載、解析、品質稽核及網站匯出流程。
+本專案以考選部公開試題清單為來源，使用既有 PDF 下載、題目／選項／答案解析器，整理多科目測驗題並匯出網站題庫。收集範圍以來源 CSV 中有標準答案網址的「測驗題」為主；不把申論題或沒有標準答案來源的紀錄當成可直接解析的選擇題。
 
 ## main 分支歷史基準（2026-12-15）
 
@@ -50,14 +50,17 @@ python -m pip install pdfplumber
 ## 本機執行
 
 ```powershell
-# 小量測試
-python exam_pipeline.py run --csv ExamQandA_Csv.csv --limit 10 --verify 3
+# 先盤點來源 CSV 中所有科目的測驗題範圍（不下載 PDF）
+python coverage_audit.py --subject all
 
-# 全量下載與解析（只在確定需要時執行）
-python exam_pipeline.py run --csv ExamQandA_Csv.csv
+# 全科目小量測試：下載最新 10 份不同試卷，並抽查不同類科 PDF 是否一致
+python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10 --verify 3
 
-# 使用已下載 PDF 重新解析，不重新下載
-python exam_pipeline.py parse
+# 全科目批次下載與解析（可中斷；重新執行相同指令會略過已完成下載）
+python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --workers 2
+
+# 只重跑所有科目已下載的 PDF，不重新下載
+python exam_pipeline.py parse --subject all --workers 2
 
 # 匯出網站題庫
 python export_site.py
@@ -65,8 +68,8 @@ python export_site.py
 # 產生 AI 品質審查資料包
 python prepare_ai_review.py
 
-# 稽核來源涵蓋範圍
-python coverage_audit.py
+# 稽核全部科目的來源涵蓋範圍
+python coverage_audit.py --subject all
 ```
 
 網站入口為 `site/index.html`，正式題庫索引位於 `site/data/index.json`。
