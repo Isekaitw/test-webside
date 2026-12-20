@@ -89,10 +89,37 @@ jobs:
           print(f"Verified {len(rows)} source pairs across all eligible subjects.")
           PY
 
-  download-parse:
-    name: Download and parse ROC ${{ matrix.year }}
+  reuse-artifacts:
+    name: Reuse successful yearly artifacts from the first build
     needs: test
     if: needs.test.outputs.complete != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      reusable: ${{ steps.check.outputs.reusable }}
+    steps:
+      - name: Check whether all 15 yearly artifacts exist
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: "50596519857"
+        run: |
+          if ! response=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?per_page=100"); then
+            echo "reusable=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          count=$(printf '%s' "$response" | python -c 'import json,sys; d=json.load(sys.stdin); names={a["name"] for a in d.get("artifacts",[]) if not a.get("expired")}; print(sum(f"year-{y}" in names for y in range(101,116)))')
+          if [ "$count" -eq 15 ]; then
+            echo "All yearly artifacts are available from run $SOURCE_RUN_ID."
+            echo "reusable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Found $count/15 yearly artifacts; a fresh download is required."
+            echo "reusable=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  download-parse:
+    name: Download and parse ROC ${{ matrix.year }}
+    needs: [test, reuse-artifacts]
+    if: needs.test.outputs.complete != 'true' && needs.reuse-artifacts.outputs.reusable != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -146,8 +173,8 @@ jobs:
 
   merge-export:
     name: Merge all years, validate coverage and save website bank
-    needs: [test, download-parse]
-    if: needs.test.outputs.complete != 'true'
+    needs: [test, reuse-artifacts, download-parse]
+    if: always() && needs.test.outputs.complete != 'true' && (needs.reuse-artifacts.outputs.reusable == 'true' || needs.download-parse.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -170,6 +197,8 @@ jobs:
           pattern: year-*
           path: artifacts
           merge-multiple: false
+          run-id: ${{ needs.reuse-artifacts.outputs.reusable == 'true' && '50596519857' || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Merge and validate all 15 yearly results
         run: python merge_year_artifacts.py
