@@ -62,7 +62,7 @@ const PLUGINS = { explanation:null, statutes:null, hotness:null };
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 864e5, L = "ABCDE";
-let INDEX = [], EXAM_CATALOG = new Map(), CACHE = {}, STATE = {}, DATA = null, SEARCH_INDEX = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0, LAST_RESULT = null, PRACTICE_TAB = "start";
+let INDEX = [], EXAM_CATALOG = new Map(), CACHE = {}, STATE = {}, DATA = null, SEARCH_INDEX = null, SEARCH_INDEX_BY_YEAR = new Map(), SEARCH_INDEX_MANIFEST = null, STORAGE_WARNING = "", STORAGE_WRITABLE = false, sess = null, view = "home", homeSearchSeq = 0, LAST_RESULT = null, PRACTICE_TAB = "start";
 
 function load(){
   const result = ExamStorageV2.migrateStorage(localStorage);
@@ -109,29 +109,38 @@ async function paper(k){
   if(!CACHE[k]){ const r = await fetch("data/papers/"+k+".json"); if(!r.ok) throw new Error(k); CACHE[k] = await r.json(); }
   return CACHE[k];
 }
-async function loadSearchIndex(){
-  if(SEARCH_INDEX) return SEARCH_INDEX;
-  const manifestResponse=await fetch("data/search_index_manifest.json");
-  if(manifestResponse.ok){
-    const manifest=await manifestResponse.json();
-    if(!manifest || !Array.isArray(manifest.years)) throw new Error("搜尋索引清單格式不正確");
-    const shards=await Promise.all(manifest.years.map(async year=>{
-      const response=await fetch("data/search_index/"+encodeURIComponent(year)+".json");
-      if(!response.ok) throw new Error("搜尋索引分片 "+year+" HTTP "+response.status);
+async function loadSearchIndex(years=null){
+  if(!SEARCH_INDEX_MANIFEST){
+    const manifestResponse=await fetch("data/search_index_manifest.json");
+    if(manifestResponse.ok){
+      SEARCH_INDEX_MANIFEST=await manifestResponse.json();
+      if(!SEARCH_INDEX_MANIFEST || !Array.isArray(SEARCH_INDEX_MANIFEST.years))
+        throw new Error("搜尋索引清單格式不正確");
+    }else{
+      const response=await fetch("data/search_index.json");
+      if(!response.ok) throw new Error("HTTP "+response.status);
       const data=await response.json();
-      if(!Array.isArray(data)) throw new Error("搜尋索引分片格式不正確："+year);
-      return data;
-    }));
-    SEARCH_INDEX=shards.flat();
-    if(Number.isInteger(manifest.count) && SEARCH_INDEX.length!==manifest.count)
-      throw new Error("搜尋索引筆數與清單不一致");
-    return SEARCH_INDEX;
+      if(!Array.isArray(data)) throw new Error("搜尋索引格式不正確");
+      SEARCH_INDEX=data;
+      return SEARCH_INDEX;
+    }
   }
-  const response=await fetch("data/search_index.json");
-  if(!response.ok) throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data)) throw new Error("搜尋索引格式不正確");
-  SEARCH_INDEX=data;
+  const available=SEARCH_INDEX_MANIFEST.years.map(String);
+  const wanted=years && years.length ? [...new Set(years.map(String))] : available;
+  if(wanted.some(year=>!available.includes(year)))
+    throw new Error("選取的年度不在搜尋索引清單中");
+  const missing=wanted.filter(year=>!SEARCH_INDEX_BY_YEAR.has(year));
+  await Promise.all(missing.map(async year=>{
+    const response=await fetch("data/search_index/"+encodeURIComponent(year)+".json");
+    if(!response.ok) throw new Error("搜尋索引分片 "+year+" HTTP "+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data)) throw new Error("搜尋索引分片格式不正確："+year);
+    SEARCH_INDEX_BY_YEAR.set(year,data);
+  }));
+  SEARCH_INDEX=wanted.flatMap(year=>SEARCH_INDEX_BY_YEAR.get(year)||[]);
+  if(wanted.length===available.length && Number.isInteger(SEARCH_INDEX_MANIFEST.count)
+      && SEARCH_INDEX.length!==SEARCH_INDEX_MANIFEST.count)
+    throw new Error("搜尋索引筆數與清單不一致");
   return SEARCH_INDEX;
 }
 async function papers(keys){
@@ -326,7 +335,7 @@ function vHome(){
       if(!level){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請選擇要參加的考試。";if(startButton)startButton.disabled=true;return;}
       if(!selectedClass){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請選擇一個類科。";if(startButton)startButton.disabled=true;return;}
       if(!selectedSubjects.length){HOME_RANDOM_CANDIDATES=[];if(rangeInfo)rangeInfo.textContent="請至少選擇一個科目。";if(startButton)startButton.disabled=true;return;}
-      const index=await loadSearchIndex();if(seq!==homeSearchSeq)return;
+      const index=await loadSearchIndex(allYears?null:selectedYears);if(seq!==homeSearchSeq)return;
       HOME_RANDOM_CANDIDATES=randomQuestionCandidates(index,INDEX,{allYears,years:selectedYears,examLevel:level,className:selectedClass,subjects:selectedSubjects});
       if(rangeInfo)rangeInfo.textContent="目前範圍符合 "+HOME_RANDOM_CANDIDATES.length+" 題；將從這些題目中隨機抽選。";
       if(countInput)countInput.max=String(Math.max(1,HOME_RANDOM_CANDIDATES.length));
