@@ -8,9 +8,11 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
-from exam_pipeline import paper_key_for_row, parse_url
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from exam_pipeline import paper_key_for_row, parse_url
 SOURCE_CSV = ROOT / "ExamQandA_Csv.csv"
 PAPER_INDEX = ROOT / "site" / "data" / "index.json"
 OUTPUT = ROOT / "site" / "data" / "exam_catalog.json"
