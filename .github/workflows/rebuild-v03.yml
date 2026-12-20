@@ -207,6 +207,9 @@ jobs:
       - name: Export the complete website question bank
         run: python export_site.py
 
+      - name: Rebuild official exam and class catalog
+        run: python scripts/build_exam_catalog.py
+
       - name: Audit all official source variants
         run: python coverage_audit.py --subject all
 
