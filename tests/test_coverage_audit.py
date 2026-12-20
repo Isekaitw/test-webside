@@ -33,8 +33,12 @@ class CoverageAuditScopeTests(unittest.TestCase):
     def test_grouping_deduplicates_only_identical_url_pairs(self):
         duplicated = [dict(self.rows[0]), dict(self.rows[0], **{"類科組別": "另一類科"})]
         grouped = group_source_rows(duplicated)
-        self.assertEqual(list(grouped), ["101010_11"])
-        self.assertEqual(len(grouped["101010_11"]), 2)
+        self.assertEqual(len(grouped), 1)
+        self.assertEqual(len(next(iter(grouped.values()))), 2)
+        distinct = group_source_rows([dict(self.rows[0]), dict(self.rows[0],
+            **{"試題網址": "https://example.test/file?code=101010&c=302&s=11&t=Q",
+               "測驗式試題答案網址": "https://example.test/file?code=101010&c=302&s=11&t=M"})])
+        self.assertEqual(len(distinct), 2)
 
     def test_question_type_filter_is_not_broadened(self):
         rows = select_source_rows(self.rows, "all", "測驗題")
