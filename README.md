@@ -79,7 +79,7 @@ python coverage_audit.py --subject all
 
 ## GitHub Actions
 
-整合分支的 **Actions → Rebuild question bank with parser v0.3.1** 是手動觸發流程；執行前應先確認目前選取的是 `integration/exam-v2-parser-v03`，並確認預覽與測試已通過。工作流程鎖定 `PARSER_VERSION == 0.3.1`，會使用已存在的 PDF，不自動下載新試題或部署網站。
+整合分支的 **Actions → Download and rebuild question bank with parser v0.3.1** 可直接下載官方試題／答案 PDF、解析並匯出網站題庫。手動執行時可輸入民國年度（例如 `115`；`all` 代表不限年度）及上限（`0` 代表該年度全部）。首次推送 workflow 變更時會先執行民國 115 年的 10 份試卷小批次，並抽查 3 組多類科來源。每次完成會保存 `work/pdf/`、`work/manifest.csv`、解析快取、解析結果及網站匯出資料到整合分支；重新執行時會略過 manifest 中已成功下載的檔案。此流程不部署網站。注意：目前 parser 的類科版本檢查仍是抽樣，不代表所有類科 URL 都已完成逐一比對；批次結果仍需查看 `work/verify_report.csv`、`work/output/review_list.csv` 及涵蓋率報表。
 
 ## 重要維護規則
 
