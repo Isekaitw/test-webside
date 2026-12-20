@@ -1,5 +1,7 @@
 name: Build complete question bank
 
+# Every distinct question/answer URL pair is parsed; no class variants are collapsed.
+
 on:
   workflow_dispatch:
   push:
