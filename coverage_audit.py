@@ -98,14 +98,15 @@ def local_pdf_exists(url, work_dir):
 
 
 def write_csv(path, fieldnames, rows):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 
 
-def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded, work_dir):
+def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded, work_dir,
+                subject_filter="all", type_filter="測驗題"):
     paper_rows = []
     source_detail_rows = []
     year_data = defaultdict(lambda: {
@@ -216,8 +217,8 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
     year_rows = [{"year": year, **values} for year, values in sorted(year_data.items())]
     summary = {
         "scope": {
-            "subject_filter": "all" if not source_rows else "selected",
-            "question_type_filter": "selected",
+            "subject_filter": subject_filter,
+            "question_type_filter": type_filter,
             "note": "Coverage is measured against the supplied MOEX CSV. It does not prove that the CSV itself contains every exam ever administered."
         },
         "source_rows": len(source_rows),
@@ -261,7 +262,8 @@ def main():
     }
 
     paper_rows, detail_rows, subject_rows, year_rows, summary = build_audit(
-        source_rows, groups, manifest, site_index, paper_paths, excluded, args.work
+        source_rows, groups, manifest, site_index, paper_paths, excluded, args.work,
+        args.subject, args.type
     )
     output = args.output or os.path.join(args.work, "output", "coverage")
     write_csv(os.path.join(output, "coverage_by_paper.csv"), list(paper_rows[0]) if paper_rows else [
