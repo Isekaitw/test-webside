@@ -481,12 +481,23 @@ def read_csv(path, subject, qtype, year=None):
                 rows.append(r)
     return rows
 
+def paper_key_for_row(row):
+    """Stable identity for one exact official question/answer PDF pair."""
+    question_url = row.get("試題網址", "")
+    answer_url = row.get("測驗式試題答案網址", "")
+    code, category, session, _ = parse_url(question_url)
+    digest = sha256((question_url + "\\n" + answer_url).encode("utf-8"))[:10]
+    parts = [part for part in (code, category, session) if part]
+    return "_".join(parts + [digest]) if parts else f"paper_{digest}"
+
+
 def group_rows(rows):
-    g = {}
-    for r in rows:
-        code, c, s, t = parse_url(r["試題網址"])
-        g.setdefault((code, s), []).append(r)
-    return g
+    """Keep each distinct official question/answer URL pair as its own paper."""
+    groups = {}
+    for row in rows:
+        key = paper_key_for_row(row)
+        groups.setdefault(key, []).append(row)
+    return groups
 
 def write_outputs(work, results):
     out = os.path.join(work, "output")
