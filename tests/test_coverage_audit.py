@@ -24,13 +24,13 @@ class CoverageAuditScopeTests(unittest.TestCase):
         rows = select_source_rows(self.rows, "all", "測驗題")
         self.assertEqual(len(rows), 3)
         self.assertIn("行政法", {r["科目全名"] for r in rows})
-        self.assertEqual(source_paper_key(rows[1]), "101010_22")
+        self.assertTrue(source_paper_key(rows[1]).startswith("101010_302_22_"))
 
     def test_specific_subject_uses_base_name(self):
         rows = select_source_rows(self.rows, "法學知識與英文", "測驗題")
         self.assertEqual(len(rows), 1)
 
-    def test_grouping_deduplicates_class_rows_for_same_paper(self):
+    def test_grouping_deduplicates_only_identical_url_pairs(self):
         duplicated = [dict(self.rows[0]), dict(self.rows[0], **{"類科組別": "另一類科"})]
         grouped = group_source_rows(duplicated)
         self.assertEqual(list(grouped), ["101010_11"])
