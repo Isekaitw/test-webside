@@ -94,7 +94,6 @@ def main():
         f.write("解析程式版本：0.3.1\n")
         f.write(f"合併年度數：{len(year_dirs)}\n")
 
-    expected_papers = len(read_csv("ExamQandA_Csv.csv"))
     eligible_rows = 0
     with open("ExamQandA_Csv.csv", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
