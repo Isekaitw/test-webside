@@ -58,6 +58,11 @@ jobs:
           python -m unittest discover -s tests -v
           node tests/test_site_answer_logic.js
 
+      - name: Remove stale legacy-key parser outputs
+        run: |
+          mkdir -p work/output/papers
+          rm -f work/output/papers/*.json work/output/review_list.csv work/output/summary.txt
+
       - name: Re-parse PDFs already in the checkout
         run: python exam_pipeline.py parse --workers 2
 
