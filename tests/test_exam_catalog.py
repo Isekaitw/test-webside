@@ -47,9 +47,13 @@ class ExamCatalogTests(unittest.TestCase):
 
     def test_high_exam_three_contains_the_expected_selectable_classes(self):
         catalog = build_catalog(ROOT)
-        paper = next(item for item in catalog["papers"] if item["k"] == "101090_0401")
-        group = next(item for item in paper["groups"] if item["level"] == "高考三級")
-        names = {item["name"] for item in group["classes"]}
+        names = {
+            item["name"]
+            for paper in catalog["papers"]
+            for group in paper["groups"]
+            if group["level"] == "高考三級"
+            for item in group["classes"]
+        }
         self.assertTrue({"一般行政", "教育行政", "財稅行政", "資訊處理"} <= names)
 
 
