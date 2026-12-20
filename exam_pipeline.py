@@ -464,7 +464,7 @@ def normalize_subject_name(value):
     return re.sub(r"[（(].*", "", value or "").strip()
 
 
-def read_csv(path, subject, qtype, year=None)
+def read_csv(path, subject, qtype, year=None):
     """Read eligible multiple-choice source rows.
 
     subject='all' includes every subject while retaining the requested question type.
