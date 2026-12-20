@@ -8,7 +8,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from exam_pipeline import paper_key_for_row, parse_url
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_CSV = ROOT / "ExamQandA_Csv.csv"
@@ -46,14 +46,18 @@ def normalize_exam_level(value: str) -> str:
     return label
 
 
-def paper_key_from_row(row: dict[str, str]) -> str | None:
+def paper_key_from_row(row: dict[str, str], available_keys: set[str] | None = None) -> str | None:
+    """Match the variant-aware parser key, with legacy fallback for old indexes."""
     url = row.get("試題網址", "")
-    query = parse_qs(urlparse(url).query)
-    code = row.get("考試代碼", "").strip()
-    section = (query.get("s") or [""])[0].strip()
-    if not code or not section:
+    if not url:
         return None
-    return f"{code}_{section}"
+    variant_key = paper_key_for_row(row)
+    if available_keys is None or variant_key in available_keys:
+        return variant_key
+    code, _category, session, _kind = parse_url(url)
+    legacy_key = f"{code}_{session}" if code and session else ""
+    return legacy_key if legacy_key in available_keys else variant_key
+
 
 
 def build_catalog(root: Path = ROOT) -> dict:
@@ -64,10 +68,11 @@ def build_catalog(root: Path = ROOT) -> dict:
     if not isinstance(paper_index, list):
         raise ValueError("site/data/index.json must contain a JSON array")
 
+    available_keys = {paper.get("k", "") for paper in paper_index}
     raw: dict[str, dict[str, dict]] = defaultdict(dict)
     with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
-            key = paper_key_from_row(row)
+            key = paper_key_from_row(row, available_keys)
             if not key:
                 continue
             level_source = row.get("考試及等別", "").strip()
@@ -122,7 +127,7 @@ def build_catalog(root: Path = ROOT) -> dict:
     return {
         "schema_version": 1,
         "source": "ExamQandA_Csv.csv",
-        "matching_rule": "考試代碼 + 試題網址中的 s 參數",
+        "matching_rule": "試題與答案 PDF 完整網址組合；舊版索引以考試代碼 + 節次相容",
         "level_normalization": LEVEL_NORMALIZATION,
         "papers": papers,
     }
