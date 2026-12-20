@@ -5,7 +5,15 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const papers = JSON.parse(fs.readFileSync("site/data/index.json", "utf8"));
-const search = JSON.parse(fs.readFileSync("site/data/search_index.json", "utf8"));
+const manifestPath = "site/data/search_index_manifest.json";
+const search = fs.existsSync(manifestPath)
+  ? (() => {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+      return manifest.years.flatMap(year =>
+        JSON.parse(fs.readFileSync(`site/data/search_index/${year}.json`, "utf8"))
+      );
+    })()
+  : JSON.parse(fs.readFileSync("site/data/search_index.json", "utf8"));
 const special = JSON.parse(fs.readFileSync("site/data/special_questions.json", "utf8"));
 
 test("question search index covers exactly the ordinary practice bank", () => {
