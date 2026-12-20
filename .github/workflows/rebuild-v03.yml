@@ -68,7 +68,7 @@ jobs:
                       p.get("parsed_papers")==15919)
             print("Existing complete bank:", complete)
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                f.write("complete=" + str(complete).lower() + "\\n")
+                f.write("complete=" + str(complete).lower() + "\n")
             PY
           else
             echo "complete=false" >> "$GITHUB_OUTPUT"
