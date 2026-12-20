@@ -578,7 +578,7 @@ def parse_phase(work, ready, workers=0):
     """先讀快取；沒有快取的試卷用多個處理程序同時解析（預設最多 4 個，視電腦核心數）。"""
     from concurrent.futures import ProcessPoolExecutor, as_completed
     os.makedirs(os.path.join(work, "cache"), exist_ok=True)
-    results, todo = {}, []
+    results, todo, parse_errors = {}, [], []
     for item in ready:
         k, key, r0, qp, ap, qh, ah = item
         cp = cache_path(work, key, qh, ah)
@@ -608,7 +608,7 @@ def parse_phase(work, ready, workers=0):
                             json.dump(paper, f, ensure_ascii=False)
                     print(f"  解析 [{done}/{len(todo)}] {key}  完成", flush=True)
                 except Exception as e:
-                    print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
+                    parse_errors.append((key, str(e)))\n                    print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
     print(f"解析完成，共 {time.time() - t_all:.0f} 秒。")
     ordered = {it[1]: results[it[1]] for it in ready if it[1] in results}
     write_outputs(work, ordered)
@@ -618,49 +618,48 @@ def cmd_run(a):
     os.makedirs(os.path.join(work, "pdf"), exist_ok=True)
     rows = read_csv(a.csv, a.subject, a.type, a.year)
     groups = group_rows(rows)
-    keys = sorted(groups, key=lambda k: (groups[k][0]["考試年度"], k), reverse=True)
+    keys = sorted(groups, key=lambda key: (groups[key][0].get("考試年度", ""), key), reverse=True)
     if a.limit:
         keys = keys[:a.limit]
-    print(f"符合條件的列：{len(rows)}；去重後的不同試卷：{len(groups)}；本次處理：{len(keys)}")
+    print(f"符合條件的來源列：{len(rows)}；不同官方試題／答案 PDF 組合：{len(groups)}；本次處理：{len(keys)}")
     mpath = os.path.join(work, "manifest.csv")
     manifest = load_manifest(mpath)
-    state = {"verified": 0, "verify_rows": []}
-    ready, fails, aborted = [], 0, False
-    print("=== 第一階段：下載（已下載的會顯示「略過」，不會重抓）===")
+    ready, failed_keys, consecutive_fails, aborted = [], [], 0, False
+    print("=== 第一階段：下載（已下載的檔案會依 manifest 與本機檔案略過）===")
     try:
-        for i, k in enumerate(keys, 1):
-            key = f"{k[0]}_{k[1]}"
+        for i, key in enumerate(keys, 1):
             try:
-                qp, ap, qh, ah, new = download_group(key, groups[k], work, manifest, a.verify, state)
+                qp, ap, qh, ah, new = download_group(key, groups[key], work, manifest)
             except Exception as e:
                 print(f"  下載出錯：{e}")
-                qp = ap = None; new = 0
+                qp = ap = None
+                new = 0
             save_manifest(mpath, manifest)
             if qp and ap:
-                fails = 0
-                ready.append((k, key, groups[k][0], qp, ap, qh, ah))
-                print(f"下載 [{i}/{len(keys)}] {key}  " + (f"新下載 {new} 個檔案" if new else "已有檔案，略過"), flush=True)
+                consecutive_fails = 0
+                ready.append((key, key, groups[key][0], qp, ap, qh, ah))
+                print(f"下載 [{i}/{len(keys)}] {key}  " +
+                      (f"新下載 {new} 個檔案" if new else "已有檔案，略過"), flush=True)
             else:
-                fails += 1
+                failed_keys.append(key)
+                consecutive_fails += 1
                 print(f"下載 [{i}/{len(keys)}] {key}  失敗", flush=True)
-                if fails >= 3:
-                    print("連續 3 份下載失敗，可能是網路中斷。請檢查網路後，重新執行同一行指令（已下載的會自動略過）。")
+                if consecutive_fails >= 3:
+                    print("連續 3 組來源下載失敗，停止本年度批次；已完成的下載進度已保存。")
                     aborted = True
                     break
     except KeyboardInterrupt:
         save_manifest(mpath, manifest)
-        print("\n已中斷，下載進度已儲存。重新執行同一行指令即可接續（已下載的會略過）。")
-        return
-    if state["verify_rows"]:
-        with open(os.path.join(work, "verify_report.csv"), "w", encoding="utf-8-sig", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["paper", "類科A", "類科B", "試題檔相同", "答案檔相同"])
-            w.writerows(state["verify_rows"])
-    if aborted:
-        print("本次沒有進入解析，也沒有更動先前的輸出結果。")
-        return
-    print("=== 第二階段：解析（沒變動的試卷會直接用快取）===")
+        print("\\n已中斷，下載進度已儲存。重新執行同一指令即可續跑。")
+        raise SystemExit(130)
+
+    print("=== 第二階段：解析（使用版本與檔案雜湊相符的快取）===")
     parse_phase(work, ready, a.workers)
+    if failed_keys or aborted:
+        raise RuntimeError(
+            f"下載未完整：失敗 {len(failed_keys)} 組；"
+            f"已解析成功 {len(ready)} 組。重新執行相同年度即可續跑。"
+        )
 
 def cmd_parse(a):
     """只重跑解析：使用已下載的 PDF，不連網。"""
