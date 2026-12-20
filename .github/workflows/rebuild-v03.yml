@@ -1,22 +1,25 @@
-name: Rebuild question bank with parser v0.3.1
+name: Download and rebuild question bank with parser v0.3.1
 
-# Rebuilds are automatic only on the isolated integration branch when parser
-# inputs change. They commit generated data to that branch only, never deploy.
+# Download official question/answer PDFs, parse them, export website data,
+# and save resumable download state on the integration branch only.
 on:
   workflow_dispatch:
+    inputs:
+      year:
+        description: "民國年度（例如 115；all 表示不限年度）"
+        required: true
+        default: "115"
+        type: string
+      limit:
+        description: "最多處理幾份試卷；0 表示該年度全部"
+        required: true
+        default: "10"
+        type: string
   push:
     branches:
       - integration/exam-v2-parser-v03
     paths:
       - '.github/workflows/rebuild-v03.yml'
-      - 'exam_pipeline.py'
-      - 'coverage_audit.py'
-      - 'tests/test_exam_pipeline_scope.py'
-      - 'tests/test_coverage_audit.py'
-      - 'export_site.py'
-      - 'manual_fixes.json'
-      - 'ExamQandA_Csv.csv'
-      - 'work/pdf/**'
 
 permissions:
   contents: write
@@ -26,9 +29,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  rebuild:
+  download-parse:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -57,8 +60,44 @@ jobs:
       - name: Run browser answer-logic tests
         run: node tests/test_site_answer_logic.js
 
-      - name: Re-parse downloaded PDFs with v0.3
-        run: python exam_pipeline.py parse --subject all --workers 2
+      - name: Select download batch
+        id: batch
+        env:
+          INPUT_YEAR: ${{ inputs.year }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            YEAR="$INPUT_YEAR"
+            LIMIT="$INPUT_LIMIT"
+          else
+            YEAR="115"
+            LIMIT="10"
+          fi
+          if ! [[ "$YEAR" =~ ^([0-9]{3}|all)$ ]]; then
+            echo "year must be a three-digit ROC year or all"
+            exit 1
+          fi
+          if ! [[ "$LIMIT" =~ ^[0-9]+$ ]]; then
+            echo "limit must be a non-negative integer"
+            exit 1
+          fi
+          echo "year=$YEAR" >> "$GITHUB_OUTPUT"
+          echo "limit=$LIMIT" >> "$GITHUB_OUTPUT"
+          echo "Selected year=$YEAR, limit=$LIMIT"
+
+      - name: Download official PDFs and parse questions
+        run: |
+          ARGS=(run --csv ExamQandA_Csv.csv --subject all --workers 2)
+          if [ "${{ steps.batch.outputs.year }}" != "all" ]; then
+            ARGS+=(--year "${{ steps.batch.outputs.year }}")
+          fi
+          if [ "${{ steps.batch.outputs.limit }}" != "0" ]; then
+            ARGS+=(--limit "${{ steps.batch.outputs.limit }}")
+          fi
+          # Keep a small cross-class sample check on the first batch.
+          ARGS+=(--verify 3)
+          python exam_pipeline.py "${ARGS[@]}"
 
       - name: Export website data
         run: python export_site.py
@@ -69,17 +108,15 @@ jobs:
       - name: Audit source coverage
         run: python coverage_audit.py --subject all
 
-      - name: Commit rebuilt data
+      - name: Commit downloaded PDFs, resume manifest, parsed data and site export
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/cache work/output site/data site/excluded.csv site/check_long_stems.csv
+          git add work/pdf work/manifest.csv work/verify_report.csv work/cache work/output site/data site/excluded.csv site/check_long_stems.csv
           if git diff --cached --quiet; then
             echo "No generated data changes."
           else
-            git commit -m "Rebuild question bank with parser v0.3.1"
-            # Push only to the selected integration branch. Do not rebase
-            # feature commits onto main from this generated-data workflow.
+            git commit -m "Download and parse exam papers (ROC year ${{ steps.batch.outputs.year }})"
             if [ "$GITHUB_REF_NAME" != "integration/exam-v2-parser-v03" ]; then
               echo "Refusing to push generated data outside the integration branch."
               exit 1
