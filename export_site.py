@@ -20,11 +20,15 @@ ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:corr
 used = set()
 written_keys = set()
 legacy_key_by_paper = {}
+legacy_keys_seen = set()
 source_csv = "ExamQandA_Csv.csv"
 if os.path.isfile(source_csv):
     for source_row in read_csv(source_csv, "all", "測驗題"):
         code, _category, session, _kind = parse_url(source_row["試題網址"])
-        legacy_key_by_paper.setdefault(paper_key_for_row(source_row), f"{code}_{session}")
+        legacy_key = f"{code}_{session}"
+        if legacy_key not in legacy_keys_seen:
+            legacy_key_by_paper[paper_key_for_row(source_row)] = legacy_key
+            legacy_keys_seen.add(legacy_key)
 
 # Search index contains only ordinary practice questions; special-credit browse-only items stay separate.
 index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
