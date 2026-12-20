@@ -5,6 +5,7 @@
 import csv, json, os, sys, glob
 from site_answer_contract import build_site_answer_fields, special_credit_category
 from taxonomy_metadata import subject_id_for, question_taxonomy_defaults
+from exam_pipeline import read_csv, paper_key_for_row, parse_url
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join("work", "output", "papers")
 OUT = os.path.join("site", "data")
@@ -17,6 +18,11 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
         FIXES = json.load(open(cand, encoding="utf-8")); break
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
+written_keys = set()
+legacy_key_by_paper = {}
+for source_row in read_csv("ExamQandA_Csv.csv", "all", "測驗題"):
+    code, _category, session, _kind = parse_url(source_row["試題網址"])
+    legacy_key_by_paper.setdefault(paper_key_for_row(source_row), f"{code}_{session}")
 
 # Search index contains only ordinary practice questions; special-credit browse-only items stay separate.
 index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
@@ -29,7 +35,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     qs = []
     for q in p["questions"]:
         flags = q.get("flags", [])
-        fx = FIXES.get(f"{key}#{q['n']}")
+        fx = FIXES.get(f"{key}#{q['n']}") or FIXES.get(f"{legacy_key_by_paper.get(key, '')}#{q['n']}")
         if fx:                                   # 套用人工修正：只保留跟答案有關的 HARD 旗標
             used.add(f"{key}#{q['n']}")
             q = {**q, **fx}
@@ -77,6 +83,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     if not qs:
         continue
     total += len(qs)
+    written_keys.add(key)
     json.dump(qs, open(os.path.join(OUT, "papers", key + ".json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     subject = m.get("subject", "")
@@ -94,6 +101,9 @@ with open(os.path.join("site", "excluded.csv"), "w", encoding="utf-8-sig", newli
     w = csv.writer(f); w.writerow(["paper", "question", "reason"]); w.writerows(excluded)
 with open(os.path.join("site", "check_long_stems.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f); w.writerow(["paper", "question", "stem_length", "stem_start"]); w.writerows(longstem)
+for stale_path in glob.glob(os.path.join(OUT, "papers", "*.json")):
+    if os.path.basename(stale_path)[:-5] not in written_keys:
+        os.remove(stale_path)
 if longstem:
     print(f"提醒：{len(longstem)} 題題幹超過 350 字，請看 site/check_long_stems.csv（可能把短文誤當成題幹）")
 unused = sorted(set(FIXES) - used)
