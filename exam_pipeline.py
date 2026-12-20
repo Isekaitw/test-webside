@@ -459,12 +459,24 @@ def severity(flags):
     return "OK"
 
 # ---------------------------------------------------------------- 主流程
+def normalize_subject_name(value):
+    """Return the official subject's base name, excluding its parenthetical scope note."""
+    return re.sub(r"[（(].*", "", value or "").strip()
+
+
 def read_csv(path, subject, qtype):
+    """Read eligible multiple-choice source rows.
+
+    subject='all' includes every subject while retaining the requested question type.
+    The default CLI subject remains 法學知識與英文 for backward compatibility.
+    """
     rows = []
+    all_subjects = str(subject).strip().lower() in ("all", "*")
     with open(path, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            subj = re.sub(r"[（(].*", "", r["科目全名"]).strip()
-            if subj == subject and r["試題型態"] == qtype and r["測驗式試題答案網址"]:
+            subj = normalize_subject_name(r.get("科目全名", ""))
+            subject_matches = all_subjects or subj == subject
+            if subject_matches and r.get("試題型態") == qtype and r.get("測驗式試題答案網址"):
                 rows.append(r)
     return rows
 
@@ -668,7 +680,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "parse"])
     ap.add_argument("--csv", default="ExamQandA_Csv.csv")
-    ap.add_argument("--subject", default="法學知識與英文")
+    ap.add_argument("--subject", default="法學知識與英文", help="科目名稱；指定 all 可一次處理所有科目（仍受 --type 限制）")
     ap.add_argument("--type", default="測驗題")
     ap.add_argument("--work", default="work")
     ap.add_argument("--limit", type=int, default=0, help="只處理前 N 份不同試卷（測試用）")
