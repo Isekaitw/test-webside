@@ -100,8 +100,31 @@ json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 json.dump(special, open(os.path.join(OUT, "special_questions.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
-json.dump(search_index, open(os.path.join(OUT, "search_index.json"), "w", encoding="utf-8"),
+# Keep the search index in year-based shards so no single generated file
+# approaches GitHub's 100 MB per-file limit.
+search_by_year = {}
+for item in search_index:
+    search_by_year.setdefault(str(item.get("year", "unknown")), []).append(item)
+search_dir = os.path.join(OUT, "search_index")
+os.makedirs(search_dir, exist_ok=True)
+search_years = sorted(search_by_year)
+for year in search_years:
+    json.dump(search_by_year[year],
+              open(os.path.join(search_dir, year + ".json"), "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+for stale_path in glob.glob(os.path.join(search_dir, "*.json")):
+    if os.path.basename(stale_path)[:-5] not in search_by_year:
+        os.remove(stale_path)
+json.dump({"years": search_years, "count": len(search_index)},
+          open(os.path.join(OUT, "search_index_manifest.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
+# Retain the legacy single file for small fixtures and older consumers only.
+legacy_search_path = os.path.join(OUT, "search_index.json")
+if len(search_index) <= 100000:
+    json.dump(search_index, open(legacy_search_path, "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+elif os.path.exists(legacy_search_path):
+    os.remove(legacy_search_path)
 with open(os.path.join("site", "excluded.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f); w.writerow(["paper", "question", "reason"]); w.writerows(excluded)
 with open(os.path.join("site", "check_long_stems.csv"), "w", encoding="utf-8-sig", newline="") as f:
