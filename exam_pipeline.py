@@ -668,18 +668,24 @@ def cmd_parse(a):
     groups = group_rows(rows)
     manifest = load_manifest(os.path.join(work, "manifest.csv"))
     ready = []
-    for k, rs in groups.items():
+    missing = []
+    for key, rs in groups.items():
         r0 = rs[0]
-        qc, cq, sq, tq = parse_url(r0["試題網址"]); ac, ca, sa, ta = parse_url(r0["測驗式試題答案網址"])
+        qc, cq, sq, tq = parse_url(r0["試題網址"])
+        ac, ca, sa, ta = parse_url(r0["測驗式試題答案網址"])
         qp = os.path.join(work, "pdf", f"{qc}_{cq}_{sq}_{tq}.pdf")
         ap = os.path.join(work, "pdf", f"{ac}_{ca}_{sa}_{ta}.pdf")
         if os.path.exists(qp) and os.path.exists(ap):
-            ready.append((k, f"{k[0]}_{k[1]}", r0, qp, ap,
+            ready.append((key, key, r0, qp, ap,
                           manifest.get(r0["試題網址"], {}).get("sha256"),
                           manifest.get(r0["測驗式試題答案網址"], {}).get("sha256")))
-    ready.sort(key=lambda t: (t[2]["考試年度"], t[0]), reverse=True)
-    print(f"已下載、可解析的試卷：{len(ready)} 份（共 {len(groups)} 份）。")
+        else:
+            missing.append(key)
+    ready.sort(key=lambda t: (t[2].get("考試年度", ""), t[0]), reverse=True)
+    print(f"已下載、可解析的官方 PDF 組合：{len(ready)} 份（來源共 {len(groups)} 份；缺檔 {len(missing)} 份）。")
     parse_phase(work, ready, a.workers)
+    if missing:
+        raise RuntimeError(f"仍有 {len(missing)} 組 PDF 缺檔，請先執行 run 下載。")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
