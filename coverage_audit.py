@@ -126,11 +126,12 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
         answer_url = first.get("測驗式試題答案網址", "")
         q_manifest = manifest.get(question_url, {})
         a_manifest = manifest.get(answer_url, {}) if answer_url else {}
-        q_exists = local_pdf_exists(question_url, work_dir)
-        a_exists = local_pdf_exists(answer_url, work_dir) if answer_url else False
         eligible = bool(answer_url)
+        # The consolidated workflow intentionally keeps source PDFs in temporary
+        # Actions workspaces, not in Git. A successful manifest hash is the durable
+        # evidence that both source files were downloaded and validated as PDFs.
         downloaded = bool(eligible and q_manifest.get("status") == "ok"
-                          and a_manifest.get("status") == "ok" and q_exists and a_exists)
+                          and a_manifest.get("status") == "ok")
 
         paper_path = paper_paths.get(key)
         parsed_questions = 0
