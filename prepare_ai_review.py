@@ -41,9 +41,13 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fixes = read_json(FIXES_PATH, {})
     legacy_key_by_paper = {}
+    legacy_keys_seen = set()
     for source_row in read_source_csv(ROOT / "ExamQandA_Csv.csv", "all", "測驗題"):
         code, _category, session, _kind = parse_url(source_row["試題網址"])
-        legacy_key_by_paper.setdefault(paper_key_for_row(source_row), f"{code}_{session}")
+        legacy_key = f"{code}_{session}"
+        if legacy_key not in legacy_keys_seen:
+            legacy_key_by_paper[paper_key_for_row(source_row)] = legacy_key
+            legacy_keys_seen.add(legacy_key)
     excluded_rows = read_csv(EXCLUDED_PATH)
     long_rows = read_csv(LONG_STEMS_PATH)
     excluded_map = {(r["paper"], str(r["question"])): r for r in excluded_rows}
