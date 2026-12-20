@@ -56,6 +56,9 @@ python coverage_audit.py --subject all
 # 全科目小量測試：下載最新 10 份不同試卷，並抽查不同類科 PDF 是否一致
 python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --limit 10 --verify 3
 
+# 依年度分批下載（例如民國 115 年）；可改成 101～114
+python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --year 115 --workers 2
+
 # 全科目批次下載與解析（可中斷；重新執行相同指令會略過已完成下載）
 python exam_pipeline.py run --csv ExamQandA_Csv.csv --subject all --workers 2
 
