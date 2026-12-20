@@ -10,6 +10,9 @@ on:
     paths:
       - '.github/workflows/rebuild-v03.yml'
       - 'exam_pipeline.py'
+      - 'coverage_audit.py'
+      - 'tests/test_exam_pipeline_scope.py'
+      - 'tests/test_coverage_audit.py'
       - 'export_site.py'
       - 'manual_fixes.json'
       - 'ExamQandA_Csv.csv'
@@ -55,7 +58,7 @@ jobs:
         run: node tests/test_site_answer_logic.js
 
       - name: Re-parse downloaded PDFs with v0.3
-        run: python exam_pipeline.py parse --workers 2
+        run: python exam_pipeline.py parse --subject all --workers 2
 
       - name: Export website data
         run: python export_site.py
@@ -64,7 +67,7 @@ jobs:
         run: python prepare_ai_review.py
 
       - name: Audit source coverage
-        run: python coverage_audit.py
+        run: python coverage_audit.py --subject all
 
       - name: Commit rebuilt data
         run: |
