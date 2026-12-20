@@ -111,6 +111,22 @@ async function paper(k){
 }
 async function loadSearchIndex(){
   if(SEARCH_INDEX) return SEARCH_INDEX;
+  const manifestResponse=await fetch("data/search_index_manifest.json");
+  if(manifestResponse.ok){
+    const manifest=await manifestResponse.json();
+    if(!manifest || !Array.isArray(manifest.years)) throw new Error("搜尋索引清單格式不正確");
+    const shards=await Promise.all(manifest.years.map(async year=>{
+      const response=await fetch("data/search_index/"+encodeURIComponent(year)+".json");
+      if(!response.ok) throw new Error("搜尋索引分片 "+year+" HTTP "+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data)) throw new Error("搜尋索引分片格式不正確："+year);
+      return data;
+    }));
+    SEARCH_INDEX=shards.flat();
+    if(Number.isInteger(manifest.count) && SEARCH_INDEX.length!==manifest.count)
+      throw new Error("搜尋索引筆數與清單不一致");
+    return SEARCH_INDEX;
+  }
   const response=await fetch("data/search_index.json");
   if(!response.ok) throw new Error("HTTP "+response.status);
   const data=await response.json();
