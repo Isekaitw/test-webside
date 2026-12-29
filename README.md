@@ -145,4 +145,4 @@ Original PDFs are retained separately from parsed JSON:
 - Restore originals: `python scripts/restore_source_pdfs.py --year 115` or `--year all`
 - Create a verified yearly archive: `python scripts/archive_source_pdfs.py --work work --year 115`
 
-The first complete archive still needs the missing source PDFs downloaded. Current tracked files include 376 PDFs only; the complete official inventory contains 15,919 question/answer pairs. The full-bank v0.4 workflow is manual-dispatch only, so pushing code does not automatically start a large download.
+The first complete archive still needs the missing source PDFs downloaded. Current tracked files include 376 PDFs (188 pairs); 15,919 official pairs are listed, with one temporarily excluded in source_exclusions.json, leaving 15,918 active pairs. The full-bank v0.4 workflow is manual-dispatch only, so pushing code does not automatically start a large download.
