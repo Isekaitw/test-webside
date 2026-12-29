@@ -44,6 +44,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip pdfplumber
 
+      - name: Refresh official MOEX source inventory
+        run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
+
       - name: Compile Python modules
         run: python -m compileall -q .
 
@@ -67,9 +70,11 @@ jobs:
           manifest=json.load(open("site/data/search_index_manifest.json", encoding="utf-8"))
           index=json.load(open("site/data/index.json", encoding="utf-8"))
           website_questions=sum(int(item.get("n", 0)) for item in index)
-          complete=(p.get("source_papers")==15919 and
-                    p.get("downloaded_papers")==15919 and
-                    p.get("parsed_papers")==15919 and
+          from exam_pipeline import read_csv, group_rows
+          expected=len(group_rows(read_csv("ExamQandA_Csv.csv", "all", "測驗題")))
+          complete=(p.get("source_papers")==expected and
+                    p.get("downloaded_papers")==expected and
+                    p.get("parsed_papers")==expected and
                     manifest.get("count")==website_questions)
           print("Existing complete bank and matching search index:", complete)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -85,10 +90,19 @@ jobs:
           from exam_pipeline import read_csv, group_rows
           rows = read_csv("ExamQandA_Csv.csv", "all", "測驗題")
           groups = group_rows(rows)
-          assert len(rows) == 15919, f"Expected 15,919 eligible source rows, got {len(rows)}"
-          assert len(groups) == 15919, f"Expected 15,919 unique question/answer URL pairs, got {len(groups)}"
-          print(f"Verified {len(rows)} source pairs across all eligible subjects.")
+          assert rows and groups, "Official source inventory is empty."
+          years = {str(row.get("考試年度", "")).strip() for row in rows}
+          required = {str(year) for year in range(101, 116)}
+          assert required.issubset(years), f"Official source missing years: {sorted(required-years)}"
+          print(f"Verified {len(rows)} official source rows across {len(groups)} paper groups.")
           PY
+
+      - name: Publish refreshed official source CSV for downstream jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-source-csv
+          path: ExamQandA_Csv.csv
+          retention-days: 7
 
   reuse-artifacts:
     name: Reuse successful yearly artifacts from the first build
@@ -98,24 +112,11 @@ jobs:
     outputs:
       reusable: ${{ steps.check.outputs.reusable }}
     steps:
-      - name: Check whether all 15 yearly artifacts exist
+      - name: Require fresh downloads against the current official inventory
         id: check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_RUN_ID: "50596519857"
         run: |
-          if ! response=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?per_page=100"); then
-            echo "reusable=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          count=$(printf '%s' "$response" | python -c 'import json,sys; d=json.load(sys.stdin); names={a["name"] for a in d.get("artifacts",[]) if not a.get("expired")}; print(sum(f"year-{y}" in names for y in range(101,116)))')
-          if [ "$count" -eq 15 ]; then
-            echo "All yearly artifacts are available from run $SOURCE_RUN_ID."
-            echo "reusable=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Found $count/15 yearly artifacts; a fresh download is required."
-            echo "reusable=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "Reusable artifacts are disabled: yearly outputs must be rebuilt against the freshly downloaded official source CSV."
+          echo "reusable=false" >> "$GITHUB_OUTPUT"
 
   download-parse:
     name: Download and parse ROC ${{ matrix.year }}
@@ -133,6 +134,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: integration/exam-v2-parser-v03
+
+      - name: Download refreshed official source CSV
+        uses: actions/download-artifact@v4
+        with:
+          name: official-source-csv
+          path: .
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -185,6 +192,12 @@ jobs:
         with:
           ref: integration/exam-v2-parser-v03
 
+      - name: Download refreshed official source CSV
+        uses: actions/download-artifact@v4
+        with:
+          name: official-source-csv
+          path: .
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -226,7 +239,7 @@ jobs:
               "parsed_papers": p["parsed_papers"],
           }
           print(json.dumps({"expected": expected, **checks, "website_papers": p["website_papers"]}, ensure_ascii=False, indent=2))
-          assert expected == 15919, f"Unexpected eligible source count: {expected}"
+          assert expected > 0, f"Unexpected eligible source count: {expected}"
           assert all(value == expected for value in checks.values()), "Source, download and parse counts do not match."
           PY
 
