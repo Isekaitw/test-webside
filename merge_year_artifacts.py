@@ -94,10 +94,14 @@ def main():
         f.write("解析程式版本：0.3.1\n")
         f.write(f"合併年度數：{len(year_dirs)}\n")
 
+    from source_exclusions import excluded_url_pairs
+    exclusions = excluded_url_pairs()
     eligible_rows = 0
     with open("ExamQandA_Csv.csv", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            if row.get("試題型態") == "測驗題" and row.get("試題網址") and row.get("測驗式試題答案網址"):
+            pair = (row.get("試題網址", ""), row.get("測驗式試題答案網址", ""))
+            if (row.get("試題型態") == "測驗題" and row.get("試題網址")
+                    and row.get("測驗式試題答案網址") and pair not in exclusions):
                 eligible_rows += 1
 
     if len(copied_papers) != eligible_rows:
