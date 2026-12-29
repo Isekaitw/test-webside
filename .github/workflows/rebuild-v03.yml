@@ -169,8 +169,9 @@ jobs:
             work/output/papers/
             work/output/review_list.csv
             work/output/summary.txt
-          if-no-files-found: error
-          retention-days: 7
+          if-no-files-found: warn
+          retention-days: 90
+        if: always()
 
   merge-export:
     name: Merge all years, validate coverage and save website bank
