@@ -8,6 +8,12 @@ on:
     paths:
       - 'scripts/audit_existing_artifacts.py'
       - '.github/workflows/audit-existing-v03.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audit_existing_artifacts.py'
+      - '.github/workflows/audit-existing-v03.yml'
 
 permissions:
   contents: read
