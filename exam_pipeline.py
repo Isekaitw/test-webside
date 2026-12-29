@@ -487,6 +487,8 @@ def read_csv(path, subject, qtype, year=None):
     subject='all' includes every subject while retaining the requested question type.
     The default CLI subject remains 法學知識與英文 for backward compatibility.
     """
+    from source_exclusions import excluded_url_pairs
+    excluded_pairs = excluded_url_pairs()
     rows = []
     all_subjects = str(subject).strip().lower() in ("all", "*")
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -494,7 +496,9 @@ def read_csv(path, subject, qtype, year=None):
             subj = normalize_subject_name(r.get("科目全名", ""))
             subject_matches = all_subjects or subj == subject
             year_matches = year is None or str(r.get("考試年度", "")).strip() == str(year).strip()
-            if subject_matches and year_matches and r.get("試題型態") == qtype and r.get("測驗式試題答案網址"):
+            if (subject_matches and year_matches and r.get("試題型態") == qtype
+                    and r.get("測驗式試題答案網址")
+                    and (r.get("試題網址", ""), r.get("測驗式試題答案網址", "")) not in excluded_pairs):
                 rows.append(r)
     return rows
 
