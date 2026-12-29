@@ -9,9 +9,9 @@ class ParserV04ContractTests(unittest.TestCase):
 
     def test_multi_answer_tokens_are_preserved(self):
         parsed = exam_pipeline.parse_accepted_answer_notes(
-            "第1題答案為Ａ或Ｄ者均給分。第2題答案為ABC者均給分。"
+            "第1題答Ａ或Ｄ或AD者均給分。第2題答ABC者均給分。"
         )
-        self.assertEqual(parsed[1], ["A", "D"])
+        self.assertEqual(parsed[1], ["A", "D", "AD"])
         self.assertEqual(parsed[2], ["ABC"])
 
     def test_all_answers_accepted_is_distinct(self):
