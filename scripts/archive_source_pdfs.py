@@ -50,6 +50,12 @@ def build_archive(work, year, output_dir, max_asset_bytes=MAX_ASSET_BYTES):
         verified.append((path, actual))
     if missing:
         raise RuntimeError(f"{len(missing)} manifest-success PDFs are missing: {missing[:10]}")
+    recorded_names = {Path(r.get("file", "")).name for r in good}
+    untracked = sorted(
+        p.name for p in pdf_dir.glob(f"{year}*.pdf") if p.name not in recorded_names
+    )
+    if untracked:
+        raise RuntimeError(f"Found {len(untracked)} year PDFs absent from the manifest: {untracked[:10]}")
     if not verified:
         raise RuntimeError(f"No verified PDF files found for ROC year {year}")
 
