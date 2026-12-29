@@ -7,8 +7,13 @@ import csv
 import glob
 import json
 import os
+import sys
 from collections import defaultdict
-from exam_pipeline import read_csv, group_rows, parse_url
+
+# Running a script from scripts/ puts that directory, not the repository root,
+# on sys.path. The pipeline module lives at the repository root.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from exam_pipeline import read_csv, group_rows
 
 ARTIFACT_ROOT = "artifacts"
 REPORT_DIR = "audit-report"
