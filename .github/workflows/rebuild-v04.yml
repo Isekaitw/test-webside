@@ -4,15 +4,9 @@ name: Build complete question bank v0.4
 # The site exporter shards large search indexes by ROC year to keep files below GitHub limits.
 
 on:
+  # Full-bank download and rebuild is deliberately manual; ordinary code pushes
+  # run the lightweight regression workflow instead of downloading 15k+ papers.
   workflow_dispatch:
-  push:
-    branches:
-      - parser-v0.4
-    paths:
-      - '.github/workflows/rebuild-v04.yml'
-      - 'exam_pipeline.py'
-      - 'scripts/archive_source_pdfs.py'
-      - 'scripts/restore_source_pdfs.py'
 
 permissions:
   contents: write
