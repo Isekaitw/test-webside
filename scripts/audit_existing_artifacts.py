@@ -77,8 +77,32 @@ def main():
                         "error": str(exc),
                     })
 
-    parsed_by_urls = defaultdict(list)
+    # Every yearly artifact currently carries copies of some legacy JSONs.
+    # Deduplicate archive copies by their embedded paper key before counting records.
+    unique_records = {}
     for record in parsed_records:
+        key = record["key"]
+        if key not in unique_records:
+            record["artifact_copy_count"] = 1
+            record["artifact_copies_identical"] = True
+            unique_records[key] = record
+        else:
+            first = unique_records[key]["data"] or {}
+            other = record["data"] or {}
+            same = (
+                first.get("questions") == other.get("questions")
+                and first.get("expected_count") == other.get("expected_count")
+                and first.get("parser_version") == other.get("parser_version")
+                and first.get("meta", {}).get("question_url") == other.get("meta", {}).get("question_url")
+                and first.get("meta", {}).get("answer_url") == other.get("meta", {}).get("answer_url")
+                and first.get("meta", {}).get("question_sha256") == other.get("meta", {}).get("question_sha256")
+                and first.get("meta", {}).get("answer_sha256") == other.get("meta", {}).get("answer_sha256")
+            )
+            unique_records[key]["artifact_copy_count"] += 1
+            unique_records[key]["artifact_copies_identical"] = unique_records[key]["artifact_copies_identical"] and same
+
+    parsed_by_urls = defaultdict(list)
+    for record in unique_records.values():
         parsed_by_urls[(record["question_url"], record["answer_url"])].append(record)
 
     official_url_pairs = set()
@@ -155,10 +179,14 @@ def main():
             })
 
     unmatched_records = [
-        record for record in parsed_records
+        record for record in unique_records.values()
         if (record["question_url"], record["answer_url"]) not in official_url_pairs
     ]
     duplicate_json_count = sum(max(0, len(records) - 1) for pair, records in parsed_by_urls.items() if pair in official_url_pairs)
+    repeated_archive_copies = len(parsed_records) - len(unique_records)
+    unique_papers_with_parsed_json = sum(
+        1 for pair in official_url_pairs if parsed_by_urls.get(pair)
+    )
     expected_keys = set(source_groups)
     extra_parses = sorted(record["key"] for record in unmatched_records)
     fields = list(detail[0]) if detail else []
@@ -170,15 +198,18 @@ def main():
     summary = {
         "source_rows": len(source_rows),
         "official_source_paper_pairs": len(source_groups),
-        "existing_parsed_json_files": len(parsed_records),
-        "matched_parsed_json_files": len(parsed_records) - len(unmatched_records),
-        "duplicate_json_files_for_official_papers": duplicate_json_count,
-        "unmatched_parsed_json_files": len(unmatched_records),
+        "artifact_json_file_instances": len(parsed_records),
+        "unique_parsed_json_records_by_key": len(unique_records),
+        "repeated_archive_copies_of_same_key": repeated_archive_copies,
+        "unique_official_papers_with_parsed_json": unique_papers_with_parsed_json,
+        "duplicate_alias_records_for_official_papers": duplicate_json_count,
+        "unmatched_unique_parsed_json_records": len(unmatched_records),
+        "artifact_copy_conflicts": [r["key"] for r in unique_records.values() if not r["artifact_copies_identical"]],
         "duplicate_groups": duplicate_groups,
         "complete_pairs": status_counts["complete"],
         "status_counts": dict(sorted(status_counts.items())),
         "missing_or_incomplete_paper_keys": missing_parses,
-        "unmatched_parsed_json_keys": extra_parses,
+        "unmatched_unique_parsed_json_keys": extra_parses,
         "note": "Read-only audit: no PDF download, no parsing, no changes to existing question data."
     }
     with open(os.path.join(REPORT_DIR, "summary.json"), "w", encoding="utf-8") as f:
