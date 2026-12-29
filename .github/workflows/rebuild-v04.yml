@@ -81,7 +81,7 @@ jobs:
           archived_pdf_count=len(list(Path("work/pdf").glob("*.pdf")))
           # One official paper pair is currently known to be unavailable; require
           # all other source PDFs to be present before reusing the committed bank.
-          minimum_pdf_count=max(0, 2 * expected - 2)
+          minimum_pdf_count=2 * expected
           complete=(p.get("source_papers")==expected and
                     p.get("downloaded_papers")==expected and
                     p.get("parsed_papers")==expected and
