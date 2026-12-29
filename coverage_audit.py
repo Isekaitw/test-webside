@@ -26,6 +26,8 @@ def normalize_subject(value):
 
 def select_source_rows(rows, subject_filter="all", type_filter="測驗題"):
     """Filter CSV rows; keep rows without an answer URL so missing sources are visible."""
+    from source_exclusions import excluded_url_pairs
+    excluded_pairs = excluded_url_pairs()
     all_subjects = str(subject_filter).strip().lower() in ("all", "*")
     selected = []
     for row in rows:
@@ -33,7 +35,8 @@ def select_source_rows(rows, subject_filter="all", type_filter="測驗題"):
         base_subject = subject.split("（", 1)[0].split("(", 1)[0].strip()
         matches_subject = all_subjects or base_subject == subject_filter
         matches_type = row.get("試題型態", "") == type_filter
-        if matches_subject and matches_type and row.get("試題網址"):
+        pair = (row.get("試題網址", ""), row.get("測驗式試題答案網址", ""))
+        if matches_subject and matches_type and row.get("試題網址") and pair not in excluded_pairs:
             selected.append(row)
     return selected
 
@@ -214,7 +217,11 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
         status_counts[row["status"]] += 1
     subject_rows = [{"subject": name, **values} for name, values in sorted(subject_data.items())]
     year_rows = [{"year": year, **values} for year, values in sorted(year_data.items())]
+    from source_exclusions import load_source_exclusions
+    source_exclusion_records = load_source_exclusions()
     summary = {
+        "excluded_source_papers": len(source_exclusion_records),
+        "source_exclusions": source_exclusion_records,
         "scope": {
             "subject_filter": subject_filter,
             "question_type_filter": type_filter,
