@@ -74,7 +74,7 @@ def main() -> int:
 
     print(
         f"已同步考選部官方資料集 170565：{row_count:,} 列，"
-        f"含答案網址的測驗題 {eligible_count:, 組，"
+        f"含答案網址的測驗題 {eligible_count:,} 組，"
         f"涵蓋民國 {min(map(int, years))}～{max(map(int, years))} 年。"
     )
     print(f"來源：{OFFICIAL_CSV_URL}")
