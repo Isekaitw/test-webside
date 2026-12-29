@@ -2,7 +2,9 @@ import csv
 import hashlib
 import importlib.util
 import json
+import shutil
 import tempfile
+from unittest import mock
 import unittest
 import zipfile
 from pathlib import Path
@@ -13,6 +15,11 @@ SPEC = importlib.util.spec_from_file_location(
 )
 ARCHIVER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ARCHIVER)
+RESTORE_SPEC = importlib.util.spec_from_file_location(
+    "restore_source_pdfs", ROOT / "scripts" / "restore_source_pdfs.py"
+)
+RESTORER = importlib.util.module_from_spec(RESTORE_SPEC)
+RESTORE_SPEC.loader.exec_module(RESTORER)
 
 
 class SourcePdfArchiveTests(unittest.TestCase):
@@ -61,6 +68,34 @@ class SourcePdfArchiveTests(unittest.TestCase):
             self.assertGreater(len(outputs), 1)
             self.assertTrue(all(p.name.startswith("source-pdfs-115.zip.part") for p in outputs))
             self.assertTrue(all(p.stat().st_size <= 100 for p in outputs))
+
+
+    def test_restore_reassembles_split_assets_and_verifies_hashes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            work, data, digest = self.make_work(root)
+            assets, _ = ARCHIVER.build_archive(
+                work, "115", root / "assets", max_asset_bytes=100
+            )
+            target_work = root / "restored"
+            target_work.mkdir()
+
+            def fake_gh_download(command, text, capture_output):
+                destination = Path(command[command.index("--dir") + 1])
+                destination.mkdir(parents=True, exist_ok=True)
+                for asset in assets:
+                    shutil.copy2(asset, destination / asset.name)
+                return type("Result", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+            with mock.patch.object(RESTORER.subprocess, "run", side_effect=fake_gh_download):
+                count = RESTORER.restore_year("115", target_work, "source-pdf-archive-v1")
+
+            restored_pdf = target_work / "pdf" / "115080_383_0401_Q.pdf"
+            self.assertEqual(count, 1)
+            self.assertEqual(restored_pdf.read_bytes(), data)
+            self.assertEqual(hashlib.sha256(restored_pdf.read_bytes()).hexdigest(), digest)
+            with (target_work / "manifest.csv").open(encoding="utf-8-sig", newline="") as f:
+                self.assertEqual(len(list(csv.DictReader(f))), 1)
 
     def test_manifest_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
