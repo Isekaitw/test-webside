@@ -81,22 +81,38 @@ def save_manifest(path, d):
             w.writerow({k: r.get(k, "") for k in cols})
 
 def get_file(url, work, manifest, tag):
-    """回傳 (本機路徑, sha256)；已下載過就直接用。"""
+    """Return a verified local PDF; avoid filename collisions between distinct official URLs."""
     code, c, s, t = parse_url(url)
-    fn = f"{code}_{c}_{s}_{t}.pdf"
+    base_fn = f"{code}_{c}_{s}_{t}.pdf"
+    row = manifest.get(url) or {}
+    fn = row.get("file") or base_fn
+
+    # Different official URLs can share the same code/category/subject/type tuple.
+    # Keep each source independently addressable instead of silently overwriting a PDF.
+    collisions = [
+        other_url for other_url, other in manifest.items()
+        if other_url != url and other.get("file") == fn and other.get("status") == "ok"
+    ]
+    if collisions:
+        suffix = sha256(url.encode("utf-8"))[:10]
+        fn = f"{code}_{c}_{s}_{t}_{suffix}.pdf"
+
     dest = os.path.join(work, "pdf", fn)
-    row = manifest.get(url)
-    if row and row.get("status") == "ok" and os.path.exists(dest):
-        return dest, row["sha256"]
+    if row.get("status") == "ok" and os.path.exists(dest):
+        actual = sha256(open(dest, "rb").read())
+        if not row.get("sha256") or actual == row["sha256"]:
+            return dest, actual
+        print(f"  本機 PDF 雜湊與 manifest 不符，重新下載：{fn}")
+
     data = fetch(url, dest)
     if data is None:
         manifest[url] = {"url": url, "file": fn, "status": "failed",
                          "downloaded_at": datetime.now().isoformat(timespec="seconds")}
         return None, None
-    h = sha256(data)
-    manifest[url] = {"url": url, "file": fn, "sha256": h, "bytes": len(data), "status": "ok",
+    digest = sha256(data)
+    manifest[url] = {"url": url, "file": fn, "sha256": digest, "bytes": len(data), "status": "ok",
                      "downloaded_at": datetime.now().isoformat(timespec="seconds")}
-    return dest, h
+    return dest, digest
 
 # ---------------------------------------------------------------- 解析：試題
 def cluster_lines(ws, tol=3.0):
@@ -167,6 +183,7 @@ def fill_blank(stem_raw):
     return clean(stem_raw)
 
 def parse_exam(path):
+    # v0.4 intentionally preserves the v0.2 question/stem extraction core unchanged.
     lines, first_text = read_lines(path)
     m = re.search(r"共\s*(\d+)\s*題", first_text)
     expected = int(m.group(1)) if m else None
@@ -676,8 +693,10 @@ def cmd_parse(a):
         r0 = rs[0]
         qc, cq, sq, tq = parse_url(r0["試題網址"])
         ac, ca, sa, ta = parse_url(r0["測驗式試題答案網址"])
-        qp = os.path.join(work, "pdf", f"{qc}_{cq}_{sq}_{tq}.pdf")
-        ap = os.path.join(work, "pdf", f"{ac}_{ca}_{sa}_{ta}.pdf")
+        q_file = manifest.get(r0["試題網址"], {}).get("file") or f"{qc}_{cq}_{sq}_{tq}.pdf"
+        a_file = manifest.get(r0["測驗式試題答案網址"], {}).get("file") or f"{ac}_{ca}_{sa}_{ta}.pdf"
+        qp = os.path.join(work, "pdf", q_file)
+        ap = os.path.join(work, "pdf", a_file)
         if os.path.exists(qp) and os.path.exists(ap):
             ready.append((key, key, r0, qp, ap,
                           manifest.get(r0["試題網址"], {}).get("sha256"),
