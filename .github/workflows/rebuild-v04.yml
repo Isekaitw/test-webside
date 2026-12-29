@@ -82,11 +82,17 @@ jobs:
           index=json.load(open("site/data/index.json", encoding="utf-8"))
           website_questions=sum(int(item.get("n", 0)) for item in index)
           from exam_pipeline import read_csv, group_rows
+          from pathlib import Path
           expected=len(group_rows(read_csv("ExamQandA_Csv.csv", "all", "測驗題")))
+          archived_pdf_count=len(list(Path("work/pdf").glob("*.pdf")))
+          # One official paper pair is currently known to be unavailable; require
+          # all other source PDFs to be present before reusing the committed bank.
+          minimum_pdf_count=max(0, 2 * expected - 2)
           complete=(p.get("source_papers")==expected and
                     p.get("downloaded_papers")==expected and
                     p.get("parsed_papers")==expected and
-                    manifest.get("count")==website_questions)
+                    manifest.get("count")==website_questions and
+                    archived_pdf_count >= minimum_pdf_count)
           print("Existing complete bank and matching search index:", complete)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("complete=" + str(complete).lower() + "\n")
@@ -154,8 +160,8 @@ jobs:
 
   download-parse:
     name: Download and parse ROC ${{ matrix.year }}
-    needs: [test, reuse-artifacts]
-    if: needs.test.outputs.complete != 'true' && needs.reuse-artifacts.outputs.reusable != 'true'
+    needs: [test, prepare-source-archive, reuse-artifacts]
+    if: needs.test.outputs.complete != 'true' && needs.prepare-source-archive.result == 'success' && needs.reuse-artifacts.outputs.reusable != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
