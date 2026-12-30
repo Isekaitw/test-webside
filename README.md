@@ -132,3 +132,17 @@ python coverage_audit.py --subject all
 - [最新進度](md/08_status_and_todo.md)
 
 正式合併與部署仍需使用者明確指示。
+
+
+## Parser v0.4 and original PDF archive
+
+The integration development branch `parser-v0.4` contains parser v0.4.0. It preserves the v0.2 question/stem extraction function and adds the v0.3.1 official answer-note, multi-answer and correction-reason handling. See [md/22_parser_v04.md](md/22_parser_v04.md) for the version contract and archive workflow.
+
+Original PDFs are retained separately from parsed JSON:
+- Local working copies: `work/pdf/`
+- Source URL / SHA-256 ledger: `work/manifest.csv`
+- Persistent project archive: GitHub Release asset set `source-pdf-archive-v1`, split by ROC year
+- Restore originals: `python scripts/restore_source_pdfs.py --year 115` or `--year all`
+- Create a verified yearly archive: `python scripts/archive_source_pdfs.py --work work --year 115`
+
+The first complete archive still needs the missing source PDFs downloaded. Current tracked files include 376 PDFs (188 pairs); 15,919 official pairs are listed, with one temporarily excluded in source_exclusions.json, leaving 15,918 active pairs. The full-bank v0.4 workflow is manual-dispatch only, so pushing code does not automatically start a large download.
