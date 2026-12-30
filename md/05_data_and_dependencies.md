@@ -22,12 +22,12 @@
 
 ## 2. 腳本輸出
 
-### v0.4 內容去重補充（開發分支）
+### v0.4 內容去重補充（已合併至 parser-v0.4）
 
 - `work/manifest.csv` 仍以官方 URL 為鍵；多個 URL 可以指向同一個 `work/pdf/sha256/<hash>.pdf`。
 - 試題與答案 PDF 各自以 SHA-256 識別；只有兩者雜湊都相同，才共用同一份解析結果。
 - 解析 JSON 的 `meta.sources[]` 保留所有官方考試／類科來源列；`meta.key` 是該內容配對的 canonical key。
-- `site/data/index.json` 以 `source_keys[]` 將所有來源 key 對應到唯一網站試卷；exam catalog 依此保留所有類科。
+- `site/data/index.json` 以 `source_keys[]` 將所有來源 key 對應到唯一網站試卷，並以 `sources[]` 保存完整官方來源列；exam catalog 依此保留所有類科。
 - 年度 archive 內相同 PDF 只封存一次，manifest 仍逐 URL 保留紀錄。
 - 詳細規則見 [23_content_hash_dedup.md](23_content_hash_dedup.md)。此設計已合併至 `parser-v0.4`（PR #16）；尚未重建完整題庫，也未合併至 `main` 或部署正式網站。
 
@@ -39,7 +39,7 @@
 就是 `build_paper` 的結果。**鍵由檔案內容雜湊與 `PARSER_VERSION` 決定**。
 
 ### `work/output/papers/{key}.json`（每份試卷）
-- `meta`：`key, exam, level, year, subject, question_url, answer_url, question_sha256, answer_sha256, note`。`level` 取該組第一列，同一份試卷若在多個等級重複，只記第一個。
+- `meta`：`key, exam, level, year, subject, question_url, answer_url, question_sha256, answer_sha256, note, sources[]`。`sources[]` 保留所有對應的官方考試／類科來源列；頂層欄位代表 canonical 來源。`level` 取該組第一列，同一份試卷若在多個等級重複，只記第一個。
 - `expected_count`、`parser_version`、`paper_flags[]`。
 - `questions[]`：`n`（題號）、`stem`、`options[]`、`labels[]`（A～E）、`method`（切選項方法：`marker`／`marker_cluster`／`lines`／`lines_single`）、`flags[]`、`answer`（單一字母或 null）、`accepted_answers[]`（可接受答案；更正題可多個或 `["ALL"]`）、可選的 `answer_set`（複選題）、可選的 `passage`（短文）、失敗時的 `raw`（原始文字前 300 字）。
 - 目前**沒有** `exp`（詳解）、`law`（法條）、`topic`（考點）欄位；網站原型的資料結構預留了這些位置的概念，但 JSON 尚未有。
