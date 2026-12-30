@@ -143,3 +143,14 @@
 - 修正後：選擇單一年份時，改用 parser-v0.4 分支中已提交的 `ExamQandA_Csv.csv`，先驗證必要欄位及 101–115 年均存在，不再要求 runner 即時連線考選部；選擇 `all` 時仍會更新即時官方清單，以維持全量重建的新鮮度。
 - 已確認 parser-v0.4 分支存在 `ExamQandA_Csv.csv`（28,004,937 bytes）；但 PR #6 合併後尚未有新的 v0.4 workflow run，因此單年度備援路徑尚未經 Actions 實際驗證。
 - **目前狀態：** 流程修正已合併，101 年尚未重新啟動；沒有新增下載、解析或 PDF 封存成果。下一步重新執行 `year=101)，檢查來源 CSV 驗證、PDF 下載、解析及封存。
+
+
+## 2026-12-30 PR #5 合併後最新狀態（文件同步）
+
+- PR [#5](https://github.com/Isekaitw/test-webside/pull/5) 已合併至 `main`，merge commit：`19cbd7d05527316a71028fbea4d6e63f761f7d6b`。
+- `.github/workflows/rebuild-v04.yml` 已存在於預設分支；GitHub Actions 可提供手動 `workflow_dispatch` 年度選擇（`all`、101–115）。
+- 單年度執行不會觸發完整題庫 merge/export；完整 `all` 才會進行全庫合併／匯出。
+- PR [#6](https://github.com/Isekaitw/test-webside/pull/6) 已合併，merge commit：`c4f331c977f0877fa9274ead2148abe7b5448736`。單年度來源清單改用 parser-v0.4 分支已提交的官方 CSV 快照，並驗證必要欄位及 101–115 年涵蓋範圍；`all` 仍刷新即時來源。
+- **目前執行狀態：** PR #6 合併後尚未取得新的 workflow run；101 年下載、解析、PDF 封存均尚未開始／尚無新成果。先前 run [52648079341](https://github.com/Isekaitw/test-webside/actions/runs/52648079341) 在即時來源更新步驟因 runner 網路錯誤失敗，不能視為年度解析失敗。
+- 下一步：在 GitHub Actions 手動執行 `Build complete question bank v0.4`，選擇 `101`；確認 run 開始後再檢查來源快照驗證、PDF 下載、解析與封存結果。
+- **版本與發布界線：** parser 版本仍為 v0.4.0；流程已可手動選年不代表 101 年已建置，也不代表網站正式題庫已從 v0.2 更新或發布。
