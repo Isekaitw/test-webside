@@ -1,5 +1,22 @@
 # 08 目前進度與待辦
 
+
+## 2026-12-30 內容去重開發進度（feature/content-hash-dedup）
+
+已新增內容雜湊去重方案，尚待 GitHub Actions CI 與完整題庫重建驗收：
+
+- 下載後以 PDF SHA-256 儲存至內容定址路徑；manifest 仍逐 URL 保留。
+- parser 依試題與答案兩個 SHA-256 配對合併，解析一次，meta.sources 保留全部來源列。
+- 年度 artifact 合併時再處理跨年度相同內容；解析內容不一致會中止，不會覆蓋。
+- exporter、exam catalog、coverage audit 已調整為支援 canonical key 與多個來源 key。
+- 年度 PDF archive 改為每份 archive 內相同 SHA-256 只封存一次；舊 archive 格式仍可還原。
+- 新增 parser、archive、catalog、coverage、跨年度 artifact merge 的回歸測試。
+- parser 抽取題幹／選項／答案的邏輯未變，暫不變更 PARSER_VERSION 0.4.0。
+
+**目前尚未完成：** CI 尚未驗證；尚未重新跑 101–115 年題庫；尚未更新正式網站資料。不要將開發分支的程式碼視為已套用到 main 或已發布題庫。
+
+
+
 > 快照：2026-12-29。此頁已補入 12/20–12/29 全年度批次下載核對結果；架構細節見 [20](20_project_architecture.md)，開發順序見 [21](21_development_roadmap.md)。
 
 ## 1. 正式 main
