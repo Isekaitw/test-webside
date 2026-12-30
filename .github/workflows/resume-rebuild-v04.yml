@@ -1,0 +1,148 @@
+name: Resume question-bank merge from saved yearly artifacts
+
+on:
+  # Resume a specific prior run without downloading or parsing source PDFs again.
+  # Commit message format: [resume-rebuild-v04:RUN_ID]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Run ID containing the 15 successful yearly artifacts"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: complete-question-bank-v04
+  cancel-in-progress: false
+
+jobs:
+  resume-merge:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[resume-rebuild-v04:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Resolve source run ID
+        id: source
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RUN_ID: ${{ inputs.source_run_id }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RUN_ID="$INPUT_RUN_ID"
+          else
+            RUN_ID="$(printf '%s' "$COMMIT_MESSAGE" | grep -oE '\\[resume-rebuild-v04:[0-9]+\\]' | grep -oE '[0-9]+' | head -n1)"
+          fi
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "A valid source run ID is required."; exit 1; }
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "Reusing artifacts from run $RUN_ID."
+
+      - name: Check out parser integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: parser-v0.4
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Download original official inventory from source run
+        uses: actions/download-artifact@v4
+        with:
+          name: official-source-csv
+          path: .
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download all 15 successful yearly parse artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: year-*
+          path: artifacts
+          merge-multiple: false
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify all yearly artifacts are present
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          expected = {f"year-{year}" for year in range(101, 116)}
+          root = Path("artifacts")
+          actual = {p.name for p in root.iterdir() if p.is_dir()} if root.exists() else set()
+          missing = sorted(expected - actual)
+          assert not missing, f"Missing yearly artifacts: {missing}"
+          print(f"Verified all {len(expected)} annual artifacts.")
+          PY
+
+      - name: Merge all years
+        run: python merge_year_artifacts.py
+
+      - name: Export complete website question bank
+        run: python export_site.py
+
+      - name: Rebuild official exam and class catalog
+        run: python scripts/build_exam_catalog.py
+
+      - name: Audit all official source variants
+        run: python coverage_audit.py --subject all
+
+      - name: Require complete source, download and deduplicated parse coverage
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
+          expected = p["eligible_papers"]
+          unique_expected = p["unique_content_papers"]
+          print(json.dumps({
+              "eligible_source_papers": expected,
+              "source_papers": p["source_papers"],
+              "downloaded_papers": p["downloaded_papers"],
+              "unique_content_papers": unique_expected,
+              "parsed_papers": p["parsed_papers"],
+              "website_papers": p["website_papers"],
+              "duplicate_source_pairs": p["duplicate_source_pairs"],
+              "website_questions": p["website_questions"],
+          }, ensure_ascii=False, indent=2))
+          assert expected > 0, f"Unexpected eligible source count: {expected}"
+          assert p["source_papers"] == expected, "Official source rows and eligible source count do not match."
+          assert p["downloaded_papers"] == expected, "Not every eligible source has a downloaded PDF pair."
+          assert 0 < unique_expected <= expected, "Unique PDF content count is outside the eligible source range."
+          assert p["parsed_papers"] == unique_expected, "Parsed unique PDF content count does not match SHA-256 deduplicated content."
+          assert p["website_papers"] <= p["parsed_papers"], "Website paper count exceeds parsed unique content count."
+          PY
+
+      - name: Commit completed question bank and audit reports
+        env:
+          BRANCH: parser-v0.4
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage site/data site/excluded.csv site/check_long_stems.csv
+          if git diff --cached --quiet; then
+            echo "No generated data changes."
+            exit 0
+          fi
+          git commit -m "Complete question bank from saved yearly artifacts"
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH"
+            git rebase "origin/$BRANCH"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
+              echo "Question bank and audit reports pushed successfully."
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          echo "Unable to push completed question bank after 3 attempts."
+          exit 1
