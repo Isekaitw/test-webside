@@ -54,3 +54,12 @@
 - GitHub Actions 可在 runner 上使用已提交的 PDF、CSV、程式及修正檔完成解析與匯出；本機也可執行相同指令。助理不會直接操作使用者的 Windows 電腦。
 - 使用者電腦：Windows、PowerShell 5.1、Python 3.12、`pdfplumber` 0.11.11。`[使用者]`
 - 專案資料夾最初放在 OneDrive 桌面下，助理建議搬到不同步位置（是否已搬**未知**）。`[使用者]`
+
+
+## 5. 2026-12-17 PR #2 分支架構補充
+
+PR #2 的未合併分支新增兩個前端模組：storage-v2.js 負責 exam_v1 備份遷移、schema 驗證、attempt/session 儲存；learning-analytics.js 負責事件聚合、進步曲線、錯題、待加強提示及規則推薦。另新增 taxonomy.json 與人工分類 queue／importer／batch 工具。這些功能目前只存在 feature/exam-v2-storage 分支，不代表 main 或正式網站已上線。PR #1 特殊給分題瀏覽專區則在另一分支 feature/parser-v03-multiselect。兩個 PR 都維持 draft、未合併、未部署。
+
+## 6. 統一架構基準
+
+本文件保留原始模組說明與設計理由；跨 PR 的實際檔案樹、資料流、main／PR #1／PR #2 差異及文件責任，請以 [20_project_architecture.md](20_project_architecture.md) 為準。後續開發順序請以 [21_development_roadmap.md](21_development_roadmap.md) 為準。

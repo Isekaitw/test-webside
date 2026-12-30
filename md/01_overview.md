@@ -65,3 +65,12 @@
 | 7 | 涵蓋「所有國考」 | 調整為「選定範圍完整」 | 工作量與品質風險 |
 
 詳細理由見 [06 決策](06_decisions.md)。
+
+
+## 7. 2026-12-17 狀態補充
+
+本文件前述進度段落是歷史紀錄，不代表目前分支狀態。最新題庫基準與 PR #1／PR #2 功能狀態請以 [PROJECT_INDEX.md](PROJECT_INDEX.md) 及 [08_status_and_todo.md](08_status_and_todo.md) 為準。PR #2 已在獨立分支加入學習資料 v2、作答事件及分析初版，但仍未合併或部署；AI 詳解、AI 選項分析、帳號、雲端同步、付款及訂閱仍未實作。
+
+## 8. 文件基準與開發路線圖（2026-12-17）
+
+跨分支架構與文件責任以 [20_project_architecture.md](20_project_architecture.md) 為準；接下來的開發階段與驗收條件以 [21_development_roadmap.md](21_development_roadmap.md) 為準。最新功能狀態只更新於 [08_status_and_todo.md](08_status_and_todo.md)。

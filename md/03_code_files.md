@@ -1,5 +1,7 @@
 # 03 程式檔案與職責
 
+> 更新基準：PR #2 feature/exam-v2-storage。本文區分 main 與未合併分支；分支實作不代表正式網站已上線。
+
 返回 [PROJECT_INDEX](PROJECT_INDEX.md)｜相關：[04 流程](04_workflows.md)、[05 資料與依賴](05_data_and_dependencies.md)
 
 > 本文只描述職責，不複製程式碼。行號會隨修改變動，請以目前檔案為準`[程式碼]`。修改程式後請更新本文。
@@ -62,11 +64,12 @@
 - `FIG_RE`、`GAP`、各種門檻（寬間距 8、折行 18、群集容差 3、題號位置容差 8…）都是**經驗值**，只在手上看過的試卷上驗證過。
 - 助理端與使用者電腦端的檔案是否逐位元組相同**未驗證**。
 
-## 2. `site/index.html`（目前網站前端）
+## 2. site/index.html（網站前端；PR #2 分支已擴充）
 單頁靜態 HTML（CSS＋JavaScript），從 `site/data/index.json` 讀取試卷索引，再依需要載入 `site/data/papers/{試卷鍵}.json`。題庫由 `export_site.py` 產生。
-- **主要功能：** 首頁選年度／考試等級／試卷；整份依序作答；隨機抽題；今日複習；錯題本；統計；關於。
+- **主要功能：** 首頁選年度／考試等級／試卷；整份依序作答；隨機抽題；今日複習；錯題本；統計；關於。PR #2 分支另接入事件式統計、進步曲線、題目級待加強提示及規則推薦。
 - **作答：** 可選「確定」或「用猜的」；選答案後即時批改並顯示官方答案；多個可接受答案均可判對。
-- **狀態保存：** 使用瀏覽器 `localStorage`，鍵名為 `exam_v1`；不需登入，但清除瀏覽器資料或更換裝置可能失去紀錄。
+- **main：** 使用 localStorage 的 exam_v1。
+- **PR #2：** 使用 storage-v2.js 安全遷移至 exam_v2；備份原始 exam_v1 到 exam_v1_backup，保留原鍵不刪除。新資料包含 question_state、attempts、sessions、legacy_summary 與 migration metadata。
 - **功能插槽：** `CONFIG.FEATURES` 與 `PLUGINS` 預留詳解、法條、考點熱度、雲端同步及進階功能，目前均關閉。
 - **回報：** `REPORT_URL` 尚未設定，現階段只顯示題號。
 - **限制：** 尚無 PWA manifest／service worker、帳號、雲端同步或付款功能；尚未完成手機與桌面瀏覽器驗收。
@@ -87,3 +90,20 @@
 - `.github/workflows/rebuild-v02.yml` 手動觸發 v0.2 解析與網站匯出，成功後提交產出回 `main`。
 - Actions run `48950475971` 已成功完成此流程。
 
+
+
+## 5. PR #2 新增模組（未合併分支）
+
+| 檔案 | 職責 | 狀態 |
+|---|---|---|
+| site/storage-v2.js | exam_v1 備份、schema 驗證、安全遷移、session／attempt 寫入及儲存保護；attempt 必須屬於場次題目清單且不超過場次題數 | 已接入 PR #2，Node 測試 |
+| site/learning-analytics.js | 從 legacy baseline 與新 attempts 計算統計、時間序列、錯題、待加強提示及推薦；弱點彙整採單次分組，topic 分析再次排除非計分事件 | 已接入 PR #2，Node 測試 |
+| site/data/taxonomy.json | 官方命題大綱分類樹及適用科目設定 | 已加入 PR #2；逐題標註尚未開始 |
+| taxonomy_metadata.py | 科目名稱正規化及新題目 metadata 預設值 | 已加入 PR #2，Python 測試 |
+| scripts/build_topic_review_queue.py | 產生可人工核對的計分題分類清單 | 已加入 PR #2 |
+| scripts/import_topic_annotations.py | 驗證人工標註 CSV，要求時區、唯一題號及必要審查欄位，原子輸出 JSONL sidecar | 已加入 PR #2，Python 測試 |
+| scripts/reconcile_topic_annotations.py | 比對已驗證 sidecar 與網站題庫，輸出 candidates／conflicts／unchanged 報告；保留既有非預設標籤，不改正式題庫 | 已加入 PR #2，Python 測試 |
+| scripts/split_topic_review_batches.py | 按科目及穩定題號分割審核批次 | 已加入 PR #2 |
+| tests/test_* | 儲存、分析、網站語法、taxonomy、匯入、reconciliation 及分批測試 | 最新 CI run 50007002760：Node 36 項、Python 32 項通過 |
+
+PR #2 仍是 draft PR，尚未合併或部署。特殊給分題瀏覽專區屬 PR #1，不能描述為 PR #2 或 main 已有功能。

@@ -1,0 +1,44 @@
+name: Validate parser v0.4
+
+on:
+  push:
+    branches:
+      - parser-v0.4
+    paths:
+      - 'exam_pipeline.py'
+      - 'tests/**'
+      - '.github/workflows/test-v04.yml'
+  pull_request:
+    branches:
+      - integration/exam-v2-parser-v03
+    paths:
+      - 'exam_pipeline.py'
+      - 'tests/**'
+      - '.github/workflows/test-v04.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install parser dependency
+        run: python -m pip install --upgrade pip pdfplumber
+      - name: Compile Python modules
+        run: python -m compileall -q .
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Run browser and data contract tests
+        run: |
+          node tests/test_site_answer_logic.js
+          node tests/test_search_index.js
+          node tests/test_learning_analytics.js
+          node tests/test_site_script_syntax.js

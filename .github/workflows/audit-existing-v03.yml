@@ -1,0 +1,55 @@
+name: Audit existing parsed question bank
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/exam-v2-parser-v03
+    paths:
+      - 'scripts/audit_existing_artifacts.py'
+      - '.github/workflows/audit-existing-v03.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audit_existing_artifacts.py'
+      - '.github/workflows/audit-existing-v03.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    name: Compare existing PDFs and parsed JSON with official inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/exam-v2-parser-v03
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download existing yearly artifacts only
+        uses: actions/download-artifact@v4
+        with:
+          pattern: year-*
+          path: artifacts
+          merge-multiple: false
+          run-id: 52433441536
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compare against the checked-in official inventory
+        run: python scripts/audit_existing_artifacts.py
+
+      - name: Upload comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: existing-bank-audit
+          path: audit-report/
+          retention-days: 30
