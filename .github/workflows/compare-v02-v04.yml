@@ -55,6 +55,8 @@ jobs:
           done
           cp baseline/exam_pipeline.py compare/v02/exam_pipeline.py
           cp parser-v04/exam_pipeline.py compare/v04/exam_pipeline.py
+          cp parser-v04/source_exclusions.py compare/v04/source_exclusions.py
+          cp parser-v04/source_exclusions.json compare/v04/source_exclusions.json
           python - <<'PY'
           from pathlib import Path
           checks = {
