@@ -90,3 +90,8 @@ python coverage_audit.py
 ## 下一步
 
 8 題排除紀錄均已由官方答案 PDF 確認一律給分，並已將 `accepted_answers=[\"ALL\"]` 的排除原因標籤修正為 `all_answers_accepted`（不改排除規則）。另有 `102140_0220#44～47` 4 題因官方 PDF 端點無法讀取，暫維持 `CANNOT_VERIFY`。接著分層抽查 CAUTION／REVIEW，再做網站瀏覽器與手機版驗收。完整盤點見 [md/16_project_audit.md](md/16_project_audit.md)，進度與歷史決策見 [md/PROJECT_INDEX.md](md/PROJECT_INDEX.md)。
+
+
+## 最新重建流程狀態（2026-12-30）
+
+v0.4 手動重建 workflow 已啟用，但首次執行在更新考選部來源清單時遇到 runner 網路錯誤（`Network is unreachable`），尚未開始年度下載／解析或 PDF 封存。main 的正式題庫仍是 v0.2；v0.4 parser 尚未完成全年度建置或發布。最新執行紀錄與下一步見 [md/08_status_and_todo.md](md/08_status_and_todo.md)。
