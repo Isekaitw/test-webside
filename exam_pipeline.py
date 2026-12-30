@@ -27,7 +27,7 @@ import urllib.request, urllib.parse
 from datetime import datetime
 
 PARSER_VERSION = "0.4.0"
-MK = "\ue18c\ue18d\ue18e\ue18f"          # 選項前的隱形標記字元（有些試卷用）
+MK = "\ue18c\ue18d\ue18e\ue18f\ue190"  # 選項前的隱形標記字元；部分 PDF 的 E 選項使用 U+E190
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
 FIG_RE = re.compile(r"如圖|下圖|附圖|圖中|右圖|左圖|圖示|上圖|(?:下表|如表|上表|表中)(?![示現明達])")
