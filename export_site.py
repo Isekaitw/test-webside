@@ -23,6 +23,7 @@ legacy_key_to_papers = {}
 legacy_keys_by_paper = {}
 source_key_to_paper = {}
 paper_source_keys = {}
+paper_source_records = {}
 for paper_path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     paper_key = os.path.basename(paper_path)[:-5]
     paper = json.load(open(paper_path, encoding="utf-8"))
@@ -49,6 +50,7 @@ for paper_path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
             if legacy_key:
                 legacy_key_to_papers.setdefault(legacy_key, set()).add(paper_key)
     paper_source_keys[paper_key] = sorted(source_keys)
+    paper_source_records[paper_key] = source_rows
 for legacy_key, paper_keys in legacy_key_to_papers.items():
     if len(paper_keys) == 1:
         paper_key = next(iter(paper_keys))
@@ -128,7 +130,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     index.append({"k": key, "exam": m.get("exam", ""), "level": m.get("level", ""),
                   "year": m.get("year", ""), "subject": subject,
                   "subject_id": subject_id_for(subject), "n": len(qs),
-                  "source_keys": paper_source_keys.get(key, [])})
+                  "source_keys": paper_source_keys.get(key, []),\n                  "sources": paper_source_records.get(key, [])})
 
 json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
