@@ -126,3 +126,11 @@
 - 公開 run 摘要沒有提供 workflow_dispatch 年度輸入值，因此不推定此次所選年度。
 - main 的正式網站題庫／解析器仍是本文原有 v0.2 狀態；v0.4 parser 整合內容位於 `parser-v0.4`／整合開發分支，不能將 workflow 已啟用誤寫成 v0.4 題庫已建置或已發布。
 - 下一步先處理官方來源清單更新的網路失敗與復原策略，再重新執行單年度測試。
+
+
+### 2026-12-30 後續修正：單年度來源清單備援
+
+- PR #6 已合併：[Allow single-year v0.4 rebuilds to use committed official inventory](https://github.com/Isekaitw/test-webside/pull/6)；merge commit `c4f331c977f0877fa9274ead2148abe7b5448736`。
+- 單年度執行改用 `parser-v0.4` 分支內已提交的官方來源 CSV 快照，並檢查必要欄位及 101–115 年涵蓋範圍；不再因單次 MOEX 即時連線失敗而整個前置 job 中止。
+- `all` 完整重建仍維持即時刷新官方來源 CSV。
+- 此修正尚未重新執行驗證；尚未取得 101 年下載／解析結果。需再次從 Actions 手動選擇 101 年啟動。
