@@ -114,3 +114,15 @@
 使用者提供官方答案更正 PDF `102190_301_0204_M.pdf`，第 1 頁明確記載第 39 題「一律給分」。8/8 題排除項目均已由官方答案 PDF 確認為一律給分題。已更新 `export_site.py`：`accepted_answers=["ALL"]` 使用 `all_answers_accepted`，缺答案／缺選項才使用 `no_usable_answer_or_options`；`site/excluded.csv` 第 39 題原因已同步修正。排除邏輯與題庫數量不變（8 題排除、9,142 題匯出）。
 
 下一步：等待 GitHub Actions 自動重建並檢查匯出結果；接著分層抽查 REVIEW／CAUTION，再進行網站瀏覽器驗收。人工修正官方核對仍為 37/41，剩餘 `102140_0220#44～47` 4 題維持 `CANNOT_VERIFY`，與本次排除題核對是不同工作項目。
+
+
+## 2026-12-30 v0.4 重建流程最新狀態
+
+- PR #5 已合併至 main（merge commit：`19cbd7d05527316a71028fbea4d6e63f761f7d6b`），手動 workflow `Build complete question bank v0.4` 已啟用。
+- Workflow run `52648079341` 於 2026-12-30 00:42 UTC 啟動，最終 failure：[Actions run](https://github.com/Isekaitw/test-webside/actions/runs/52648079341)。
+- Python／Node 環境、依賴、PDF archive restore 檢查及 parser version check 均成功；確認 parser version 為 0.4.0。
+- 失敗發生於官方來源 CSV 更新步驟 `scripts/refresh_official_source.py`，runner 回報 `OSError: [Errno 101] Network is unreachable`。
+- 後續測試、年度下載／解析、PDF 封存及完整題庫合併均未執行。沒有新的 101 年解析成果，也沒有上傳 PDF archive。
+- 公開 run 摘要沒有提供 workflow_dispatch 年度輸入值，因此不推定此次所選年度。
+- main 的正式網站題庫／解析器仍是本文原有 v0.2 狀態；v0.4 parser 整合內容位於 `parser-v0.4`／整合開發分支，不能將 workflow 已啟用誤寫成 v0.4 題庫已建置或已發布。
+- 下一步先處理官方來源清單更新的網路失敗與復原策略，再重新執行單年度測試。
