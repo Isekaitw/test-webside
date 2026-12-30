@@ -244,6 +244,9 @@ jobs:
           YEAR: ${{ matrix.year }}
         run: python scripts/restore_source_pdfs.py --year "$YEAR" --ignore-missing
 
+      - name: Remove stale checked-in parser outputs before year-scoped build
+        run: python scripts/prepare_year_output.py --work work
+
       - name: Download every official PDF variant and parse
         env:
           YEAR: ${{ matrix.year }}
