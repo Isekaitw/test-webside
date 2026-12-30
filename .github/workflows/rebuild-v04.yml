@@ -72,8 +72,36 @@ jobs:
       - name: Confirm parser version
         run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.0'"
 
-      - name: Refresh official MOEX source inventory
+      - name: Refresh official MOEX source inventory for full rebuild
+        if: inputs.year == 'all'
         run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
+
+      - name: Use and validate committed official inventory for single-year run
+        if: inputs.year != 'all'
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          path = Path("ExamQandA_Csv.csv")
+          assert path.is_file(), "Committed official source CSV is missing."
+          with path.open("r", encoding="utf-8-sig", newline="") as handle:
+              reader = csv.DictReader(handle)
+              required = {
+                  "考試年度", "考試代碼", "考試名稱", "等級分類", "類科代碼",
+                  "類科組別", "節次", "科目全名", "試題型態", "試題網址",
+                  "測驗式試題答案網址",
+              }
+              missing = required - set(reader.fieldnames or [])
+              assert not missing, f"Committed source CSV missing columns: {sorted(missing)}"
+              rows = list(reader)
+          years = {str(row.get("考試年度", "")).strip() for row in rows}
+          required_years = {str(year) for year in range(101, 116)}
+          assert rows and required_years.issubset(years), (
+              f"Committed source CSV missing years: {sorted(required_years - years)}"
+          )
+          print(f"Using validated committed official inventory: {len(rows):,} rows.")
+          PY
 
       - name: Compile Python modules
         run: python -m compileall -q .
