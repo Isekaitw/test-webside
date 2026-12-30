@@ -36,7 +36,7 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             RUN_ID="$INPUT_RUN_ID"
           else
-            RUN_ID="$(printf '%s' "$COMMIT_MESSAGE" | grep -oE '\\[resume-rebuild-v04:[0-9]+\\]' | grep -oE '[0-9]+' | head -n1)"
+            RUN_ID="$(printf '%s' "$COMMIT_MESSAGE" | grep -oE '\[resume-rebuild-v04:[0-9]+\]' | grep -oE '[0-9]+' | head -n1)"
           fi
           [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "A valid source run ID is required."; exit 1; }
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
