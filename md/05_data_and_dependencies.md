@@ -21,6 +21,17 @@
 **試卷鍵（paper key）＝`{code}_{s}`**，如 `115080_0114`。腳本下載的檔名為 `{code}_{c}_{s}_{t}.pdf`。
 
 ## 2. 腳本輸出
+
+### v0.4 內容去重補充（開發分支）
+
+- `work/manifest.csv` 仍以官方 URL 為鍵；多個 URL 可以指向同一個 `work/pdf/sha256/<hash>.pdf`。
+- 試題與答案 PDF 各自以 SHA-256 識別；只有兩者雜湊都相同，才共用同一份解析結果。
+- 解析 JSON 的 `meta.sources[]` 保留所有官方考試／類科來源列；`meta.key` 是該內容配對的 canonical key。
+- `site/data/index.json` 以 `source_keys[]` 將所有來源 key 對應到唯一網站試卷；exam catalog 依此保留所有類科。
+- 年度 archive 內相同 PDF 只封存一次，manifest 仍逐 URL 保留紀錄。
+- 詳細規則見 [23_content_hash_dedup.md](23_content_hash_dedup.md)。此設計目前只在 `feature/content-hash-dedup` 開發分支，未合併或重建正式題庫。
+
+
 ### `work/manifest.csv`
 欄位：`url, file, sha256, bytes, downloaded_at, status`（`ok`／`failed`）。以網址為鍵。
 
