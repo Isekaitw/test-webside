@@ -134,7 +134,8 @@ jobs:
           archived_pdf_count=len(list(Path("work/pdf").glob("*.pdf")))
           # One official paper pair is currently known to be unavailable; require
           # all other source PDFs to be present before reusing the committed bank.
-          minimum_pdf_count=2 * expected
+          # One source paper pair is intentionally excluded, so its two PDFs are not required.
+          minimum_pdf_count=2 * max(0, expected - 1)
           complete=(os.environ["YEAR"] == "all" and
                     p.get("source_papers")==expected and
                     p.get("downloaded_papers")==expected and
@@ -316,7 +317,7 @@ jobs:
           pattern: year-*
           path: artifacts
           merge-multiple: false
-          run-id: ${{ needs.reuse-artifacts.outputs.reusable == 'true' && '50596519857' || github.run_id }}
+          run-id: ${{ github.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Merge and validate all 15 yearly results
@@ -349,7 +350,9 @@ jobs:
 
       - name: Commit complete question bank and audit reports
         env:
-          BRANCH: ${{ github.ref_name }}
+          # This workflow is defined on main, but checks out and builds parser-v0.4.
+          # Commit generated question-bank data back to the branch that was actually built.
+          BRANCH: parser-v0.4
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
