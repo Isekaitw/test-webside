@@ -19,6 +19,7 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
 written_keys = set()
+legacy_key_to_papers = {}
 legacy_keys_by_paper = {}
 source_key_to_paper = {}
 paper_source_keys = {}
@@ -46,8 +47,12 @@ for paper_path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
             code, _category, session, _kind = parse_url(question_url)
             legacy_key = f"{code}_{session}" if code and session else ""
             if legacy_key:
-                legacy_keys_by_paper.setdefault(paper_key, set()).add(legacy_key)
+                legacy_key_to_papers.setdefault(legacy_key, set()).add(paper_key)
     paper_source_keys[paper_key] = sorted(source_keys)
+for legacy_key, paper_keys in legacy_key_to_papers.items():
+    if len(paper_keys) == 1:
+        paper_key = next(iter(paper_keys))
+        legacy_keys_by_paper.setdefault(paper_key, set()).add(legacy_key)
 
 # Search index contains only ordinary practice questions; special-credit browse-only items stay separate.
 index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
@@ -98,7 +103,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
             if q.get("passage"):
                 special[-1]["p"] = q["passage"]
             continue
-        if len(q.get("stem", "")) > 350 and f"{key}#{q['n']}" not in FIXES:
+        if len(q.get("stem", "")) > 350 and not fx:
             longstem.append([key, q["n"], len(q["stem"]), q["stem"][:80]])   # 題幹異常地長：可能混進了短文
         item = {"n": q["n"], "s": q.get("stem", ""), "o": q["options"], "a": acc,
                 "accepted_patterns": patterns, **question_taxonomy_defaults(acc)}
