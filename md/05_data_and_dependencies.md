@@ -29,7 +29,7 @@
 - 解析 JSON 的 `meta.sources[]` 保留所有官方考試／類科來源列；`meta.key` 是該內容配對的 canonical key。
 - `site/data/index.json` 以 `source_keys[]` 將所有來源 key 對應到唯一網站試卷；exam catalog 依此保留所有類科。
 - 年度 archive 內相同 PDF 只封存一次，manifest 仍逐 URL 保留紀錄。
-- 詳細規則見 [23_content_hash_dedup.md](23_content_hash_dedup.md)。此設計目前只在 `feature/content-hash-dedup` 開發分支，未合併或重建正式題庫。
+- 詳細規則見 [23_content_hash_dedup.md](23_content_hash_dedup.md)。此設計已合併至 `parser-v0.4`（PR #16）；尚未重建完整題庫，也未合併至 `main` 或部署正式網站。
 
 
 ### `work/manifest.csv`
