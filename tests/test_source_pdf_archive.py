@@ -36,7 +36,7 @@ class SourcePdfArchiveTests(unittest.TestCase):
             )
             writer.writeheader()
             writer.writerow({
-                "url": "https://example.invalid/question.pdf",
+                "url": "https://example.invalid/file?code=115080&c=383&s=0401&t=Q",
                 "file": "115080_383_0401_Q.pdf",
                 "sha256": digest,
                 "bytes": len(data),
@@ -53,7 +53,7 @@ class SourcePdfArchiveTests(unittest.TestCase):
             self.assertEqual(metadata["pdf_count"], 1)
             self.assertEqual(len(outputs), 1)
             with zipfile.ZipFile(outputs[0]) as z:
-                self.assertEqual(z.read("pdf/115080_383_0401_Q.pdf"), data)
+                self.assertEqual(z.read(f"pdf/sha256/{digest}.pdf"), data)
                 self.assertIn("manifest_115.csv", z.namelist())
                 stored = json.loads(z.read("archive_metadata_115.json"))
                 self.assertEqual(stored["files"][0]["sha256"], digest)
@@ -90,12 +90,40 @@ class SourcePdfArchiveTests(unittest.TestCase):
             with mock.patch.object(RESTORER.subprocess, "run", side_effect=fake_gh_download):
                 count = RESTORER.restore_year("115", target_work, "source-pdf-archive-v1")
 
-            restored_pdf = target_work / "pdf" / "115080_383_0401_Q.pdf"
+            restored_pdf = target_work / "pdf" / "sha256" / f"{digest}.pdf"
             self.assertEqual(count, 1)
             self.assertEqual(restored_pdf.read_bytes(), data)
             self.assertEqual(hashlib.sha256(restored_pdf.read_bytes()).hexdigest(), digest)
             with (target_work / "manifest.csv").open(encoding="utf-8-sig", newline="") as f:
                 self.assertEqual(len(list(csv.DictReader(f))), 1)
+
+    def test_identical_pdf_bytes_are_archived_once_but_all_source_urls_remain(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            work, data, digest = self.make_work(root)
+            (work / "pdf" / "115080_384_0401_Q.pdf").write_bytes(data)
+            with (work / "manifest.csv").open("a", encoding="utf-8-sig", newline="") as f:
+                writer = csv.DictWriter(
+                    f, fieldnames=["url", "file", "sha256", "bytes", "downloaded_at", "status"]
+                )
+                writer.writerow({
+                    "url": "https://example.invalid/file?code=115080&c=384&s=0401&t=Q",
+                    "file": "115080_384_0401_Q.pdf",
+                    "sha256": digest,
+                    "bytes": len(data),
+                    "downloaded_at": "2026-12-30T00:00:00",
+                    "status": "ok",
+                })
+            outputs, metadata = ARCHIVER.build_archive(work, "115", root / "out")
+            self.assertEqual(metadata["pdf_count"], 1)
+            self.assertEqual(metadata["manifest_rows"], 2)
+            with zipfile.ZipFile(outputs[0]) as archive:
+                self.assertEqual(len([name for name in archive.namelist() if name.startswith("pdf/")]), 1)
+                manifest_rows = list(csv.DictReader(
+                    __import__("io").StringIO(archive.read("manifest_115.csv").decode("utf-8-sig"))
+                ))
+                self.assertEqual(len(manifest_rows), 2)
+                self.assertEqual({row["file"] for row in manifest_rows}, {f"sha256/{digest}.pdf"})
 
     def test_manifest_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
