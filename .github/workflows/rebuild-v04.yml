@@ -80,9 +80,13 @@ jobs:
           expected=len(group_rows(read_csv("ExamQandA_Csv.csv", "all", "測驗題")))
           archived_pdf_count=len(list(Path("work/pdf").rglob("*.pdf")))
           minimum_pdf_count=p.get("unique_pdf_files", 0)
-          complete=(p.get("eligible_papers")==expected and
+          complete=(p.get("dedup_schema_version")==1 and
+                    p.get("unique_content_papers") is not None and
+                    p.get("unique_pdf_files") is not None and
+                    p.get("eligible_papers")==expected and
                     p.get("downloaded_papers")==expected and
                     p.get("parsed_papers")==p.get("unique_content_papers") and
+                    all("source_keys" in item and "sources" in item for item in index) and
                     manifest.get("count")==website_questions and
                     archived_pdf_count >= minimum_pdf_count)
           print("Existing complete bank and matching search index:", complete)
