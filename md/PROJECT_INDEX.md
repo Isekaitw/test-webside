@@ -85,3 +85,11 @@
 ## 整合開發分支（2026-12-17）
 
 目前正在 `integration/exam-v2-parser-v03` 整合 PR #1 的 parser v0.3.1／特殊給分題與 PR #2 的 exam_v2／taxonomy。已移植 parser、特殊題答案契約與測試、特殊題匯出及瀏覽入口；尚待 CI、真實 PDF 預覽與端到端驗收。最新細節見 [08_status_and_todo.md](08_status_and_todo.md)。
+
+
+## 2026-12-30 最新狀態補充
+
+- 最新進度與待辦以 [08_status_and_todo.md](08_status_and_todo.md) 為準；v0.4 解析器契約及來源 PDF 保存設計見 [22_parser_v04.md](22_parser_v04.md)。
+- PR #5 已合併至 main，v0.4 手動重建 workflow 已啟用。
+- 首次 workflow run `52648079341` 在更新官方來源清單時因 runner 網路不可用而失敗；尚未開始年度下載／解析，也尚未建立 PDF 封存。詳見 08 與 22 的 2026-12-30 紀錄。
+- 本文件較早章節保留當時的歷史狀態，不應再用其中的 PR #1／#2／#3 未合併等舊描述代表目前狀態。
