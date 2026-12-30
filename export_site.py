@@ -19,16 +19,35 @@ for cand in ("manual_fixes.json", os.path.join(os.path.dirname(os.path.abspath(_
 ANSWER_HARD = ("HARD:answer_missing", "HARD:answer_reading_disagree", "HARD:correction_note_unparsed")
 used = set()
 written_keys = set()
-legacy_key_by_paper = {}
-legacy_keys_seen = set()
-source_csv = "ExamQandA_Csv.csv"
-if os.path.isfile(source_csv):
-    for source_row in read_csv(source_csv, "all", "測驗題"):
-        code, _category, session, _kind = parse_url(source_row["試題網址"])
-        legacy_key = f"{code}_{session}"
-        if legacy_key not in legacy_keys_seen:
-            legacy_key_by_paper[paper_key_for_row(source_row)] = legacy_key
-            legacy_keys_seen.add(legacy_key)
+legacy_keys_by_paper = {}
+source_key_to_paper = {}
+paper_source_keys = {}
+for paper_path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
+    paper_key = os.path.basename(paper_path)[:-5]
+    paper = json.load(open(paper_path, encoding="utf-8"))
+    meta = paper.get("meta", {})
+    source_rows = meta.get("sources") or [{
+        "source_key": paper_key, "question_url": meta.get("question_url", ""),
+        "answer_url": meta.get("answer_url", ""), "exam": meta.get("exam", ""),
+        "level": meta.get("level", ""), "year": meta.get("year", ""),
+        "subject": meta.get("subject", ""),
+    }]
+    source_keys = set()
+    for source in source_rows:
+        source_key = source.get("source_key")
+        if source_key:
+            existing = source_key_to_paper.get(source_key)
+            if existing and existing != paper_key:
+                raise ValueError(f"Source key maps to multiple content papers: {source_key}")
+            source_key_to_paper[source_key] = paper_key
+            source_keys.add(source_key)
+        question_url = source.get("question_url", "")
+        if question_url:
+            code, _category, session, _kind = parse_url(question_url)
+            legacy_key = f"{code}_{session}" if code and session else ""
+            if legacy_key:
+                legacy_keys_by_paper.setdefault(paper_key, set()).add(legacy_key)
+    paper_source_keys[paper_key] = sorted(source_keys)
 
 # Search index contains only ordinary practice questions; special-credit browse-only items stay separate.
 index, excluded, longstem, special, search_index, total = [], [], [], [], [], 0
@@ -42,8 +61,9 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     for q in p["questions"]:
         flags = q.get("flags", [])
         new_fix_key = f"{key}#{q['n']}"
-        legacy_fix_key = f"{legacy_key_by_paper.get(key, '')}#{q['n']}"
-        fix_key = new_fix_key if new_fix_key in FIXES else legacy_fix_key if legacy_fix_key in FIXES else None
+        legacy_fix_keys = [f"{legacy}#{q['n']}" for legacy in sorted(legacy_keys_by_paper.get(key, set()))]
+        legacy_fix_key = next((candidate for candidate in legacy_fix_keys if candidate in FIXES), None)
+        fix_key = new_fix_key if new_fix_key in FIXES else legacy_fix_key
         fx = FIXES.get(fix_key) if fix_key else None
         if fx:                                   # 套用人工修正：只保留跟答案有關的 HARD 旗標
             used.add(fix_key)
@@ -98,7 +118,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     subject = m.get("subject", "")
     index.append({"k": key, "exam": m.get("exam", ""), "level": m.get("level", ""),
                   "year": m.get("year", ""), "subject": subject,
-                  "subject_id": subject_id_for(subject), "n": len(qs)})
+                  "subject_id": subject_id_for(subject), "n": len(qs),\n                  "source_keys": paper_source_keys.get(key, [])})
 
 json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
