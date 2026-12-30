@@ -110,3 +110,10 @@ v0.4 手動重建 workflow 已合併並啟用，但首次執行 run `52648079341
 ### 2026-12-30 單年度重建修正
 
 PR #6 已合併。單年度 v0.4 執行會驗證並使用已提交的官方 CSV 快照；完整 `all` 重建仍即時刷新來源。修正尚未重新執行，101 年尚無下載／解析結果。最新狀態見 [08_status_and_todo.md](08_status_and_todo.md)。
+
+
+## 2026-12-30 v0.4 單年度流程修正
+
+- 首次 v0.4 workflow run [52648079341](https://github.com/Isekaitw/test-webside/actions/runs/52648079341) 因 runner 無法連線考選部而在來源清單更新步驟失敗，未進入年度下載／解析。
+- PR [#6](https://github.com/Isekaitw/test-webside/pull/6) 已合併（`c4f331c977f0877fa9274ead2148abe7b5448736`）：單年度改用已提交並驗證欄位及年度範圍的官方 CSV；完整 `all` 重建仍刷新即時官方來源。
+- PR #6 合併後尚無新的 v0.4 workflow run；101 年下載／解析尚未開始。詳細紀錄見 [08_status_and_todo.md](08_status_and_todo.md)。
