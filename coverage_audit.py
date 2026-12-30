@@ -252,6 +252,7 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
     }
     website_question_count = sum(int(item.get("n", 0)) for item in site_index.values())
     summary = {
+        "dedup_schema_version": 1,
         "excluded_source_papers": len(source_exclusion_records),
         "source_exclusions": source_exclusion_records,
         "scope": {
