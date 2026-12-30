@@ -54,6 +54,8 @@ class ExportSpecialCreditTests(unittest.TestCase):
             self.assertEqual(index[0]["n"], 1)
             self.assertEqual(index[0]["subject"], "法學知識與英文(包括中華民國憲法,法學緒論,英文)")
             self.assertEqual(index[0]["subject_id"], "law_knowledge_english")
+            self.assertEqual(index[0]["source_keys"], ["demo"])
+            self.assertEqual(index[0]["sources"][0]["source_key"], "demo")
             self.assertEqual(normal[0]["scoring_status"], "scored")
             self.assertEqual(normal[0]["topic_status"], "unclassified")
             self.assertEqual(normal[0]["topic_ids"], [])
