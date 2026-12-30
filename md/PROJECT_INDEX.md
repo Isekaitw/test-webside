@@ -100,5 +100,5 @@
 - v0.4 在歷史共同基準 183 份、9,150 題上與 v0.2 完全一致：8,777 OK、338 CAUTION、35 REVIEW；0 題幹／選項／答案／旗標差異。
 - 發現民國 115 年 5 組不同來源 URL 的試題與答案 PDF 位元組完全相同，合計造成 250 題重複計入。
 - 使用者同意採用「官方考試／類科來源全部保留，PDF 內容與解析結果依 SHA-256 去重」方案。
-- 開發分支 feature/content-hash-dedup 已加入內容定址 PDF 儲存、來源別名 metadata、跨年度 artifact 合併、網站 catalog／coverage 對應與回歸測試。
-- 此分支尚待 CI 與完整題庫重建驗收，未合併、未發布；詳細設計見 [23_content_hash_dedup.md](23_content_hash_dedup.md)，最新狀態見 [08_status_and_todo.md](08_status_and_todo.md)。
+- PR #16 已合併至 parser-v0.4，加入內容定址 PDF 儲存、來源別名 metadata、跨年度 artifact 合併、網站 catalog／coverage 對應與回歸測試；CI 全數通過。
+- 程式碼已合併至 parser-v0.4，但尚未重建 101–115 年完整題庫、更新 main 或部署；詳細設計見 [23_content_hash_dedup.md](23_content_hash_dedup.md)，最新狀態見 [08_status_and_todo.md](08_status_and_todo.md)。
