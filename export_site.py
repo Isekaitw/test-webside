@@ -122,7 +122,8 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     subject = m.get("subject", "")
     index.append({"k": key, "exam": m.get("exam", ""), "level": m.get("level", ""),
                   "year": m.get("year", ""), "subject": subject,
-                  "subject_id": subject_id_for(subject), "n": len(qs),\n                  "source_keys": paper_source_keys.get(key, [])})
+                  "subject_id": subject_id_for(subject), "n": len(qs),
+                  "source_keys": paper_source_keys.get(key, [])})
 
 json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
