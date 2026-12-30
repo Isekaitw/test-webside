@@ -45,7 +45,7 @@ merge_year_artifacts.py 再依相同的 SHA-256 配對合併跨年度 artifact�
 
 ## 5. 網站與官方考試目錄
 
-- export_site.py 在 site/data/index.json 加入 source_keys[]，每個官方來源 key 都指向同一份 canonical paper。
+- export_site.py 在 site/data/index.json 加入 source_keys[] 與 sources[]，每個官方來源 key 及完整來源列都指向同一份 canonical paper。
 - scripts/build_exam_catalog.py 使用 source_keys[] 將所有 CSV 類科列映射到 canonical paper。
 - 類科、等別與來源資料不因內容去重而消失。
 - 人工修正查找同時支援 canonical key、原始來源 key 與既有 legacy key，避免去重後漏套已核對修正。
@@ -72,4 +72,4 @@ merge_year_artifacts.py 再依相同的 SHA-256 配對合併跨年度 artifact�
 - 多年度 artifact 合併成一份解析 JSON，來源 metadata 與 review rows 仍可追溯。
 - coverage 與 exam catalog 能把多個官方來源映射到同一份 canonical paper。
 
-已完成：PR #16 已合併至 parser-v0.4；PR CI 與合併後 push CI 均通過。尚未完成：以新流程重建 101–115 年完整題庫、檢查新 manifest/archive/coverage 數量，並驗收網站索引與類科目錄。合併程式碼不代表題庫資料已更新；目前 main 與正式網站資料尚未因本 PR 改變。
+已完成：PR #16 已合併至 parser-v0.4；PR CI、合併後 push CI，以及後續來源 metadata／archive regression 更新的 CI 均通過。尚未完成：以新流程重建 101–115 年完整題庫、檢查新 manifest/archive/coverage 數量，並驗收網站索引與類科目錄。合併程式碼不代表題庫資料已更新；目前 main 與正式網站資料尚未因本 PR 改變。
