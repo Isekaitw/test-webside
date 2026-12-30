@@ -390,3 +390,13 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - 因前置 job 失敗，Python regression、browser/data contract tests、年度下載／解析矩陣、PDF 封存及網站題庫合併工作均未執行。此次沒有新增 101 年解析結果，也沒有上傳 PDF archive。
 - run 的公開摘要未提供 workflow_dispatch input 值，因此文件不推定這次選擇的年度；可以確認的是年度 job 全部被前置失敗阻擋。
 - 下一步：修正／改善官方來源清單更新步驟的網路可用性與失敗復原方式，再重新執行。不要把本次失敗視為 parser v0.4.0 的解析錯誤，也不要宣稱 101 年已開始下載。
+
+
+### 2026-12-30 後續修正：單年度執行不再依賴即時來源連線
+
+- 已合併 PR #6： [Allow single-year v0.4 rebuilds to use committed official inventory](https://github.com/Isekaitw/test-webside/pull/6)。
+- Merge commit：`c4f331c977f0877fa9274ead2148abe7b5448736`。
+- 單年度執行（例如 101 年）改用 `parser-v0.4` 分支中已提交的 `ExamQandA_Csv.csv`，並先驗證必要欄位及 101–115 年範圍。
+- 完整重建（`all`）仍會即時向考選部更新官方來源清單；不降低全量重建的來源新鮮度要求。
+- 這項修正只排除單年度測試對即時來源連線的依賴，不代表 PDF 下載端點一定可連線；真正下載仍需在年度 job 中驗證。
+- PR #6 合併後尚未重新執行 workflow；目前仍沒有 101 年下載／解析結果。下一步需重新從 Actions 手動選擇 101 年啟動。
