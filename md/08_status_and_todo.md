@@ -387,3 +387,14 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 - **完整 101–115 年重建尚未啟動。** 先前 Run `52648079341` 是 PR #11 合併前的舊失敗紀錄，不代表修正後重建失敗。現有 GitHub 工具沒有 workflow_dispatch 啟動能力，因此尚不能由此連線代按「Run workflow」。
 - 啟動入口：GitHub Actions「Build complete question bank v0.4」；選擇 branch `main`、year `all`，再按 Run workflow：https://github.com/Isekaitw/test-webside/actions/workflows/rebuild-v04.yml
 - 啟動後的完成條件仍是：101–115 年度 job 全部成功、來源／下載／解析數量一致、合併匯出及 coverage audit 通過，並確認生成資料提交到 `parser-v0.4`。完成前不得宣稱完整題庫已更新，也不部署網站。
+
+
+## 26. 2026-12-30 第五選項 E 標記修正
+
+- 第一輪解析品質抽查已確認：107 年度 v0.4.0 輸出中有 38 題把私用字元 U+E190 當作一般文字保留；該字元實際位於 D、E 兩個選項的邊界，導致 D/E 合併，並同時觸發 `HARD:answer_not_in_options`、`HARD:text_not_conserved`、`HARD:private_use_chars`。
+- PR #14 已合併至 `parser-v0.4`，merge commit `f070f56141ef441d9775b14db3c590803e2a9474`。修正是將 U+E190 加入選項邊界標記集合，並新增回歸測試確認五個選項及 A–E 標籤。
+- PR #14 的兩組 CI 均成功：Validate parser v0.4（Run `52715113514`）及 Multi-answer/site answer contract tests（Run `52715113475`）。
+- 依現有 107 年度 artifact 模擬套用修正，38 題可解除上述三項 HARD 旗標；該年度 REVIEW 題目數預期由 6,356 降至 6,318。這是舊 artifact 上的模擬結果，尚未代表重新解析後的正式統計。
+- 107 年度其餘 208 題 `HARD:answer_not_in_options` 尚未證實可由同一修正處理；不能直接放寬答案檢查。剩餘 4 題私用字元／文字未保留問題也需分別核對。
+- 101、107 年度大量 `HARD:answer_missing` 與 `HARD:option_boundary_ambiguous` 涉及答案表對位及無標記版面切分。雖然程式已有順序式答案序列，但目前沒有經原始 PDF 驗證的安全套用條件；暫不啟用全域 fallback，以免答案錯位。
+- **尚未重新解析整批 PDF**。修正已合併且測試通過；需在下一次 v0.4 完整重建／解析時，用原始 PDF 重跑並重新統計所有旗標，再決定其他旗標是否可由程式修正。
