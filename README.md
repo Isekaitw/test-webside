@@ -95,3 +95,11 @@ python coverage_audit.py
 ## 最新重建流程狀態（2026-12-30）
 
 v0.4 手動重建 workflow 已啟用，但首次執行在更新考選部來源清單時遇到 runner 網路錯誤（`Network is unreachable`），尚未開始年度下載／解析或 PDF 封存。main 的正式題庫仍是 v0.2；v0.4 parser 尚未完成全年度建置或發布。最新執行紀錄與下一步見 [md/08_status_and_todo.md](md/08_status_and_todo.md)。
+
+
+### 2026-12-30 後續修正：單年度來源清單備援
+
+- PR #6 已合併：[Allow single-year v0.4 rebuilds to use committed official inventory](https://github.com/Isekaitw/test-webside/pull/6)；merge commit `c4f331c977f0877fa9274ead2148abe7b5448736`。
+- 單年度執行改用 `parser-v0.4` 分支內已提交的官方來源 CSV 快照，並檢查必要欄位及 101–115 年涵蓋範圍；不再因單次 MOEX 即時連線失敗而整個前置 job 中止。
+- `all` 完整重建仍維持即時刷新官方來源 CSV。
+- 此修正尚未重新執行驗證；尚未取得 101 年下載／解析結果。需再次從 Actions 手動選擇 101 年啟動。
