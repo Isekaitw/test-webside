@@ -79,7 +79,7 @@ jobs:
         working-directory: compare/v04
         run: python exam_pipeline.py parse --csv ExamQandA_Csv.csv --workers 2
 
-      - name: Compare question-level outputs
+      - name: Compare question-level outputs by exact official PDF pair
         run: |
           python - <<'PY'
           import csv, json
@@ -89,60 +89,99 @@ jobs:
               result = {}
               for path in sorted((root / "work/output/papers").glob("*.json")):
                   paper = json.loads(path.read_text(encoding="utf-8"))
-                  key = paper.get("meta", {}).get("key", path.stem)
-                  result[key] = {q["n"]: q for q in paper.get("questions", [])}
+                  meta = paper.get("meta", {})
+                  pair = (meta.get("question_url", ""), meta.get("answer_url", ""))
+                  result[pair] = {
+                      "key": meta.get("key", path.stem),
+                      "meta": meta,
+                      "questions": {q["n"]: q for q in paper.get("questions", [])},
+                  }
               return result
+
+          def severity(q):
+              flags = q.get("flags", [])
+              if any(str(flag).startswith("HARD") for flag in flags):
+                  return "REVIEW"
+              return "CAUTION" if flags else "OK"
 
           v02 = load(Path("compare/v02"))
           v04 = load(Path("compare/v04"))
+          common = set(v02) & set(v04)
+          extra_v04 = set(v04) - set(v02)
+          missing_v04 = set(v02) - set(v04)
           fields = ("stem", "passage", "options", "labels", "answer", "accepted_answers")
           rows = []
-          totals = {"same_questions": 0, "content_changed": 0, "answer_changed": 0, "diagnostics_changed": 0}
-          all_keys = sorted(set(v02) | set(v04))
-          for key in all_keys:
-              a, b = v02.get(key, {}), v04.get(key, {})
-              for n in sorted(set(a) | set(b)):
-                  qa, qb = a.get(n), b.get(n)
+          totals = {
+              "v02_papers": len(v02), "v04_papers": len(v04),
+              "common_papers": len(common), "v04_additional_papers": len(extra_v04),
+              "v02_papers_missing_from_v04": len(missing_v04),
+              "common_questions": 0, "content_changed": 0,
+              "answer_changed": 0, "diagnostics_changed": 0,
+              "questions_missing": 0,
+          }
+          severity_counts = {"v02": {"OK": 0, "CAUTION": 0, "REVIEW": 0},
+                             "v04": {"OK": 0, "CAUTION": 0, "REVIEW": 0}}
+
+          for pair in sorted(common):
+              paper_a, paper_b = v02[pair], v04[pair]
+              qa_map, qb_map = paper_a["questions"], paper_b["questions"]
+              for n in sorted(set(qa_map) | set(qb_map)):
+                  qa, qb = qa_map.get(n), qb_map.get(n)
                   if qa is None or qb is None:
-                      rows.append([key, n, "question_missing", "", ""])
+                      totals["questions_missing"] += 1
+                      rows.append([paper_a["key"], paper_b["key"], n, "question_missing", "", ""])
                       continue
-                  changed = [f for f in fields if qa.get(f) != qb.get(f)]
+                  totals["common_questions"] += 1
+                  severity_counts["v02"][severity(qa)] += 1
+                  severity_counts["v04"][severity(qb)] += 1
+                  changed = [field for field in fields if qa.get(field) != qb.get(field)]
                   diag = []
                   if qa.get("flags") != qb.get("flags"): diag.append("flags")
                   if qa.get("method") != qb.get("method"): diag.append("method")
-                  totals["same_questions"] += 1
-                  if any(f in changed for f in ("stem", "passage", "options", "labels")):
+                  if any(field in changed for field in ("stem", "passage", "options", "labels")):
                       totals["content_changed"] += 1
-                  if any(f in changed for f in ("answer", "accepted_answers")):
+                  if any(field in changed for field in ("answer", "accepted_answers")):
                       totals["answer_changed"] += 1
-                  if diag:
-                      totals["diagnostics_changed"] += 1
+                  if diag: totals["diagnostics_changed"] += 1
                   if changed or diag:
-                      rows.append([key, n, ",".join(changed + diag), json.dumps(qa.get("flags", []), ensure_ascii=False), json.dumps(qb.get("flags", []), ensure_ascii=False)])
+                      rows.append([paper_a["key"], paper_b["key"], n, ",".join(changed + diag),
+                                   json.dumps(qa.get("flags", []), ensure_ascii=False),
+                                   json.dumps(qb.get("flags", []), ensure_ascii=False)])
 
           out = Path("compare/report")
           out.mkdir(parents=True, exist_ok=True)
           with (out / "question_differences.csv").open("w", encoding="utf-8-sig", newline="") as f:
-              w = csv.writer(f)
-              w.writerow(["paper_key", "question_no", "changed_fields", "v02_flags", "v04_flags"])
-              w.writerows(rows)
+              writer = csv.writer(f)
+              writer.writerow(["v02_paper_key", "v04_paper_key", "question_no", "changed_fields", "v02_flags", "v04_flags"])
+              writer.writerows(rows)
+
+          with (out / "paper_coverage.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              writer = csv.writer(f)
+              writer.writerow(["status", "paper_key", "question_url", "answer_url"])
+              for pair in sorted(extra_v04):
+                  writer.writerow(["v04_additional", v04[pair]["key"], *pair])
+              for pair in sorted(missing_v04):
+                  writer.writerow(["missing_from_v04", v02[pair]["key"], *pair])
 
           summaries = {}
           for version in ("v02", "v04"):
-              p = Path(f"compare/{version}/work/output/summary.txt")
-              summaries[version] = p.read_text(encoding="utf-8") if p.exists() else "summary missing"
-          (out / "comparison.txt").write_text(
-              "V0.2 SUMMARY\\n" + summaries["v02"] +
-              "\\nV0.4 SUMMARY\\n" + summaries["v04"] +
-              "\\nQUESTION DIFFERENCES\\n" +
-              json.dumps(totals, ensure_ascii=False, indent=2) +
-              f"\\nDifference rows: {len(rows)}\\n",
-              encoding="utf-8"
-          )
+              path = Path(f"compare/{version}/work/output/summary.txt")
+              summaries[version] = path.read_text(encoding="utf-8") if path.exists() else "summary missing"
+          report_lines = [
+              "V0.2 SUMMARY", summaries["v02"],
+              "V0.4 SUMMARY", summaries["v04"],
+              "COMMON-PAIR SEVERITY COUNTS", json.dumps(severity_counts, ensure_ascii=False, indent=2),
+              "EXACT-PAIR COMPARISON", json.dumps(totals, ensure_ascii=False, indent=2),
+              f"Question difference rows: {len(rows)}",
+              "V0.4 additional paper keys: " + ", ".join(v04[pair]["key"] for pair in sorted(extra_v04)),
+          ]
+          (out / "comparison.txt").write_text("\\n".join(report_lines) + "\\n", encoding="utf-8")
           print((out / "comparison.txt").read_text(encoding="utf-8"))
+
           assert len(v02) == 183, f"v0.2 papers={len(v02)}, expected 183"
-          assert len(v04) == 183, f"v0.4 papers={len(v04)}, expected 183"
-          assert totals["same_questions"] == 9150, f"compared {totals['same_questions']} questions, expected 9150"
+          assert len(common) == 183, f"common exact PDF pairs={len(common)}, expected 183"
+          assert totals["common_questions"] == 9150, f"compared {totals['common_questions']} questions, expected 9150"
+          assert not missing_v04, f"{len(missing_v04)} v0.2 source pairs missing from v0.4"
           PY
 
       - name: Upload comparison report
