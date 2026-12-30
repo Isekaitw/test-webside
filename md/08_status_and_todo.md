@@ -134,3 +134,14 @@
 - 單年度執行改用 `parser-v0.4` 分支內已提交的官方來源 CSV 快照，並檢查必要欄位及 101–115 年涵蓋範圍；不再因單次 MOEX 即時連線失敗而整個前置 job 中止。
 - `all` 完整重建仍維持即時刷新官方來源 CSV。
 - 此修正尚未重新執行驗證；尚未取得 101 年下載／解析結果。需再次從 Actions 手動選擇 101 年啟動。
+
+
+## 2026-12-30 PR #5 合併後最新狀態（文件同步）
+
+- PR [#5](https://github.com/Isekaitw/test-webside/pull/5) 已合併至 `main`，merge commit：`19cbd7d05527316a71028fbea4d6e63f761f7d6b`。
+- `.github/workflows/rebuild-v04.yml` 已存在於預設分支；GitHub Actions 可提供手動 `workflow_dispatch` 年度選擇（`all`、101–115）。
+- 單年度執行不會觸發完整題庫 merge/export；完整 `all` 才會進行全庫合併／匯出。
+- PR [#6](https://github.com/Isekaitw/test-webside/pull/6) 已合併，merge commit：`c4f331c977f0877fa9274ead2148abe7b5448736`。單年度來源清單改用 parser-v0.4 分支已提交的官方 CSV 快照，並驗證必要欄位及 101–115 年涵蓋範圍；`all` 仍刷新即時來源。
+- **目前執行狀態：** PR #6 合併後尚未取得新的 workflow run；101 年下載、解析、PDF 封存均尚未開始／尚無新成果。先前 run [52648079341](https://github.com/Isekaitw/test-webside/actions/runs/52648079341) 在即時來源更新步驟因 runner 網路錯誤失敗，不能視為年度解析失敗。
+- 下一步：在 GitHub Actions 手動執行 `Build complete question bank v0.4`，選擇 `101`；確認 run 開始後再檢查來源快照驗證、PDF 下載、解析與封存結果。
+- **版本與發布界線：** parser 版本仍為 v0.4.0；流程已可手動選年不代表 101 年已建置，也不代表網站正式題庫已從 v0.2 更新或發布。
