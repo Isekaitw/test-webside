@@ -344,14 +344,26 @@ jobs:
           import json
           p = json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
           expected = p["eligible_papers"]
+          unique_expected = p["unique_content_papers"]
           checks = {
               "source_papers": p["source_papers"],
               "downloaded_papers": p["downloaded_papers"],
+              "unique_content_papers": unique_expected,
               "parsed_papers": p["parsed_papers"],
           }
-          print(json.dumps({"expected": expected, **checks, "website_papers": p["website_papers"]}, ensure_ascii=False, indent=2))
+          print(json.dumps({
+              "eligible_source_papers": expected,
+              **checks,
+              "website_papers": p["website_papers"],
+              "duplicate_source_pairs": p["duplicate_source_pairs"],
+              "website_questions": p["website_questions"],
+          }, ensure_ascii=False, indent=2))
           assert expected > 0, f"Unexpected eligible source count: {expected}"
-          assert all(value == expected for value in checks.values()), "Source, download and parse counts do not match."
+          assert p["source_papers"] == expected, "Official source rows and eligible source count do not match."
+          assert p["downloaded_papers"] == expected, "Not every eligible source has a downloaded PDF pair."
+          assert 0 < unique_expected <= expected, "Unique PDF content count is outside the eligible source range."
+          assert p["parsed_papers"] == unique_expected, "Parsed unique PDF content count does not match SHA-256 deduplicated content."
+          assert p["website_papers"] <= p["parsed_papers"], "Website paper count exceeds parsed unique content count."
           PY
 
       - name: Commit complete question bank and audit reports
