@@ -102,7 +102,7 @@ class SourcePdfArchiveTests(unittest.TestCase):
             root = Path(td)
             work, data, digest = self.make_work(root)
             (work / "pdf" / "115080_384_0401_Q.pdf").write_bytes(data)
-            with (work / "manifest.csv").open("a", encoding="utf-8-sig", newline="") as f:
+            with (work / "manifest.csv").open("a", encoding="utf-8", newline="") as f:
                 writer = csv.DictWriter(
                     f, fieldnames=["url", "file", "sha256", "bytes", "downloaded_at", "status"]
                 )
