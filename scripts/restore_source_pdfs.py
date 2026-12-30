@@ -62,7 +62,12 @@ def restore_year(year, work, tag, ignore_missing=False):
             source = extract / "pdf" / item["name"]
             if not source.is_file() or sha256(source) != item["sha256"]:
                 raise RuntimeError(f"Archive PDF failed SHA-256 verification: {item['name']}")
-            shutil.copy2(source, pdf_dest / item["name"])
+            destination = pdf_dest / item["name"]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists() and sha256(destination) != item["sha256"]:
+                raise RuntimeError(f"Existing restored PDF has a different SHA-256: {destination}")
+            if not destination.exists():
+                shutil.copy2(source, destination)
             restored += 1
 
         # Merge this year's manifest into the shared manifest without losing other years.
