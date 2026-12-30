@@ -4,6 +4,9 @@
 
 Dataset 170565 is published by the Ministry of Examination and updated daily:
 https://data.gov.tw/dataset/170565
+
+If the runner cannot reach MOEX, a previously committed and fully validated
+CSV snapshot may be retained. A failed refresh never overwrites that snapshot.
 """
 from __future__ import annotations
 
@@ -12,8 +15,11 @@ import csv
 import io
 import os
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
+from typing import Callable
 
 OFFICIAL_CSV_URL = "https://wwwc.moex.gov.tw/main/Exam/wHandExamQandA_CSV.ashx"
 REQUIRED_COLUMNS = {
@@ -48,20 +54,35 @@ def validate_csv(data: bytes) -> tuple[int, int, set[str]]:
     return len(rows), eligible, years
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default="ExamQandA_Csv.csv")
-    args = parser.parse_args()
-
+def download_with_retries(
+    opener: Callable,
+    *,
+    retries: int = 3,
+    timeout: int = 90,
+    sleep: Callable[[float], None] = time.sleep,
+) -> bytes:
     request = urllib.request.Request(
         OFFICIAL_CSV_URL,
         headers={"User-Agent": "exam-question-bank/1.0 (official dataset refresh)"},
     )
-    with urllib.request.urlopen(request, timeout=90) as response:
-        data = response.read()
+    last_error: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            with opener(request, timeout=timeout) as response:
+                data = response.read()
+            validate_csv(data)
+            return data
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError) as exc:
+            last_error = exc
+            if attempt < retries:
+                delay = min(10 * attempt, 30)
+                print(f"官方 CSV 更新失敗（{attempt}/{retries}）：{exc}；{delay} 秒後重試。")
+                sleep(delay)
+    assert last_error is not None
+    raise last_error
 
-    row_count, eligible_count, years = validate_csv(data)
-    output = Path(args.output)
+
+def write_atomically(output: Path, data: bytes) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=output.name + ".", dir=str(output.parent))
     try:
@@ -72,12 +93,47 @@ def main() -> int:
         if os.path.exists(temp_name):
             os.unlink(temp_name)
 
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", default="ExamQandA_Csv.csv")
+    parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--timeout", type=int, default=90)
+    args = parser.parse_args()
+    if args.retries < 1:
+        parser.error("--retries 必須至少為 1")
+    output = Path(args.output)
+
+    try:
+        data = download_with_retries(
+            urllib.request.urlopen, retries=args.retries, timeout=args.timeout
+        )
+        source = "考選部即時官方來源"
+        write_atomically(output, data)
+    except (OSError, TimeoutError, urllib.error.URLError, ValueError) as refresh_error:
+        # The checked-in CSV is the recovery source. Validate it again at runtime;
+        # never silently accept an empty, stale-schema, or incomplete snapshot.
+        if not output.is_file():
+            raise RuntimeError(
+                f"官方 CSV 更新失敗，且找不到可用的已提交快照：{refresh_error}"
+            ) from refresh_error
+        data = output.read_bytes()
+        try:
+            validate_csv(data)
+        except (UnicodeDecodeError, ValueError) as snapshot_error:
+            raise RuntimeError(
+                "官方 CSV 更新失敗，且已提交快照未通過驗證；停止重建，避免使用不完整來源。"
+            ) from snapshot_error
+        source = f"已提交的官方 CSV 快照（即時更新失敗：{refresh_error}）"
+        print("警告：" + source)
+
+    row_count, eligible_count, years = validate_csv(data)
     print(
-        f"已同步考選部官方資料集 170565：{row_count:,} 列，"
+        f"來源清單：{source}；{row_count:,} 列，"
         f"含答案網址的測驗題 {eligible_count:,} 組，"
         f"涵蓋民國 {min(map(int, years))}～{max(map(int, years))} 年。"
     )
-    print(f"來源：{OFFICIAL_CSV_URL}")
+    print(f"官方來源網址：{OFFICIAL_CSV_URL}")
     return 0
 
 
