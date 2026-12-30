@@ -377,3 +377,16 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 4. 網站匯出、年度／類科目錄與全科目 coverage audit 全部通過。
 5. 完成資料提交後，再核對實際網站索引與特殊給分題資料數量。
 6. PR #3 仍維持 draft；不得因題庫重建自動合併或部署。
+
+
+## 25. 2026-12-30 v0.4 單年度重建流程首次執行結果
+
+- PR #5「Add manual v0.4 rebuild workflow with single-year selection」已合併至 `main`；merge commit：`19cbd7d05527316a71028fbea4d6e63f761f7d6b`。
+- `.github/workflows/rebuild-v04.yml` 已存在於 main，workflow ID `473235701`，狀態 active；手動執行支援 `all` 與民國 101–115 年選擇。
+- 最新執行 run `52648079341`（2026-12-30 00:42 UTC／台灣時間 08:42）結果 failure：[GitHub Actions run](https://github.com/Isekaitw/test-webside/actions/runs/52648079341)。
+- 前置 job 成功完成 checkout、Python／Node 環境安裝、依賴安裝、PDF archive restore 檢查及 parser version 確認（`PARSER_VERSION=0.4.0`）。
+- 101–115 年均沒有可還原的既有 Release archive，restore 結果為 0 PDFs；這與首次 v0.4 封存前的預期一致。
+- 失敗發生於 `scripts/refresh_official_source.py --output ExamQandA_Csv.csv`，GitHub runner 回報 `OSError: [Errno 101] Network is unreachable`。官方來源清單更新未完成。
+- 因前置 job 失敗，Python regression、browser/data contract tests、年度下載／解析矩陣、PDF 封存及網站題庫合併工作均未執行。此次沒有新增 101 年解析結果，也沒有上傳 PDF archive。
+- run 的公開摘要未提供 workflow_dispatch input 值，因此文件不推定這次選擇的年度；可以確認的是年度 job 全部被前置失敗阻擋。
+- 下一步：修正／改善官方來源清單更新步驟的網路可用性與失敗復原方式，再重新執行。不要把本次失敗視為 parser v0.4.0 的解析錯誤，也不要宣稱 101 年已開始下載。
