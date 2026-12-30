@@ -377,3 +377,13 @@ main 尚未重建或更新正式題庫；整合分支已生成並提交 v0.3.1 �
 4. 網站匯出、年度／類科目錄與全科目 coverage audit 全部通過。
 5. 完成資料提交後，再核對實際網站索引與特殊給分題資料數量。
 6. PR #3 仍維持 draft；不得因題庫重建自動合併或部署。
+
+
+## 25. 2026-12-30 v0.4 完整題庫重建前置修正
+
+- Parser 分支維持 v0.4.0；PR #11 已合併至 `parser-v0.4`（commit `12e0622e7ee1142495652bc3cbbcecbea4bb8c75`）。`scripts/refresh_official_source.py` 現在會重試官方 CSV 更新，更新仍失敗時才使用經欄位及 101–115 年份驗證的已提交快照；失敗或無效資料不會覆蓋快照。
+- v0.4 完整重建 workflow 位於 `main` 的 `.github/workflows/rebuild-v04.yml`，實際 checkout 與建置分支是 `parser-v0.4`。PR #12 已合併至 `main`（commit `80efc07c523140db13e8cf2c21173db0a8966d3b`），修正建置結果回寫目標，避免把生成題庫提交到 `main`；同時修正已知排除一份來源試卷時的 PDF 數量門檻，並移除舊批次 Run ID。
+- PR #11 的 parser／資料契約測試曾全部通過；PR #12 為 workflow 設定修正，未取得專用 CI run。
+- **完整 101–115 年重建尚未啟動。** 先前 Run `52648079341` 是 PR #11 合併前的舊失敗紀錄，不代表修正後重建失敗。現有 GitHub 工具沒有 workflow_dispatch 啟動能力，因此尚不能由此連線代按「Run workflow」。
+- 啟動入口：GitHub Actions「Build complete question bank v0.4」；選擇 branch `main`、year `all`，再按 Run workflow：https://github.com/Isekaitw/test-webside/actions/workflows/rebuild-v04.yml
+- 啟動後的完成條件仍是：101–115 年度 job 全部成功、來源／下載／解析數量一致、合併匯出及 coverage audit 通過，並確認生成資料提交到 `parser-v0.4`。完成前不得宣稱完整題庫已更新，也不部署網站。
