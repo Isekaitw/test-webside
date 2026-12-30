@@ -239,6 +239,13 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
     source_exclusion_records = load_source_exclusions()
     eligible_count = sum(1 for row in paper_rows if row["answer_source_available"])
     downloaded_count = sum(1 for row in paper_rows if row["downloaded"])
+    source_content_pairs = set()
+    for source_key, rows in groups.items():
+        first = next((r for r in rows if r.get("測驗式試題答案網址")), rows[0])
+        qh = manifest.get(first.get("試題網址", ""), {}).get("sha256")
+        ah = manifest.get(first.get("測驗式試題答案網址", ""), {}).get("sha256")
+        if qh and ah:
+            source_content_pairs.add((qh, ah))
     unique_pdf_hashes = {
         item.get("sha256") for item in manifest.values()
         if item.get("status") == "ok" and item.get("sha256")
@@ -260,8 +267,8 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
         "eligible_papers": eligible_count,
         "missing_answer_source_papers": sum(1 for row in paper_rows if not row["answer_source_available"]),
         "downloaded_papers": downloaded_count,
-        "unique_content_papers": len(content_to_key),
-        "duplicate_source_pairs": max(0, eligible_count - len(content_to_key)),
+        "unique_content_papers": len(source_content_pairs),
+        "duplicate_source_pairs": max(0, eligible_count - len(source_content_pairs)),
         "unique_pdf_files": len(unique_pdf_hashes),
         "parsed_papers": len(content_to_key),
         "website_papers": len(site_index),
