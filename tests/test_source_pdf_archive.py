@@ -135,7 +135,7 @@ class SourcePdfArchiveTests(unittest.TestCase):
                 )
                 writer.writeheader()
                 writer.writerow({
-                    "url": "https://example.invalid/question.pdf",
+                    "url": "https://example.invalid/file?code=115080&c=383&s=0401&t=Q",
                     "file": "115080_383_0401_Q.pdf",
                     "sha256": "0" * 64,
                     "bytes": 32,
