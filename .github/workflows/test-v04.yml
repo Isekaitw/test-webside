@@ -6,13 +6,16 @@ on:
       - parser-v0.4
     paths:
       - 'exam_pipeline.py'
+      - 'scripts/refresh_official_source.py'
       - 'tests/**'
       - '.github/workflows/test-v04.yml'
   pull_request:
     branches:
+      - parser-v0.4
       - integration/exam-v2-parser-v03
     paths:
       - 'exam_pipeline.py'
+      - 'scripts/refresh_official_source.py'
       - 'tests/**'
       - '.github/workflows/test-v04.yml'
 
