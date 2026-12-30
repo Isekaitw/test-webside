@@ -1,0 +1,157 @@
+name: Compare parser v0.2 and v0.4 on the historical 183-paper baseline
+
+on:
+  push:
+    branches:
+      - test/v02-v04-baseline
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/compare-v02-v04.yml"
+      - "exam_pipeline.py"
+      - "ExamQandA_Csv.csv"
+      - "work/manifest.csv"
+      - "work/pdf/**"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out v0.2 baseline data and parser
+        uses: actions/checkout@v4
+        with:
+          ref: 80efc07c523140db13e8cf2c21173db0a8966d3b
+          path: baseline
+
+      - name: Check out v0.4 parser
+        uses: actions/checkout@v4
+        with:
+          ref: f070f56141ef441d9775b14db3c590803e2a9474
+          path: parser-v04
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pdfplumber
+
+      - name: Prepare isolated workspaces with identical source PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find baseline/work/pdf -maxdepth 1 -type f -name '*.pdf' | wc -l)" -eq 376
+          mkdir -p compare/v02/work compare/v04/work
+          for version in v02 v04; do
+            cp -a baseline/work/pdf "compare/$version/work/pdf"
+            cp baseline/work/manifest.csv "compare/$version/work/manifest.csv"
+            cp baseline/ExamQandA_Csv.csv "compare/$version/ExamQandA_Csv.csv"
+          done
+          cp baseline/exam_pipeline.py compare/v02/exam_pipeline.py
+          cp parser-v04/exam_pipeline.py compare/v04/exam_pipeline.py
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          checks = {
+              "v02": ("0.2", Path("compare/v02/exam_pipeline.py")),
+              "v04": ("0.4.0", Path("compare/v04/exam_pipeline.py")),
+          }
+          for label, (expected, path) in checks.items():
+              text = path.read_text(encoding="utf-8")
+              match = re.search(r'PARSER_VERSION\\s*=\\s*["\\']([^"\\']+)', text)
+              actual = match.group(1) if match else None
+              print(f"{label}: parser={actual}")
+              assert actual == expected, f"{label} parser mismatch: {actual}"
+          PY
+
+      - name: Re-parse the same 183 papers with v0.2
+        working-directory: compare/v02
+        run: python exam_pipeline.py parse --csv ExamQandA_Csv.csv --workers 2
+
+      - name: Re-parse the same 183 papers with v0.4
+        working-directory: compare/v04
+        run: python exam_pipeline.py parse --csv ExamQandA_Csv.csv --workers 2
+
+      - name: Compare question-level outputs
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+
+          def load(root):
+              result = {}
+              for path in sorted((root / "work/output/papers").glob("*.json")):
+                  paper = json.loads(path.read_text(encoding="utf-8"))
+                  key = paper.get("meta", {}).get("key", path.stem)
+                  result[key] = {q["n"]: q for q in paper.get("questions", [])}
+              return result
+
+          v02 = load(Path("compare/v02"))
+          v04 = load(Path("compare/v04"))
+          fields = ("stem", "passage", "options", "labels", "answer", "accepted_answers")
+          rows = []
+          totals = {"same_questions": 0, "content_changed": 0, "answer_changed": 0, "diagnostics_changed": 0}
+          all_keys = sorted(set(v02) | set(v04))
+          for key in all_keys:
+              a, b = v02.get(key, {}), v04.get(key, {})
+              for n in sorted(set(a) | set(b)):
+                  qa, qb = a.get(n), b.get(n)
+                  if qa is None or qb is None:
+                      rows.append([key, n, "question_missing", "", ""])
+                      continue
+                  changed = [f for f in fields if qa.get(f) != qb.get(f)]
+                  diag = []
+                  if qa.get("flags") != qb.get("flags"): diag.append("flags")
+                  if qa.get("method") != qb.get("method"): diag.append("method")
+                  totals["same_questions"] += 1
+                  if any(f in changed for f in ("stem", "passage", "options", "labels")):
+                      totals["content_changed"] += 1
+                  if any(f in changed for f in ("answer", "accepted_answers")):
+                      totals["answer_changed"] += 1
+                  if diag:
+                      totals["diagnostics_changed"] += 1
+                  if changed or diag:
+                      rows.append([key, n, ",".join(changed + diag), json.dumps(qa.get("flags", []), ensure_ascii=False), json.dumps(qb.get("flags", []), ensure_ascii=False)])
+
+          out = Path("compare/report")
+          out.mkdir(parents=True, exist_ok=True)
+          with (out / "question_differences.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.writer(f)
+              w.writerow(["paper_key", "question_no", "changed_fields", "v02_flags", "v04_flags"])
+              w.writerows(rows)
+
+          summaries = {}
+          for version in ("v02", "v04"):
+              p = Path(f"compare/{version}/work/output/summary.txt")
+              summaries[version] = p.read_text(encoding="utf-8") if p.exists() else "summary missing"
+          (out / "comparison.txt").write_text(
+              "V0.2 SUMMARY\\n" + summaries["v02"] +
+              "\\nV0.4 SUMMARY\\n" + summaries["v04"] +
+              "\\nQUESTION DIFFERENCES\\n" +
+              json.dumps(totals, ensure_ascii=False, indent=2) +
+              f"\\nDifference rows: {len(rows)}\\n",
+              encoding="utf-8"
+          )
+          print((out / "comparison.txt").read_text(encoding="utf-8"))
+          assert len(v02) == 183, f"v0.2 papers={len(v02)}, expected 183"
+          assert len(v04) == 183, f"v0.4 papers={len(v04)}, expected 183"
+          assert totals["same_questions"] == 9150, f"compared {totals['same_questions']} questions, expected 9150"
+          PY
+
+      - name: Upload comparison report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-v02-v04-183-paper-comparison
+          path: |
+            compare/v02/work/output/summary.txt
+            compare/v04/work/output/summary.txt
+            compare/report/
+          if-no-files-found: warn
+          retention-days: 30
