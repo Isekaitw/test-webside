@@ -1,6 +1,6 @@
 name: Build complete question bank v0.4
 
-# Every distinct question/answer URL pair is parsed; no class variants are collapsed.
+# Every official source alias is retained; identical paired PDF bytes are downloaded/stored/parsed once.
 # The site exporter shards large search indexes by ROC year to keep files below GitHub limits.
 
 on:
@@ -78,13 +78,11 @@ jobs:
           from exam_pipeline import read_csv, group_rows
           from pathlib import Path
           expected=len(group_rows(read_csv("ExamQandA_Csv.csv", "all", "測驗題")))
-          archived_pdf_count=len(list(Path("work/pdf").glob("*.pdf")))
-          # One official paper pair is currently known to be unavailable; require
-          # all other source PDFs to be present before reusing the committed bank.
-          minimum_pdf_count=2 * expected
-          complete=(p.get("source_papers")==expected and
+          archived_pdf_count=len(list(Path("work/pdf").rglob("*.pdf")))
+          minimum_pdf_count=p.get("unique_pdf_files", 0)
+          complete=(p.get("eligible_papers")==expected and
                     p.get("downloaded_papers")==expected and
-                    p.get("parsed_papers")==expected and
+                    p.get("parsed_papers")==p.get("unique_content_papers") and
                     manifest.get("count")==website_questions and
                     archived_pdf_count >= minimum_pdf_count)
           print("Existing complete bank and matching search index:", complete)
@@ -288,9 +286,21 @@ jobs:
               "downloaded_papers": p["downloaded_papers"],
               "parsed_papers": p["parsed_papers"],
           }
-          print(json.dumps({"expected": expected, **checks, "website_papers": p["website_papers"]}, ensure_ascii=False, indent=2))
+          print(json.dumps({
+              "expected_source_pairs": expected,
+              "eligible_source_pairs": p["eligible_papers"],
+              "downloaded_source_pairs": p["downloaded_papers"],
+              "unique_content_pairs": p["unique_content_papers"],
+              "parsed_unique_content_pairs": p["parsed_papers"],
+              "duplicate_source_pairs": p["duplicate_source_pairs"],
+              "website_papers": p["website_papers"],
+              "website_questions": p["website_questions"],
+          }, ensure_ascii=False, indent=2))
           assert expected > 0, f"Unexpected eligible source count: {expected}"
-          assert all(value == expected for value in checks.values()), "Source, download and parse counts do not match."
+          assert p["eligible_papers"] == expected, "Eligible source-pair count mismatch."
+          assert p["downloaded_papers"] == expected, "Not every source-pair URL was downloaded and verified."
+          assert p["parsed_papers"] == p["unique_content_papers"], "Not every unique PDF content pair was parsed."
+          assert p["website_papers"] <= p["parsed_papers"], "Website contains more papers than parsed content."
           PY
 
       - name: Commit complete question bank and audit reports
