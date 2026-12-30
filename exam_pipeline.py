@@ -81,38 +81,39 @@ def save_manifest(path, d):
             w.writerow({k: r.get(k, "") for k in cols})
 
 def get_file(url, work, manifest, tag):
-    """Return a verified local PDF; avoid filename collisions between distinct official URLs."""
-    code, c, s, t = parse_url(url)
-    base_fn = f"{code}_{c}_{s}_{t}.pdf"
+    """Return a verified local PDF; identical downloaded bytes share one content-addressed file."""
+    code, category, session, kind = parse_url(url)
+    base_fn = f"{code}_{category}_{session}_{kind}.pdf"
     row = manifest.get(url) or {}
     fn = row.get("file") or base_fn
-
-    # Different official URLs can share the same code/category/subject/type tuple.
-    # Keep each source independently addressable instead of silently overwriting a PDF.
-    collisions = [
-        other_url for other_url, other in manifest.items()
-        if other_url != url and other.get("file") == fn and other.get("status") == "ok"
-    ]
-    if collisions:
-        suffix = sha256(url.encode("utf-8"))[:10]
-        fn = f"{code}_{c}_{s}_{t}_{suffix}.pdf"
-
     dest = os.path.join(work, "pdf", fn)
-    if row.get("status") == "ok" and os.path.exists(dest):
+    if row.get("status") == "ok" and os.path.isfile(dest):
         actual = sha256(open(dest, "rb").read())
-        if not row.get("sha256") or actual == row["sha256"]:
+        if row.get("sha256") and actual == row["sha256"]:
             return dest, actual
         print(f"  本機 PDF 雜湊與 manifest 不符，重新下載：{fn}")
 
     data = fetch(url, dest)
     if data is None:
-        manifest[url] = {"url": url, "file": fn, "status": "failed",
+        manifest[url] = {"url": url, "file": base_fn, "status": "failed",
                          "downloaded_at": datetime.now().isoformat(timespec="seconds")}
         return None, None
+
     digest = sha256(data)
-    manifest[url] = {"url": url, "file": fn, "sha256": digest, "bytes": len(data), "status": "ok",
+    relative = os.path.join("sha256", f"{digest}.pdf").replace(os.sep, "/")
+    canonical = os.path.join(work, "pdf", relative)
+    os.makedirs(os.path.dirname(canonical), exist_ok=True)
+    if os.path.exists(canonical):
+        if sha256(open(canonical, "rb").read()) != digest:
+            raise RuntimeError(f"Content-addressed PDF collision: {canonical}")
+        if os.path.abspath(dest) != os.path.abspath(canonical):
+            os.remove(dest)
+    else:
+        os.replace(dest, canonical)
+    manifest[url] = {"url": url, "file": relative, "sha256": digest,
+                     "bytes": len(data), "status": "ok",
                      "downloaded_at": datetime.now().isoformat(timespec="seconds")}
-    return dest, digest
+    return canonical, digest
 
 # ---------------------------------------------------------------- 解析：試題
 def cluster_lines(ws, tol=3.0):
@@ -573,10 +574,53 @@ def download_group(key, rows, work, manifest, verify=0, state=None):
     ap, ah = g(r0["測驗式試題答案網址"])
     return qp, ap, qh, ah, new
 
-def make_meta(key, r0, qh, ah):
-    return {"key": key, "exam": r0["考試名稱"], "level": r0["等級分類"], "year": r0["考試年度"],
-            "subject": r0["科目全名"], "question_url": r0["試題網址"], "answer_url": r0["測驗式試題答案網址"],
-            "question_sha256": qh, "answer_sha256": ah, "note": r0["備註"]}
+def source_record(row):
+    """Keep every official exam/class row linked to its shared PDF pair."""
+    return {
+        "source_key": paper_key_for_row(row),
+        "exam": row.get("考試名稱", ""), "level": row.get("等級分類", ""),
+        "exam_level": row.get("考試及等別", ""), "year": row.get("考試年度", ""),
+        "subject": row.get("科目全名", ""), "exam_code": row.get("考試代碼", ""),
+        "class_code": row.get("類科代碼", ""), "class_name": row.get("類科組別", ""),
+        "session": row.get("節次", ""), "question_url": row.get("試題網址", ""),
+        "answer_url": row.get("測驗式試題答案網址", ""), "note": row.get("備註", ""),
+    }
+
+
+def make_meta(key, r0, qh, ah, source_rows=None):
+    rows = source_rows or [r0]
+    sources, seen = [], set()
+    for row in rows:
+        record = source_record(row)
+        identity = (record["question_url"], record["answer_url"], record["class_code"],
+                    record["class_name"], record["exam_level"], record["subject"])
+        if identity not in seen:
+            seen.add(identity)
+            sources.append(record)
+    return {"key": key, "exam": r0.get("考試名稱", ""), "level": r0.get("等級分類", ""),
+            "year": r0.get("考試年度", ""), "subject": r0.get("科目全名", ""),
+            "question_url": r0.get("試題網址", ""),
+            "answer_url": r0.get("測驗式試題答案網址", ""),
+            "question_sha256": qh, "answer_sha256": ah, "note": r0.get("備註", ""),
+            "sources": sources}
+
+
+def collapse_ready_by_content(ready):
+    """Parse each verified question/answer PDF content pair once, retaining all official aliases."""
+    grouped = {}
+    for item in ready:
+        key, paper_key, row, qp, ap, qh, ah = item[:7]
+        source_rows = item[7] if len(item) > 7 else [row]
+        identity = (qh, ah) if qh and ah else ("unverified", paper_key)
+        grouped.setdefault(identity, []).append((item, source_rows))
+    collapsed = []
+    for entries in grouped.values():
+        entries.sort(key=lambda pair: pair[0][1])
+        chosen = entries[0][0]
+        merged_rows = [row for _, rows in entries for row in rows]
+        collapsed.append((chosen[0], chosen[1], chosen[2], chosen[3], chosen[4],
+                          chosen[5], chosen[6], merged_rows))
+    return sorted(collapsed, key=lambda item: (item[2].get("考試年度", ""), item[1]), reverse=True)
 
 def build_cached(work, key, r0, qp, ap, qh, ah):
     """解析一份試卷；檔案內容與解析程式版本都沒變時，直接用上次的結果（快取）。"""
@@ -596,16 +640,26 @@ def cache_path(work, key, qh, ah):
     return os.path.join(work, "cache", f"{key}_{(qh or 'x')[:8]}_{(ah or 'x')[:8]}_v{PARSER_VERSION}.json")
 
 def parse_phase(work, ready, workers=0):
-    """先讀快取；沒有快取的試卷用多個處理程序同時解析（預設最多 4 個，視電腦核心數）。"""
+    """Parse each unique verified content pair once; retain every source alias in paper metadata."""
     from concurrent.futures import ProcessPoolExecutor, as_completed
     os.makedirs(os.path.join(work, "cache"), exist_ok=True)
-    results, todo, parse_errors = {}, [], []
+    source_count = len(ready)
+    ready = collapse_ready_by_content(ready)
+    print(f"  來源 PDF 配對 {source_count} 組；依 SHA-256 合併後需解析 {len(ready)} 組。")
+    results, todo, parse_errors, metas = {}, [], [], {}
     for item in ready:
-        k, key, r0, qp, ap, qh, ah = item
+        key, r0, qh, ah = item[1], item[2], item[5], item[6]
+        rows = item[7] if len(item) > 7 else [r0]
+        meta = make_meta(key, r0, qh, ah, rows)
+        metas[key] = meta
         cp = cache_path(work, key, qh, ah)
         if qh and ah and os.path.exists(cp):
             with open(cp, encoding="utf-8") as f:
-                results[key] = json.load(f)
+                paper = json.load(f)
+            paper["meta"] = meta
+            results[key] = paper
+            with open(cp, "w", encoding="utf-8") as f:
+                json.dump(paper, f, ensure_ascii=False)
         else:
             todo.append(item)
     print(f"  快取命中 {len(results)} 份；需要解析 {len(todo)} 份。")
@@ -613,24 +667,21 @@ def parse_phase(work, ready, workers=0):
     if todo:
         w = workers if workers > 0 else max(1, min(4, os.cpu_count() or 1))
         print(f"  使用 {w} 個處理程序同時解析。")
-        done = 0
-        if w == 1:
-            runner = None
         with ProcessPoolExecutor(max_workers=w) as ex:
-            futs = {ex.submit(build_paper, it[3], it[4], make_meta(it[1], it[2], it[5], it[6])): it for it in todo}
+            futs = {ex.submit(build_paper, it[3], it[4], metas[it[1]]): it for it in todo}
             for fut in as_completed(futs):
-                k, key, r0, qp, ap, qh, ah = futs[fut]
-                done += 1
+                item = futs[fut]
+                key, qh, ah = item[1], item[5], item[6]
                 try:
                     paper = fut.result()
                     results[key] = paper
                     if qh and ah:
                         with open(cache_path(work, key, qh, ah), "w", encoding="utf-8") as f:
                             json.dump(paper, f, ensure_ascii=False)
-                    print(f"  解析 [{done}/{len(todo)}] {key}  完成", flush=True)
+                    print(f"  解析完成 {key}", flush=True)
                 except Exception as e:
                     parse_errors.append((key, str(e)))
-                    print(f"  解析 [{done}/{len(todo)}] {key}  失敗：{e}", flush=True)
+                    print(f"  解析失敗 {key}：{e}", flush=True)
     print(f"解析完成，共 {time.time() - t_all:.0f} 秒。")
     ordered = {it[1]: results[it[1]] for it in ready if it[1] in results}
     write_outputs(work, ordered)
@@ -661,7 +712,7 @@ def cmd_run(a):
             save_manifest(mpath, manifest)
             if qp and ap:
                 consecutive_fails = 0
-                ready.append((key, key, groups[key][0], qp, ap, qh, ah))
+                ready.append((key, key, groups[key][0], qp, ap, qh, ah, groups[key]))
                 print(f"下載 [{i}/{len(keys)}] {key}  " +
                       (f"新下載 {new} 個檔案" if new else "已有檔案，略過"), flush=True)
             else:
@@ -704,7 +755,7 @@ def cmd_parse(a):
         if os.path.exists(qp) and os.path.exists(ap):
             ready.append((key, key, r0, qp, ap,
                           manifest.get(r0["試題網址"], {}).get("sha256"),
-                          manifest.get(r0["測驗式試題答案網址"], {}).get("sha256")))
+                          manifest.get(r0["測驗式試題答案網址"], {}).get("sha256"), rs))
         else:
             missing.append(key)
     ready.sort(key=lambda t: (t[2].get("考試年度", ""), t[0]), reverse=True)
