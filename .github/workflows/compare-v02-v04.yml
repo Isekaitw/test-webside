@@ -56,7 +56,6 @@ jobs:
           cp baseline/exam_pipeline.py compare/v02/exam_pipeline.py
           cp parser-v04/exam_pipeline.py compare/v04/exam_pipeline.py
           python - <<'PY'
-          import re
           from pathlib import Path
           checks = {
               "v02": ("0.2", Path("compare/v02/exam_pipeline.py")),
@@ -64,8 +63,8 @@ jobs:
           }
           for label, (expected, path) in checks.items():
               text = path.read_text(encoding="utf-8")
-              match = re.search(r'PARSER_VERSION\\s*=\\s*["\\']([^"\\']+)', text)
-              actual = match.group(1) if match else None
+              line = next((x for x in text.splitlines() if x.startswith("PARSER_VERSION")), "")
+              actual = line.split("=", 1)[1].strip().strip("\\\"'") if line else None
               print(f"{label}: parser={actual}")
               assert actual == expected, f"{label} parser mismatch: {actual}"
           PY
