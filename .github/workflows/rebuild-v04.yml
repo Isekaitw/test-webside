@@ -4,8 +4,10 @@ name: Build complete question bank v0.4
 # The site exporter shards large search indexes by ROC year to keep files below GitHub limits.
 
 on:
-  # Full-bank download and rebuild is deliberately manual; ordinary code pushes
-  # run the lightweight regression workflow instead of downloading 15k+ papers.
+  # Full-bank rebuild runs manually or when a main-branch commit message contains
+  # [run-rebuild-v04]. Ordinary pushes only start a skipped gate, not a rebuild.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       year:
@@ -41,6 +43,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-rebuild-v04]')
     name: Validate parser, source grouping and site contracts
     runs-on: ubuntu-latest
     outputs:
@@ -73,11 +76,11 @@ jobs:
         run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.0'"
 
       - name: Refresh official MOEX source inventory for full rebuild
-        if: inputs.year == 'all'
+        if: github.event_name == 'push' || inputs.year == 'all'
         run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
 
       - name: Use and validate committed official inventory for single-year run
-        if: inputs.year != 'all'
+        if: github.event_name == 'workflow_dispatch' && inputs.year != 'all'
         run: |
           python - <<'PY'
           import csv
@@ -119,7 +122,7 @@ jobs:
       - name: Check whether a complete bank is already committed
         id: complete
         env:
-          YEAR: ${{ inputs.year }}
+          YEAR: ${{ github.event_name == 'push' && 'all' || inputs.year }}
         run: |
           if [ -f work/output/coverage/summary.json ]; then
             python - <<'PY'
@@ -217,7 +220,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        year: ${{ fromJSON(inputs.year == 'all' && '["101","102","103","104","105","106","107","108","109","110","111","112","113","114","115"]' || format('["{0}"]', inputs.year)) }}
+        year: ${{ fromJSON((github.event_name == 'push' || inputs.year == 'all') && '["101","102","103","104","105","106","107","108","109","110","111","112","113","114","115"]' || format('["{0}"]', inputs.year)) }}
     steps:
       - name: Check out current integration branch
         uses: actions/checkout@v4
@@ -291,7 +294,7 @@ jobs:
   merge-export:
     name: Merge all years, validate coverage and save website bank
     needs: [test, prepare-source-archive, reuse-artifacts, download-parse]
-    if: always() && inputs.year == 'all' && needs.test.outputs.complete != 'true' && needs.prepare-source-archive.result == 'success' && (needs.reuse-artifacts.outputs.reusable == 'true' || needs.download-parse.result == 'success')
+    if: always() && (github.event_name == 'push' || inputs.year == 'all') && needs.test.outputs.complete != 'true' && needs.prepare-source-archive.result == 'success' && (needs.reuse-artifacts.outputs.reusable == 'true' || needs.download-parse.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
