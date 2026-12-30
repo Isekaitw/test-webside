@@ -73,6 +73,7 @@ class CoverageAuditScopeTests(unittest.TestCase):
                 rows, groups, manifest, {"canonical": {"k": "canonical", "n": 1}},
                 {"canonical": str(paper_path)}, {}, td
             )
+        self.assertEqual(summary["dedup_schema_version"], 1)
         self.assertEqual(summary["source_papers"], 2)
         self.assertEqual(summary["eligible_papers"], 2)
         self.assertEqual(summary["downloaded_papers"], 2)
