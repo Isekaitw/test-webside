@@ -6,7 +6,10 @@ on:
       - parser-v0.4
     paths:
       - 'exam_pipeline.py'
-      - 'scripts/refresh_official_source.py'
+      - 'merge_year_artifacts.py'
+      - 'coverage_audit.py'
+      - 'export_site.py'
+      - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/test-v04.yml'
   pull_request:

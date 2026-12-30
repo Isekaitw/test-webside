@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from exam_pipeline import read_csv, group_rows, paper_key_for_row
+from exam_pipeline import read_csv, group_rows, paper_key_for_row, collapse_ready_by_content, make_meta
 
 
 class ExamPipelineScopeTests(unittest.TestCase):
@@ -80,6 +80,30 @@ class ExamPipelineScopeTests(unittest.TestCase):
         row = {"試題網址": "https://example.test/file?code=115010&c=301&s=11&t=Q",
                "測驗式試題答案網址": "https://example.test/file?code=115010&c=301&s=11&t=M"}
         self.assertEqual(paper_key_for_row(row), paper_key_for_row(dict(row)))
+
+    def test_identical_content_pairs_parse_once_and_keep_all_source_rows(self):
+        rows = [
+            {"考試名稱": "測試考試", "等級分類": "普通考試", "考試年度": "115",
+             "科目全名": "法學知識與英文", "考試代碼": "115080", "類科代碼": "301",
+             "類科組別": "類科甲", "節次": "0401",
+             "試題網址": "https://example.test/file?code=115080&c=301&s=0401&t=Q",
+             "測驗式試題答案網址": "https://example.test/file?code=115080&c=301&s=0401&t=S"},
+            {"考試名稱": "測試考試", "等級分類": "普通考試", "考試年度": "115",
+             "科目全名": "法學知識與英文", "考試代碼": "115080", "類科代碼": "302",
+             "類科組別": "類科乙", "節次": "0401",
+             "試題網址": "https://example.test/file?code=115080&c=302&s=0401&t=Q",
+             "測驗式試題答案網址": "https://example.test/file?code=115080&c=302&s=0401&t=S"},
+        ]
+        ready = [
+            (paper_key_for_row(row), paper_key_for_row(row), row,
+             "shared-question.pdf", "shared-answer.pdf", "q" * 64, "a" * 64, [row])
+            for row in rows
+        ]
+        collapsed = collapse_ready_by_content(ready)
+        self.assertEqual(len(collapsed), 1)
+        meta = make_meta(collapsed[0][1], collapsed[0][2], "q" * 64, "a" * 64, collapsed[0][7])
+        self.assertEqual({source["class_code"] for source in meta["sources"]}, {"301", "302"})
+        self.assertEqual({source["class_name"] for source in meta["sources"]}, {"類科甲", "類科乙"})
 
     def test_answer_url_requirement_remains_for_parser(self):
         rows = read_csv(self.path, "all", "測驗題")

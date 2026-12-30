@@ -93,3 +93,12 @@
 - 完整重建 workflow：位於 `main`，PR #12 已修正生成資料回寫至 `parser-v0.4`，不會寫入 `main`。
 - 101–115 年完整重建尚未啟動；需由 GitHub Actions 手動選擇 year=`all`。目前工具連線無法送出 workflow_dispatch。
 - 最新細節與完成條件以 [08_status_and_todo.md](08_status_and_todo.md) 第 25 節為準。
+
+
+## v0.2／v0.4 對照與內容去重（2026-12-30）
+
+- v0.4 在歷史共同基準 183 份、9,150 題上與 v0.2 完全一致：8,777 OK、338 CAUTION、35 REVIEW；0 題幹／選項／答案／旗標差異。
+- 發現民國 115 年 5 組不同來源 URL 的試題與答案 PDF 位元組完全相同，合計造成 250 題重複計入。
+- 使用者同意採用「官方考試／類科來源全部保留，PDF 內容與解析結果依 SHA-256 去重」方案。
+- 開發分支 feature/content-hash-dedup 已加入內容定址 PDF 儲存、來源別名 metadata、跨年度 artifact 合併、網站 catalog／coverage 對應與回歸測試。
+- 此分支尚待 CI 與完整題庫重建驗收，未合併、未發布；詳細設計見 [23_content_hash_dedup.md](23_content_hash_dedup.md)，最新狀態見 [08_status_and_todo.md](08_status_and_todo.md)。
