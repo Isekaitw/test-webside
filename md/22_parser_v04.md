@@ -40,3 +40,12 @@ The release archive workflow is defined on branch `parser-v0.4` but has not been
 - 此問題屬於 workflow runner 到官方來源的網路連線／來源刷新階段，不能據此判定 parser 本身失敗。
 - 公開 run 摘要沒有顯示手動輸入參數，故不記錄本次選擇的年度，避免推測。
 - 後續需先處理來源清單更新的連線與重試／復原策略，再重跑單年度驗證。
+
+### 2026-12-30 後續修正：單年度執行不再依賴即時來源連線
+
+- 已合併 PR #6： [Allow single-year v0.4 rebuilds to use committed official inventory](https://github.com/Isekaitw/test-webside/pull/6)。
+- Merge commit：`c4f331c977f0877fa9274ead2148abe7b5448736`。
+- 單年度執行（例如 101 年）改用 `parser-v0.4` 分支中已提交的 `ExamQandA_Csv.csv`，並先驗證必要欄位及 101–115 年範圍。
+- 完整重建（`all`）仍會即時向考選部更新官方來源清單；不降低全量重建的來源新鮮度要求。
+- 這項修正只排除單年度測試對即時來源連線的依賴，不代表 PDF 下載端點一定可連線；真正下載仍需在年度 job 中驗證。
+- PR #6 合併後尚未重新執行 workflow；目前仍沒有 101 年下載／解析結果。下一步需重新從 Actions 手動選擇 101 年啟動。
