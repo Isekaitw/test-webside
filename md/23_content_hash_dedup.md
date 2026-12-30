@@ -1,6 +1,6 @@
 # v0.4 PDF 內容去重與官方來源關聯
 
-> 狀態：開發分支 feature/content-hash-dedup；尚待 CI 與實際題庫重建驗收。
+> 狀態：PR #16 已合併至 parser-v0.4；CI 已通過。101–115 年完整題庫尚未重建。
 > 原則：不刪除官方考試／類科來源紀錄，只合併內容完全相同的試題／答案 PDF 配對。
 
 ## 1. 三種不同的資料識別
@@ -72,4 +72,4 @@ merge_year_artifacts.py 再依相同的 SHA-256 配對合併跨年度 artifact�
 - 多年度 artifact 合併成一份解析 JSON，來源 metadata 與 review rows 仍可追溯。
 - coverage 與 exam catalog 能把多個官方來源映射到同一份 canonical paper。
 
-尚未完成：GitHub Actions 全套測試與 101–115 年實際完整重建。測試通過前，不將新去重結果視為正式題庫成果。
+已完成：PR #16 已合併至 parser-v0.4；PR CI 與合併後 push CI 均通過。尚未完成：以新流程重建 101–115 年完整題庫、檢查新 manifest/archive/coverage 數量，並驗收網站索引與類科目錄。合併程式碼不代表題庫資料已更新；目前 main 與正式網站資料尚未因本 PR 改變。
