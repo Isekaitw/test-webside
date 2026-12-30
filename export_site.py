@@ -60,10 +60,14 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
     qs = []
     for q in p["questions"]:
         flags = q.get("flags", [])
-        new_fix_key = f"{key}#{q['n']}"
-        legacy_fix_keys = [f"{legacy}#{q['n']}" for legacy in sorted(legacy_keys_by_paper.get(key, set()))]
-        legacy_fix_key = next((candidate for candidate in legacy_fix_keys if candidate in FIXES), None)
-        fix_key = new_fix_key if new_fix_key in FIXES else legacy_fix_key
+        fix_candidates = [f"{key}#{q['n']}"]
+        fix_candidates.extend(
+            f"{source_key}#{q['n']}" for source_key in paper_source_keys.get(key, [])
+        )
+        fix_candidates.extend(
+            f"{legacy}#{q['n']}" for legacy in sorted(legacy_keys_by_paper.get(key, set()))
+        )
+        fix_key = next((candidate for candidate in fix_candidates if candidate in FIXES), None)
         fx = FIXES.get(fix_key) if fix_key else None
         if fx:                                   # 套用人工修正：只保留跟答案有關的 HARD 旗標
             used.add(fix_key)
