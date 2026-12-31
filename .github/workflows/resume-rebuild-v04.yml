@@ -136,7 +136,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage work/output/ai_review site/data site/excluded.csv site/check_long_stems.csv
+          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage work/output/ai_review/summary.json work/output/ai_review/README_AI_REVIEW.md work/output/ai_review/AI_REVIEW_PROMPT.md work/output/ai_review/*.gz site/data site/excluded.csv site/check_long_stems.csv
           if git diff --cached --quiet; then
             echo "No generated data changes."
             exit 0
