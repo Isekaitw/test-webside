@@ -11,7 +11,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from exam_pipeline import read_csv as read_source_csv, paper_key_for_row, parse_url
+from exam_pipeline import parse_url
 
 ROOT = Path(__file__).resolve().parent
 PAPERS_DIR = ROOT / "work" / "output" / "papers"
@@ -40,14 +40,6 @@ def write_csv(path: Path, rows, fields):
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fixes = read_json(FIXES_PATH, {})
-    legacy_key_by_paper = {}
-    legacy_keys_seen = set()
-    for source_row in read_source_csv(ROOT / "ExamQandA_Csv.csv", "all", "測驗題"):
-        code, _category, session, _kind = parse_url(source_row["試題網址"])
-        legacy_key = f"{code}_{session}"
-        if legacy_key not in legacy_keys_seen:
-            legacy_key_by_paper[paper_key_for_row(source_row)] = legacy_key
-            legacy_keys_seen.add(legacy_key)
     excluded_rows = read_csv(EXCLUDED_PATH)
     long_rows = read_csv(LONG_STEMS_PATH)
     excluded_map = {(r["paper"], str(r["question"])): r for r in excluded_rows}
@@ -57,12 +49,28 @@ def main():
     question_counts = Counter()
     flag_counts = Counter()
     paper_issue_records = []
+    matched_fix_keys = set()
 
     for path in sorted(PAPERS_DIR.glob("*.json")):
         paper = read_json(path, {})
         meta = paper.get("meta", {})
         key = meta.get("key") or path.stem
         paper_flags = paper.get("paper_flags", []) or []
+        # Manual-fix keys historically use CODE_SESSION#QUESTION. A merged
+        # content paper may have several official source aliases, so derive
+        # every legacy alias from this paper's own source metadata.
+        legacy_keys = set()
+        source_rows = meta.get("sources") or []
+        for source in source_rows:
+            source_url = source.get("question_url", "")
+            if source_url:
+                code, _category, session, _kind = parse_url(source_url)
+                if code and session:
+                    legacy_keys.add(f"{code}_{session}")
+        if not legacy_keys and meta.get("question_url"):
+            code, _category, session, _kind = parse_url(meta.get("question_url", ""))
+            if code and session:
+                legacy_keys.add(f"{code}_{session}")
         for pf in paper_flags:
             paper_issue_records.append({
                 "record_type": "paper_issue",
@@ -101,7 +109,17 @@ def main():
             soft = [x for x in flags if x.startswith("SOFT")]
             excluded = excluded_map.get((key, n))
             long_stem = long_map.get((key, n))
-            fix = fixes.get(qkey) or fixes.get(f"{legacy_key_by_paper.get(key, '')}#{n}")
+            fix_key = next(
+                (
+                    candidate
+                    for candidate in [qkey] + [f"{legacy}#{n}" for legacy in sorted(legacy_keys)]
+                    if candidate in fixes
+                ),
+                None,
+            )
+            fix = fixes.get(fix_key) if fix_key else None
+            if fix_key:
+                matched_fix_keys.add(fix_key)
             if not (flags or excluded or long_stem or fix):
                 continue
 
@@ -144,6 +162,7 @@ def main():
                 "passage": q.get("passage", ""),
                 "method": q.get("method", ""),
                 "manual_fix_exists": bool(fix),
+                "manual_fix_key": fix_key or "",
                 "manual_fix": fix,
                 "excluded_reason": excluded.get("reason", "") if excluded else "",
                 "long_stem": long_stem,
@@ -204,7 +223,7 @@ def main():
     csv_fields = [
         "record_type", "paper", "question", "severity", "classification",
         "flags", "paper_flags", "stem", "options", "passage", "answer",
-        "accepted_answers", "manual_fix_exists", "manual_fix", "excluded_reason",
+        "accepted_answers", "manual_fix_exists", "manual_fix_key", "manual_fix", "excluded_reason",
         "long_stem", "exam", "level", "year", "question_pdf_url", "answer_pdf_url",
         "ai_task"
     ]
@@ -231,11 +250,12 @@ def main():
         (str(x.get("paper", "")), str(x.get("question", "")))
         for x in all_records if x.get("question") not in (None, "")
     }
-    missing_fix_keys = sorted(set(fixes) - {f"{p}#{q}" for p, q in record_keys})
+    missing_fix_keys = sorted(set(fixes) - matched_fix_keys)
     missing_excluded_keys = sorted(set(excluded_map) - record_keys)
     human_fix_keys = {
-        f'{x["paper"]}#{x["question"]}'
-        for x in human_rows if x.get("manual_fix_exists")
+        x.get("manual_fix_key", "")
+        for x in human_rows
+        if x.get("manual_fix_exists") and x.get("manual_fix_key")
     }
     missing_human_fix_keys = sorted(set(fixes) - human_fix_keys)
     if missing_fix_keys or missing_excluded_keys or missing_human_fix_keys:
