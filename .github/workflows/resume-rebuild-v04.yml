@@ -102,6 +102,9 @@ jobs:
       - name: Audit all official source variants
         run: python coverage_audit.py --subject all
 
+      - name: Prepare AI review package from verified manual fixes
+        run: python prepare_ai_review.py
+
       - name: Require complete source, download and deduplicated parse coverage
         run: |
           python - <<'PY'
@@ -133,7 +136,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage site/data site/excluded.csv site/check_long_stems.csv
+          git add work/manifest.csv work/output/review_list.csv work/output/summary.txt work/output/coverage work/output/ai_review site/data site/excluded.csv site/check_long_stems.csv
           if git diff --cached --quiet; then
             echo "No generated data changes."
             exit 0
