@@ -7,7 +7,9 @@ Does not modify parser output, website data, or manual_fixes.json.
 from __future__ import annotations
 
 import csv
+import gzip
 import json
+import shutil
 from collections import Counter
 from pathlib import Path
 
@@ -272,6 +274,22 @@ def main():
               [x for x in flattened if x["record_type"] == "excluded_question" or x["excluded_reason"]],
               csv_fields)
 
+    # Keep the human-readable working files locally, but publish compressed
+    # copies. The full JSONL/CSV files contain repeated passage text and can
+    # exceed GitHub's 100 MB single-file limit when committed uncompressed.
+    compressed_files = [
+        "ai_review.jsonl",
+        "ai_review.csv",
+        "ai_only_review.csv",
+        "human_confirmation.csv",
+        "excluded_review.csv",
+    ]
+    for filename in compressed_files:
+        source = OUT_DIR / filename
+        target = OUT_DIR / f"{filename}.gz"
+        with source.open("rb") as src, gzip.open(target, "wb", compresslevel=9) as dst:
+            shutil.copyfileobj(src, dst)
+
     summary = {
         "parser_version": "0.2",
         "flagged_or_special_question_records": len(records),
@@ -293,11 +311,12 @@ def main():
             "all_excluded_questions_in_review_package": not missing_excluded_keys,
         },
         "files": [
-            "ai_review.jsonl",
-            "ai_review.csv",
-            "ai_only_review.csv",
-            "human_confirmation.csv",
-            "excluded_review.csv",
+            "ai_review.jsonl.gz",
+            "ai_review.csv.gz",
+            "ai_only_review.csv.gz",
+            "human_confirmation.csv.gz",
+            "excluded_review.csv.gz",
+            "summary.json",
             "README_AI_REVIEW.md",
             "AI_REVIEW_PROMPT.md",
         ],
