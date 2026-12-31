@@ -1,1 +1,146 @@
 ﻿paper,question,stem_length,stem_start
+101030_102_0103_de7219450b,78,414,一位66歲男性因喪失意識入急診，剛來時血壓為70/35 mmHg，心跳為130/min。經過給予氧氣與生理食鹽水（normal saline）輸液1000 mL
+101040_202_1107_03f9776180,5,427,使用2個SR正反器（flip-flop）與3個邏輯閘組成一時序電路（sequential circuit）如下圖所示，其中SR正反器由NAND閘所組成，A、B表
+101060_416_1504_7c12af4261,22,449,樹狀（Tree）結構由儲存資料之節點（Node）與連接節點之邊（Edge）組成。下列是有關實現一節點（Node）總數為n之二元樹（Binary tree）之敘述
+101060_416_1504_7c12af4261,24,408,若使用雜湊（Hashing）法時，以f表示雜湊函式（Hash function），以ht表示雜湊表（Hash table），且ht分為ht[0]、ht[1]、…
+101070_201_0405_3c358f8bd5,63,436,馬俊是一位44歲的音樂家，3歲時開始口吃，母親的親戚共有8位口吃者，一開始他的口語特徵是單音節與部分字的多次重複，言語還算流暢，其父為怕他產生口吃，口吃特徵只要
+101080_811_1523_5c605c0b7a,5,374,若n表示欲排序之記錄（Record）數量且n＞2，下列為有關插入排序（Insertion sort）演算法之敘述：①插入排序（Insertion sort）演算
+101090_440_1404_ecfa3ed788,35,392,若G為一非多重圖形（non-multigraph）、無自身邊線（Self edge）之無向圖形（Undirected graph）結構，並以n G表示G之頂點（
+101120_201_0108_0a716421ed,63,388,“The laws and rules that govern the securities industry derive from a simple and
+101120_201_0108_0a716421ed,65,385,An _____ is defined as an overt act done in pursuance of an intent to do a speci
+101120_201_0303_37bf154b91,64,396,其甲起訴主張某乙於2007年10月1日晚上9點左右，在臺北市政府前之道路上撞傷某甲，某甲基於侵權行為法律關係，請求某乙賠償新臺幣100萬元。在第一審調查證據程序
+101130_901_0301_caec198dea,67,421,下列選項所敘述聲明參加訴訟之人，何者均屬就本訴訟具有法律上利害關係？①甲列乙為被告，主張其自丁受讓丁對乙之新臺幣（下同）80萬元借款債權，爰聲明求為判決命乙給付
+101130_901_0501_2108a5935f,10,389,甲公司為非公開發行公司，主要經營不動產營造業務，實收股本為新臺幣（以下同）13億元，目前有資產18億元，負債有6億元。又甲公司之章程規定如下：「第2條：本公司之
+101130_901_0501_2108a5935f,59,378,Blanche sells wine to Cora in barrels. Cora discovers that some of the barrels a
+101130_901_0501_2108a5935f,62,657,“A corporation offering and selling its securities to the public has to file a r
+101130_901_0501_2108a5935f,66,500,Lori suffers a loss of property covered by an insurance policy issued by Crafty 
+101160_508_1608_eb2c2a2152,38,371,"有一感知放大器（sense amplifier, SA）細部的電晶體電路如下圖所示，並顯示出等效寄生的電容C D、C D 。當時脈ΦS=0時，感知放大器不動作；"
+101190_435_2314_ed95558b35,31,445,自n筆資料中依據指定之鍵值（Key value）尋找資料稱為資料搜尋（Searching）或簡稱搜尋。現假設欲對n筆資料使用二分搜尋（Binary search
+102040_401_0102_5ad25e2669,45,712,1.1TUNG/JUILINMR 2.1 TUNG/SUCHINMS 3.1 TUNG/WUNJINMISS*C6 4.I/1 TUNG/GUANYANGMTS
+102040_401_0102_5ad25e2669,51,478,23JAN SUN TPE/Z￥8 HKG/￥0 1CX 463 J9 C9 D9 I9 Y3 B1 H0*TPEHKG 0700 0845 330 B 0 D
+102040_413_0418_2cd95feb69,64,390,"Sebagai langkah untuk menggalakkan kesedaran terhadap alam sekitar, apakah yang "
+102040_601_0101_f59da6ec92,48,680,依據附圖，此為下列何種機型的座位表？AUTH-71 0-TPE 1-BKK 2–LHR NO SMOKING-TPEBKK A C D E F G H K 20
+102040_601_0101_f59da6ec92,49,668,根據下面顯示的可售機位表，TPE與VIE兩地之間的時差為多少小時？22JAN TUE TPE/Z¥8 VIE/-7 1CI 63 J4C4D0Z0Y7B7TPE
+102121_201_0305_da9818d096,79,361,下列關於得否提起抗告之敘述，其正確之組合為何？①言詞辯論期日終結後，原告以發現新證物為由，聲請法院再開言詞辯論，法院以裁定駁回其聲請。原告對該駁回再開言詞辯論聲
+102131_901_0501_cc07236768,60,358,Brian travels from Taipei to San Francisco. There is a statement on his electron
+102131_901_0501_cc07236768,62,354,Where a company that publicly issues shares or corporate bonds suspends its busi
+102131_901_0501_cc07236768,64,541,"“During 1990, the New York Stock Exchange (NYSE) traded 39.7 billion shares, whi"
+102190_438_2213_623396cdbd,15,355,自n筆資料中依據指定之鍵值（key value）尋找資料稱為資料搜尋（searching）或簡稱搜尋；若尋獲該指定鍵值之資料，則稱為資料搜尋成功；若未尋獲該指定
+103010_505_0401_8499cf78de,39,356,張三、李四、王五、賈六原均為某師資培育大學之公費生，該班共有學生50人，其前一學年度德育操行成績、學業總平均成績及義務輔導學習弱勢、經濟弱勢或區域弱勢學生課業時
+103010_508_0701_9de0cb1af3,30,537,有兩個資料表，license儲存所有證照的基本資料，student則是儲存所有學生們已經考上的證照資料，license 的主鍵為license_id，也是stu
+103030_102_0103_dd57b0a007,10,363,一位50歲男性因背痛到門診就診，X光檢查發現有L2～L4壓迫性骨折；生化檢驗如下：albumin：3.0 g/dL（3.7～5.3），total protein
+103050_142_1112_df29b54134,19,359,尋找最短路徑（shortest path）是基於圖形（graph）結構的常見應用之一。以下為有關尋找最短路徑之敘述：①若圖形結構G中，頂點v A至v B之最短路
+103070_401_0203_2ff633c9ee,14,509,about school and that video games can present real-life problems to solve. Nobod
+103070_601_0208_1c0e9f7ac5,29,387,Forensic science plays an important role in the investigation of serious crimes.
+103070_601_0208_1c0e9f7ac5,30,364,"To reduce police______, the commissions recommend creating external oversight ov"
+103080_417_1404_803f8775a7,24,569,下列的Java語言程式執行後輸出為何？import java.lang.*; import java.util.EnumSet; enum Tshirt { S
+103100_102_0105_e54153180e,20,368,42歲肥胖並有抽菸的女性，腹部已有橫式剖腹產疤痕，乳房是E罩杯。現罹患右側乳癌，要求改良式乳房全切除手術（modified radical mastectomy
+103100_113_0903_fd48214902,69,472,45歲男性主訴昏眩，耳鳴半年。聽力圖如下，鼓室圖兩側都是type A。聽反射閾值（acoustic reflex threshold）與反射衰減（reflex 
+103110_301_0202_b26fa79b16,62,414,“Scalping” is a practice in which an investment advisor publicly recommends the 
+103140_614_1703_9d9196ca4a,11,380,在作業系統中，所謂的N對1執行緒排程模型（N:1 threading model），又稱為使用者層級執行緒排程（user-level threading），將一
+103180_436_2213_43eed39ce7,25,374,"下列C程式的輸出應為何？#include<stdio.h> int unknown(int array[], int size, int key) { int "
+103180_509_1118_3bdba52167,27,496,"甲公司於X1年初發行2年期公司債，面額$3,000,000，票面利率為4%，市場有效利率為6%，每年6月30 日以及12月31日付息，請問此公司債X2年12月3"
+104010_502_0102_723122a748,31,376,人所以異於其他動物的就是於飲食男女之外，還有更高尚的企求，美就是其中之一。是壺就可以貯茶，何必又求它形式花樣顏色都要好看呢？喫飽了飯就可以睡覺，何必又嘔心瀝血去
+104040_401_0102_fe2c920da5,49,476,根據下面顯示的ABACUS可售機位表，旅客若想改搭翌日（24JAN）的班機，則下列那個航班沒有營運？23JAN SUN TPE/Z¥8 HKG/¥0 1CX 4
+104040_601_0101_308b1804a9,29,414,依據飛機座位表，如附圖，某位兒童想坐靠窗的座位，可選擇下列何項座位？AUTH-71 0–TPE 1–BKK 2-LHR NO SMOKING-TPEBKK A 
+104040_601_0101_308b1804a9,32,673,根據下面顯示的可售機位表，搭乘BR61航班預定抵達VIE的時間，下列何項正確？22JAN TUE TPE/Z¥8 VIE/-7 1CI 63 J4C4D0Z0Y
+104040_604_0404_0cecf4ff57,61,716,"gibt sie noch: die Dinge, in die _____ 62 _____ einmal etwas mehr investiert und"
+104050_151_0206_9648599eb7,36,772,airports to streamline the screening process using machines that can verify iden
+104070_808_1310_24e29002f8,29,357,下列的Java語言程式執行後輸出為何？import java.lang.*; class A { public static int value=0; publ
+104070_902_0104_357275000b,28,358,病，都是醜的，使是心病，發作起來亦是醜態畢露。既是醜，談之引人心煩，不如不說。然而，有些病不是懶得說，是說不出口。在特殊的時空背景下，社會對某些病懷有潛藏的敵意
+104100_109_0802_897df34a0b,43,352,失語症的治療可分成「歷程處理取向（process-oriented approach）」以及「功能性取向（functional approach）」，下列何者屬
+104110_301_0201_db55869ec3,55,387,A向管轄之甲地方法院起訴，請求B給付貨款300萬元，經甲法院審理結果，判決B應給付A 80萬元、原告其餘之訴駁回，A乃就其敗訴部分提起第二審上訴，經管轄之乙高等
+104110_301_0202_a831082dd0,63,695,Pursuant to Article 12 of the (2005) Amendment of the Constitution of the R.O.C.
+104120_353_1213_b1d67b11f8,7,404,根據下列的C++語言程式碼，請問輸出結果為何？#include<iostream> using namespace std; class CPet { publ
+104160_518_0103_10c18d809b,29,462,從外地舉家到臺北打工的阿發，被美國軍官格雷先生的車撞傷，斷了兩腿，於是送進一間很大的美國醫院救治。阿發雙腿殘了，醫藥費、食物用品、住院時的生活費都由格雷先生負責
+104170_801_0103_7b3043b8bc,17,564,針對降低熱傳透率之外牆構造設計，下列那種較差？厚度dx熱阻係數構 造 大 樣 [m] l/kx [m.K/W] 外氣膜 ---- 1/23.000 磁磚 0.0
+104180_438_2215_2821e1d16e,20,479,"下列程式執行後，執行結果為何？#include ""stdafx.h"" #include<iostream> #include<string> using nam"
+105010_502_0102_e8147ea8d3,16,425,〈有一首歌〉曾寫下這麼一段生活故事：「我是不到五歲就進了小學一年級的，在南京，在逸仙新村附近的一個小學裏，我什麼都不會，什麼也不懂，卻學會了一首老師教的歌：一二
+105010_510_0603_9cb06cdfc6,33,468,"甲公司於X1年初發行2年期公司債，面額$100,000，票面利率為6%，市場利率為4%，每年6月30日以及12月31日付息，請問此公司債之發行價格為何？（若有小"
+105040_401_0303_9c185dcdc4,61,399,下表為西元1981～2010年臺灣四個地區的月平均降水量資料。表中何者最可能為基隆？地名 一月 二月 三月 四月 五月 六月 七月 八月 九月 十月 十一月 十
+105040_601_0101_917441df4d,32,951,1.1CHEN/AAMS 2.1CHEN/BBMR 3.1CHEN/CCMISS*C10 4.I/1CHEN/DDMSTR*I11 1KA 433Y 12DEC
+105080_442_1604_1ac993fb9c,24,358,"以下C語言撰寫之程式，下列敘述何者正確？#include<stdio.h> #include<iostream> int search(int*pt, int "
+105110_301_0201_42d8eb5c06,62,412,甲主張伊遭乙盜用身分證明、土地所有權狀及印鑑證明等資料，將自己所有A地虛偽移轉登記為乙之胞兄丙所有，為保全該土地所有權之塗銷登記請求，聲請法院准為假處分，禁止丙
+105140_701_0103_29f8aab812,40,352,邱坤良〈這邊港與彼邊港〉：「…全南方澳人都圍繞著南方澳港生活，我家附近的人稱自己所在位置叫『這邊港』，對面叫『彼邊港』，同樣地，『彼邊港』的人也稱自己在『這邊港
+105160_301_0103_c888720a3f,19,372,作家，凡是作家，他們原有一種共同的權利，那就是，他們按照自己的意思工作，不聽從別人的指揮。別人，如果他們也是藝術家，他應該自己實踐躬行，依自己信念去創作，無須強
+105180_432_2211_bc620f14fe,40,1071,一記憶體由列解碼器（row decoder），行解碼器（column decoder）與RAM cells所組成如圖所示，其中A 3、A 2、A 1、A 0為記
+105180_509_1114_68370e6452,29,474,"甲公司於X1年初發行2年期公司債，面額$100,000，票面利率為4%，市場利率為6%，每年6月30日及12月31日付息，請問此公司債之發行價格為何？（若有小數"
+106010_501_0101_1bb5d58826,24,381,「豫讓臣事智伯，及趙襄子殺智伯，讓為之報仇。聲名烈烈，雖愚夫愚婦，莫不知其為忠臣義士也。嗚呼！ 讓之死固忠矣，惜乎處死之道有未忠者存焉。何也？觀其漆身吞炭，謂其
+106040_401_0102_4df5f8a18d,52,491,1.1 TUNG/JUILINMR 2.1 TUNG/SUCHINMS 3.1 TUNG/WUNJINMISS*C6 4.I/1 TUNG/GUANYANGMT
+106040_401_0406_31c315ba3d,4,356,With 143 million active accounts in 193 markets and 26 currencies around the wor
+106040_601_0101_37d459b714,35,485,1.1TUNG/JUILINMR 2.1TUNG/SUCHINMS 3.1TUNG/WUNJINMISS*C6 4.I/1TUNG/GUANYANGMTSR*I
+106050_141_0204_e606602e61,12,367,"Unlike hand puppet shows, Pili puppet shows have become more complicated and con"
+106050_509_1110_11a06b716b,25,486,"甲公司於X1年初發行2年期公司債，面額$2,000,000，票面利率為6%，市場利率為4%，每年6月30日以及12月31日付息，請問此公司債X1年12月31日應"
+106120_301_0202_b8c03ca66c,67,391,"Article 2 of the Additional Articles of the R.O.C. Constitution states, in part,"
+106120_301_0202_b8c03ca66c,68,575,"A resides in Taipei City, and M resides in Kaohsiung City. A and M jointly own a"
+106120_301_0202_b8c03ca66c,69,419,"According to Judicial Yuan Interpretation No. 603, fingerprints are important in"
+106150_301_0609_6cfbef1db0,42,381,下列關於一般法律原則的敘述，何者正確？①法規規定領有合格證書的廢棄物清理技術員，因其所受僱之廢棄物清理機構違法或不當營運，致重大污染環境或危害人體健康者，主管機
+106190_432_2513_d6a28bb71d,25,497,請問下列Java程式的執行結果為何？class B{ public int ID; public B(int w){ID=w;} public B(){this
+107010_509_0603_0ebb270cd9,29,479,"甲公司於X1年初發行2年期公司債，面額$2,000,000，票面利率為6%，有效利率為4%，每年6月30日以及12月31日付息，請問此公司債X1年6月30日之帳"
+107040_210_0415_d8e6365c42,16,356,Pochi sono _____ del fatto che la tanto apprezzata rete metro di Taipei–fiore al
+107050_301_0105_e343f06778,46,366,「波揚．史拉特的『海洋清理』計畫，入選2015年《時代》雜誌的最佳發明之一，並獲得荷蘭政府50萬歐元的獎助。他是非營利組織『海洋清理』的創辦人，該組織的目標是利
+107070_808_1310_7b435405ac,22,365,下列的Java程式執行後輸出為何？import java.lang.*; import java.util.*; class test { public sta
+107070_905_1703_d85b7cd353,23,399,已知方向(cid:1827)(cid:4652)(cid:4652)(cid:4652)(cid:4652)(cid:1828)(cid:4652)(cid:1
+107110_109_0802_d6b7a660f1,11,440,運動言語障礙包含吶吃及言語失用症，不同類型的吶吃及言語失用症會出現不同的言語表徵，下列的配對關係何者正確？①irregular articulatory bre
+107110_109_0802_d6b7a660f1,40,371,由世界衛生組織（WHO）所提出的「國際健康功能與身心障礙分類（ICF）」，可用更全面更寬廣的視野去考量失語症的評估。在該架構中，可分為不同的層級（身體結構和功能
+107110_111_1003_e066008e68,32,365,關於可撤式局部義齒支架（removable partial denture framework）連結樹脂床的小連接體（minor connector）和主連接體
+107130_301_0104_976ba8b470,28,359,「Facebook的創始人祖克伯，他創業的時候只是哈佛大學的一個普通學生。其實Facebook的整套架構性的設想，根本就不是他的原創。原創者另有其人，是文克萊沃
+107190_507_1809_a536f267ef,25,465,"考慮簡單線性迴歸模式y=β+βx+ε, i=1,⋯,7，其中ε~N(cid:3435)0,σ2(cid:3439)為彼此獨立且為常態分配之隨機誤i 0 1 i "
+107190_507_2814_eff359b6bf,13,471,雙連結串列（doubly linked list）資料結構宣告如下。若需要刪除節點curNode，且該節點為串列中間的某一個節點，非第一個或最後一個節點，下列何
+107190_508_1712_25003c2062,24,497,"甲公司於X1年初發行2年期公司債，面額$3,000,000，票面利率為4%，有效利率為6%，每年6月30 日以及12月31日付息，請問此公司債X1年6月30日應"
+108040_212_0417_e16c7917ea,51,361,"Kegagalan-kegagalan yang pernah aku alami tidak membuat hatiku ciut, aku tetap b"
+108040_503_0403_242a432cc0,27,352,"Salut, c’est Olivier. Claire, j’ai réservéta place pour Luxembourg pour le samed"
+109010_509_0603_515d44dc6c,30,497,"甲公司於X1年初開立2年期應付票據，面額$2,000,000，票面利率為6%，有效利率為4%，每年6月30 日以及12月31日付息。請問此應付票據X1年6月30"
+109040_501_0101_86cba58b78,14,558,依據下方PNR之資訊，該航班的訂位時間為：1.1LEE/YUNGYMS _____ 2.1HSU/CHINGMR 1 CI 835Y 02JAN 4 TPEBK
+109070_809_1406_2f9e38a0b8,12,376,使用2個SR正反器（flip-flop）與3個邏輯閘組成一時序電路（sequential circuit）如下圖所示，其中SR 正反器由NAND閘所組成，A、B
+109070_809_1406_2f9e38a0b8,16,368,以C++宣告一個名為unknown的類別（class）如下圖所示。若接下來我們宣告uu為對應到該類別（class）的一個物件，再依序執行以下四個指令：uu.pu
+109090_450_1416_265264cabf,23,366,下列的Java語言程式執行後之輸出為何？import java.lang.*; import java.util.*; class test { public 
+109090_452_1503_6e24349a59,31,380,某作業系統中有五個程序P1~P5，四種資源類型（Resource Types）：資源類型A有7個例子（Instances），資源類型B有5個例子，資源類型C有6
+110040_204_0409_885939a272,63,557,Das Programm ist nass geworden und man kann nur noch die Uhrzeiten erkennen: 9:0
+110040_210_0415_1b38078dbd,66,352,La Siciliaèil museo dell’Europa. L’esistenza di templi e teatri greci ci ricorda
+110040_211_0416_5d8c91441f,62,444,"Vào thếkỉXVII,Đạm Thủy lànơiđóngđôcủa người Tây Ban Nha, rồiđến HàLan. Năm 1641,"
+110090_451_1217_c2806f80db,29,371,某電腦系統支援虛擬記憶體（Virtual Memory）管理（以下文字中的數字均以十進制表示）：1個分頁（Page）大小為50個位元組（Byte），亦即分頁0的
+110090_451_1217_c2806f80db,34,551,在關聯式資料庫中，一個關係（relation）可以用一個二維表格代表，每一列代表某筆資料（a tuple），而每一欄代表資料的某種屬性（an attribute
+110150_601_0215_bb5baa8531,46,737,"July 20, 1969, was one of the most important days in the world history. On that "
+110170_601_0103_17f3966cb0,44,371,「在生態系中，我們都擁有的身分便是『觀眾』。當YouTube上的內容越來越多，觀看裝置隨處可得，觀眾的自主選擇權也水漲船高。有人把頻道『訂閱數』比喻成傳統電視的
+110190_501_0109_c3b8785911,20,466,「六○年代開始，亞洲在二次世界大戰後逐步復甦，戰敗的日本在美國援助下重建經濟，積極發展重工業。汽車、電子產品快速成長，日本各大企業迅速崛起，『Made in J
+111040_210_0415_34e557dc07,11,413,Dihua Street di Taipei fu costruita nei anni’50 dell’Ottocento con molti negozi 
+111040_211_0416_175546f772,10,355,"Mặc dùchịu tácđộng nặng nềcủađại dịch COVID-19, thếnhưng nhóm ngành du lịch vàkh"
+111040_211_0416_175546f772,26,382,"Trong năm 2020, tình hình du lịchởĐài Loan bịdịch bệnhảnh hưởng nặng nề, trong 6"
+111040_211_0416_175546f772,28,352,"Hiện nayđểbảo vệsức khỏe cho mọi người vàkiểm soát tình hình dịch bệnh, chính ph"
+111040_211_0416_175546f772,34,383,Đền Khổng Tửđược xây vào thếkỷ17 vàđến nay vẫnđược giữgìn khánguyên vẹn. Ngôiđền
+111040_211_0416_175546f772,38,468,"Đài Loan vốn... với nhữngđường mòn leo núi tuyệt vời,đường bờbiển xinhđẹp, vànhữ"
+111040_211_0416_175546f772,40,356,PhốcổThập Phần làmột trong nhữngđịađiểm tham quanởĐài Bắc màdu khách nhấtđịnh ph
+111040_211_0416_175546f772,54,410,"Trong mấy năm trởlạiđây,đếnĐài Loan du học làlựa chọn của rất nhiều bạn trẻvàcác"
+111040_211_0416_175546f772,55,396,"Bên cạnh Nhật Bản vàHàn Quốc,Đài Loan làmột trong nhữngđiểm du lịch lýtưởng cho "
+111040_211_0416_175546f772,68,396,"Mất 5 năm xây dựng, tiêu tốn 1,76 tỷUSD,...., Taipei 101 giờđây nhưmột biểu tượn"
+111050_151_0105_70d926a67d,24,361,「『孩子』雖是從己身所出，卻實為獨立個體，父母既不擁有子女的所有權，甚至沒有命令指使子女行為的資格；親與子的終極意義在於相互陪伴，圓滿彼此的完整人生——為人子女
+111120_301_0202_072829565a,49,440,債務人甲向債權人乙借款新臺幣（下同）600萬元，並將甲所有之A地設定抵押權予乙，以為該借款債務之擔保，屆期甲未清償，乙取得拍賣抵押物之裁定後，持向法院聲請強制執
+111120_301_0202_072829565a,60,479,"Mary tried to collect on an airline trip insurance policy she had purchased, but"
+111120_301_0202_072829565a,61,529,"Sean submitted and Rene accepted a bid to supply approximately 4,000 tons of tra"
+111120_301_0202_072829565a,66,435,"The 1943 decision, West Virginia State Board of Education v. Barnette, _____ a l"
+111150_701_0105_b5a86f5c9a,36,441,「一望無際的木麻黃防風林整齊地排列著。密密的綠葉在胸口高連綿不斷，上面是在海風吹颳下好不容易才留下來的裸枝，疏疏落落地在風中猛搖個不停。尖銳的海風好像從那些裸枝
+111150_701_0105_b5a86f5c9a,38,396,「在前所未有的高科技時代中，他擔任的工作令人稱羨——電腦寫作工程文字建設師。這一天，為了一場上一世紀著名的爭辯究竟或左或右的路線問題，他和電腦起了爭執。以下是兩
+111190_444_2513_9745d802bd,29,423,若執行以下的Java程式碼，則螢幕上輸出的數字依序為何？public class ArrayReference{ public static void main
+112040_203_0408_c382de9513,44,375,"Mesdames et messieurs, ici le commandant. Nous allons atteindre dans quelques mi"
+112040_207_0412_4567197065,69,361,"""สวสัดีครบัท่านผูโ้ดยสารสายการบินไทยยนิดีตอ้งรบัท่านสู่บริการเอ ืองหลวงเที ยวบิน"
+112070_807_1606_2720957515,26,384,如下所示之C++程式，其輸出為？#include<iostream> #include<string> using namespace std; class P
+112070_901_0103_78f8b3a93f,27,385,「民國95至100年左右，馬祖轉向發展觀光業，許多人整理舊宅為民宿，改建為三、 四層樓的鋼筋混凝土住宅，灰暗的外觀引來不好的評價。鄉公所於是以義大利漁村為藍圖，
+112090_444_2804_a947796283,25,387,"如下所示之C程式，其輸出為何？#include<stdio.h> int data[]={ 6, 8, 4, 3, 11, 18, 17, 29, 25, 23"
+112110_109_0901_d19c61fcd1,37,363,有關兒童驗光之規定，下列敘述何者正確？①6歲以上15歲以下經眼科醫師確診為假性近視或有其他眼睛病變引起視力不良者，由驗光人員於醫院、診所與眼科醫師合作，或與眼科
+112120_301_0202_8d1b917333,59,675,Read the following clause from an agreement. What kind of agreement is it? “Empl
+112120_301_0202_8d1b917333,67,413,"The Commerce Clause refers to Article 1, Section 8, Clause 3 of the U.S. Constit"
+112130_301_0104_6fad091e37,19,382,「我覺得藝術、詩歌和宗教的存在，其目的，是輔助我們恢復新鮮的視覺，恢復富於感情的吸引力，和一種更健全的人生意識。我們正需要它們，因為當我們上了年紀的時候，我們的
+112130_301_0104_6fad091e37,22,480,「大體說來，農村生活是平靜的。農人的歲月往往仍是從播種到收穫之間日出而作、日入而息的單純過程。他們把大部分的時間用在謀生上，並且以工作代替幻想，累了就睡。農人那
+112130_301_0104_6fad091e37,24,417,「雙重約束是指在表達的時候，包含兩個以上互相衝突的指令，使他人言行設限，引致內在衝突、並陷入於兩難之中。人類學家格雷戈里．貝特森Gregory Bateson曾
+112150_701_0105_79211186c8,49,415,「全世界會排放大量的溫室氣體，是因為目前使用的能源技術是最便宜的。大部分零碳方案都比採用化石燃料的成本高，部分原因是化石燃料的價格沒有反映出它所造成的環境破壞，
+113040_504_1414_0cf1096951,31,478,資料庫正規化的目的是為減少資料庫冗餘與增加資料的一致性。某學校每一門課程只會有一位教師擔任，從原始成績資料進行正規化完成後產生三個資料表分別為「學生資料表」、「
+113060_401_0203_e48c5cd934,30,868,"of health groups including Action on Sugar, Action on Salt and the Children’s Fo"
+113100_109_0901_e2cd14b5e0,40,369,有關驗光師繼續教育下列敘述何者正確？①經認可辦理繼續教育課程之驗光人員團體，未依計畫書收費項目及金額收費，致生超收費用或擅立項目收費，經中央主管機關依規定廢止認
+113110_301_0202_7877669280,68,358,"According to the Constitutional Court Procedure Act, after exhaustion of all ord"
+113110_301_0202_7877669280,69,522,A company produces a medication that is widely used to treat a certain medical c
+114110_301_0202_18b6c70d26,68,368,"In the process of electing directors at a shareholders’ meeting, _____ is a voti"
+114190_443_2014_350078c4cd,11,425,"根據以下三個表格，以及以下的SQL，給出查詢結果：SELECT SSN FROM Works_On w, Employee e WHERE w.SSN=e.SS"
+115040_151_2001_125861e569,7,680,閱讀下列無線電信文後，選出錯誤的選項：Lunar: My ETA at Keelung port north break water entrance is 0
+115040_151_2001_125861e569,31,764,"閱讀下列無線電信文後，選出錯誤的選項：Spica: Pan Pan, Pan Pan, Pan Pan. All stations, all stations,"
+115110_301_0202_f1c9ac5251,60,382,A promise which the promisor should reasonably expect to induce action or forbea
