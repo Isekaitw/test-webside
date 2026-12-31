@@ -137,6 +137,8 @@ jobs:
             exit 0
           fi
           git commit -m "Complete question bank from saved yearly artifacts"
+          # Generated files outside the explicit commit allowlist must not block rebase.
+          git stash push --include-untracked -m "temporary generated files before publishing question bank" || true
           for attempt in 1 2 3; do
             git fetch origin "$BRANCH"
             git rebase "origin/$BRANCH"
