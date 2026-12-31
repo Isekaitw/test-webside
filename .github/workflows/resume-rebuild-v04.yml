@@ -1,3 +1,4 @@
+# Re-export Run #7 outputs after the verified 115060#31 cloze-marker correction.
 # Retry publishing the already-audited Run #7 question bank after clean-worktree fix.
 # Retry Run #7 post-processing with corrected source-run ID extraction.
 name: Resume question-bank merge from saved yearly artifacts
