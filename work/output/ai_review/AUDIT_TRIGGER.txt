@@ -1,1 +1,1 @@
-Trigger the Run #7 resume workflow to publish the complete, current AI-review source files as a downloadable artifact. This file is an audit trace only; it does not alter parser data or website questions.
+Trigger parser v0.4 contract tests after adding the subject-aware Latin blank regression cases. Expected first run: RED, proving the current heuristic misclassifies non-language subjects. Audit trace only; no parser data or website questions are changed by this file.
