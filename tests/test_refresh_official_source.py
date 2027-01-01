@@ -93,5 +93,19 @@ class RefreshOfficialSourceTests(unittest.TestCase):
             self.assertEqual(download.call_args.kwargs["timeout"], 30)
 
 
+    def test_snapshot_only_validates_committed_inventory_without_network(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "ExamQandA_Csv.csv"
+            snapshot = valid_csv()
+            output.write_bytes(snapshot)
+            with patch.object(refresh, "download_with_retries") as download:
+                with patch("sys.argv", [
+                    "refresh_official_source.py", "--output", str(output), "--snapshot-only"
+                ]):
+                    self.assertEqual(refresh.main(), 0)
+                download.assert_not_called()
+            self.assertEqual(output.read_bytes(), snapshot)
+
+
 if __name__ == "__main__":
     unittest.main()
