@@ -7,13 +7,46 @@ line lengths, leading question numbers, option-marker codes, and parsed counts.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import pdfplumber
 
 import exam_pipeline as ep
+
+
+def resolve_pdf_from_manifest(work: Path, manifest: Path, code: str, category: str, session: str, file_type: str, question: str) -> Path:
+    matches = []
+    with manifest.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            query = parse_qs(urlparse(row.get("url", "")).query)
+            values = {
+                "code": (query.get("code") or [""])[0],
+                "category": (query.get("c") or [""])[0],
+                "session": (query.get("s") or [""])[0],
+                "file_type": (query.get("t") or [""])[0],
+                "question": (query.get("q") or [""])[0],
+            }
+            if values == {
+                "code": code,
+                "category": category,
+                "session": session,
+                "file_type": file_type,
+                "question": question,
+            }:
+                matches.append(work / "pdf" / row["file"])
+
+    unique = list(dict.fromkeys(matches))
+    if len(unique) != 1:
+        raise FileNotFoundError(
+            f"Expected one archived PDF for {code}/{category}/{session}/{file_type}; found {len(unique)}."
+        )
+    if not unique[0].is_file():
+        raise FileNotFoundError(f"Restored PDF is missing: {unique[0]}")
+    return unique[0]
 
 
 def inspect_pdf(path: Path) -> dict:
@@ -97,10 +130,27 @@ def inspect_pdf(path: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", required=True, type=Path)
+    parser.add_argument("--pdf", type=Path)
+    parser.add_argument("--work", type=Path, default=Path("work"))
+    parser.add_argument("--manifest", type=Path, default=Path("work/manifest.csv"))
+    parser.add_argument("--code")
+    parser.add_argument("--category")
+    parser.add_argument("--session")
+    parser.add_argument("--file-type", default="Q")
+    parser.add_argument("--question", default="1")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    report = inspect_pdf(args.pdf)
+    if args.pdf:
+        pdf_path = args.pdf
+    else:
+        required = (args.code, args.category, args.session)
+        if not all(required):
+            parser.error("provide --pdf or all of --code, --category and --session")
+        pdf_path = resolve_pdf_from_manifest(
+            args.work, args.manifest, args.code, args.category,
+            args.session, args.file_type, args.question,
+        )
+    report = inspect_pdf(pdf_path)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False))
