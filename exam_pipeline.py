@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.4.0"
+PARSER_VERSION = "0.4.1"
 MK = "\ue18c\ue18d\ue18e\ue18f\ue190"  # 選項前的隱形標記字元；部分 PDF 的 E 選項使用 U+E190
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -176,12 +176,27 @@ def glue(a, b):
     return a + ("" if re.search(r"[\u4e00-\u9fff，。？：；）」]$", a) else " ") + b
 
 def fill_blank(stem_raw):
-    """英文題幹裡的寬間距通常是空格（底線在文字層消失），補回 _____。中文題幹不動。"""
+    """拉丁字母為主的題幹中，寬間距可能是消失的空格，補回 _____。"""
     plain = stem_raw.replace("\x00", " ")
     alpha = sum(ch.isascii() and ch.isalpha() for ch in plain)
     if alpha / max(1, len(plain)) > 0.5 and "\x00" in stem_raw and "_" not in stem_raw:
         stem_raw = re.sub(r"\s*\x00\s*", " _____ ", stem_raw.strip("\x00"))
     return clean(stem_raw)
+
+def should_flag_latin_blank(stem, subject):
+    """Flag possible missing blanks only for language subjects written in Latin script."""
+    stem = str(stem or "")
+    subject = str(subject or "")
+    if not stem or not any(word in subject for word in ("外國語", "外語", "英文", "英語")):
+        return False
+    ascii_ratio = sum(ch.isascii() and ch.isalpha() for ch in stem) / max(1, len(stem))
+    return (
+        ascii_ratio > 0.5
+        and "_" not in stem
+        and not stem.rstrip().endswith(("?", "？"))
+        and not re.match(r"^(According|Which|What|Who|Why|How|The passage|It can)", stem)
+    )
+
 
 def parse_exam(path):
     # v0.4 intentionally preserves the v0.2 question/stem extraction core unchanged.
@@ -349,10 +364,6 @@ def parse_exam(path):
             q["flags"].append("SOFT:very_long_option")
         if FIG_RE.search(allt):
             q["flags"].append("SOFT:figure_keyword")
-        ascii_ratio = sum(ch.isascii() and ch.isalpha() for ch in stem) / max(1, len(stem))
-        if stem and ascii_ratio > 0.5 and "_" not in stem and not stem.rstrip().endswith(("?", "？")) \
-                and not re.match(r"^(According|Which|What|Who|Why|How|The passage|It can)", stem):
-            q["flags"].append("SOFT:english_blank_unverified")
     return qs, expected, passages
 
 # ---------------------------------------------------------------- 解析：答案
@@ -423,6 +434,10 @@ def parse_answers(path):
 # ---------------------------------------------------------------- 組合一份試卷
 def build_paper(q_path, a_path, meta):
     qs, expected, passages = parse_exam(q_path)
+    subject = meta.get("subject", "")
+    for q in qs.values():
+        if should_flag_latin_blank(q.get("stem", ""), subject):
+            q["flags"].append("SOFT:latin_blank_unverified")
     ans, accepted, conflicts = parse_answers(a_path)
     correction_reasons = parse_official_correction_reasons(a_path)
     paper_flags = []
