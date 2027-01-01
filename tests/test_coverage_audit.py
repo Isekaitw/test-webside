@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from coverage_audit import build_audit, group_source_rows, select_source_rows, source_paper_key
+from exam_pipeline import PARSER_VERSION
 
 
 class CoverageAuditScopeTests(unittest.TestCase):
@@ -73,6 +74,7 @@ class CoverageAuditScopeTests(unittest.TestCase):
                 rows, groups, manifest, {"canonical": {"k": "canonical", "n": 1}},
                 {"canonical": str(paper_path)}, {}, td
             )
+        self.assertEqual(summary["parser_version"], PARSER_VERSION)
         self.assertEqual(summary["dedup_schema_version"], 1)
         self.assertEqual(summary["source_papers"], 2)
         self.assertEqual(summary["eligible_papers"], 2)
