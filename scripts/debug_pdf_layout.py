@@ -58,7 +58,7 @@ def inspect_pdf(path: Path) -> dict:
                     "leading_number_x0": round(line[0]["x0"], 2) if match else None,
                     "marker_codes": markers,
                     "text_length": len(text),
-                    "has_gap_marker": "\\x00" in text,
+                    "has_gap_marker": "\x00" in text,
                 })
             pages.append({"page": page_number, "lines": output_lines})
 
