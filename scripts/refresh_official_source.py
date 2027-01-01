@@ -57,8 +57,8 @@ def validate_csv(data: bytes) -> tuple[int, int, set[str]]:
 def download_with_retries(
     opener: Callable,
     *,
-    retries: int = 3,
-    timeout: int = 90,
+    retries: int = 2,
+    timeout: int = 30,
     sleep: Callable[[float], None] = time.sleep,
 ) -> bytes:
     request = urllib.request.Request(
@@ -75,7 +75,7 @@ def download_with_retries(
         except (OSError, TimeoutError, urllib.error.URLError, ValueError) as exc:
             last_error = exc
             if attempt < retries:
-                delay = min(10 * attempt, 30)
+                delay = min(5 * attempt, 10)
                 print(f"官方 CSV 更新失敗（{attempt}/{retries}）：{exc}；{delay} 秒後重試。")
                 sleep(delay)
     assert last_error is not None
@@ -97,8 +97,8 @@ def write_atomically(output: Path, data: bytes) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="ExamQandA_Csv.csv")
-    parser.add_argument("--retries", type=int, default=3)
-    parser.add_argument("--timeout", type=int, default=90)
+    parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--timeout", type=int, default=30)
     args = parser.parse_args()
     if args.retries < 1:
         parser.error("--retries 必須至少為 1")
