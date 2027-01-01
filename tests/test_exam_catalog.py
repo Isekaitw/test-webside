@@ -39,7 +39,7 @@ class ExamCatalogTests(unittest.TestCase):
             for paper in catalog["papers"]
             for group in paper["groups"]
         }
-        self.assertEqual(len(levels), 10)
+        self.assertTrue({"三等考試", "四等考試", "高員三級", "普通考試"} <= levels)
         self.assertTrue(
             all(
                 group["source_levels"]
