@@ -42,7 +42,7 @@ class ParserV04ContractTests(unittest.TestCase):
 
     def _build_paper(self, stem, subject):
         line = [{
-            "text": f"1{stem}\\ue18cA\\ue18dB\\ue18eC\\ue18fD",
+            "text": f"1{stem}\ue18cA\ue18dB\ue18eC\ue18fD",
             "x0": 50, "x1": 500, "top": 10, "bottom": 20,
         }]
         with patch("exam_pipeline.read_lines", return_value=([(line, False)], "共1題")), patch("exam_pipeline.parse_answers", return_value=({1: "A"}, {}, [])), patch("exam_pipeline.parse_official_correction_reasons", return_value={}):
@@ -62,8 +62,8 @@ class ParserV04ContractTests(unittest.TestCase):
 
     def test_chinese_technical_question_with_english_terms_is_not_flagged(self):
         paper = self._build_paper(
-            "Sulfasalazine臨床上廣泛用於治療：",
-            "藥理學與藥物化學",
+            "IR（Institutional Repository，機構典藏）是指：",
+            "圖書館學大意",
         )
         flags = paper["questions"][0]["flags"]
         self.assertNotIn("SOFT:english_blank_unverified", flags)
