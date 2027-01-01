@@ -1,3 +1,4 @@
+import inspect
 import sys
 import tempfile
 import unittest
@@ -75,6 +76,21 @@ class RefreshOfficialSourceTests(unittest.TestCase):
                     with self.assertRaises(RuntimeError):
                         refresh.main()
             self.assertEqual(output.read_bytes(), original)
+
+
+    def test_default_refresh_attempts_are_bounded(self):
+        parameters = inspect.signature(refresh.download_with_retries).parameters
+        self.assertEqual(parameters["retries"].default, 2)
+        self.assertEqual(parameters["timeout"].default, 30)
+
+    def test_cli_uses_bounded_refresh_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "ExamQandA_Csv.csv"
+            with patch.object(refresh, "download_with_retries", return_value=valid_csv()) as download:
+                with patch("sys.argv", ["refresh_official_source.py", "--output", str(output)]):
+                    self.assertEqual(refresh.main(), 0)
+            self.assertEqual(download.call_args.kwargs["retries"], 2)
+            self.assertEqual(download.call_args.kwargs["timeout"], 30)
 
 
 if __name__ == "__main__":
