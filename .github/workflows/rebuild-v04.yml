@@ -39,7 +39,7 @@ permissions:
 
 concurrency:
   group: complete-question-bank-v04
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   test:
