@@ -72,6 +72,21 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/restore_source_pdfs.py --year all --ignore-missing
 
+      - name: Capture sanitized parser layout diagnostics
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[debug-parser-layout]')
+        run: |
+          python scripts/debug_pdf_layout.py \
+            --pdf work/pdf/108040_207_0412_Q.pdf \
+            --output work/output/debug/108040_207_layout.json
+
+      - name: Upload sanitized parser layout diagnostics
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[debug-parser-layout]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-layout-debug-108040
+          path: work/output/debug/108040_207_layout.json
+          retention-days: 7
+
       - name: Confirm parser version
         run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
 
