@@ -1,1 +1,1 @@
-Run parser v0.4.1 rebuild with bounded official inventory refresh retries. Resume-merge workflow now uses a separate concurrency group.
+Run parser v0.4.1 rebuild using the validated committed official CSV snapshot; do not wait on the live source endpoint. Archived PDFs are restored and reused through the SHA-256 manifest.
