@@ -1,1 +1,1 @@
-Trigger a complete parser v0.4.1 rebuild from the archived official source PDFs. The parser-version gate intentionally prevents reuse of the old v0.4.0 bank. No public deployment is requested.
+Retry parser v0.4.1 full rebuild after bounding official inventory refresh timeouts. Existing archived official PDFs are reused; validated CSV snapshot remains the fallback.
