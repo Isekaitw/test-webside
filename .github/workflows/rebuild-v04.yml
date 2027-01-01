@@ -47,7 +47,7 @@ jobs:
         run: python scripts/restore_source_pdfs.py --year all --ignore-missing
 
       - name: Confirm parser version
-        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.0'"
+        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
 
       - name: Refresh official MOEX source inventory
         run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
