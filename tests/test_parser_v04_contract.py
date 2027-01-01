@@ -40,5 +40,48 @@ class ParserV04ContractTests(unittest.TestCase):
         self.assertEqual(reasons[4], "第4題一律給分")
 
 
+    def _build_paper(self, stem, subject):
+        line = [{
+            "text": f"1{stem}\\ue18cA\\ue18dB\\ue18eC\\ue18fD",
+            "x0": 50, "x1": 500, "top": 10, "bottom": 20,
+        }]
+        with patch("exam_pipeline.read_lines", return_value=([(line, False)], "共1題")), patch("exam_pipeline.parse_answers", return_value=({1: "A"}, {}, [])), patch("exam_pipeline.parse_official_correction_reasons", return_value={}):
+            return exam_pipeline.build_paper(
+                "unused-question.pdf", "unused-answer.pdf",
+                {"key": "test-paper", "subject": subject, "year": "101"},
+            )
+
+    def test_chinese_finance_question_with_english_terms_is_not_flagged(self):
+        paper = self._build_paper(
+            "蓋布瑞斯（J. K. Galbraith）所稱之「社會平衡點」（social balance point）為：",
+            "財政學大意",
+        )
+        flags = paper["questions"][0]["flags"]
+        self.assertNotIn("SOFT:english_blank_unverified", flags)
+        self.assertNotIn("SOFT:latin_blank_unverified", flags)
+
+    def test_chinese_technical_question_with_english_terms_is_not_flagged(self):
+        paper = self._build_paper(
+            "Sulfasalazine臨床上廣泛用於治療：",
+            "藥理學與藥物化學",
+        )
+        flags = paper["questions"][0]["flags"]
+        self.assertNotIn("SOFT:english_blank_unverified", flags)
+        self.assertNotIn("SOFT:latin_blank_unverified", flags)
+
+    def test_english_subject_keeps_latin_blank_review(self):
+        paper = self._build_paper(
+            "The policeman manifested his disgust with a frown.",
+            "英文",
+        )
+        self.assertIn("SOFT:latin_blank_unverified", paper["questions"][0]["flags"])
+
+    def test_foreign_language_subject_keeps_latin_blank_review(self):
+        paper = self._build_paper(
+            "Kasut yang baru dibeli oleh Samsudin itu agak longgar.",
+            "外國語（馬來語）",
+        )
+        self.assertIn("SOFT:latin_blank_unverified", paper["questions"][0]["flags"])
+
 if __name__ == "__main__":
     unittest.main()
