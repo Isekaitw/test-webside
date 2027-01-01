@@ -1,1 +1,1 @@
-Run parser v0.4.1 rebuild using the validated committed official CSV snapshot; do not wait on the live source endpoint. Archived PDFs are restored and reused through the SHA-256 manifest.
+Re-run parser v0.4.1 using the validated source snapshot. Existing source-PDF release is read-only for this run; no public release assets will be created or overwritten.
