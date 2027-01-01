@@ -107,6 +107,20 @@ jobs:
       - name: Prepare AI review package from verified manual fixes
         run: python prepare_ai_review.py
 
+      - name: Preserve complete AI review CSV and JSONL as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-review-audit-${{ github.run_id }}
+          path: |
+            work/output/ai_review/ai_review.jsonl
+            work/output/ai_review/ai_review.csv
+            work/output/ai_review/ai_only_review.csv
+            work/output/ai_review/human_confirmation.csv
+            work/output/ai_review/excluded_review.csv
+            work/output/ai_review/summary.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Require complete source, download and deduplicated parse coverage
         run: |
           python - <<'PY'
