@@ -93,8 +93,12 @@ jobs:
         run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
 
       - name: Refresh official MOEX source inventory for full rebuild
-        if: github.event_name == 'push' || inputs.year == 'all'
+        if: (github.event_name == 'push' && !contains(github.event.head_commit.message, '[use-snapshot]')) || (github.event_name == 'workflow_dispatch' && inputs.year == 'all')
         run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
+
+      - name: Use validated committed official inventory snapshot
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[use-snapshot]')
+        run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv --snapshot-only
 
       - name: Use and validate committed official inventory for single-year run
         if: github.event_name == 'workflow_dispatch' && inputs.year != 'all'
