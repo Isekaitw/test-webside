@@ -73,7 +73,7 @@ jobs:
         run: python scripts/restore_source_pdfs.py --year all --ignore-missing
 
       - name: Confirm parser version
-        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.0'"
+        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
 
       - name: Refresh official MOEX source inventory for full rebuild
         if: github.event_name == 'push' || inputs.year == 'all'
@@ -127,6 +127,7 @@ jobs:
           if [ -f work/output/coverage/summary.json ]; then
             python - <<'PY'
           import json, os
+          from exam_pipeline import PARSER_VERSION
           p=json.load(open("work/output/coverage/summary.json", encoding="utf-8"))
           manifest=json.load(open("site/data/search_index_manifest.json", encoding="utf-8"))
           index=json.load(open("site/data/index.json", encoding="utf-8"))
@@ -140,6 +141,7 @@ jobs:
           # One source paper pair is intentionally excluded, so its two PDFs are not required.
           minimum_pdf_count=2 * max(0, expected - 1)
           complete=(os.environ["YEAR"] == "all" and
+                    p.get("parser_version")==PARSER_VERSION and
                     p.get("source_papers")==expected and
                     p.get("downloaded_papers")==expected and
                     p.get("parsed_papers")==expected and
