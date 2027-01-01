@@ -23,7 +23,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: complete-question-bank-v04
+  group: complete-question-bank-v04-resume
   cancel-in-progress: false
 
 jobs:
