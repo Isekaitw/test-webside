@@ -1,1 +1,1 @@
-Retry parser v0.4.1 full rebuild after bounding official inventory refresh timeouts. Existing archived official PDFs are reused; validated CSV snapshot remains the fallback.
+Run parser v0.4.1 rebuild with bounded official inventory refresh retries. Resume-merge workflow now uses a separate concurrency group.
