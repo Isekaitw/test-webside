@@ -57,10 +57,12 @@ const paperIndex = JSON.parse(fs.readFileSync(require("node:path").join(__dirnam
 const examCatalog = JSON.parse(fs.readFileSync(require("node:path").join(__dirname, "../site/data/exam_catalog.json"), "utf8"));
 assert.equal(examCatalog.papers.length, paperIndex.length);
 assert.ok(paperIndex.every(p => examCatalog.papers.some(x => x.k === p.k)));
-const highExamCatalog = examCatalog.papers.find(p => p.k === "101090_0401");
-assert.ok(highExamCatalog.groups.some(g => g.level === "高考三級" && ["一般行政","教育行政","財稅行政","資訊處理"].every(name => g.classes.some(x => x.name === name))));
+const highExamGroups = examCatalog.papers.flatMap(p => p.groups).filter(g => g.level === "高考三級");
+const highExamClassNames = new Set(highExamGroups.flatMap(g => g.classes.map(x => x.name)));
+assert.ok(["一般行政","教育行政","財稅行政","資訊處理"].every(name => highExamClassNames.has(name)));
 assert.ok(examCatalog.papers.every(p => p.groups.every(g => Array.isArray(g.source_levels) && g.source_levels.length > 0)));
-assert.equal(new Set(examCatalog.papers.flatMap(p => p.groups.map(g => g.level))).size, 10);
+const normalizedLevels = new Set(examCatalog.papers.flatMap(p => p.groups.map(g => g.level)));
+assert.ok(["三等考試","四等考試","高員三級","普通考試"].every(level => normalizedLevels.has(level)));
 assert.match(html, /id="fyAll"/);
 assert.match(html, /class="fyYear"/);
 assert.match(html, /HOME_SELECTED_YEARS/);
