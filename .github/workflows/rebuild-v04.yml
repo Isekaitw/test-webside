@@ -42,7 +42,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-rebuild-v04]')
     concurrency:
       group: complete-question-bank-v04
-      cancel-in-progress: false
+      cancel-in-progress: true
     name: Validate parser, source grouping and site contracts
     runs-on: ubuntu-latest
     outputs:
