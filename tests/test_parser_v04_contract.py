@@ -6,7 +6,7 @@ import exam_pipeline
 
 class ParserV04ContractTests(unittest.TestCase):
     def test_parser_version(self):
-        self.assertEqual(exam_pipeline.PARSER_VERSION, "0.4.0")
+        self.assertEqual(exam_pipeline.PARSER_VERSION, "0.4.1")
 
 
     def test_fifth_option_marker_e190_is_parsed_as_option_e(self):
