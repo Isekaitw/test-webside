@@ -13,7 +13,7 @@ import json
 import os
 import urllib.parse
 from collections import defaultdict
-from exam_pipeline import paper_key_for_row
+from exam_pipeline import PARSER_VERSION, paper_key_for_row
 
 DEFAULT_CSV = "ExamQandA_Csv.csv"
 DEFAULT_WORK = "work"
@@ -252,6 +252,7 @@ def build_audit(source_rows, groups, manifest, site_index, paper_paths, excluded
     }
     website_question_count = sum(int(item.get("n", 0)) for item in site_index.values())
     summary = {
+        "parser_version": PARSER_VERSION,
         "dedup_schema_version": 1,
         "excluded_source_papers": len(source_exclusion_records),
         "source_exclusions": source_exclusion_records,
