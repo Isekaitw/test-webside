@@ -99,33 +99,41 @@ def main() -> int:
     parser.add_argument("--output", default="ExamQandA_Csv.csv")
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument("--snapshot-only", action="store_true", help="只驗證並使用已提交的官方 CSV 快照，不連線更新。")
     args = parser.parse_args()
     if args.retries < 1:
         parser.error("--retries 必須至少為 1")
     output = Path(args.output)
 
-    try:
-        data = download_with_retries(
-            urllib.request.urlopen, retries=args.retries, timeout=args.timeout
-        )
-        source = "考選部即時官方來源"
-        write_atomically(output, data)
-    except (OSError, TimeoutError, urllib.error.URLError, ValueError) as refresh_error:
-        # The checked-in CSV is the recovery source. Validate it again at runtime;
-        # never silently accept an empty, stale-schema, or incomplete snapshot.
+    if args.snapshot_only:
         if not output.is_file():
-            raise RuntimeError(
-                f"官方 CSV 更新失敗，且找不到可用的已提交快照：{refresh_error}"
-            ) from refresh_error
+            raise RuntimeError(f"找不到可用的官方 CSV 快照：{output}")
         data = output.read_bytes()
+        validate_csv(data)
+        source = "已提交且通過驗證的官方 CSV 快照（本次明確指定）"
+    else:
         try:
-            validate_csv(data)
-        except (UnicodeDecodeError, ValueError) as snapshot_error:
-            raise RuntimeError(
-                "官方 CSV 更新失敗，且已提交快照未通過驗證；停止重建，避免使用不完整來源。"
-            ) from snapshot_error
-        source = f"已提交的官方 CSV 快照（即時更新失敗：{refresh_error}）"
-        print("警告：" + source)
+            data = download_with_retries(
+                urllib.request.urlopen, retries=args.retries, timeout=args.timeout
+            )
+            source = "考選部即時官方來源"
+            write_atomically(output, data)
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError) as refresh_error:
+            # The checked-in CSV is the recovery source. Validate it again at runtime;
+            # never silently accept an empty, stale-schema, or incomplete snapshot.
+            if not output.is_file():
+                raise RuntimeError(
+                    f"官方 CSV 更新失敗，且找不到可用的已提交快照：{refresh_error}"
+                ) from refresh_error
+            data = output.read_bytes()
+            try:
+                validate_csv(data)
+            except (UnicodeDecodeError, ValueError) as snapshot_error:
+                raise RuntimeError(
+                    "官方 CSV 更新失敗，且已提交快照未通過驗證；停止重建，避免使用不完整來源。"
+                ) from snapshot_error
+            source = f"已提交的官方 CSV 快照（即時更新失敗：{refresh_error}）"
+            print("警告：" + source)
 
     row_count, eligible_count, years = validate_csv(data)
     print(
