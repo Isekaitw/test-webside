@@ -16,7 +16,8 @@ class ParserV04ContractTests(unittest.TestCase):
         ]
         lines = exam_pipeline.cluster_lines(words)
         self.assertEqual(len(lines), 1)
-        self.assertEqual(exam_pipeline.join_line(lines[0]), "1\\x00題幹")
+        joined = exam_pipeline.join_line(lines[0])
+        self.assertEqual(joined.split(chr(0)), ["1", "題幹"])
 
     def test_fifth_option_marker_e190_is_parsed_as_option_e(self):
         line = [{
