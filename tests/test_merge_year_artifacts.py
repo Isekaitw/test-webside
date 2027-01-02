@@ -79,7 +79,7 @@ class MergeYearArtifactDedupTests(unittest.TestCase):
                                 "class_code": row["類科代碼"], "class_name": row["類科代碼"],
                             }],
                         },
-                        "expected_count": 1, "parser_version": "0.4.0",
+                        "expected_count": 1, "parser_version": merge_year_artifacts.PARSER_VERSION,
                         "paper_flags": [],
                         "questions": [{"n": 1, "stem": "same", "options": ["A", "B"],
                                        "answer": "A", "flags": ["HARD:test"]}],
@@ -104,10 +104,22 @@ class MergeYearArtifactDedupTests(unittest.TestCase):
             self.assertIn("試卷數：1", summary)
             self.assertIn("來源試卷配對數：2", summary)
             self.assertIn("重複來源配對數：1", summary)
+            self.assertIn(f"解析程式版本：{merge_year_artifacts.PARSER_VERSION}", summary)
             with (root / "work" / "output" / "review_list.csv").open(encoding="utf-8-sig", newline="") as handle:
                 review_rows = list(csv.DictReader(handle))
             self.assertEqual(len(review_rows), 1)
             self.assertEqual(review_rows[0]["paper"], merged["meta"]["key"])
+
+    def test_parser_version_validation_rejects_old_or_mixed_artifacts(self):
+        with self.assertRaises(ValueError):
+            merge_year_artifacts.validated_parser_version([
+                {"parser_version": "0.4.0"}
+            ])
+        with self.assertRaises(ValueError):
+            merge_year_artifacts.validated_parser_version([
+                {"parser_version": merge_year_artifacts.PARSER_VERSION},
+                {"parser_version": "0.4.0"},
+            ])
 
 
 if __name__ == "__main__":
