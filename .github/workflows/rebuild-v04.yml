@@ -60,6 +60,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/restore_source_pdfs.py --year all --ignore-missing
 
+      - name: Emit sanitized parser layout diagnostic for the known Thai paper
+        if: contains(github.event.head_commit.message, '[debug-parser-layout]')
+        run: |
+          python scripts/debug_pdf_layout.py --work work --manifest work/manifest.csv --code 108040 --category 207 --session 0412 --file-type Q --question 1 --output work/diagnostics/parser-layout-108040-207-0412.json
+
+      - name: Upload sanitized parser layout diagnostic
+        if: contains(github.event.head_commit.message, '[debug-parser-layout]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-layout-debug-108040
+          path: work/diagnostics/parser-layout-108040-207-0412.json
+          retention-days: 7
+
       - name: Confirm parser version
         run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
 
