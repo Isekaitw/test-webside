@@ -26,7 +26,7 @@ import argparse, csv, hashlib, json, os, re, sys, time
 import urllib.request, urllib.parse
 from datetime import datetime
 
-PARSER_VERSION = "0.4.1"
+PARSER_VERSION = "0.4.2"
 MK = "\ue18c\ue18d\ue18e\ue18f\ue190"  # 選項前的隱形標記字元；部分 PDF 的 E 選項使用 U+E190
 MKALL = MK + "\ue1ff"                      # \ue1ff = 我們替「圖片版選項字母」補上的標記
 GAP = 8                                    # 寬間距門檻（點）
@@ -116,7 +116,7 @@ def get_file(url, work, manifest, tag):
     return canonical, digest
 
 # ---------------------------------------------------------------- 解析：試題
-def cluster_lines(ws, tol=3.0):
+def cluster_lines(ws, tol=3.1):
     """把同一視覺列的字合成一行（用垂直中心點分群，避免被四捨五入拆開）。"""
     ws = sorted(ws, key=lambda w: ((w["top"] + w["bottom"]) / 2, w["x0"]))
     lines = []
