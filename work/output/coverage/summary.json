@@ -1,4 +1,5 @@
 {
+  "parser_version": "0.4.1",
   "dedup_schema_version": 1,
   "excluded_source_papers": 1,
   "source_exclusions": [
