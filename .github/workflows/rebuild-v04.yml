@@ -65,6 +65,19 @@ jobs:
         run: |
           python scripts/debug_pdf_layout.py --work work --manifest work/manifest.csv --code 108040 --category 207 --session 0412 --file-type Q --question 1 --output work/diagnostics/parser-layout-108040-207-0412.json
 
+      - name: Require Thai PDF layout diagnostic improvement
+        if: contains(github.event.head_commit.message, '[debug-parser-layout]')
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("work/diagnostics/parser-layout-108040-207-0412.json", encoding="utf-8"))
+          s = p["summary"]
+          print(json.dumps(s, ensure_ascii=False, indent=2))
+          assert p["parsed_questions"] == 80, "Thai paper parsed question count changed unexpectedly."
+          assert s["empty_stems"] < 10, "Thai paper still has too many empty stems."
+          assert s["passage_without_header"] < 10, "Thai paper still has too many passage-without-header flags."
+          PY
+
       - name: Upload sanitized parser layout diagnostic
         if: contains(github.event.head_commit.message, '[debug-parser-layout]')
         uses: actions/upload-artifact@v4
@@ -74,7 +87,7 @@ jobs:
           retention-days: 7
 
       - name: Confirm parser version
-        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.1'"
+        run: python -c "import exam_pipeline; print('Parser version:', exam_pipeline.PARSER_VERSION); assert exam_pipeline.PARSER_VERSION == '0.4.2'"
 
       - name: Refresh official MOEX source inventory
         run: python scripts/refresh_official_source.py --output ExamQandA_Csv.csv
@@ -107,7 +120,7 @@ jobs:
           expected=len(group_rows(read_csv("ExamQandA_Csv.csv", "all", "測驗題")))
           archived_pdf_count=len(list(Path("work/pdf").rglob("*.pdf")))
           minimum_pdf_count=p.get("unique_pdf_files", 0)
-          complete=(p.get("parser_version")=="0.4.1" and
+          complete=(p.get("parser_version")=="0.4.2" and
                     p.get("dedup_schema_version")==1 and
                     p.get("unique_content_papers") is not None and
                     p.get("unique_pdf_files") is not None and
