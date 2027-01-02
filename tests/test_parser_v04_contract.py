@@ -6,8 +6,17 @@ import exam_pipeline
 
 class ParserV04ContractTests(unittest.TestCase):
     def test_parser_version(self):
-        self.assertEqual(exam_pipeline.PARSER_VERSION, "0.4.1")
+        self.assertEqual(exam_pipeline.PARSER_VERSION, "0.4.2")
 
+
+    def test_question_number_with_3_point_baseline_offset_stays_on_stem_line(self):
+        words = [
+            {"text": "1", "x0": 46.08, "x1": 58.08, "top": 217.34, "bottom": 229.34},
+            {"text": "題幹", "x0": 72.24, "x1": 100.00, "top": 211.32, "bottom": 229.32},
+        ]
+        lines = exam_pipeline.cluster_lines(words)
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(exam_pipeline.join_line(lines[0]), "1\\x00題幹")
 
     def test_fifth_option_marker_e190_is_parsed_as_option_e(self):
         line = [{
