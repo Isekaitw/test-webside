@@ -8,6 +8,8 @@ import os
 import shutil
 from collections import defaultdict
 
+from exam_pipeline import PARSER_VERSION
+
 ARTIFACTS = "artifacts"
 WORK = "work"
 MANIFEST_FIELDS = ["url", "file", "sha256", "bytes", "downloaded_at", "status"]
@@ -65,6 +67,15 @@ def question_severity(question):
     return "CAUTION" if flags else "OK"
 
 
+def validated_parser_version(papers):
+    versions = {paper.get("parser_version") for paper in papers}
+    if versions != {PARSER_VERSION}:
+        raise ValueError(
+            f"年度解析結果版本不一致或不是目前版本 {PARSER_VERSION}：{sorted(str(v) for v in versions)}"
+        )
+    return PARSER_VERSION
+
+
 def main():
     year_dirs = sorted(glob.glob(os.path.join(ARTIFACTS, "year-*")))
     if len(year_dirs) != 15:
@@ -98,6 +109,9 @@ def main():
         for source in glob.glob(os.path.join(source_dir, "*.json")):
             with open(source, encoding="utf-8") as handle:
                 source_papers.append((os.path.basename(source)[:-5], json.load(handle)))
+
+    # Require every year artifact to use the exact parser version that produced this merge.
+    parser_version = validated_parser_version([paper for _, paper in source_papers])
 
     # Content identity is the pair of SHA-256 hashes, not URL/category identifiers.
     by_content = defaultdict(list)
