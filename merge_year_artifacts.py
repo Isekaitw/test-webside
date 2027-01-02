@@ -208,7 +208,7 @@ def main():
         f.write(f"OK（無旗標）：{ok}\n")
         f.write(f"CAUTION（僅輕微旗標）：{caution}\n")
         f.write(f"REVIEW（需人工確認）：{review}\n")
-        f.write("解析程式版本：0.4.0\n")
+        f.write(f"解析程式版本：{parser_version}\\n")
         f.write(f"合併年度數：{len(year_dirs)}\n")
 
     print(
