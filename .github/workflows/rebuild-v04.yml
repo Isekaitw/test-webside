@@ -322,6 +322,14 @@ jobs:
             exit 0
           fi
           git commit -m "Build complete multi-year exam question bank"
+          # Export and audit commands can leave generated, non-committed tracked
+          # files in the worktree. Keep the explicitly staged question-bank commit,
+          # but temporarily stash those residual tracked changes before rebasing.
+          if ! git diff --quiet; then
+            echo "Stashing residual tracked worktree changes before rebase:"
+            git status --short
+            git stash push --keep-index -m "temporary generated files before question-bank push"
+          fi
           for attempt in 1 2 3; do
             git fetch origin "$BRANCH"
             git rebase "origin/$BRANCH"
