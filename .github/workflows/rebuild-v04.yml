@@ -12,6 +12,15 @@ on:
     branches: [parser-v0.4]
     paths:
       - ".github/workflows/rebuild-v04.yml"
+      - "exam_pipeline.py"
+      - "merge_year_artifacts.py"
+      - "export_site.py"
+      - "coverage_audit.py"
+      - "source_exclusions.py"
+      - "manual_fixes.json"
+      - "ExamQandA_Csv.csv"
+      - "scripts/**"
+      - "tests/**"
 
 permissions:
   contents: write
