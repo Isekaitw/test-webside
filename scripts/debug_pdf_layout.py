@@ -10,11 +10,15 @@ import argparse
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pdfplumber
 
+# Running a script from scripts/ places that directory first on sys.path.
+# Add the repository root so the parser module is importable in Actions and locally.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import exam_pipeline as ep
 
 
